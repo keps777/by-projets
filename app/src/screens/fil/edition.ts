@@ -63,7 +63,7 @@ export function modifierOccurrence(occId: string, jour: Jour, heure: number, dur
  */
 export function detacherOccurrence(tacheId: string, occId: string, jour: Jour, n: NouvelleTache): string {
   supprimerOccurrences(tacheId, 'cette', occId);
-  return ajouterTache({ ...n, regle: { frequence: 'une_fois', debut: jour, fin: { type: 'aucune' } } });
+  return ajouterTache({ ...n, regle: { frequence: 'une_fois', debut: jour, fin: { type: 'aucune' }, ...(n.regle.lien ? { lien: n.regle.lien } : {}), ...(n.regle.notes ? { notes: n.regle.notes } : {}) } });
 }
 
 /** Ordre des clés neutralisé : deux règles identiques se comparent égales même si leurs champs sont rangés autrement. */

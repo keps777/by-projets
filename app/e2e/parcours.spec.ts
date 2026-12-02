@@ -140,16 +140,19 @@ test('ajout de tâche : choisir l’heure dans les menus et cumuler des rappels'
 test('ajout de tâche : durée en menu, durée libre reprise de la proposition', async ({ page }) => {
   await page.goto('/tache/nouvelle?sans-projet=1&heure=480&duree=225'); // 08:00, 3 h 45
   await page.getByLabel('Titre de la tâche').fill('Atelier');
-  const duree = page.getByLabel('Durée de la tâche');
-  await expect(duree).toHaveValue('225');
+  await expect(page.getByLabel('Durée : heures')).toHaveValue('3');
+  await expect(page.getByLabel('Durée : minutes')).toHaveValue('45');
   await expect(page.locator('.fin-heure')).toHaveText('08:00 – 11:45');
-  await duree.selectOption('240');
+  await page.getByLabel('Durée : heures').selectOption('4'); await page.getByLabel('Durée : minutes').selectOption('0');
   await expect(page.locator('.fin-heure')).toHaveText('08:00 – 12:00');
-  await duree.selectOption('90');
+  await page.getByLabel('Durée : heures').selectOption('1'); await page.getByLabel('Durée : minutes').selectOption('30');
   await expect(page.locator('.fin-heure')).toHaveText('08:00 – 09:30');
+  // Durée précise à la minute près
+  await page.getByLabel('Durée : heures').selectOption('0'); await page.getByLabel('Durée : minutes').selectOption('7');
+  await expect(page.locator('.fin-heure')).toHaveText('08:00 – 08:07');
   // Une durée qui dépasserait minuit fait commencer la tâche plus tôt.
   await page.goto('/tache/nouvelle?sans-projet=1&heure=1380'); // 23:00
-  await page.getByLabel('Durée de la tâche').selectOption('180');
+  await page.getByLabel('Durée : heures').selectOption('3'); await page.getByLabel('Durée : minutes').selectOption('0'); // l'heure voulue (23:00) revient quand la durée le permet
   await expect(page.locator('.fin-heure')).toHaveText('21:00 – 00:00');
 });
 
@@ -190,7 +193,7 @@ test.describe('Propositions de titre', () => {
   test('reprennent les réglages d’une tâche déjà créée, et proposent des titres génériques', async ({ page }) => {
     await page.goto('/tache/nouvelle?sans-projet=1&heure=600');
     await page.getByLabel('Titre de la tâche').fill('Rencontre avec Christopher');
-    await page.getByLabel('Durée de la tâche').selectOption('180');
+    await page.getByLabel('Durée : heures').selectOption('3'); await page.getByLabel('Durée : minutes').selectOption('0'); // l'heure voulue (23:00) revient quand la durée le permet
     await page.getByLabel('Ajouter un rappel').selectOption('120');
     await page.getByRole('button', { name: 'Ajouter au Fil' }).click();
 
@@ -215,7 +218,7 @@ test('modifier la durée d’une tâche agrandit son bloc sur le Fil', async ({ 
   const avant = (await page.locator('.bloc').first().boundingBox())!.height;
   await page.locator('.bloc .ouvrir').first().click();
   await page.getByRole('link', { name: /Modifier la tâche/ }).click();
-  await page.getByLabel('Durée de la tâche').selectOption('180');
+  await page.getByLabel('Durée : heures').selectOption('3'); await page.getByLabel('Durée : minutes').selectOption('0'); // l'heure voulue (23:00) revient quand la durée le permet
   await page.getByRole('button', { name: 'Enregistrer' }).click();
   await page.waitForSelector('.bloc');
   const apres = (await page.locator('.bloc').first().boundingBox())!.height;

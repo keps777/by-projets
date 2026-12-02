@@ -19,7 +19,7 @@
   import { attendusDe } from '../../data/actions/blocs.ts';
   import { jourValide } from './navigation.ts';
   import { libelleDelai } from '@core/rappels.ts';
-  import { DELAIS_RAPPEL, heureProposee, resume } from './tache.ts';
+  import { DELAIS_RAPPEL, heureProposee, lienCourt, lienSur, resume } from './tache.ts';
   import { suggerer, type Suggestion } from './suggestions.ts';
   import { hm, puceJour } from './format.ts';
 
@@ -183,6 +183,20 @@
           {#if f.rappels.length}<span class="muted petit">Notification sur ton iPhone : la toucher ouvre l’écran Action rapide (Lancer, Reporter).</span>{/if}
         </div>
       </div>
+
+      <div class="section">
+        <span class="etiquette">{f.assoc ? 6 : 4} · Lien et notes</span>
+        <div class="carte lien-notes">
+          <label class="champ">Lien cliquable (Zoom, Meet, site…)
+            <input type="url" inputmode="url" autocomplete="off" autocapitalize="none" placeholder="https://…" aria-label="Lien de la tâche" bind:value={f.lien} />
+          </label>
+          {#if f.lien.trim() && !lienSur(f.lien)}<span class="muted petit">Ce lien n’est pas valide (pas d’espace, adresse web, mailto: ou tel:).</span>
+          {:else if lienSur(f.lien)}<a class="lien-test" href={lienSur(f.lien)} target="_blank" rel="noopener noreferrer">Tester : {lienCourt(lienSur(f.lien))}</a>{/if}
+          <label class="champ">Notes
+            <textarea rows="4" placeholder="Ordre du jour, code d’accès, ce qu’il faut préparer…" aria-label="Notes de la tâche" bind:value={f.notes}></textarea>
+          </label>
+        </div>
+      </div>
     </EcranPage>
   {/if}
 </div>
@@ -249,5 +263,9 @@
   .portee button.danger .t { color: var(--mauvais); }
   .portee .t { font-size: 15px; font-weight: 600; }
   .portee .s { font-size: 12px; }
+  .lien-notes { border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .lien-notes .champ { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .lien-notes input, .lien-notes textarea { border-radius: 14px; border: 1px solid var(--ligne); background: var(--surface-2); color: var(--texte); font-size: 16px; padding: 12px; font-family: inherit; min-width: 0; } .lien-notes input { height: 48px; padding: 0 12px; } .lien-notes textarea { resize: vertical; min-height: 96px; }
+  .lien-test { font-size: 13px; font-weight: 600; color: var(--accent-encre); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
   .note-portee { margin: 0; padding: 0 2px 4px; font-size: 13px; line-height: 1.4; }
 </style>

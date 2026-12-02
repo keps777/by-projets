@@ -225,3 +225,5 @@ Outil de comparaison : voir la méthode dans ce journal ; relancer une passe à 
 **Livre en PDF (25 nov.)** : carnet/pdf-livre.ts (document), pdf-livre-fichier.ts (dessin, 2 passes pour le sommaire), bouton dans la fiche du livre, VoletPdf titrable. e2e.
 
 **Nom sur la couverture (25 nov.)** : champ `auteur` du livre (par défaut le nom du rapport), affiché sur les couvertures et dans le PDF.
+
+**Lien + notes + durées précises (2 déc.)** : regle.lien / regle.notes (LienNotes.svelte, lienSur), durée heures+minutes, minutes 00–59, heure voulue mémorisée. e2e lien-notes.

@@ -86,3 +86,7 @@ La journée du calendrier (vue Calendrier · Jour) est **partagée en deux colon
 
 ### Modifier une seule occurrence (25 nov. 2026)
 Pour une tâche qui se répète, « **Cette occurrence** » est toujours proposée. Si seuls l'heure, la durée et le rappel changent, l'occurrence devient une exception de la série. Si le nom, le projet, les mesures, l'alarme ou les rappels plus tôt changent, « Cette occurrence seulement » **détache** le bloc : il sort de la série et devient une tâche d'un jour (les autres jours ne changent pas). Le détachement n'est pas proposé pour un bloc déjà lancé ou fait (ses saisies restent liées à la série).
+
+### Lien, notes et durées précises (2 déc. 2026)
+- **Lien et notes** : « Modifier la tâche » / « Ajouter » a une section **Lien et notes** : un lien cliquable (Zoom, Meet, site ; sans schéma on ajoute `https://` ; seuls http(s), mailto et tel sont acceptés) et des notes libres. Ils sont gardés avec la règle de la tâche (`regle.lien`, `regle.notes`, sans colonne de plus) et donc communs à la série ; « Cette occurrence seulement » les emporte avec elle. Ils s'affichent dans la fiche du bloc et en Mode Focus (lien en pastille, s'ouvre dans un nouvel onglet).
+- **Durées précises** : la durée se règle en **heures + minutes** (de 1 minute à 24 h, à la minute près) et les minutes de l'heure de début vont de 00 à 59. L'heure de début choisie est mémorisée : une durée trop longue la fait glisser plus tôt, puis elle revient si la durée se raccourcit.

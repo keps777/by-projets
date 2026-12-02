@@ -22,6 +22,9 @@ export interface Regle {
   jours?: number[];
   mensuel?: Mensuel;
   fin: FinRegle;
+  /** Lien cliquable de la tâche (Zoom, Meet, site…) et notes : gardés avec la règle, sans colonne de plus. */
+  lien?: string;
+  notes?: string;
 }
 
 const LIMITE = 5000;

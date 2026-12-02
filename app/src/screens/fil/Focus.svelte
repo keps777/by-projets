@@ -16,6 +16,7 @@
   import Icone from '../../ui/Icone.svelte';
   import Confirmer from './Confirmer.svelte';
   import { basculerMinuteur, codeDuProjet, mesuresDuBloc, occurrenceActive, type MesureBloc } from './vue-blocs.ts';
+  import LienNotes from './LienNotes.svelte';
   import { chrono, dureeMin, formatValeur } from './format.ts';
   import { styleTeinte } from './teintes.ts';
 
@@ -123,6 +124,7 @@
       <div class="tete">
         <span class="kicker">{b.rubrique?.nom ?? 'Rendez-vous'}{b.sousProjets[0] ? ` · ${b.sousProjets[0].nom}` : b.projet ? ` · ${b.projet.nom}` : ''}</span>
         <h1 class="titre">{b.titre}</h1>
+        <LienNotes regle={b.tache.regle} />
       </div>
 
       <div class="anneau">

@@ -8,6 +8,7 @@
   import ChampTemps from '../../ui/ChampTemps.svelte';
   import Icone from '../../ui/Icone.svelte';
   import Interrupteur from '../../ui/Interrupteur.svelte';
+  import LienNotes from './LienNotes.svelte';
   import { cap, chrono, dureeMin, formatValeur, hm, nomDuMois } from './format.ts';
   import { abreger, codeDuProjet, mesuresDuBloc, progressionsDe, tempsDuBloc, type MesureBloc } from './vue-blocs.ts';
   import { depuisAffichage, versAffichage } from './saisie.ts';
@@ -87,6 +88,7 @@
         </div>
         {#if code}<span class="code mono">{code}</span>{/if}
       </div>
+      <LienNotes regle={b.tache.regle} />
 
       <div class="minuteur">
         <div class="col grandit">

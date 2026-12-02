@@ -168,3 +168,14 @@ export function optionsJours(aujourdhui: Jour, courant: Jour, ajouter: (j: Jour,
   const l = Array.from({ length: nb }, (_, i) => ajouter(aujourdhui, i));
   return courant && !l.includes(courant) ? [...l, courant].sort() : l;
 }
+
+/** Lien saisi → adresse sûre : http(s), mailto ou tel ; sans schéma on ajoute https:// ; vide ou invalide (espaces) : ''. */
+export function lienSur(saisie: string | null | undefined): string {
+  const t = (saisie ?? '').trim();
+  if (!t || /\s/.test(t)) return '';
+  if (/^(https?:\/\/|mailto:|tel:)/i.test(t)) return t;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(t) && !/^[^/]+\.[^/]+/.test(t)) return ''; // autre schéma (javascript:, data:…) refusé
+  return `https://${t}`;
+}
+/** Nom court d'un lien pour l'affichage : « zoom.us/j/123 ». */
+export const lienCourt = (url: string): string => url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');

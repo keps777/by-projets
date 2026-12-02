@@ -6,19 +6,19 @@
   import type { FormulaireTache } from './formulaire-tache.svelte.ts';
   import Disponibilite from './Disponibilite.svelte';
   import { cap, dateCourte, dateLongue, dureeMin, hm } from './format.ts';
-  import { choixMensuels, optionsDuree, optionsJours, REPETITIONS, texteJours, type Repetition, type TypeFin } from './tache.ts';
+  import { choixMensuels, optionsJours, REPETITIONS, texteJours, type Repetition, type TypeFin } from './tache.ts';
 
   /** Étape « Quand » (spec §7, simplifié en nov. 2026) : une carte, quatre menus (jour, heure, durée, répétition) ; le reste n'apparaît que si le choix l'exige. */
   let { f, numero, aujourdhui, tacheId }: { f: FormulaireTache; numero: number; aujourdhui: string; tacheId?: string } = $props();
 
   const LETTRES = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   const HEURES = Array.from({ length: 24 }, (_, i) => i);
-  const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
+  const MINUTES = Array.from({ length: 60 }, (_, i) => i);
+  const HEURES_DUREE = Array.from({ length: 24 }, (_, i) => i);
 
   const jours = $derived(optionsJours(aujourdhui, f.debut, ajouterJours));
   const libelleJour = (j: string) => (j === aujourdhui ? 'Aujourd’hui · ' : j === ajouterJours(aujourdhui, 1) ? 'Demain · ' : '') + cap(dateLongue(j));
-  const durees = $derived(optionsDuree(f.duree));
-  const minutes = $derived(f.heure % 5 ? [...MINUTES, f.heure % 60].sort((a, b) => a - b) : MINUTES);
+  const minutes = MINUTES;
   const fins = $derived<{ valeur: TypeFin; label: string }[]>([
     { valeur: 'aucune', label: 'Sans fin' }, { valeur: 'date', label: `Jusqu’au ${dateCourte(f.finDate || f.debut)}` }, { valeur: 'fois', label: `Après ${f.finFois} fois` }
   ]);
@@ -39,7 +39,14 @@
   }
   function choisirDate(e: Event) { const v = lire(e); if (v) f.choisirDebut(v); }
   /** Change la durée ; si la tâche débordait minuit, elle commence plus tôt. */
-  function regler(d: number) { f.duree = d; f.heure = Math.min(f.heure, 1440 - f.duree); }
+  // `voulue` : l'heure de début choisie ; une durée trop longue la fait glisser plus tôt, une durée raccourcie la rend.
+  // svelte-ignore state_referenced_locally
+  let voulue = f.heure, ecrite = f.heure; // `ecrite` : la dernière heure posée ici ; si f.heure en diffère, elle a changé ailleurs (chargement, copie) et devient la voulue
+  function regler(d: number) {
+    if (f.heure !== ecrite) voulue = f.heure;
+    f.duree = Math.max(1, Math.min(1440, d)); f.heure = Math.min(voulue, 1440 - f.duree); ecrite = f.heure;
+  }
+  const poserHeure = (m: number) => { f.heure = borner(m); voulue = ecrite = f.heure; };
   function basculerJour(i: number) {
     if (f.jours.includes(i)) { if (f.jours.length > 1) f.jours = f.jours.filter((x) => x !== i); }
     else f.jours = [...f.jours, i];
@@ -62,20 +69,25 @@
 
     <div class="rang"><span class="nom">Heure</span>
       <span class="paire">
-        <select aria-label="Heure de début" value={Math.floor(f.heure / 60)} onchange={(e) => (f.heure = borner(+lire(e) * 60 + (f.heure % 60)))}>
+        <select aria-label="Heure de début" value={Math.floor(f.heure / 60)} onchange={(e) => poserHeure(+lire(e) * 60 + (f.heure % 60))}>
           {#each HEURES as h (h)}<option value={h}>{String(h).padStart(2, '0')} h</option>{/each}
         </select>
-        <select aria-label="Minutes de début" value={f.heure % 60} onchange={(e) => (f.heure = borner(Math.floor(f.heure / 60) * 60 + +lire(e)))}>
+        <select aria-label="Minutes de début" value={f.heure % 60} onchange={(e) => poserHeure(Math.floor(f.heure / 60) * 60 + +lire(e))}>
           {#each minutes as n (n)}<option value={n}>{String(n).padStart(2, '0')}</option>{/each}
         </select>
       </span>
     </div>
 
-    <label class="rang"><span class="nom">Durée</span>
-      <select aria-label="Durée de la tâche" value={f.duree} onchange={(e) => regler(+lire(e))}>
-        {#each durees as d (d)}<option value={d}>{dureeMin(d)}</option>{/each}
-      </select>
-    </label>
+    <div class="rang"><span class="nom">Durée</span>
+      <span class="paire">
+        <select aria-label="Durée : heures" value={Math.floor(f.duree / 60)} onchange={(e) => regler(+lire(e) * 60 + (f.duree % 60))}>
+          {#each HEURES_DUREE as h (h)}<option value={h}>{h} h</option>{/each}
+        </select>
+        <select aria-label="Durée : minutes" value={f.duree % 60} onchange={(e) => regler(Math.floor(f.duree / 60) * 60 + +lire(e))}>
+          {#each MINUTES.filter((n) => n > 0 || f.duree >= 60) as n (n)}<option value={n}>{String(n).padStart(2, '0')} min</option>{/each}
+        </select>
+      </span>
+    </div>
     <p class="muted petit fin-heure">{hm(f.heure)} – {hm(f.heure + f.duree)}</p>
 
     <label class="rang"><span class="nom">Répéter</span>
@@ -118,7 +130,7 @@
     {/if}
   </div>
 
-  <Disponibilite {dispo} duree={f.duree} {occupant} onchoisir={(m) => (f.heure = m)} />
+  <Disponibilite {dispo} duree={f.duree} {occupant} onchoisir={(m) => poserHeure(m)} />
   {#if chargee}<p class="chargee">Journée très chargée : plus de 12 h sont déjà planifiées ce jour-là. Garde du temps pour souffler.</p>{/if}
 </div>
 

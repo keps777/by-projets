@@ -174,3 +174,16 @@ describe('modifier une tâche : ce qui concerne toute la série', () => {
     expect(changeLaSerie(avant, { ...avant, attendus: [{ cle: 'temps', valeur: 3600 }] })).toBe(true);
   });
 });
+
+describe('lienSur', () => {
+  it('ajoute https, garde http(s)/mailto/tel, refuse le reste', async () => {
+    const { lienSur, lienCourt } = await import('./tache.ts');
+    expect(lienSur('zoom.us/j/1')).toBe('https://zoom.us/j/1');
+    expect(lienSur('  http://a.fr ')).toBe('http://a.fr');
+    expect(lienSur('mailto:a@b.fr')).toBe('mailto:a@b.fr');
+    expect(lienSur('javascript:alert(1)')).toBe('');
+    expect(lienSur('deux mots')).toBe('');
+    expect(lienSur('')).toBe('');
+    expect(lienCourt('https://www.zoom.us/j/1/')).toBe('zoom.us/j/1');
+  });
+});

@@ -7,7 +7,7 @@ import { metriquesDe, projetsDe, rubriques, sousProjetsDe } from '../../data/req
 import { attendusDe } from '../../data/actions/blocs.ts';
 import type { NouvelleTache } from '../../data/actions/taches.ts';
 import { accepteLivres, ajouterLivre } from '../../data/actions/reglages.ts';
-import { construireRegle, prevuParDefaut, projetEnCours, rappelsDe, repartirRappels, reglerRepetition, repetitionDe, unionMesures, type MesureForm, type Recurrence, type Repetition, type TypeFin } from './tache.ts';
+import { lienSur, construireRegle, prevuParDefaut, projetEnCours, rappelsDe, repartirRappels, reglerRepetition, repetitionDe, unionMesures, type MesureForm, type Recurrence, type Repetition, type TypeFin } from './tache.ts';
 
 export class FormulaireTache {
   titre = $state('');
@@ -32,6 +32,9 @@ export class FormulaireTache {
   rappelsAvant = $state<number[]>([]);
   /** Alarme : le rappel le plus proche du début insiste (2 min, 5 fois) tant que le bloc n'est pas lancé, fait ou reporté. */
   alarme = $state(false);
+  /** Lien cliquable et notes de la tâche (gardés dans la règle). */
+  lien = $state('');
+  notes = $state('');
 
   /** Menu « Répéter » : le choix qui correspond à la récurrence et aux jours. */
   get repetition(): Repetition { return repetitionDe(this.rec, this.jours); }
@@ -74,7 +77,7 @@ export class FormulaireTache {
     const i = sans.findIndex((m) => m.type === 'temps');
     return i < 0 ? [...sans, pagesLivre] : [...sans.slice(0, i), pagesLivre, ...sans.slice(i)];
   });
-  regle = $derived(construireRegle({ debut: this.debut, rec: this.rec, jours: this.jours, mensuel: this.mensuel, fin: this.fin, finDate: this.finDate, finFois: this.finFois }));
+  regle = $derived({ ...construireRegle({ debut: this.debut, rec: this.rec, jours: this.jours, mensuel: this.mensuel, fin: this.fin, finDate: this.finDate, finFois: this.finFois }), ...(lienSur(this.lien) ? { lien: lienSur(this.lien) } : {}), ...(this.notes.trim() ? { notes: this.notes.trim() } : {}) });
   couleur = $derived(this.assoc ? this.rubriques.find((r) => r.id === this.rubriqueId)?.couleur ?? null : null);
 
   /** Valeur prévue d'une mesure (modifiée à la main, sinon proposée). */
@@ -120,6 +123,8 @@ export class FormulaireTache {
     this.livreId = Object.keys(this.vals).find((k) => k.startsWith(CLE_LIVRE))?.slice(CLE_LIVRE.length) ?? null;
     this.livreNouveau = null;
     this.alarme = !!t.alarme;
+    this.lien = r.lien ?? '';
+    this.notes = r.notes ?? '';
   }
 
   /** Copie d'une tâche : tous ses réglages (titre, projet, mesures, durée, rappels, alarme, récurrence), posée au jour et à l'heure demandés. */
