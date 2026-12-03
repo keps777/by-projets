@@ -227,3 +227,7 @@ Outil de comparaison : voir la méthode dans ce journal ; relancer une passe à 
 **Nom sur la couverture (25 nov.)** : champ `auteur` du livre (par défaut le nom du rapport), affiché sur les couvertures et dans le PDF.
 
 **Lien + notes + durées précises (2 déc.)** : regle.lien / regle.notes (LienNotes.svelte, lienSur), durée heures+minutes, minutes 00–59, heure voulue mémorisée. e2e lien-notes.
+
+**PDF du livre façon liseuse (3 déc.)** : pdf-livre-fichier.ts réécrit (A5 sombre, justifié, césure, serif 14 pt).
+
+**PDF du livre : fond blanc par défaut (3 déc.)** : palette papier / nuit, bouton « Refaire avec le fond sombre » dans la feuille du PDF.

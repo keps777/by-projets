@@ -93,14 +93,16 @@
   // PDF du livre : un vrai fichier (couverture, sommaire numéroté, chapitres, pages), proposé au partage, au téléchargement ou à la lecture.
   let pdf = $state<File | null>(null);
   let pdfEnCours = $state(false);
-  async function exporterPdf() {
+  let pdfSombre = $state(false); // fond blanc par défaut ; le bouton de la feuille bascule en fond sombre
+  async function exporterPdf(sombre = false) {
     if (!livre || pdfEnCours) return;
+    pdfSombre = sombre;
     if (!livre.pages) { dire('Écris d’abord une page : le livre est vide'); return; }
     pdfEnCours = true;
     try {
       const doc = documentLivre(livre, new Date().toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' }), nomDefaut);
       const [{ genererPdfLivre }, { chargerImagesParId }] = await Promise.all([import('./pdf-livre-fichier.ts'), import('../fil/pdf-journee-fichier.ts')]);
-      const blob = await genererPdfLivre(doc, await chargerImagesParId(imagesDuLivre(doc)));
+      const blob = await genererPdfLivre(doc, await chargerImagesParId(imagesDuLivre(doc)), sombre);
       pdf = new File([blob], nomFichierLivre(livre.titre), { type: 'application/pdf' });
     } catch { dire('PDF indisponible sur cet appareil'); }
     finally { pdfEnCours = false; }
@@ -189,7 +191,7 @@
   </div>
 {:else if livre}
   <EcranPage gap={16}>
-    <header class="tete"><button type="button" class="rond" aria-label="Bibliothèque" onclick={() => routeur.definir('livre', null)}><Icone nom="retour" taille={18} trait={2.2} /></button><span class="grow"></span><button type="button" class="rond" class:occupe={pdfEnCours} aria-busy={pdfEnCours} aria-label="Exporter le livre en PDF" onclick={exporterPdf}><Icone nom="partager" taille={18} trait={2.2} /></button><button type="button" class="rond" aria-label="Réglages du livre" onclick={ouvrirReglages}><Icone nom="reglages" taille={18} /></button></header>
+    <header class="tete"><button type="button" class="rond" aria-label="Bibliothèque" onclick={() => routeur.definir('livre', null)}><Icone nom="retour" taille={18} trait={2.2} /></button><span class="grow"></span><button type="button" class="rond" class:occupe={pdfEnCours} aria-busy={pdfEnCours} aria-label="Exporter le livre en PDF" onclick={() => exporterPdf(false)}><Icone nom="partager" taille={18} trait={2.2} /></button><button type="button" class="rond" aria-label="Réglages du livre" onclick={ouvrirReglages}><Icone nom="reglages" taille={18} /></button></header>
     <div class="heros" style:--c={livre.couleur}>
       <div class="couv grande" style:background={couv(livre.couleur)}><span class="reliure"></span><h2 class="serif">{livre.titre}</h2><span class="filet"></span><small>{auteurDe(livre)}</small></div>
       <div class="infos">
@@ -270,7 +272,7 @@
   </div>
 </Volet>
 
-<VoletPdf fichier={pdf} titre="Mon livre en PDF" onfermer={() => (pdf = null)} />
+<VoletPdf fichier={pdf} titre="Mon livre en PDF" onfermer={() => (pdf = null)} fondLibelle={pdfSombre ? 'Refaire avec le fond blanc' : 'Refaire avec le fond sombre'} onfond={() => exporterPdf(!pdfSombre)} />
 
 <Volet ouvert={typeChap !== null} onfermer={() => (typeChap = null)} label="Nouveau chapitre">
   <div class="form">

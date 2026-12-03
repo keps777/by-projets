@@ -64,6 +64,8 @@ test('Bibliothèque : créer un livre coloré, écrire des chapitres (notes), le
   await expect(vp.getByText(/Le-chemin-de-la-priere\.pdf/)).toBeVisible({ timeout: 20000 });
   await expect(vp.getByRole('button', { name: 'Télécharger le PDF' })).toBeVisible();
   await expect(vp.getByRole('button', { name: 'Ouvrir pour le lire' })).toBeVisible();
+  await vp.getByRole('button', { name: 'Refaire avec le fond sombre' }).click(); // fond blanc par défaut, sombre en option
+  await expect(vp.getByRole('button', { name: 'Refaire avec le fond blanc' })).toBeVisible({ timeout: 20000 });
   await vp.getByRole('button', { name: 'Fermer' }).click();
   await page.screenshot({ path: '/tmp/livre.png' });
   await page.getByRole('button', { name: /Lire le livre/ }).click();

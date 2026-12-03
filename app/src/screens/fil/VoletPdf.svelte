@@ -4,7 +4,7 @@
   import Icone from '../../ui/Icone.svelte';
 
   /** PDF prêt (journée, livre) : le partager (Fichiers, Mail, WhatsApp…), le télécharger ou l'ouvrir. */
-  let { fichier, onfermer, titre = 'Ma journée en PDF' }: { fichier: File | null; onfermer: () => void; titre?: string } = $props();
+  let { fichier, onfermer, titre = 'Ma journée en PDF', fondLibelle = null, onfond }: { fichier: File | null; onfermer: () => void; titre?: string; /** Option de fond de page (livre) : libellé du bouton qui bascule blanc / sombre. */ fondLibelle?: string | null; onfond?: () => void } = $props();
 
   const peutPartager = $derived(!!fichier && typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [fichier] }));
   const taille = $derived(fichier ? (fichier.size > 1024 * 1024 ? `${(fichier.size / 1048576).toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(fichier.size / 1024))} Ko`) : '');
@@ -37,6 +37,7 @@
       {#if peutPartager}<button type="button" class="principal" onclick={partager}><Icone nom="partager" taille={18} trait={2.2} /> Partager ou enregistrer</button>{/if}
       <button type="button" class:principal={!peutPartager} onclick={telecharger}>Télécharger le PDF</button>
       <button type="button" onclick={ouvrir}>Ouvrir pour le lire</button>
+      {#if onfond && fondLibelle}<button type="button" class="discret" onclick={onfond}>{fondLibelle}</button>{/if}
     {/if}
   </div>
 </Volet>
@@ -46,5 +47,6 @@
   .titre { font-size: 22px; margin: 0 0 2px; }
   .petit { font-size: 13px; margin: 0; display: flex; align-items: center; gap: 6px; }
   button { min-height: 52px; border-radius: 16px; border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  button.discret { background: transparent; color: var(--muted); font-size: 14px; min-height: 44px; }
   button.principal { background: var(--inverse); color: var(--inverse-texte); border-color: var(--inverse); }
 </style>
