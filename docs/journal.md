@@ -237,3 +237,5 @@ Outil de comparaison : voir la méthode dans ce journal ; relancer une passe à 
 **Archive refaite (5 déc.)** : mémorial, recherche / filtre / tri, durée prise, bilan ; rapports : mois navigable, chaleur, série, jours à envoyer. accomplis.ts testé + e2e archive. Aussi : ▶ du point BR des Rapports ouvre la Bible.
 
 **Archive : refonte complète (5 déc.)** : cairn SVG, cartes-pierres, anneau mensuel, grille de chaleur ; ▶ BR des Rapports ouvre la Bible.
+
+**Fiche de suivi vide corrigée (5 déc.)** : le mois affiché d'un sous-projet est borné à sa vie (moisAffiche) + flèches de mois. Un sous-projet fini en novembre ne s'ouvrait que sur décembre (vide).

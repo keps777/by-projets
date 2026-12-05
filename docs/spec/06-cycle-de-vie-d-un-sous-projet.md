@@ -54,3 +54,6 @@ Dans « Nouveau sous-projet », la section **Repartir d'un sous-projet déjà fa
 Le sous-projet **Gestion de mes finances du mois** existe par défaut dans « La gestion de mes finances » : trois métriques Montant (Entrées, Sorties — moins = mieux —, Épargne), période sans fin, objectifs mensuels à définir. Créé une fois (identifiants déterministes), jamais recréé après suppression.
 
 **Saisir un mouvement** : type (Entrée, Sortie, Épargne), **nom**, **montant**, **catégorie**, jour. Les noms déjà utilisés pour ce type sont proposés (fréquents d'abord) et préremplissent catégorie et montant ; les catégories déjà utilisées passent devant les plus évidentes (entrées : Salaire, Don reçu, Revenu d'affaires… ; sorties : Loyer, Alimentation, Transport, Dons et dîme, Factures, Santé, Loisirs… ; épargne : Fonds d'urgence, Maison, Placement…). L'écran montre les sorties et les entrées par catégorie.
+
+### Mois affiché d'un sous-projet terminé (5 déc. 2026)
+Les onglets Suivi, Document et Temps montrent le **mois en cours, ramené dans la vie du sous-projet** : un sous-projet qui s'est déroulé en novembre s'ouvre sur **novembre** (avec ses saisies, son total et son avancement), pas sur un décembre vide. Quand il couvre plusieurs mois, des flèches permettent de passer d'un mois à l'autre (paramètre `?mois=AAAA-MM`). Le PDF signé de l'Archive reprend le mois de fin.

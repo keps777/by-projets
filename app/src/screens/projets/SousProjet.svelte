@@ -1,7 +1,9 @@
 <script lang="ts">
   // Sous-projet (planches SousProjet, SousProjetNT, SousProjetFiche, SousProjetDocument, SousProjetTemps,
   // SousProjetFinances, JourSousProjet, JourSousProjetNT). Route /projets/sous-projet/:id, onglet via ?onglet=.
-  import { moisDe } from '@core/dates.ts';
+  import { ajouterJours, moisDe, moisSuivant, premierDuMois } from '@core/dates.ts';
+  import { moisValide } from '../fil/navigation.ts';
+  import { libelleMois } from '../rapports/periodes.ts';
   import { metriquesPilotes, progressionPilotes } from '@core/progression.ts';
   import EcranPage from '../../ui/EcranPage.svelte';
   import { fly } from 'svelte/transition';
@@ -23,7 +25,7 @@
   import TempsDetail from './TempsDetail.svelte';
   import { renommerProjet, renommerSousProjet } from '../../data/actions/projets.ts';
   import { codeDuProjet } from './donnees.ts';
-  import { estFinances } from './vues.ts';
+  import { estFinances, moisAffiche } from './vues.ts';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
 
@@ -33,8 +35,13 @@
   ];
 
   const jour = $derived(aujourdhui());
-  const mois = $derived(moisDe(jour));
   const sp = $derived(magasin.trouver('sous_projets', params.id));
+  // Mois affiché : celui demandé, sinon le mois en cours ; toujours dans la vie du sous-projet (un sous-projet fini en novembre s'ouvre sur novembre, pas sur un mois vide).
+  const vie = $derived(moisAffiche(sp?.debut ?? jour, sp?.fin ?? null, moisDe(jour), moisValide(routeur.params.get('mois'))));
+  const moisDebut = $derived(vie.premier), moisFin = $derived(vie.dernier), mois = $derived(vie.mois);
+  const moisPrecedent = $derived(mois > moisDebut ? ajouterJours(premierDuMois(mois), -1).slice(0, 7) : null);
+  const moisSuiv = $derived(mois < moisFin ? moisSuivant(mois) : null);
+  const allerMois = (m: string | null) => { if (m) routeur.definir('mois', m === moisDe(jour) ? null : m); };
   const projet = $derived(magasin.trouver('projets', sp?.projet_id));
   const rubrique = $derived(magasin.trouver('rubriques', projet?.rubrique_id));
   const couleur = $derived(couleurRubrique(rubrique?.couleur ?? '#A3A6B1', theme.mode));
@@ -113,6 +120,14 @@
 
       <Segment options={ONGLETS} valeur={onglet} onchoisir={choisir} hauteur={38} ample />
 
+      {#if moisDebut < moisFin}
+        <div class="navmois" role="group" aria-label="Mois du sous-projet">
+          <button type="button" class="fleche" aria-label="Mois précédent" disabled={!moisPrecedent} onclick={() => allerMois(moisPrecedent)}><Icone nom="retour" taille={16} trait={2.2} /></button>
+          <span class="mois-lib">{libelleMois(mois)}</span>
+          <button type="button" class="fleche" aria-label="Mois suivant" disabled={!moisSuiv} onclick={() => allerMois(moisSuiv)}><Icone nom="suivant" taille={16} trait={2.2} /></button>
+        </div>
+      {/if}
+
       {#key `${sp.id}:${onglet}`}
         <div class="page-onglet" class:document={onglet === 'document'} in:fly={{ y: 10, duration: 220 }}>
         {#if onglet === 'suivi'}
@@ -160,4 +175,7 @@
   /* Onglets de sous-projet : les inactifs restent en graisse normale dans la maquette (Segment « ample » les met à 600). */
   .contenu :global(.segment [role='tab']:not(.actif)) { font-weight: 400; }
   .lien { color: var(--accent-encre); font-weight: 600; }
+.navmois { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .navmois .fleche { width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); display: inline-flex; align-items: center; justify-content: center; } .navmois .fleche:disabled { opacity: .3; }
+  .mois-lib { font-size: 15px; font-weight: 600; }
 </style>

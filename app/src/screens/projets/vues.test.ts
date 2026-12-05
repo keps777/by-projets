@@ -110,3 +110,14 @@ describe('finances', () => {
     expect(estFinances([M({})])).toBe(false);
   });
 });
+
+describe('moisAffiche', () => {
+  it('un sous-projet fini en novembre s’ouvre sur novembre, pas sur décembre', async () => {
+    const { moisAffiche } = await import('./vues.ts');
+    expect(moisAffiche('2026-11-01', '2026-11-30', '2026-12').mois).toBe('2026-11');
+    expect(moisAffiche('2026-11-01', null, '2026-12').mois).toBe('2026-12'); // sans fin : le mois en cours
+    expect(moisAffiche('2026-10-10', '2026-12-20', '2026-12', '2026-11').mois).toBe('2026-11'); // mois demandé
+    expect(moisAffiche('2026-11-01', '2026-11-30', '2026-12', '2027-03').mois).toBe('2026-11'); // borné
+    expect(moisAffiche('2026-12-10', null, '2026-12', '2026-01').mois).toBe('2026-12');
+  });
+});

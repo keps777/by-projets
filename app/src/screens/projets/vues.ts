@@ -325,3 +325,11 @@ export function estFinances(ms: Pick<Metrique, 'type' | 'nom' | 'cle' | 'sens'>[
   const r = rolesFinances(ms);
   return !!(r.entrees && r.sorties);
 }
+
+/** Mois affiché d'un sous-projet : le mois demandé (sinon le mois en cours), ramené dans sa vie — un sous-projet fini en novembre s'ouvre sur novembre, pas sur un mois vide. */
+export function moisAffiche(debut: string, fin: string | null, courant: string, demande?: string | null): { mois: string; premier: string; dernier: string } {
+  const premier = debut.slice(0, 7);
+  const dernier = fin && fin.slice(0, 7) < courant ? fin.slice(0, 7) : courant;
+  const m = demande ?? courant;
+  return { mois: m < premier ? premier : m > dernier ? dernier : m, premier, dernier };
+}
