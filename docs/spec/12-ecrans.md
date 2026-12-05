@@ -55,3 +55,9 @@ Dans un sous-projet en cours, au-dessus des onglets : **Lancer un temps** (chron
 ### Semaine et Mois : lecture d'un coup d'œil (25 nov. 2026)
 - **Semaine** : carte de bilan en tête (% fait, heures faites / prévues, barre) ; sous chaque jour, une mini-barre de complétion ; blocs **prévus** = teinte de la rubrique avec liseré à gauche, **faits** = aplat plein avec relief, **non faits** = hachures ; heures de nuit assombries, repères horaires en pointillés, colonne du jour auréolée.
 - **Mois (charge)** : chaque case a une **chaleur** (plus la journée est chargée, plus la teinte monte), le nombre d'heures et une **bande horizontale** des rubriques ; jours vides en pointillés, jours futurs planifiés en pointillés, aujourd'hui auréolé ; légende en pastilles, cartes de statistiques en dégradé.
+
+### Archive (5 déc. 2026)
+- **Accomplis** : un **mémorial en cairn** (une pierre en relief par sous-projet accompli, empilées en pyramide, la plus récente au sommet qui brille, à la couleur de sa rubrique ; total, verset, rubriques, durée moyenne et le plus long), puis **recherche** (nom, projet, rubrique, bilan), **filtre par rubrique**, **tri** (récents / anciens) et la frise par mois. Chaque pierre indique projet, date de signature et **durée prise** (« en 36 jours »), le **bilan** s'il existe, et le PDF signé.
+- **Rapports** : le **mois en vedette** avec **navigation mois par mois**, % de points atteints, **grille de chaleur** des jours (touche un jour → son rapport ; point = rapport envoyé), **série** de jours d'affilée avec rapport envoyé, **meilleur jour**, **« À envoyer »** (jours des 14 derniers sans rapport envoyé, à rattraper en un geste), et les dernières semaines avec leurs 7 jours en mini-barres.
+
+Rapports : le mois en vedette montre un **anneau** de points atteints, ses chiffres (rapports, envoyés, série) puis la grille de chaleur.

@@ -40,16 +40,17 @@ test('Bible : Darby par défaut, navigateur de livres, version, soulignement, no
   await page.getByRole('button', { name: 'Enregistrer dans le cahier' }).click();
   await expect(page.getByText(/Note enregistrée dans/)).toBeVisible();
 
-  await page.goto('/carnet');
+  // Navigation dans l'app (sans recharger : l'écriture locale est asynchrone)
+  await page.getByRole('button', { name: 'Fermer la Bible' }).click();
+  await page.getByRole('link', { name: 'Bibliothèque et Carnet' }).click();
   await page.getByRole('button', { name: /Notes durant mes lectures bibliques, \d+ chapitres/ }).click();
   await expect(page.locator('.toc li .ch')).toHaveCount(1);
   await expect(page.locator('.toc li .ch b')).toHaveText('Sans titre'); // titre laissé vide, à remplir plus tard
   await page.getByRole('button', { name: 'Lire le livre' }).click();
+  await expect(page.locator('.lecteur .chap')).toContainText('Montréal');
   const txt = await page.locator('.lecteur').innerText();
   expect(txt.indexOf('Il me conduit')).toBeGreaterThan(-1);
   expect(txt.indexOf('Il me conduit')).toBeLessThan(txt.indexOf('Psaumes 23'));
   expect(txt).toContain('Montréal');
-  // Les soulignements ne sont pas des livres ni des notes du journal
-  await page.goto('/carnet');
   expect(erreurs).toEqual([]);
 });

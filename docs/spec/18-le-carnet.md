@@ -70,3 +70,5 @@ Dans la fiche d'un livre, le bouton de partage de l'en-tête génère un **vrai 
 **Nom sur la couverture** : chaque livre porte un champ « Nom sur la couverture » (réglages du livre, ou à la création) ; vide, il reprend le **nom du rapport** du profil (sinon le prénom). Il s'affiche sur la couverture dans la bibliothèque, sur la fiche du livre et sur la couverture du PDF.
 
 **Mise en page du PDF du livre (3 déc. 2026)** : le PDF reprend la liseuse — **pages A5 à fond blanc par défaut** (prêtes à imprimer ; le bouton « Refaire avec le fond sombre » de la feuille du PDF donne le fond de la liseuse), police à empattements 14 pt, **texte justifié** avec retrait de première ligne et **césure** (« pré-cieuse »), « PAGE 1.2 » en capitales espacées, titre centré en capitales, signature en italique à droite, **numéro de page en haut à gauche**. Sommaire et ouvertures de chapitre dans le même style ; couverture colorée avec cadre et nom de l'auteur.
+
+**La Bible depuis les Rapports (5 déc. 2026)** : le ▶ du point **BR** (lecture de la Bible) de l'onglet Rapports démarre le chrono **et ouvre la Bible** en Darby, comme le ▶ d'un bloc de lecture du Fil.

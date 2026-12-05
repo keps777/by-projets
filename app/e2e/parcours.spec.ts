@@ -320,6 +320,8 @@ test.describe('Chrono sur les points du rapport', () => {
   test('étude de la Bible : à l’arrêt, la pop-up demande les chapitres lus (menus) ; on peut aussi annuler', async ({ page }) => {
     await page.goto('/rapports');
     await page.getByRole('button', { name: 'Lancer un chrono pour BR' }).click();
+    await expect(page).toHaveURL(/\/bible/); // ▶ de la lecture de la Bible : le chrono démarre et la Bible s'ouvre
+    await page.getByRole('button', { name: 'Fermer la Bible' }).click();
     await reculer(page, 40);
     await page.getByRole('button', { name: 'Arrêter le chrono de BR' }).click();
     const pop = page.getByRole('dialog', { name: 'Fin de la session' });

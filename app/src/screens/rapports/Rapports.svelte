@@ -91,9 +91,11 @@
   let sessionPour = $state<PointCalcule | null>(null);
   const mesuresSession = $derived(sessionPour ? mesuresDuPoint(sessionPour.point, d, periode.debut, periode.fin) : null);
   function chronoDe(x: PointCalcule) { return { etat: chronos.etat(x.point.id), secondes: chronos.secondes(x.point.id, horloge.maintenant) }; }
+  const estLectureBible = (x: PointCalcule) => x.point.code === 'BR' || (x.point.mesures ?? []).some((m) => m.cle === 'reference:passages' || m.cle === 'nombre:chapitres');
   function toucherChrono(x: PointCalcule): void {
     const etat = chronos.etat(x.point.id);
-    if (etat === 'repos') { chronos.demarrer(x.point.id); return; }
+    // ▶ d'un point de lecture de la Bible (BR) : le chrono démarre et la Bible s'ouvre (Darby par défaut), comme depuis Le Fil.
+    if (etat === 'repos') { chronos.demarrer(x.point.id); if (estLectureBible(x)) routeur.aller('/bible'); return; }
     if (etat === 'cours') chronos.arreter(x.point.id);
     sessionPour = x;
   }

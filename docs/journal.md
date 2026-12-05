@@ -231,3 +231,9 @@ Outil de comparaison : voir la méthode dans ce journal ; relancer une passe à 
 **PDF du livre façon liseuse (3 déc.)** : pdf-livre-fichier.ts réécrit (A5 sombre, justifié, césure, serif 14 pt).
 
 **PDF du livre : fond blanc par défaut (3 déc.)** : palette papier / nuit, bouton « Refaire avec le fond sombre » dans la feuille du PDF.
+
+**Bible depuis Rapports (5 déc.)** : ▶ du point BR → chrono + /bible. e2e rapport-bible.
+
+**Archive refaite (5 déc.)** : mémorial, recherche / filtre / tri, durée prise, bilan ; rapports : mois navigable, chaleur, série, jours à envoyer. accomplis.ts testé + e2e archive. Aussi : ▶ du point BR des Rapports ouvre la Bible.
+
+**Archive : refonte complète (5 déc.)** : cairn SVG, cartes-pierres, anneau mensuel, grille de chaleur ; ▶ BR des Rapports ouvre la Bible.
