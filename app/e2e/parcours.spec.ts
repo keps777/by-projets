@@ -1021,62 +1021,47 @@ test('Sous-projet : lancer un temps, l’arrêter, noter ce qui a été fait, et
   await expect(chrono.getByRole('button', { name: 'Lancer un temps' })).toBeVisible();
 });
 
-test.describe('Fil : vue Tableau (prêt, en cours, terminé)', () => {
-  async function creerEtOuvrirTableau(page: import('@playwright/test').Page, titre: string) {
-    await page.goto('/tache/nouvelle?sans-projet=1');
-    await page.getByLabel('Titre de la tâche').fill(titre);
-    await page.getByRole('button', { name: 'Ajouter au Fil' }).click();
-    await expect(page).toHaveURL(/\/$|\/\?/);
+test.describe('Fil : vue Tableau des obéissances à Dieu', () => {
+  async function ouvrir(page: import('@playwright/test').Page) {
+    await page.goto('/');
     await page.getByRole('group', { name: 'Présentation de la journée' }).getByRole('button', { name: 'Tableau' }).click();
-    await expect(page.getByRole('region', { name: 'Tableau de la journée' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Obéissances du jour' })).toBeVisible();
   }
-  const colonne = (page: import('@playwright/test').Page, nom: string) => page.getByRole('region', { name: new RegExp(`^${nom} \\(`) });
-  const glisser = async (page: import('@playwright/test').Page, nom: RegExp, dx: number) => {
-    const b = (await page.getByRole('region', { name: 'Tableau de la journée' }).getByRole('button', { name: nom }).boundingBox())!;
-    const y = b.y + b.height / 2, x0 = b.x + (dx > 0 ? 12 : b.width - 12);
-    await page.mouse.move(x0, y);
-    await page.mouse.down();
-    await page.mouse.move(x0 + dx * 0.3, y, { steps: 4 });
-    await page.mouse.move(x0 + dx, y, { steps: 6 });
-    await page.mouse.up();
-  };
-
-  test('le chrono d’une carte la fait passer de prêt à en cours, puis à terminé une fois validée', async ({ page }) => {
-    await creerEtOuvrirTableau(page, 'Écrire le plan');
-    const tab = page.getByRole('region', { name: 'Tableau de la journée' });
-    await expect(colonne(page, 'Prêt')).toContainText('Écrire le plan');
-    await tab.getByRole('button', { name: 'Lancer Écrire le plan' }).click();
-    await expect(colonne(page, 'En cours')).toContainText('Écrire le plan');
-    await expect(colonne(page, 'Prêt')).not.toContainText('Écrire le plan');
-    await tab.getByRole('button', { name: 'Terminer Écrire le plan' }).click();
-    await page.getByRole('button', { name: /Oui, c’est fait/ }).click();
-    await expect(colonne(page, 'Terminé')).toContainText('Écrire le plan');
-    await expect(colonne(page, 'En cours')).not.toContainText('Écrire le plan');
+  test('ajouter une obéissance, la faire passer en cours, fait, puis fait avec étoile et commentaire', async ({ page }) => {
+    await ouvrir(page);
+    const tab = page.getByRole('region', { name: 'Obéissances du jour' });
+    await tab.getByLabel('Nouvelle obéissance').fill('Rester au bureau pour le chercher');
+    await tab.getByRole('button', { name: 'Ajouter' }).click();
+    const etat = tab.getByLabel('État : Rester au bureau pour le chercher');
+    await expect(etat).toHaveValue('afaire');
+    await etat.selectOption('encours');
+    await expect(etat).toHaveValue('encours');
+    await etat.selectOption('etoile');
+    await tab.getByLabel('Commentaire : Rester au bureau pour le chercher').fill('Il a parlé à minuit');
+    await tab.getByLabel('Commentaire : Rester au bureau pour le chercher').blur();
+    await expect(tab.getByText('0/1')).toHaveCount(0);
+    await expect(tab.getByLabel('1 faites sur 1')).toBeVisible();
   });
-
-  test('toucher une carte ouvre le détail du bloc, comme dans le calendrier', async ({ page }) => {
-    await creerEtOuvrirTableau(page, 'Détail à voir');
-    await page.getByRole('region', { name: 'Tableau de la journée' }).getByRole('button', { name: /^Détail à voir, / }).click();
-    await expect(page.getByRole('dialog').getByText('Détail à voir').first()).toBeVisible();
+  test('une obéissance « chaque jour » revient le lendemain, une obéissance du jour non', async ({ page }) => {
+    await ouvrir(page);
+    const tab = page.getByRole('region', { name: 'Obéissances du jour' });
+    await tab.getByLabel('Nouvelle obéissance').fill('Prier à 5 h');
+    await tab.getByRole('button', { name: 'Ajouter' }).click();
+    await tab.getByLabel('Nouvelle obéissance').fill('Appeler le pasteur');
+    await tab.getByLabel('Chaque jour').uncheck();
+    await tab.getByRole('button', { name: 'Ajouter' }).click();
+    await page.waitForTimeout(400);
+    await page.goto('/?jour=2099-01-02');
+    await page.getByRole('group', { name: 'Présentation de la journée' }).getByRole('button', { name: 'Tableau' }).click();
+    await expect(page.getByRole('region', { name: 'Obéissances du jour' }).getByText('Prier à 5 h')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Obéissances du jour' }).getByText('Appeler le pasteur')).toHaveCount(0);
   });
-
-  test('glisser une carte à droite la lance puis la termine, à gauche la remet en prêt', async ({ page }) => {
-    await creerEtOuvrirTableau(page, 'Glisser moi');
-    await glisser(page, /^Glisser moi, /, 110);
-    await expect(colonne(page, 'En cours')).toContainText('Glisser moi');
-    await glisser(page, /^Glisser moi, /, 110);
-    await page.getByRole('button', { name: /Oui, c’est fait/ }).click();
-    await expect(colonne(page, 'Terminé')).toContainText('Glisser moi');
-    await glisser(page, /^Glisser moi, /, -110);
-    await expect(colonne(page, 'Prêt')).toContainText('Glisser moi');
-  });
-
   test('le choix de présentation est gardé, et le calendrier revient', async ({ page }) => {
-    await creerEtOuvrirTableau(page, 'Garde mon choix');
+    await ouvrir(page);
     await page.reload();
-    await expect(page.getByRole('region', { name: 'Tableau de la journée' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Obéissances du jour' })).toBeVisible();
     await page.getByRole('group', { name: 'Présentation de la journée' }).getByRole('button', { name: 'Calendrier' }).click();
-    await expect(page.getByRole('region', { name: 'Tableau de la journée' })).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Obéissances du jour' })).toHaveCount(0);
   });
 });
 

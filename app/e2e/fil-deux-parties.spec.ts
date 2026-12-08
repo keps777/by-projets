@@ -174,6 +174,8 @@ test('PDF de la journée : un vrai fichier avec créneaux, vides, recap, temps t
   let texte = '';
   try { texte = execFileSync('pdftotext', ['-layout', chemin, '-'], { encoding: 'utf8' }); } catch { /* pas d'outil : le contrôle du texte est sauté */ }
   if (texte) {
+    expect(texte).toContain('OBÉISSANCES À DIEU ATTENDUES');
+    expect(texte.indexOf('OBÉISSANCES À DIEU ATTENDUES')).toBeLessThan(texte.indexOf('CRÉNEAUX EFFECTUÉS')); // page 1 : les obéissances
     expect(texte).toContain('CRÉNEAUX EFFECTUÉS');
     expect(texte).toContain('1h00–1h45');
     expect(texte).toContain('45 min de Prière seule');

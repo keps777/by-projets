@@ -1,5 +1,7 @@
 // PDF de la journée (spec §9, nov. 2026) : recap de l'avancement des projets en cours, puis le tableau des créneaux effectués, vides compris.
 // La construction des lignes est pure (testée) ; `documentJournee` lit le magasin ; `htmlJournee` écrit la page A4 imprimée par `imprimer`.
+import type { Obeissance } from './obeissances.ts';
+import { obeissancesDuJour } from '../../data/actions/obeissances.ts';
 import { estDeLivre } from '../../data/actions/livres.ts';
 import { moyennePct } from '@core/progression.ts';
 import type { Jour } from '@core/types.ts';
@@ -81,7 +83,7 @@ export function etatMetrique(ratio: number | null): { texte: string; classe: 'bo
 
 /** Une note du Carnet de ce jour : numéro, provenance (« Note libre · 14:03 ») et contenu en blocs. */
 export interface NotePdf { numero: number; provenance: string; blocs: BlocNote[] }
-export interface DocumentJournee { metriques: MetriqueJour[]; etats: Record<EtatAvancement, number>; notes: NotePdf[]; titre: string; sousTitre: string; nom: string; moyenne: number | null; groupes: GroupeRubrique[]; lignes: LigneJournee[]; nbFaits: number; totalSecondes: number; genereLe: string }
+export interface DocumentJournee { /** Obéissances à Dieu attendues ce jour-là, avec leur état (page 1 du PDF). */ obeissances: Obeissance[]; metriques: MetriqueJour[]; etats: Record<EtatAvancement, number>; notes: NotePdf[]; titre: string; sousTitre: string; nom: string; moyenne: number | null; groupes: GroupeRubrique[]; lignes: LigneJournee[]; nbFaits: number; totalSecondes: number; genereLe: string }
 
 /** Le document d'un jour : avancement des projets en cours (à la date de ce jour) et créneaux effectués. */
 export function documentJournee(jour: Jour, aujourdhui: Jour, maintenantMin = maintenantLocal().minutes): DocumentJournee {
@@ -117,7 +119,7 @@ export function documentJournee(jour: Jour, aujourdhui: Jour, maintenantMin = ma
   const d = donneesRapport();
   const metriques: MetriqueJour[] = calculerPoints(preparer(d), d, jour, jour).map((p) => ({ code: p.point.code, libelle: p.point.libelle, mesures: formaterMesures(p.mesures, 'fr') || '--', ratio: p.ratio, couleur: p.couleur }));
   return {
-    metriques, etats: compterEtats(groupes), notes, titre: `Ma journée · ${cap(dateLongue(jour))}`, sousTitre: 'Créneaux effectués, métriques du jour et suivi des projets', nom: `${profil()?.prenom ?? 'Luther'} Life`,
+    obeissances: obeissancesDuJour(jour), metriques, etats: compterEtats(groupes), notes, titre: `Ma journée · ${cap(dateLongue(jour))}`, sousTitre: 'Obéissances à Dieu, créneaux effectués, métriques du jour et suivi des projets', nom: `${profil()?.prenom ?? 'Luther'} Life`,
     moyenne: moyennePct(toutes), groupes, lignes: construireLignes(entrees, jour === aujourdhui ? maintenantMin : 1440),
     nbFaits: entrees.length, totalSecondes: entrees.reduce((t, e) => t + e.secondes, 0), genereLe: new Date().toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' })
   };

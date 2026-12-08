@@ -19,7 +19,7 @@
   import Icone from '../../ui/Icone.svelte';
   import BandeauJours from './BandeauJours.svelte';
   import Journee from './Journee.svelte';
-  import Tableau from './Tableau.svelte';
+  import Obeissances from './Obeissances.svelte';
   import CarteBas from './CarteBas.svelte';
   import VoletBloc from './VoletBloc.svelte';
   import Reporter from './Reporter.svelte';
@@ -221,7 +221,7 @@
     {#key jour}
       <div class="page" in:fly={{ x: sens * 36, duration: 230, easing: cubicOut, opacity: 0 }}>
         {#if vue === 'tableau'}
-          <Tableau {blocs} {jour} {aujourdhui} onouvrir={(id) => (selId = id)} onterminer={(id) => (confirmId = id)} />
+          <Obeissances {jour} />
         {:else}
           <Journee {blocs} {jour} {aujourdhui} {estAujourdhui} {focusMin} onouvrir={(id) => (selId = id)} onjouer={basculerMinuteur} />
         {/if}

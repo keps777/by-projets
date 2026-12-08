@@ -3,6 +3,7 @@
 import type { jsPDF } from 'jspdf';
 import { urlMedia } from '../../data/media.svelte.ts';
 import type { BlocNote, Segment } from '../carnet/riche.ts';
+import { libelleEtat, type EtatObeissance } from './obeissances.ts';
 import { dureeCourte, etatMetrique, LIBELLE_ETAT, type BarreProjet, type DocumentJournee, type EtatAvancement, type LigneJournee, type MetriqueJour } from './pdf-journee.ts';
 
 /** Une image de note, prête à être posée dans le PDF (JPEG réduit). */
@@ -121,6 +122,73 @@ function tableau(g: Dessin, doc: DocumentJournee) {
   g.police(13, 'bold');
   g.d.text(doc.totalSecondes ? dureeCourte(doc.totalSecondes) : '0 min', MARGE + g.largeurTable - 1.5, g.y + 7.2, { align: 'right' });
   g.y += 12;
+}
+
+// ------------------------------------------------------------------ page 1 : obéissances à Dieu attendues
+
+/** Pastille d'état : case vide (à faire), à moitié pleine (en cours), cochée (fait), étoile (fait avec étoile). */
+function symboleEtat(g: Dessin, e: EtatObeissance, x: number, y: number, couleur: [number, number, number]) {
+  const t = 4.4;
+  g.trait(couleur, 0.5);
+  if (e === 'etoile') {
+    const pts: [number, number][] = [];
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.9 : 2.5, a = -Math.PI / 2 + (i * Math.PI) / 5; pts.push([x + t / 2 + r * Math.cos(a), y + t / 2 + 0.2 + r * Math.sin(a)]); }
+    const rel = pts.slice(1).map((p, i) => [p[0] - pts[i][0], p[1] - pts[i][1]] as [number, number]);
+    g.fond(couleur); g.d.lines(rel, pts[0][0], pts[0][1], [1, 1], 'F', true);
+    return;
+  }
+  g.d.rect(x, y, t, t, 'S');
+  if (e === 'encours') { g.fond(couleur); g.d.rect(x, y, t / 2, t, 'F'); }
+  if (e === 'fait') { g.trait(couleur, 0.7); g.d.line(x + 0.9, y + 2.3, x + 1.9, y + 3.4); g.d.line(x + 1.9, y + 3.4, x + 3.6, y + 0.9); }
+}
+
+function obeissances(g: Dessin, doc: DocumentJournee) {
+  const COLE = 46, COLN = 9, COLT = UTILE - COLE - COLN;
+  g.police(8, 'bold'); g.texteCouleur(GRIS);
+  g.d.text('OBÉISSANCES À DIEU ATTENDUES AUJOURD’HUI', MARGE, g.y + 3);
+  const faites = doc.obeissances.filter((o) => o.etat === 'fait' || o.etat === 'etoile').length;
+  g.police(9.5, 'bold'); g.texteCouleur(ENCRE);
+  g.d.text(`${faites} / ${doc.obeissances.length} faites`, MARGE + UTILE, g.y + 3.2, { align: 'right' });
+  g.y += 6;
+  // En-tête du tableau
+  g.fond(ENCRE); g.d.rect(MARGE, g.y, UTILE, 8, 'F');
+  g.police(8, 'bold'); g.d.setTextColor(255, 255, 255);
+  g.d.text('N°', MARGE + 2, g.y + 5.2); g.d.text('OBÉISSANCE ATTENDUE', MARGE + COLN + 2, g.y + 5.2); g.d.text('ÉTAT', MARGE + COLN + COLT + 2, g.y + 5.2);
+  g.y += 8;
+  const lignes = [...doc.obeissances];
+  const vides = Math.max(0, 14 - lignes.length); // des lignes vierges, à compléter à la main
+  const total = lignes.length + vides;
+  for (let i = 0; i < total; i++) {
+    const o = lignes[i];
+    g.police(11, o ? 'bold' : 'normal');
+    const texte = o ? g.mots(o.texte, COLT - 4) : [];
+    g.police(9, 'italic');
+    const com = o?.etat === 'etoile' && o.commentaire ? g.mots(`★ ${o.commentaire}`, COLT - 4) : [];
+    const h = Math.max(11, 4.2 + texte.length * 5 + com.length * 4.1 + (o ? 1.6 : 0));
+    g.place(h);
+    g.trait(FILET, 0.25); g.d.line(MARGE, g.y + h, MARGE + UTILE, g.y + h);
+    g.d.line(MARGE + COLN, g.y, MARGE + COLN, g.y + h); g.d.line(MARGE + COLN + COLT, g.y, MARGE + COLN + COLT, g.y + h);
+    g.d.line(MARGE, g.y, MARGE, g.y + h); g.d.line(MARGE + UTILE, g.y, MARGE + UTILE, g.y + h);
+    g.police(9, 'normal'); g.texteCouleur(PALE);
+    g.d.text(String(i + 1), MARGE + COLN / 2, g.y + 6.4, { align: 'center' });
+    if (o) {
+      const fait = o.etat === 'fait' || o.etat === 'etoile';
+      g.police(11, 'bold'); g.texteCouleur(fait ? GRIS : ENCRE);
+      texte.forEach((t, k) => g.d.text(t, MARGE + COLN + 2, g.y + 6 + k * 5));
+      g.police(9, 'italic'); g.texteCouleur(GRIS);
+      com.forEach((t, k) => g.d.text(t, MARGE + COLN + 2, g.y + 6 + texte.length * 5 + k * 4.1));
+      const couleur = o.etat === 'afaire' ? GRIS : o.etat === 'encours' ? ORANGE : VERT;
+      symboleEtat(g, o.etat, MARGE + COLN + COLT + 3, g.y + 3.6, couleur);
+      g.police(9, 'bold'); g.texteCouleur(couleur);
+      g.d.text(libelleEtat(o.etat), MARGE + COLN + COLT + 9.5, g.y + 6.8);
+    }
+    g.y += h;
+  }
+  g.trait(ENCRE, 0.45); g.d.line(MARGE, g.y, MARGE + UTILE, g.y);
+  g.y += 5;
+  g.police(8, 'italic'); g.texteCouleur(PALE);
+  g.d.text('État : à faire · en cours · fait · fait avec étoile (★, avec un commentaire facultatif).', MARGE, g.y + 2);
+  g.y += 6;
 }
 
 /** « Métriques du jour » sous le tableau, pleine largeur : les points du rapport en grille de 3 colonnes (code, état, mesure, jauge). */
@@ -444,7 +512,13 @@ export async function genererPdf(doc: DocumentJournee, images: Map<string, Image
   g.trait(ENCRE, 0.7); g.d.line(MARGE, g.y + 14.5, MARGE + UTILE, g.y + 14.5);
   g.y += 19;
 
-  // Page 1 : le tableau de la journée, puis les métriques du jour en dessous. Page 2 : le suivi des projets (sur une seule page). Ensuite, les notes.
+  // Page 1 : les obéissances à Dieu attendues. Page 2 : créneaux effectués et métriques. Page 3 : suivi des projets. Puis les notes.
+  obeissances(g, doc);
+  d.addPage(); g.y = MARGE;
+  g.police(9, 'normal'); g.texteCouleur(GRIS);
+  g.d.text(versWinAnsi(`${doc.titre} · créneaux effectués`), MARGE, g.y + 3);
+  g.trait(ENCRE, 0.45); g.d.line(MARGE, g.y + 5, MARGE + UTILE, g.y + 5);
+  g.y += 9;
   g.largeurTable = UTILE;
   tableau(g, doc);
   metriquesEnGrille(g, doc.metriques);

@@ -52,6 +52,7 @@ describe('lignes du tableau', () => {
 });
 
 const doc: DocumentJournee = {
+  obeissances: [],
   metriques: [{ code: 'RDQD', libelle: 'Rencontre', mesures: '7 ch./7', ratio: 1, couleur: '#8E7CFF' }], etats: { atteint: 0, rythme: 1, leger: 0, retard: 0, neutre: 0 },
   notes: [{ numero: 12, provenance: 'Note libre · 14:03', blocs: [{ type: 'h2', segments: [{ texte: 'Culte' }] }, { type: 'p', segments: [{ texte: 'Un <mot>', gras: true }] }, { type: 'liste', ordonnee: false, items: [{ segments: [{ texte: 'un' }], niveau: 0 }] }, { type: 'media', id: 'x', media: 'image' }] }],
   titre: 'Ma journée · Vendredi 20 novembre', sousTitre: 'Créneaux effectués', nom: 'Luther Life', moyenne: 75, nbFaits: 1, totalSecondes: 3660, genereLe: '20 novembre 2026',

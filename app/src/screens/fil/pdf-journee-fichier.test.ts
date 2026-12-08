@@ -26,6 +26,7 @@ function document(): DocumentJournee {
       ] },
       { nom: 'Mon service à Dieu', couleur: 'rgb(30, 160, 120)', projets: [B('L’évangélisation', 20, 60, undefined, [B('Rencontres', 20, 60, '12 rencontres sur 60')]), B('Formation des disciples', 55, 50)] }
     ],
+    obeissances: [{ id: 'a', texte: 'Rester au bureau pour le chercher', etat: 'etoile', commentaire: 'Il a parlé à minuit', quotidienne: false }, { id: 'b', texte: 'Prier à 5 h', etat: 'fait', commentaire: '', quotidienne: true }, { id: 'c', texte: 'Appeler le pasteur', etat: 'encours', commentaire: '', quotidienne: false }, { id: 'd', texte: 'Lire un chapitre de Luc', etat: 'afaire', commentaire: '', quotidienne: false }],
     metriques: [
       { code: 'RDQD', libelle: 'Rencontre quotidienne', mesures: '7 ch./7; 45 min/45 min', ratio: 1, couleur: '#8E7CFF' },
       { code: 'PA', libelle: 'Prière seule', mesures: '3h08/3h00', ratio: 1, couleur: '#8E7CFF' },
@@ -63,9 +64,14 @@ describe('PDF de la journée (fichier)', () => {
     expect(octets.length).toBeGreaterThan(3000);
     expect(texte).toContain('%%EOF');
   });
+  it('trois pages : obéissances, créneaux + métriques, suivi des projets', async () => {
+    const octets = new Uint8Array(await (await genererPdf({ ...document(), notes: [] })).arrayBuffer()); // sans notes : exactement trois pages
+    const pages = (new TextDecoder('latin1').decode(octets).match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+    expect(pages).toBe(3);
+  });
   it('un jour sans rien : un PDF quand même', async () => {
     const d = document();
-    const blob = await genererPdf({ ...d, groupes: [], moyenne: null, notes: [], nbFaits: 0, totalSecondes: 0, lignes: construireLignes([], 1440) });
+    const blob = await genererPdf({ ...d, groupes: [], moyenne: null, notes: [], obeissances: [], nbFaits: 0, totalSecondes: 0, lignes: construireLignes([], 1440) });
     expect(blob.size).toBeGreaterThan(1500);
   });
   it('beaucoup de métriques et de projets : le PDF reste valide, sur plusieurs pages', async () => {

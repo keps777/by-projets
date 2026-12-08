@@ -239,3 +239,5 @@ Outil de comparaison : voir la méthode dans ce journal ; relancer une passe à 
 **Archive : refonte complète (5 déc.)** : cairn SVG, cartes-pierres, anneau mensuel, grille de chaleur ; ▶ BR des Rapports ouvre la Bible.
 
 **Fiche de suivi vide corrigée (5 déc.)** : le mois affiché d'un sous-projet est borné à sa vie (moisAffiche) + flèches de mois. Un sous-projet fini en novembre ne s'ouvrait que sur décembre (vide).
+
+**Obéissances à Dieu du jour (8 déc.)** : tableau dans Le Fil (états à faire / en cours / fait / fait ★ + commentaire, ajout quotidien ou ponctuel), remplace le Kanban ; PDF de la journée en 3 pages (obéissances en page 1). obeissances.ts testé, e2e.
