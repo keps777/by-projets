@@ -1039,8 +1039,7 @@ test.describe('Fil : vue Tableau des obéissances à Dieu', () => {
     await etat.selectOption('etoile');
     await tab.getByLabel('Commentaire : Rester au bureau pour le chercher').fill('Il a parlé à minuit');
     await tab.getByLabel('Commentaire : Rester au bureau pour le chercher').blur();
-    await expect(tab.getByText('0/1')).toHaveCount(0);
-    await expect(tab.getByLabel('1 faites sur 1')).toBeVisible();
+    await expect(tab.getByLabel(/^1 faites sur \d+$/)).toBeVisible();
   });
   test('une obéissance « chaque jour » revient le lendemain, une obéissance du jour non', async ({ page }) => {
     await ouvrir(page);

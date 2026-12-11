@@ -2,14 +2,15 @@
 import type { Jour } from '@core/types.ts';
 import { nouvelId } from '@core/ids.ts';
 import { ajouterNote, modifierNote, toutesLesNotes } from './notes.ts';
-import { ligneJour, ligneModele, lireLignes, obeissancesDuJour as fusion, type EtatObeissance, type LigneJour, type LigneModele, type Obeissance } from '../../screens/fil/obeissances.ts';
+import { ligneJour, ligneModele, lireLignes, MODELE_PAR_DEFAUT, obeissancesDuJour as fusion, type EtatObeissance, type LigneJour, type LigneModele, type Obeissance } from '../../screens/fil/obeissances.ts';
 
 export const OBEISSANCES = 'obeissances';
 const ETIQ_MODELE = `${OBEISSANCES}-modele`;
 const etiqJour = (j: Jour) => `${OBEISSANCES}:${j}`;
 const note = (label: string) => toutesLesNotes().find((n) => n.source_label === label);
 
-const modele = (): LigneModele[] => lireLignes(note(ETIQ_MODELE)?.texte, ligneModele);
+/** Modèle quotidien : le sien dès qu'il en a fait un (même vide), sinon celui de départ. */
+const modele = (): LigneModele[] => { const n = note(ETIQ_MODELE); return n ? lireLignes(n.texte, ligneModele) : MODELE_PAR_DEFAUT; };
 const lignesDe = (j: Jour): LigneJour[] => lireLignes(note(etiqJour(j))?.texte, ligneJour);
 function ecrire(label: string, items: unknown[]): void {
   const texte = JSON.stringify({ items }); const n = note(label);
@@ -17,7 +18,7 @@ function ecrire(label: string, items: unknown[]): void {
 }
 
 /** Liste du jour (modèle quotidien + lignes du jour). */
-export const obeissancesDuJour = (j: Jour): Obeissance[] => fusion(modele(), lignesDe(j));
+export const obeissancesDuJour = (j: Jour): Obeissance[] => fusion(modele(), lignesDe(j), j);
 
 /** Enregistre la liste complète du jour (toutes les lignes, pour que les jours passés restent figés). */
 function figer(j: Jour, liste: Obeissance[]): void { ecrire(etiqJour(j), liste.map((o) => ({ id: o.id, t: o.texte, e: o.etat, c: o.commentaire }))); }
