@@ -243,3 +243,5 @@ Outil de comparaison : voir la méthode dans ce journal ; relancer une passe à 
 **Obéissances à Dieu du jour (8 déc.)** : tableau dans Le Fil (états à faire / en cours / fait / fait ★ + commentaire, ajout quotidien ou ponctuel), remplace le Kanban ; PDF de la journée en 3 pages (obéissances en page 1). obeissances.ts testé, e2e.
 
 **Tableau d'obéissances prérempli (11 déc.)** : modèle par défaut (toutes les obéissances validées) avec rythme par jour de semaine (`revientCeJour`) ; testé (unit + e2e).
+
+**Calendrier rempli jusqu'à fin 2027 (12 déc.)** : les séries (horaire type, tâches récurrentes) sont matérialisées jusqu'au 31 déc. 2027 (`HORIZON_FIN`) ; écritures par lot du magasin rendues linéaires (index par id, bulkPut).

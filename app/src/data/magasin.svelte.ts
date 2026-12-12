@@ -69,6 +69,9 @@ class Magasin {
     const maintenant = new Date().toISOString();
     const copie: Tout = { ...this.lignes };
     const finales: { t: NomTable; ligne: LignesParTable[NomTable] }[] = [];
+    // Une seule copie par table et un index par id : un lot de milliers de lignes reste linéaire.
+    const copiees = new Set<NomTable>();
+    const index = new Map<NomTable, Map<string, number>>();
     for (const [t, b] of ops) {
       // Écrire sur une ligne supprimée la ferait renaître, souvent incomplète : on l'ignore.
       // Seule exception : l'abonnement push d'un appareil, qu'on réactive en se réabonnant (spec §10).
@@ -76,12 +79,18 @@ class Magasin {
         if (t !== 'abonnements_push' && !ressusciter.has(b.id)) continue;
         this.#tombe(t).delete(b.id);
       }
-      const liste = [...(copie[t] as LignesParTable[NomTable][])];
-      const i = liste.findIndex((l) => l.id === b.id);
+      if (!copiees.has(t)) {
+        copiees.add(t);
+        const l0 = [...(copie[t] as LignesParTable[NomTable][])];
+        (copie[t] as unknown[]) = l0;
+        index.set(t, new Map(l0.map((l, k) => [l.id, k] as [string, number])));
+      }
+      const liste = copie[t] as LignesParTable[NomTable][];
+      const idx = index.get(t)!;
+      const i = idx.get(b.id) ?? -1;
       const ancien = i >= 0 ? liste[i] : undefined;
       const ligne = { ...ancien, ...b, user_id: this.userId, created_at: ancien?.created_at ?? maintenant, updated_at: maintenant, supprime_le: b.supprime_le ?? null } as LignesParTable[NomTable];
-      if (i >= 0) liste[i] = ligne; else liste.push(ligne);
-      (copie[t] as unknown[]) = liste;
+      if (i >= 0) liste[i] = ligne; else { idx.set(b.id, liste.length); liste.push(ligne); }
       finales.push({ t, ligne });
     }
     this.lignes = copie;
@@ -91,12 +100,12 @@ class Magasin {
 
   /** Suppression : la ligne disparaît de l'écran et une « pierre tombale » part au serveur. */
   supprimer(t: NomTable, ids: string | string[]): void {
-    const liste = Array.isArray(ids) ? ids : [ids];
+    const liste = new Set(Array.isArray(ids) ? ids : [ids]);
     const maintenant = new Date().toISOString();
     const copie: Tout = { ...this.lignes };
     const tombes: { t: NomTable; ligne: LignesParTable[NomTable] }[] = [];
     const restantes = (copie[t] as LignesParTable[NomTable][]).filter((l) => {
-      if (!liste.includes(l.id)) return true;
+      if (!liste.has(l.id)) return true;
       tombes.push({ t, ligne: { ...l, supprime_le: maintenant, updated_at: maintenant } });
       this.#tombe(t).add(l.id);
       return false;
@@ -113,10 +122,11 @@ class Magasin {
     for (const c of cles) this.#sales.set(c, (this.#sales.get(c) ?? 0) + 1);
     this.#file = this.#file.then(async () => {
       await db.transaction('rw', [...TABLES.map((t) => db.lignes(t)), db.sortie], async () => {
-        for (const { t, ligne } of items) {
-          await db.lignes(t).put(ligne as never);
-          await db.sortie.put({ cle: `${t}:${ligne.id}`, table: t, id: ligne.id, at: Date.now() });
-        }
+        const parTable = new Map<NomTable, unknown[]>();
+        for (const { t, ligne } of items) { const l = parTable.get(t); if (l) l.push(ligne); else parTable.set(t, [ligne]); }
+        for (const [t, lignes] of parTable) await db.lignes(t).bulkPut(lignes as never[]);
+        const at = Date.now();
+        await db.sortie.bulkPut(items.map(({ t, ligne }) => ({ cle: `${t}:${ligne.id}`, table: t, id: ligne.id, at })));
       });
       this.enAttente = await db.sortie.count();
       for (const fn of this.#auChangement) fn();

@@ -9,6 +9,9 @@ import { magasin } from '../magasin.svelte.ts';
 import { aujourdhui, fuseau, horloge } from '../temps.svelte.ts';
 
 export const HORIZON_JOURS = 90;
+/** Le calendrier est rempli jusqu'à cette date (déc. 2027), au moins HORIZON_JOURS en avant. */
+export const HORIZON_FIN: Jour = '2027-12-31';
+const finHorizon = (depuis: Jour): Jour => { const f = ajouterJours(depuis, HORIZON_JOURS); return f > HORIZON_FIN ? f : HORIZON_FIN; };
 
 export interface NouvelleTache {
   titre: string;
@@ -37,7 +40,7 @@ export function ajouterTache(n: NouvelleTache): string {
 
 /** Identifiants des occurrences que la règle de la tâche prévoit sur l'horizon. */
 export function idsPrevus(tache: Pick<Tache, 'id' | 'regle'>, depuis: Jour): string[] {
-  return occurrencesEntre(tache.regle, depuis, ajouterJours(depuis, HORIZON_JOURS)).map((j) => idOccurrence(tache.id, j));
+  return occurrencesEntre(tache.regle, depuis, finHorizon(depuis)).map((j) => idOccurrence(tache.id, j));
 }
 
 /**
@@ -50,7 +53,7 @@ export function materialiserTache(tacheId: string, depuis: Jour = aujourdhui(), 
   const tz = fuseau();
   const existantes = new Set(magasin.lignes.occurrences.filter((o) => o.tache_id === tacheId).map((o) => o.id));
   const ops: Parameters<typeof magasin.ecrireLot>[0] = [];
-  for (const jour of occurrencesEntre(tache.regle, depuis, ajouterJours(depuis, HORIZON_JOURS))) {
+  for (const jour of occurrencesEntre(tache.regle, depuis, finHorizon(depuis))) {
     const id = idOccurrence(tacheId, jour);
     if (!remplacer.has(id) && (existantes.has(id) || magasin.estSupprime('occurrences', id))) continue;
     const debut = localVersUtc(jour, tache.heure_debut, tz);

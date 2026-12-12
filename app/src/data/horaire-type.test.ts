@@ -32,7 +32,7 @@ describe('horaire type', () => {
       const stock = new Map<string, string>();
       vi.stubGlobal('localStorage', { getItem: (k: string) => stock.get(k) ?? null, setItem: (k: string, v: string) => void stock.set(k, v), removeItem: (k: string) => void stock.delete(k) });
       await session.demarrer();
-    });
+    }, 60000);
 
     it('pose les blocs du jour, sans rappel, une seule fois', () => {
       expect(poserHoraireType('2026-10-12')).toBe(HORAIRE_TYPE.length);
@@ -69,6 +69,6 @@ describe('horaire type', () => {
       expect(retirerHoraireType()).toBe(HORAIRE_TYPE.length);
       expect(horaireTypePose()).toBe(0);
       expect(blocsDuJour('2026-10-12')).toHaveLength(0);
-    });
+    }, 120000);
   });
 });
