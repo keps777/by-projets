@@ -75,6 +75,8 @@
   </div>
 {/snippet}
 {#snippet pied()}
+  <!-- Quand le bouton principal fait un geste (pardon, prié), le moment se passe quand même. -->
+  {#if geste}<button type="button" class="passer" onclick={() => (dernier ? amen() : passerA(p.pas + 1))}>{dernier ? 'Amen' : 'Passer ce moment'} ›</button>{/if}
   <button type="button" class="second" onclick={pauser}>Pause</button>
   <button type="button" class="noir" onclick={suite.faire}>{suite.label}</button>
 {/snippet}
@@ -111,6 +113,7 @@
   .barres button { flex: 1; min-height: 24px; background: none; border: 0; padding: 0; }
   i { display: block; height: 3px; border-radius: 2px; background: var(--trait); }
   i.fait { background: var(--encre); }
+  .passer { flex-basis: 100%; min-height: 36px; background: none; border: 0; color: var(--gris); font-size: 14px; text-align: right; padding: 0 4px; }
   .pause { position: fixed; inset: 0; z-index: 20; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 22px; }
   .pause p { margin: 0; }
   .etat { font-size: 14px; color: var(--gris); }

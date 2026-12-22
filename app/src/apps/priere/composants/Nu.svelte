@@ -38,7 +38,7 @@
   .barre { display: flex; justify-content: space-between; align-items: center; padding-right: 46px; min-height: 44px; }
   .retour { min-height: 44px; background: none; border: 0; padding: 0; color: var(--gris); font-size: 15px; }
   main { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 4px 24px 12px; }
-  footer { flex: none; display: flex; gap: 10px; padding: 8px 22px calc(var(--bas-sûr) + 14px); }
+  footer { flex: none; display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 4px; padding: 8px 22px calc(var(--bas-sûr) + 14px); }
   footer :global(.noir) { flex: 1; width: auto; }
-  footer :global(.second) { flex: 0 0 auto; width: auto; min-width: 92px; padding: 0 18px; }
+  footer :global(.second) { flex: 0 0 auto; width: auto; min-width: 92px; padding: 0 18px; background: var(--carte-papier); border-color: var(--trait); }
 </style>

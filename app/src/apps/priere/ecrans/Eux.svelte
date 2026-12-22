@@ -25,16 +25,16 @@
   <div class="pile">
     <span class="feuillet un" aria-hidden="true"></span><span class="feuillet deux" aria-hidden="true"></span>
     <article class="carte">
-      <h2 class="serif">{voix.qui}</h2>
+      <h2 class="sf">{voix.qui}</h2>
       <span class="petit">{voix.verset.ref}</span>
-      <p class="serif">« {voix.verset.texte} »</p>
+      <p class="sf">« {voix.verset.texte} »</p>
     </article>
   </div>
   <div class="puces" role="group" aria-label="Avec qui">
     {#each VOIX as v (v.id)}<button type="button" class="puce" aria-pressed={v.id === voix.id} onclick={() => routeur.aller(`/priere/eux/${v.id}`, true)}>{v.court}</button>{/each}
   </div>
   <form class="pousse" onsubmit={(e) => { e.preventDefault(); dire(); }}>
-    <p class="amorce serif">{voix.amorce}</p>
+    <p class="amorce sf">{voix.amorce}</p>
     <input class="ligne-ecrite" aria-label="À toi" placeholder="À toi…" enterkeyhint="done" bind:value={texte} oninput={() => (fait = false)} />
   </form>
 </Coque>

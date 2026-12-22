@@ -43,9 +43,9 @@
   {#if s}
     {@const n = joursJusqua(s.cree, s.exauce!)}
     <Chaine jours={n} />
-    <p class="jours serif">{pluriel(n, 'jour')}.</p>
-    <p class="texte serif">{s.texte}</p>
-    {#if s.reponse}<p class="comment serif">{s.reponse}</p>{/if}
+    <p class="jours sf">{pluriel(n, 'jour')}.</p>
+    <p class="texte sf">{s.texte}</p>
+    {#if s.reponse}<p class="comment sf">{s.reponse}</p>{/if}
     <p class="petit centre">{jourCourt(s.cree)} → {jourCourt(s.exauce!)}</p>
     <div class="verset"><Verset verset={VERSETS.entend} taille={19} /></div>
     <button type="button" class="lien gris corriger" onclick={ouvrir}>Corriger</button>
@@ -55,7 +55,7 @@
       </div>
     {/if}
   {:else}
-    <p class="texte serif">Ce sujet attend encore sa réponse, ou n’existe plus.</p>
+    <p class="texte sf">Ce sujet attend encore sa réponse, ou n’existe plus.</p>
     <a class="lien centre" href="/priere/sujets">Voir mes sujets</a>
   {/if}
 

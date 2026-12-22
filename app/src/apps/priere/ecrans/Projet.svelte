@@ -34,7 +34,7 @@
       </svg>
       {#each route.cases as c (c.n)}
         {#if (c.n - 1) % 7 === 0}
-          <span class="etape serif" style:top="{((c.y - 46) / route.hauteur) * 100}%">{ETAPES[p.mode][((c.n - 1) / 7) % ETAPES[p.mode].length]}</span>
+          <span class="etape sf" style:top="{((c.y - 46) / route.hauteur) * 100}%">{ETAPES[p.mode][((c.n - 1) / 7) % ETAPES[p.mode].length]}</span>
         {/if}
         <button type="button" style:left="{(c.x / 392) * 100}%" style:top="{(c.y / route.hauteur) * 100}%"
           class:fait={c.n <= p.faits.length} class:ici={!fini(p) && !faitAujourdhui && c.n === courant}
@@ -55,7 +55,7 @@
   .route { position: relative; width: 100%; margin-top: 12px; flex: none; }
   svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .etape { position: absolute; left: 0; right: 0; text-align: center; font-size: 19px; color: var(--gris); line-height: 1; }
-  button { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; background: none; border: 0; display: flex; align-items: center; justify-content: center; }
+  .route button { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; background: none; border: 0; display: flex; align-items: center; justify-content: center; }
   i { width: 34px; height: 34px; border-radius: 17px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 14px; font-weight: 700; background: var(--papier); border: 1.5px solid var(--moyen); color: var(--gris); }
   .fait i { background: var(--encre); border-color: var(--encre); color: var(--papier); }
   .ici i { width: 40px; height: 40px; border-radius: 20px; background: var(--rouge); border: 3px solid var(--papier); outline: 1px solid var(--encre); color: var(--papier); }

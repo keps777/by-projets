@@ -21,14 +21,14 @@
     <span class="feuillet un" aria-hidden="true"></span><span class="feuillet deux" aria-hidden="true"></span>
     <section class="carte">
       {#if dernier}
-        <a class="tete" href="/priere/journee/{dernier.jour}"><h2 class="serif">{jourEnLettres(dernier.jour)}</h2><span class="petit">{pluriel(dernier.lignes.length, 'grâce')} ›</span></a>
+        <a class="tete" href="/priere/journee/{dernier.jour}"><h2 class="sf">{jourEnLettres(dernier.jour)}</h2><span class="petit">{pluriel(dernier.lignes.length, 'grâce')} ›</span></a>
         <ul>
           {#each dernier.lignes as l (l.cle)}
-            <li><button type="button" onclick={() => (aCorriger = l)}><time>{l.heure !== undefined ? heure(l.heure) : ''}</time><span class="serif">{l.texte}</span></button></li>
+            <li><button type="button" onclick={() => (aCorriger = l)}><time>{l.heure !== undefined ? heure(l.heure) : ''}</time><span class="sf">{l.texte}</span></button></li>
           {/each}
         </ul>
       {:else}
-        <p class="vide serif">Rien d’écrit encore. Un merci suffit pour commencer.</p>
+        <p class="vide sf">Rien d’écrit encore. Un merci suffit pour commencer.</p>
       {/if}
     </section>
   </div>
@@ -36,7 +36,7 @@
   {#if reponse}
     <a class="carte rangee bloc" href="/priere/exauce/{reponse.id}">
       <span class="rond-plein" aria-hidden="true">✓</span>
-      <span class="corps"><span class="petit">Dieu a répondu · après {pluriel(joursJusqua(reponse.cree, reponse.exauce!), 'jour')}</span><span class="serif texte">{reponse.texte}</span></span>
+      <span class="corps"><span class="petit">Dieu a répondu · après {pluriel(joursJusqua(reponse.cree, reponse.exauce!), 'jour')}</span><span class="sf texte">{reponse.texte}</span></span>
     </a>
   {/if}
   <a class="carte rangee bloc" href="/priere/eux/anne">
@@ -56,7 +56,7 @@
   li { border-top: 1px solid var(--trait); }
   li button { display: flex; gap: 14px; width: 100%; min-height: 52px; align-items: baseline; padding: 12px 0; background: none; border: 0; text-align: left; color: var(--encre); }
   time { flex: none; width: 38px; font-size: 12px; color: var(--gris); }
-  li .serif { font-size: 21px; line-height: 1.3; overflow-wrap: anywhere; }
+  li .sf { font-size: 21px; line-height: 1.3; overflow-wrap: anywhere; }
   .vide { margin: 0; padding: 20px 0 24px; font-size: 22px; color: var(--gris); }
   .bloc { margin-top: 10px; }
   .corps { flex: 1; min-width: 0; display: flex; flex-direction: column; }

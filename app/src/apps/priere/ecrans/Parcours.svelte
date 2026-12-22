@@ -54,9 +54,9 @@
   {/if}
 
   <div class="chiffres">
-    <a class="carte" href="/priere/journee/{jour}"><b class="serif">{duree(t.semaine)}</b><span class="petit">cette semaine</span></a>
-    <a class="carte" href="/priere/cahier"><b class="serif">{n}</b><span class="petit">grâce{n > 1 ? 's' : ''}</span></a>
-    <a class="carte" href={reponses.length ? `/priere/exauce/${reponses[0].id}` : '/priere/sujets'}><b class="serif">{reponses.length}</b><span class="petit">réponse{reponses.length > 1 ? 's' : ''}</span></a>
+    <a class="carte" href="/priere/journee/{jour}"><b class="sf">{duree(t.semaine)}</b><span class="petit">cette semaine</span></a>
+    <a class="carte" href="/priere/cahier"><b class="sf">{n}</b><span class="petit">grâce{n > 1 ? 's' : ''}</span></a>
+    <a class="carte" href={reponses.length ? `/priere/exauce/${reponses[0].id}` : '/priere/sujets'}><b class="sf">{reponses.length}</b><span class="petit">réponse{reponses.length > 1 ? 's' : ''}</span></a>
   </div>
   <div class="verset"><Verset verset={VERSETS.secourus} taille={19} /></div>
   <div class="liens pousse">

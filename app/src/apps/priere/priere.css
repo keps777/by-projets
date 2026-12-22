@@ -13,7 +13,7 @@
 :where(.priere) .rangee { display: flex; align-items: center; gap: 14px; }
 :where(.priere) .pousse { margin-top: auto; }
 :where(.priere) .petit { display: block; font-size: 12px; color: var(--gris); }
-:where(.priere) .serif { font-family: var(--serif); }
+:where(.priere) .sf { font-family: var(--serif); }
 :where(.priere) .centre { text-align: center; }
 :where(.priere) .puces { display: flex; flex-wrap: wrap; gap: 8px; }
 :where(.priere) .puces .puce, :where(.priere) a.puce { min-height: 40px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; }

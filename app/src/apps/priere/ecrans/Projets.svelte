@@ -31,12 +31,12 @@
       <svg viewBox="0 0 330 330" aria-hidden="true">
         {#each traits as t, i (i)}<path d="M{t.de[0].toFixed(1)} {t.de[1].toFixed(1)}L{t.a[0].toFixed(1)} {t.a[1].toFixed(1)}" stroke={t.couleur} stroke-width={t.large} stroke-linecap="round" />{/each}
       </svg>
-      <div><b>{fini(premier) ? '✓' : jourCourant(premier, jour)}</b><span class="petit">{fini(premier) ? `${premier.jours} jours accomplis` : `jour sur ${premier.jours}`}</span><span class="nom serif">{premier.nom}</span></div>
+      <div><b>{fini(premier) ? '✓' : jourCourant(premier, jour)}</b><span class="petit">{fini(premier) ? `${premier.jours} jours accomplis` : `jour sur ${premier.jours}`}</span><span class="nom sf">{premier.nom}</span></div>
     </a>
     <div class="autres">
       {#each liste.slice(1) as p (p.id)}
         <a class="carte" href="/priere/projet/{p.id}">
-          <span class="tete"><span class="serif">{p.nom}</span><span class="petit">{fini(p) ? 'accompli' : `jour ${jourCourant(p, jour)}`}</span></span>
+          <span class="tete"><span class="sf">{p.nom}</span><span class="petit">{fini(p) ? 'accompli' : `jour ${jourCourant(p, jour)}`}</span></span>
           <span class="barre" aria-hidden="true">{#each { length: 24 } as _, i (i)}<i class:plein={i < Math.round((24 * p.faits.length) / p.jours)}></i>{/each}</span>
         </a>
       {/each}
@@ -46,7 +46,7 @@
       <svg viewBox="0 0 330 330" aria-hidden="true">
         {#each Array.from({ length: 21 }, (_, i) => [point(165, 124, -90 + (i * 360) / 21), point(165, 154, -90 + (i * 360) / 21)]) as [de, a], i (i)}<path d="M{de[0].toFixed(1)} {de[1].toFixed(1)}L{a[0].toFixed(1)} {a[1].toFixed(1)}" stroke="var(--trait)" stroke-width="13" stroke-linecap="round" />{/each}
       </svg>
-      <div><span class="nom serif">Aucun projet</span></div>
+      <div><span class="nom sf">Aucun projet</span></div>
     </div>
     <p class="discret centre">Quelques jours pour un merci, un fardeau, une attente.</p>
   {/if}
@@ -61,7 +61,7 @@
   .nom { margin-top: 10px; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
   .autres { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
   .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .tete .serif { font-size: 21px; min-width: 0; overflow-wrap: anywhere; }
+  .tete .sf { font-size: 21px; min-width: 0; overflow-wrap: anywhere; }
   .barre { display: flex; gap: 3px; margin-top: 11px; }
   i { flex: 1; height: 5px; border-radius: 3px; background: var(--trait); }
   i.plein { background: var(--encre); }

@@ -22,7 +22,7 @@
 </div>
 <div class="verset"><Verset verset={n.verset} /></div>
 <div class="noms" role="group" aria-label="Son nom">
-  {#each NOMS_DE_DIEU as x, i (x.nom)}<button type="button" class="puce serif" aria-pressed={i === choisi} onclick={() => (choisi = i)}>{x.nom}</button>{/each}
+  {#each NOMS_DE_DIEU as x, i (x.nom)}<button type="button" class="puce sf" aria-pressed={i === choisi} onclick={() => (choisi = i)}>{x.nom}</button>{/each}
 </div>
 
 <style>

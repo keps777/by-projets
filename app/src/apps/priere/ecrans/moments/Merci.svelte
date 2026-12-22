@@ -46,7 +46,7 @@
   {#each MERCIS as m (m.cle)}
     {@const oui = lignes.some((l) => l.cle === m.cle)}
     <button type="button" class="carte rangee" aria-pressed={oui} onclick={() => basculer(m.cle, m.ligne)}>
-      <span class="corps"><span class="serif">{m.titre}</span><span class="petit">{m.ref}</span></span>
+      <span class="corps"><span class="sf">{m.titre}</span><span class="petit">{m.ref}</span></span>
       <span class="signe" aria-hidden="true">{oui ? '✓' : '+'}</span>
     </button>
   {/each}
@@ -64,7 +64,7 @@
   .invitations { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .invitations .carte { padding: 8px 16px; }
   .corps { flex: 1; }
-  .corps .serif { display: block; font-size: 20px; }
+  .corps .sf { display: block; font-size: 20px; }
   .signe { width: 32px; height: 32px; flex: none; border-radius: 16px; border: 1px solid var(--moyen); display: flex; align-items: center; justify-content: center; font-weight: 600; }
   [aria-pressed='true'] .signe { background: var(--encre); border-color: var(--encre); color: var(--papier); }
   .dernier { margin-bottom: 0; min-height: 18px; font-size: 13px; color: var(--gris); padding-top: 10px; overflow-wrap: anywhere; }

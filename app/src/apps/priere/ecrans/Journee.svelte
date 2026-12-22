@@ -66,9 +66,9 @@
     <div><b>{Math.round(secondes / 60)}</b><span class="petit">minutes</span></div>
   </div>
   <div class="blocs">
-    <div class="carte"><span class="petit">J’ai dit</span><span class="serif">{dit || '—'}</span></div>
-    <button type="button" class="carte" onclick={() => ouvrir('entendu')}><span class="petit">J’ai entendu</span><span class="serif">{entendu.join(' · ') || '—'}</span></button>
-    <button type="button" class="carte" onclick={() => ouvrir('obeir')}><span class="petit">J’ai décidé d’obéir</span><span class="serif">{obeir.join(' · ') || '—'}</span></button>
+    <div class="carte"><span class="petit">J’ai dit</span><span class="sf">{dit || '—'}</span></div>
+    <button type="button" class="carte" onclick={() => ouvrir('entendu')}><span class="petit">J’ai entendu</span><span class="sf">{entendu.join(' · ') || '—'}</span></button>
+    <button type="button" class="carte" onclick={() => ouvrir('obeir')}><span class="petit">J’ai décidé d’obéir</span><span class="sf">{obeir.join(' · ') || '—'}</span></button>
   </div>
   <Volet ouvert={!!champ} onfermer={() => (champ = null)} label={champ === 'obeir' ? 'J’ai décidé d’obéir' : 'J’ai entendu'}>
     <form onsubmit={garder}>
@@ -88,7 +88,7 @@
   .cadran div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   b { font-family: var(--serif); font-weight: 500; font-size: 50px; line-height: 1; }
   .blocs { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-  .blocs .serif { display: block; margin-top: 3px; font-size: 21px; overflow-wrap: anywhere; }
+  .blocs .sf { display: block; margin-top: 3px; font-size: 21px; overflow-wrap: anywhere; }
   form { display: flex; flex-direction: column; gap: 14px; }
   h2 { margin: 0; font-size: 28px; }
 </style>

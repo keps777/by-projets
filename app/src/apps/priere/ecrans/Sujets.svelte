@@ -44,7 +44,7 @@
       {/each}
     </div>
     <section class="carte">
-      <h2 class="serif">{courant.texte}</h2>
+      <h2 class="sf">{courant.texte}</h2>
       <p class="petit">{[nomDe(courant), `${pluriel(courant.porte.length, 'jour')} ${courant.porte.length > 1 ? 'portés' : 'porté'}`, `demandé le ${jourCourt(courant.cree)}`].filter(Boolean).join(' · ')}</p>
       <div class="deux">
         <button type="button" class={courant.porte.includes(jour) ? 'second' : 'noir'} aria-pressed={courant.porte.includes(jour)} onclick={() => ecrireSujet(basculerPorte(courant, jour))}>{courant.porte.includes(jour) ? '✓ Prié' : 'J’ai prié'}</button>
@@ -53,7 +53,7 @@
       <button type="button" class="lien gris" onclick={() => (feuille = courant.id)}>Modifier</button>
     </section>
   {:else}
-    <p class="vide serif centre">Aucun sujet en attente. Qu’as-tu à Lui demander ?</p>
+    <p class="vide sf centre">Aucun sujet en attente. Qu’as-tu à Lui demander ?</p>
   {/if}
   {#if repondus.length}
     <a class="carte rangee bloc" href="/priere/exauce/{repondus[0].id}">

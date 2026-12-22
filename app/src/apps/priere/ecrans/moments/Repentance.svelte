@@ -25,7 +25,7 @@
   </div>
   <div class="verset"><Verset verset={VERSETS.pardon} /></div>
 {:else}
-  <h2 class="titre">Dis-Lui.</h2>
+  <h2 class="dis">Dis-Lui.</h2>
   <div class="feuille">
     <svg viewBox="0 0 392 150" aria-hidden="true">
       {#each TRAITS as [y, l, couleur] (y)}{#each mots(l) as m (m.x)}<rect x={m.x} y={y - 12} width={m.w} height="8" rx="4" fill={couleur} />{/each}{/each}
@@ -38,7 +38,7 @@
 
 <style>
   h2 { margin: 0; font-family: var(--serif); font-weight: 500; }
-  .titre { margin-top: 14px; font-size: 42px; }
+  .dis { margin-top: 14px; font-size: 42px; }
   .feuille { flex: none; margin-top: 16px; border: 1px solid var(--trait); border-radius: 20px; padding: 0 0 14px; }
   svg { display: block; }
   .feuille svg { width: 100%; }

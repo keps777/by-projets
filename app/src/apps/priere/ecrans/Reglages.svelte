@@ -18,11 +18,11 @@
 </script>
 
 <Coque titre="Ma prière." surtitre="Réglages" retour="/priere" action={{ label: 'Enregistrer', onclick: garder, desactive: total === 0 }}>
-  <p class="total"><span class="serif">Chaque moment</span><b>{total} min</b></p>
+  <p class="total"><span class="sf">Chaque moment</span><b>{total} min</b></p>
   <ul>
     {#each MOMENTS as m (m)}
       <li>
-        <span class="serif">{NOMS_MOMENTS[m]}</span>
+        <span class="sf">{NOMS_MOMENTS[m]}</span>
         <button type="button" class="rond" aria-label="Moins : {NOMS_MOMENTS[m]}" onclick={() => changer(m, -1)}>−</button>
         <b aria-label="{NOMS_MOMENTS[m]} : {r.durees[m] / 60} minutes">{Math.round(r.durees[m] / 60)} min</b>
         <button type="button" class="rond" aria-label="Plus : {NOMS_MOMENTS[m]}" onclick={() => changer(m, 1)}>+</button>
@@ -41,7 +41,7 @@
 
 <style>
   .total { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; }
-  .total .serif { font-size: 24px; }
+  .total .sf { font-size: 24px; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; align-items: center; gap: 8px; min-height: 56px; border-top: 1px solid var(--trait); }
   li span { flex: 1; font-size: 20px; }

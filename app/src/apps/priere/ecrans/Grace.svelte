@@ -48,7 +48,7 @@
   {/if}
   {#if medite}
     <button type="button" class="carte rangee medite pousse" onclick={() => { texte = medite.texte; genre = 'jour'; }}>
-      <span class="corps"><span class="petit">De ta méditation · {medite.ref}</span><span class="serif">{medite.texte}</span></span><span aria-hidden="true">+</span>
+      <span class="corps"><span class="petit">De ta méditation · {medite.ref}</span><span class="sf">{medite.texte}</span></span><span aria-hidden="true">+</span>
     </button>
   {/if}
 </Nu>
@@ -61,5 +61,5 @@
   .gens { margin-top: 10px; }
   .medite { margin-top: auto; }
   .corps { flex: 1; min-width: 0; }
-  .corps .serif { display: block; font-size: 19px; margin-top: 3px; overflow-wrap: anywhere; }
+  .corps .sf { display: block; font-size: 19px; margin-top: 3px; overflow-wrap: anywhere; }
 </style>

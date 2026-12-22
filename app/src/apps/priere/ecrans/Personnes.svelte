@@ -40,14 +40,14 @@
       <div class="rangee">
         <div class="corps">
           <span class="petit">{courant.nom} · {courant.cercle} · prié {courant.porte.length} fois</span>
-          <span class="serif">{courant.pour || 'Que demandes-tu pour cette personne ?'}</span>
+          <span class="sf">{courant.pour || 'Que demandes-tu pour cette personne ?'}</span>
         </div>
         <button type="button" class="prier" class:fait={courant.porte.includes(jour)} aria-pressed={courant.porte.includes(jour)} onclick={() => ecrirePersonne(basculerPorte(courant, jour))}>{courant.porte.includes(jour) ? '✓ Prié' : 'J’ai prié'}</button>
       </div>
       <button type="button" class="lien gris" onclick={() => (feuille = courant.id)}>Modifier</button>
     </section>
   {:else}
-    <p class="vide serif centre">Personne encore. Qui portes-tu dans ton cœur ?</p>
+    <p class="vide sf centre">Personne encore. Qui portes-tu dans ton cœur ?</p>
   {/if}
   <FeuillePersonne id={feuille} fermer={() => (feuille = null)} fait={(id) => (choisi = id)} />
 </Coque>
@@ -66,7 +66,7 @@
   .centre-orbite span { font-size: 12px; color: var(--gris); }
   section { margin-top: auto; padding: 14px 16px 4px; }
   .corps { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .corps .serif { font-size: 21px; line-height: 1.2; margin-top: 2px; overflow-wrap: anywhere; }
+  .corps .sf { font-size: 21px; line-height: 1.2; margin-top: 2px; overflow-wrap: anywhere; }
   .prier { flex: none; min-height: 46px; padding: 0 16px; border-radius: 14px; font-weight: 600; font-size: 14px; border: 1px solid var(--encre); background: var(--encre); color: var(--papier); }
   .prier.fait { background: var(--cadre); border-color: var(--cadre); color: var(--encre); }
   .puces { flex: none; margin-bottom: 12px; }

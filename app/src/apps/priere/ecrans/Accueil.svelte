@@ -40,7 +40,7 @@
   </a>
 
   <section class="carte priere-du-jour" aria-label="Ta prière">
-    <div class="tete"><h2 class="serif">Ta prière · {minutes} min</h2><a class="lien" href="/priere/reglages">Régler</a></div>
+    <div class="tete"><h2 class="sf">Ta prière · {minutes} min</h2><a class="lien" href="/priere/reglages">Régler</a></div>
     <div class="moments">
       {#each MOMENTS as m (m)}
         <button type="button" style:flex-grow={Math.max(1, Math.round(durees[m] / 60))} aria-label={`${NOMS_MOMENTS[m]} seul`} onclick={() => prier(m)}>
@@ -65,7 +65,7 @@
       <span class="coche" aria-hidden="true">{dite.obei ? '✓' : ''}</span>
       <span class="corps">
         <span class="petit">{dite.obeir ? hier : hier.replace('tu as dit', 'tu as entendu')}</span>
-        <span class="dit serif">{dite.obeir || dite.entendu}</span>
+        <span class="dit sf">{dite.obeir || dite.entendu}</span>
         {#if dite.obeir && dite.entendu}<span class="petit">Entendu : {dite.entendu}</span>{/if}
       </span>
     </button>

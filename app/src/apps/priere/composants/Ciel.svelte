@@ -9,13 +9,14 @@
     fantome?: number; centre?: string; sous?: string; grand?: number;
   } = $props();
   const m = $derived(taille / 2);
-  const points = $derived(grain(n || fantome, m - 8, r0, m, rmax));
+  // Avec peu de points, les places vides restent en filet : le ciel se remplit.
+  const points = $derived(grain(Math.max(n, fantome), m - 8, r0, m, rmax));
   const TONS = ['var(--encre)', 'var(--gris)', 'var(--moyen)'];
 </script>
 
 <div class="ciel" style:width="{taille}px" style:height="{taille}px">
   <svg viewBox="0 0 {taille} {taille}" role="img" aria-label={etiquette}>
-    {#each points as p, i (i)}<circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r.toFixed(1)} fill={n ? TONS[p.ton] : 'var(--trait)'} />{/each}
+    {#each points as p, i (i)}<circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={(i < n && n < fantome ? Math.max(p.r, rmax * 0.8) : p.r).toFixed(1)} fill={i < n ? TONS[p.ton] : 'var(--trait)'} />{/each}
     {#if rouge}<circle cx={m} cy="6" r="5" fill="var(--rouge)" />{/if}
   </svg>
   {#if centre}

@@ -46,7 +46,7 @@
   </div>
   <h1>Amen.</h1>
   {#if brut >= 4 * 3600}<p class="petit centre">Le chrono est peut-être resté lancé. Corrige les minutes si besoin.</p>{/if}
-  <div class="bloc"><span class="rubrique">J’ai dit</span><p class="serif">{bilan}</p></div>
+  <div class="bloc"><span class="rubrique">J’ai dit</span><p class="sf">{bilan}</p></div>
   <label class="bloc"><span class="rubrique">J’ai entendu</span><input class="ligne-ecrite" placeholder="Ce qu’Il m’a montré" value={p.entendu} oninput={(e) => changer({ entendu: e.currentTarget.value })} /></label>
   <label class="bloc"><span class="rubrique">Je vais obéir</span><input class="ligne-ecrite" placeholder="Une seule chose" value={p.obeir} oninput={(e) => changer({ obeir: e.currentTarget.value })} /></label>
   <div class="liens pousse">
@@ -63,7 +63,7 @@
   .cercle span { font-size: 13px; color: var(--gris); }
   h1 { margin: 14px 0 0; text-align: center; font-size: 52px; line-height: 1; }
   .bloc { display: block; margin-top: 18px; flex: none; }
-  .bloc .serif { margin: 8px 0 0; font-size: 21px; }
+  .bloc .sf { margin: 8px 0 0; font-size: 21px; }
   .liens { display: flex; justify-content: center; gap: 30px; padding-top: 14px; }
   .liens .lien { text-decoration: none; font-size: 14px; }
 </style>
