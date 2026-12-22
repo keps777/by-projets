@@ -1,0 +1,26 @@
+/* « Dévorer » : quelques formes propres à l'application, sur le thème Le Signet. */
+.signet .bloc { margin-top: 28px; }
+.signet .bloc > .rubrique { margin-bottom: 4px; }
+.signet .entre { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.signet .barre { height: 3px; background: var(--trait); margin-top: 8px; }
+.signet .barre > span { display: block; height: 3px; background: var(--rouge); }
+.signet .rang .gauche { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.signet .rang .titre { font-family: var(--serif); font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+.signet a.rang, .signet a.lien { color: var(--encre); text-decoration: none; }
+.signet a.lien { display: inline-block; text-decoration: underline; min-height: 44px; line-height: 28px; }
+.signet .lien { min-height: 44px; }
+.signet .fleche { color: var(--gris); flex: none; }
+.signet .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.signet .puces .puce { min-height: 44px; border-radius: 22px; }
+.signet .champs { display: flex; flex-direction: column; gap: 14px; }
+.signet .champs label, .signet .etiquette-champ { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gris); }
+.signet .champs label > .champ { font-weight: 400; }
+.signet .deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.signet .pas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.signet .pas button { flex: none; width: 52px; height: 52px; border-radius: 26px; border: 1px solid var(--trait); background: none; font-size: 24px; color: var(--encre); }
+.signet .pas input { flex: 1; min-width: 0; border: 0; background: none; text-align: center; font-family: var(--serif); font-size: 56px; color: var(--encre); padding: 0; }
+.signet .tu-es-ici { color: var(--rouge); font-weight: 600; }
+.signet .point-rouge { display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: var(--rouge); margin-right: 8px; vertical-align: 2px; }
+.signet.coque:has(.titre-long) h1 { font-size: 28px; line-height: 1.15; }
+/* Les feuilles qui montent gardent les couleurs du papier. */
+.signet .feuille h2 { font-size: 26px; }
