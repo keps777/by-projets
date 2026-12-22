@@ -25,7 +25,7 @@ export interface Brouillon {
   id: string; jour: Jour; debut: number; activite: number; etape: Etape;
   objectif: number | null; version: string; lecture: Lieu; blocs: Bloc[];
   /** Point en cours de frappe, et le bloc auquel il appartient. */
-  saisie: { bloc: string; texte: string; genre: Genre };
+  saisie: { bloc: string; texte: string; genre: Genre; cle?: boolean };
   priere: string; pries: string[]; pas: string; quand: Quand; projet: string | null;
   /** Clé du chrono partagé avec Luther Life, et s'il a été lancé par cette rencontre. */
   chrono: string | null; chronoAMoi: boolean;
@@ -63,9 +63,9 @@ export const blocDuVerset = (blocs: Bloc[], l: number, c: number, v: number): Bl
 export const remplacer = (blocs: Bloc[], id: string, f: (b: Bloc) => Bloc): Bloc[] => blocs.map((b) => (b.id === id ? f(b) : b));
 
 /** Ajoute un point (texte non vide) à la fin du bloc. */
-export function ajouterPoint(blocs: Bloc[], blocId: string, texte: string, genre: Genre, id: string): Bloc[] {
+export function ajouterPoint(blocs: Bloc[], blocId: string, texte: string, genre: Genre, id: string, cle = false): Bloc[] {
   const t = texte.trim();
-  return t ? remplacer(blocs, blocId, (b) => ({ ...b, points: [...b.points, { id, g: genre, cle: false, t }] })) : blocs;
+  return t ? remplacer(blocs, blocId, (b) => ({ ...b, points: [...b.points, { id, g: genre, cle, t }] })) : blocs;
 }
 
 export const changerPoint = (blocs: Bloc[], pointId: string, patch: Partial<Point>): Bloc[] =>

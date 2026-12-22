@@ -9,3 +9,9 @@ export const jourLong = (j: Jour): string => majuscule(format(j, { weekday: 'lon
 export const moisLong = (j: Jour): string => majuscule(format(j, { month: 'long', year: 'numeric' }));
 /** « 21 décembre ». */
 export const jourMois = (j: Jour): string => format(j, { day: 'numeric', month: 'long' });
+/** « vendredi 22 janvier ». */
+export const jourSemaineMois = (j: Jour): string => format(j, { weekday: 'long', day: 'numeric', month: 'long' });
+/** « Décembre ». */
+export const mois = (j: Jour): string => majuscule(format(j, { month: 'long' }));
+/** « déc. ». */
+export const moisCourt = (j: Jour): string => format(j, { month: 'short' });

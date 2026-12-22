@@ -68,7 +68,7 @@ class EnCours {
   poserSaisie(): void {
     const b = this.b;
     if (!b || !b.saisie.texte.trim()) return;
-    this.changer({ blocs: ajouterPoint(b.blocs, b.saisie.bloc, b.saisie.texte, b.saisie.genre, nouvelId()), saisie: { ...b.saisie, texte: '' } });
+    this.changer({ blocs: ajouterPoint(b.blocs, b.saisie.bloc, b.saisie.texte, b.saisie.genre, nouvelId(), !!b.saisie.cle), saisie: { ...b.saisie, texte: '', cle: false } });
   }
 
   /** Oublie la rencontre sans rien enregistrer. */

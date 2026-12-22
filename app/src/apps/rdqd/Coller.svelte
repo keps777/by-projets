@@ -33,7 +33,7 @@
   }
 </script>
 
-<Coque titre="Coller." retour="/rdqd/cahier" action={{ label: deja ? 'Ajouter quand même' : 'Ajouter au cahier', onclick: ajouter, desactive: rien }}>
+<Coque titre="Coller" retour="/rdqd/cahier" action={{ label: deja ? 'Ajouter quand même' : 'Ajouter au cahier', onclick: ajouter, desactive: rien }}>
   <textarea class="champ" rows="11" aria-label="Texte de la méditation" placeholder={'RDQD, 21/12/26\n21h47-22h48 (1h01)\n\nActes 3:6-7 « … »\n1. …'} bind:value={texte}></textarea>
   <button type="button" class="lien" onclick={coller}>Coller depuis le presse-papiers</button>
   {#if !rien}
