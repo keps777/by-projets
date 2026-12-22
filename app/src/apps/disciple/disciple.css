@@ -1,0 +1,25 @@
+/* Build disciple : les éléments communs à ses écrans (dans .signet). */
+.signet .fd { --moyen: color-mix(in srgb, var(--gris) 66%, var(--papier)); display: flex; flex-direction: column; gap: 10px; }
+.signet .fd ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.signet .fd .carte { display: block; width: 100%; box-sizing: border-box; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 16px; padding: 14px 18px; text-align: left; color: var(--encre); text-decoration: none; }
+.signet .fd .rang-carte { display: flex; align-items: center; gap: 14px; min-height: 76px; }
+.signet .fd .pastille { flex: none; width: 46px; height: 46px; border-radius: 23px; background: var(--cadre); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+.signet .fd .corps { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+.signet .fd .nom { font-size: 16px; font-weight: 600; }
+.signet .fd .sous { font-size: 13px; color: var(--gris); }
+.signet .fd .valeur { flex: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.signet .fd svg { display: block; width: 100%; height: auto; flex: none; }
+.signet .fd svg text { font-family: var(--sans); }
+.signet .fd svg text.t { font-family: var(--serif); font-weight: 500; }
+.signet .fd .vide { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.signet .fd .vide p { margin: 0; }
+.signet .fd .centre { justify-content: center; text-align: center; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+
+.signet .forme { display: flex; flex-direction: column; gap: 14px; }
+.signet .forme h2 { margin: 0; font-size: 26px; }
+.signet .forme label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--gris); min-width: 0; }
+.signet .forme .champ { min-height: 46px; }
+.signet .forme .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.signet .forme .valider { min-height: 52px; border-radius: 16px; border: 1px solid var(--encre); background: var(--encre); color: var(--papier); font-size: 16px; font-weight: 600; }
+.signet .forme .valider:disabled { opacity: 0.35; }
+.signet .forme .lien { min-height: 44px; }
