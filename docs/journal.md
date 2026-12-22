@@ -2,6 +2,12 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 22 déc. 2026 — Suite d'applications : RDQD, Prier, Dévorer, Compte-rendu
+
+- Quatre applications installables sur l'écran d'accueil (`/rdqd`, `/priere`, `/lire`, `/compte-rendu`), thème « Le Signet », même dépôt et même mise en production ; aucune table ajoutée (spec §20 à §24, code dans `app/src/apps/`).
+- Les fiches cachées des applications sont numérotées à part (`BASE_FICHES`) : pas de trous dans le Carnet.
+- À faire : essai sur un vrai iPhone ; le texte Darby livré a des mots manquants (ex. Galates 2:20) ; `horaire-type … retire les séries` dépasse son délai sur cette machine.
+
 ## 21 oct. 2026 — En-tête du Suivi : total des temps pilotes
 
 - Quand tous les pilotes d'un sous-projet sont des temps, l'en-tête du Suivi montre le **total de tous** : réalisé et objectif du mois (ex. 1 h 43 / 6 h), attendu, retard et rattrapage, trait ; graphique et tableau des jours (objectif et réalisé du jour) sur le total. La barre et le pourcentage restent la moyenne des pilotes. `progressionPilotes` (noyau, testé) ; spec §5.

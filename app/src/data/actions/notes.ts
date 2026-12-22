@@ -13,9 +13,13 @@ export const notesDuJour = (jour: Jour): Note[] => toutesLesNotes().filter((n) =
 
 export const notesDuBloc = (occId: string): Note[] => toutesLesNotes().filter((n) => n.occurrence_id === occId);
 
+/** À partir de ce numéro, ce sont les fiches cachées des applications (spec §20) : elles ne prennent pas de numéro du Carnet. */
+export const BASE_FICHES = 1_000_000_000;
+
 /** Numéro de la prochaine note : le plus grand numéro + 1 (jamais de renumérotation). */
-export function prochainNumero(): number {
-  return magasin.lignes.notes.reduce((m, n) => Math.max(m, n.numero), 0) + 1;
+export function prochainNumero(horsLivre = false): number {
+  const base = horsLivre ? BASE_FICHES : 0;
+  return magasin.lignes.notes.reduce((m, n) => (n.numero >= BASE_FICHES === horsLivre ? Math.max(m, n.numero) : m), base) + 1;
 }
 
 export interface NouvelleNote {
@@ -28,6 +32,8 @@ export interface NouvelleNote {
   sourceLabel?: string | null;
   /** Identifiant imposé (note miroir d'une saisie : une seule note par saisie). */
   id?: string;
+  /** Fiche d'application : numérotée à part, pour ne pas trouer le Carnet. */
+  horsLivre?: boolean;
 }
 
 /** Ajoute une note au livre, avec le numéro suivant, le jour et l'heure d'aujourd'hui. Rend la note, ou undefined si le texte est vide. */
@@ -37,7 +43,7 @@ export function ajouterNote(n: NouvelleNote): Note | undefined {
   const id = n.id ?? nouvelId();
   const { jour, minutes } = maintenantLocal();
   magasin.ecrire('notes', {
-    id, jour, texte, numero: prochainNumero(), origine: n.origine, heure: Math.min(1439, Math.max(0, Math.floor(minutes))),
+    id, jour, texte, numero: prochainNumero(n.horsLivre), origine: n.origine, heure: Math.min(1439, Math.max(0, Math.floor(minutes))),
     occurrence_id: n.occurrenceId ?? null, projet_id: n.projetId ?? null, source_label: n.sourceLabel ?? null
   });
   return magasin.trouver('notes', id);

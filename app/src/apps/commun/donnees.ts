@@ -52,7 +52,7 @@ export function ecrireFiche<T>(etiquette: string, valeur: T): void {
   const texte = JSON.stringify(valeur);
   const deja = fiches<T>(etiquette).find((f) => f.etiquette === etiquette);
   if (deja) modifierNote(deja.note.id, texte);
-  else ajouterNote({ texte, origine: 'libre', sourceLabel: etiquette });
+  else ajouterNote({ texte, origine: 'libre', sourceLabel: etiquette, horsLivre: true });
 }
 
 export function supprimerFiche(etiquette: string): void {
