@@ -22,6 +22,8 @@ for (const a of APPLIS) registerRoute(new NavigationRoute(createHandlerBoundToUR
 // Toute navigation (SPA) retombe sur index.html, y compris hors ligne.
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, ...APPLIS.map((a) => new RegExp(`^${a.base}(/|$)`))] }));
 
+// Une nouvelle version prend la main dès son installation : sinon un téléphone peut rester sur l'ancienne (« Page introuvable » sur /rdqd).
+self.addEventListener('install', () => void self.skipWaiting());
 self.addEventListener('message', (e) => { if (e.data?.type === 'SKIP_WAITING') void self.skipWaiting(); });
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
