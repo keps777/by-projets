@@ -42,7 +42,7 @@
     if (!a) return;
     enregistrerRapport(id, { conversations: entier(conversations), decisions: entier(decisions), contacts: entier(contacts) },
       { le: r?.le ?? aujourdhui(), humeur, retenir, compter, minutes: entier(minutes), personnes: entier(personnes), ames: entier(ames) });
-    if (garder && retenir.trim()) enregistrerTemoignage({ id: temoignage?.id, jour: a.jour, lieu: a.lieu, texte: retenir, partage, action: id });
+    if (garder && retenir.trim()) enregistrerTemoignage({ id: temoignage?.id, jour: action(id)!.jour, lieu: a.lieu, texte: retenir, partage, action: id });
     dire('Rapport enregistré');
     routeur.retour(base);
   }
@@ -72,7 +72,7 @@
       </div>
       <label class="carte-bloc retenir"><span class="rubrique">À retenir</span><textarea bind:value={retenir} rows="2" maxlength="600" placeholder="Une chose à ne pas oublier, sans nom."></textarea></label>
       {#if retenir.trim()}
-        <label class="coche-ligne"><input type="checkbox" bind:checked={garder} /><span>En faire un témoignage au cahier</span></label>
+        <label class="coche-ligne"><input type="checkbox" bind:checked={garder} /><span>{temoignage ? 'Mettre à jour le témoignage du cahier' : 'En faire un témoignage au cahier'}</span></label>
         {#if garder}<label class="coche-ligne"><input type="checkbox" bind:checked={partage} /><span>La personne accepte que ce soit partagé</span></label>{/if}
       {/if}
 

@@ -13,6 +13,8 @@
   import Campagne from './ecrans/Campagne.svelte';
   import Cahier from './ecrans/Cahier.svelte';
   import Parcours from './ecrans/Parcours.svelte';
+  import Introuvable from './ecrans/Introuvable.svelte';
+  import { action } from './depot.ts';
   import './actions.css';
 
   let { params: _ = {} }: { params?: Record<string, string> } = $props();
@@ -20,13 +22,15 @@
   const [vue, id, sous] = $derived(reste.split('/'));
 </script>
 
-<div class="actions">
+<div class="actions signet">
   {#if vue === 'action' && id}
     {#key id}
       {#if sous === 'preparer'}<Preparer {id} />
       {:else if sous === 'equipe'}<Equipe {id} />
       {:else if sous === 'direct'}<Direct {id} />
-      {:else if sous === 'rapport'}<Rapport {id} />
+      {:else if sous === 'rapport'}
+        <!-- Le formulaire se remplit à sa création : on attend que la fiche soit là. -->
+        {#if action(id)}<Rapport {id} />{:else}<Introuvable />{/if}
       {:else}<Chemin {id} />{/if}
     {/key}
   {:else if vue === 'calendrier'}<Calendrier />

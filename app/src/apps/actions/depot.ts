@@ -1,5 +1,7 @@
 // Données des Actions : des fiches « actions: » et, à la demande, les points EVANG et ÂMES du rapport (spec §33).
+import { utcVersLocal } from '@core/dates.ts';
 import { nouvelId } from '@core/ids.ts';
+import { fuseau } from '../../data/temps.svelte.ts';
 import { magasin } from '../../data/magasin.svelte.ts';
 import { PREFIXES, ecrireFiche, enregistrerTemps, fiches, lireFiche, pointParCode, supprimerFiche } from '../commun/donnees.ts';
 import { MOI, corriger, directVide, nouvelleAction, type Action, type Campagne, type Membre, type Rapport, type Saisie, type Temoignage } from './modele.ts';
@@ -35,6 +37,11 @@ export function supprimerAction(id: string): void {
   supprimerFiche(cle('a', id));
 }
 
+/** La date d'une sortie menée en direct est celle où elle a vraiment eu lieu. */
+const jourDeSortie = (a: Action): string => (a.direct.debut === null ? a.jour : utcVersLocal(a.direct.debut, fuseau()).jour);
+export const terminerSortie = (id: string, maintenant = Date.now()): void =>
+  changer(id, (a) => ({ ...a, jour: jourDeSortie(a), direct: { ...a.direct, fin: maintenant } }));
+
 export const pointsRelies = (): boolean => !!pointParCode('EVANG')?.projet_id;
 
 /** Garde le rapport et remplace ce qui avait été mis au rapport de Luther Life. */
@@ -42,12 +49,13 @@ export function enregistrerRapport(id: string, nombres: { conversations: number;
   const a = action(id);
   if (!a) return;
   effacerSaisies(a.rapport?.saisies ?? []);
+  const jour = jourDeSortie(a);
   const saisies = r.compter ? [
-    enregistrerTemps('EVANG', a.jour, r.minutes * 60, [{ cle: 'nombre:personnes', type: 'nombre', num: r.personnes }]),
-    r.ames > 0 ? enregistrerTemps('ÂMES', a.jour, 0, [{ cle: 'nombre:ames', type: 'nombre', num: r.ames }]) : null
+    enregistrerTemps('EVANG', jour, r.minutes * 60, [{ cle: 'nombre:personnes', type: 'nombre', num: r.personnes }]),
+    r.ames > 0 ? enregistrerTemps('ÂMES', jour, 0, [{ cle: 'nombre:ames', type: 'nombre', num: r.ames }]) : null
   ].filter((x): x is string => !!x) : [];
   const direct = a.direct.debut !== null && a.direct.fin === null ? { ...a.direct, fin: maintenant } : a.direct;
-  ecrire('a', { ...a, direct: { ...direct, ...nombres, dernier: [] }, rapport: { ...r, retenir: r.retenir.trim(), saisies } });
+  ecrire('a', { ...a, jour, direct: { ...direct, ...nombres, dernier: [] }, rapport: { ...r, retenir: r.retenir.trim(), saisies } });
 }
 
 /** Remet le direct à zéro (sortie lancée par erreur), tant qu'il n'y a pas de rapport. */

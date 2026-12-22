@@ -1,6 +1,7 @@
 /* Actions évangéliques (spec §33) : ce qui est commun aux écrans, sur le thème « Le Signet ». */
 .actions { display: contents; }
-.actions .carte-bloc { display: block; box-sizing: border-box; width: 100%; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 16px; padding: 14px 16px; color: var(--encre); text-decoration: none; text-align: left; font: inherit; }
+/* :where : les écrans gardent la main sur la disposition de leurs cartes. */
+.actions :where(.carte-bloc) { display: block; box-sizing: border-box; width: 100%; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 16px; padding: 14px 16px; color: var(--encre); text-decoration: none; text-align: left; font: inherit; }
 .actions .plein { background: var(--encre); color: var(--papier); border-color: var(--encre); }
 .actions .pile { display: flex; flex-direction: column; gap: 10px; }
 .actions .rangee { display: flex; align-items: center; gap: 12px; }
@@ -35,7 +36,7 @@
 .actions .duo footer { flex-direction: row; flex-wrap: wrap; gap: 6px 10px; }
 .actions .duo footer .noir { flex: 1; width: auto; }
 .actions .duo footer .second { flex: none; width: 58px; border-color: var(--trait); background: var(--carte-papier); }
-.actions .duo footer nav { flex-basis: 100%; }
+.actions .duo footer nav { flex-basis: calc(100% + 40px); }
 .actions .plus footer .second { order: 2; font-size: 0; }
 .actions .plus footer .second::after { content: '+'; font-size: 28px; font-weight: 400; }
 .actions .plus footer nav { order: 3; }

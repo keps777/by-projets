@@ -7,7 +7,7 @@
   import Introuvable from './Introuvable.svelte';
   import { annuler, compter, duree, permissionManque, terminee } from '../logique.ts';
   import { GENRES, type Compteur } from '../modele.ts';
-  import { action, annulerDirect, changer } from '../depot.ts';
+  import { action, annulerDirect, changer, terminerSortie } from '../depot.ts';
 
   let { id }: { id: string } = $props();
   const a = $derived(action(id));
@@ -20,7 +20,7 @@
     changer(id, (x) => ({ ...x, direct: { ...x.direct, debut: Date.now() } }));
   }
   function terminer() {
-    changer(id, (x) => ({ ...x, direct: { ...x.direct, fin: Date.now() } }));
+    terminerSortie(id);
     routeur.aller(`${base}/rapport`, true);
   }
 </script>
@@ -32,7 +32,7 @@
   </Coque>
 {:else if a.direct.debut === null}
   <Coque titre={a.nom} surtitre="Prêts à partir" retour={base} action={{ label: confirme ? 'Commencer quand même' : 'Commencer la sortie', onclick: commencer }}>
-    <p>Pendant la sortie, tu comptes les conversations, les décisions et les contacts d’un seul doigt. Aucun nom n’est demandé.</p>
+    <p class="intro">Pendant la sortie, tu comptes les conversations, les décisions et les contacts d’un seul doigt. Aucun nom n’est demandé.</p>
     {#if permissionManque(a)}
       <p class="alerte" role={confirme ? 'alert' : undefined}><Dessin nom="medaille" /><span>L’autorisation n’est pas cochée. {GENRES[a.genre].rappel}</span></p>
       <a class="lien" href="{base}/preparer">Voir la liste</a>
@@ -69,7 +69,9 @@
 {/if}
 
 <style>
-  .alerte { display: flex; gap: 12px; border: 1px dashed var(--gris); border-radius: 14px; padding: 12px 14px; }
+  .intro { margin: 0 0 16px; line-height: 1.5; }
+  .alerte { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; border: 1px dashed var(--gris); border-radius: 14px; padding: 12px 14px; }
+  .alerte :global(svg) { flex: none; }
   :global(.actions.direct header .rubrique)::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 5px; background: var(--rouge); margin-right: 8px; }
   .cadran { position: relative; width: min(100%, 344px); aspect-ratio: 1; margin: -6px auto 18px; }
   svg { position: absolute; inset: 0; width: 100%; height: 100%; }

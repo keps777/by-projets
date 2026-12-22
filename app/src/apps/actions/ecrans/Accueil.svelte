@@ -85,7 +85,7 @@
   .agenda { position: absolute; top: -68px; right: 44px; }
   :global(.actions.accueil header) { padding-right: 96px; }
   .plan { display: block; }
-  .billet { position: relative; display: flex; margin: -76px 14px 0; background: var(--encre); color: var(--papier); border-radius: 18px; text-decoration: none; min-height: 126px; }
+  .billet { position: relative; display: flex; margin: -76px 14px 0; z-index: 1; background: var(--encre); color: var(--papier); border-radius: 18px; text-decoration: none; min-height: 126px; }
   .billet::before, .billet::after { content: ''; position: absolute; left: 41%; width: 22px; height: 11px; margin-left: -11px; background: var(--papier); }
   .billet::before { top: 0; border-radius: 0 0 11px 11px; }
   .billet::after { bottom: 0; border-radius: 11px 11px 0 0; }
@@ -96,7 +96,7 @@
   .heures { font-family: var(--serif); font-size: 24px; line-height: 1.1; }
   .but { font-size: 13px; overflow-wrap: anywhere; }
   .detail :global(.pastille) { width: 32px; height: 32px; background: var(--papier); color: var(--encre); border-color: var(--encre); }
-  .detail :global(.pastille.moi) { background: var(--papier); box-shadow: inset 0 0 0 1px var(--encre); }
+  .detail :global(.pastille.moi) { background: var(--papier); color: var(--encre); font-weight: 700; }
   .prets { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .prets b { flex: none; font-size: 16px; }
   .prets .petit { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

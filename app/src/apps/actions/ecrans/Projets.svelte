@@ -42,11 +42,11 @@
     <div class="pile">
       {#if datee}
         <a class="carte-bloc" href="/actions/campagne/{datee.c.id}">
-          <span class="entete"><b>{datee.c.nom}</b><span class="petit">{dates(datee)}</span></span>
+          <span class="entete"><b>{datee.c.nom}</b><span class="petit">{dates(datee)} · {combien(datee)}</span></span>
           <Jours r={datee} />
         </a>
       {/if}
-      {#each liste as r (r.c.id)}
+      {#each liste.filter((r) => r !== datee) as r (r.c.id)}
         <a class="carte-bloc rangee" href="/actions/campagne/{r.c.id}">
           <span class="pastille">{r.c.nom.charAt(0).toUpperCase()}</span>
           <span class="grandit"><span class="titre-rang" style="display:block">{r.c.nom}</span><span class="petit">{dates(r) || r.etat}</span></span>

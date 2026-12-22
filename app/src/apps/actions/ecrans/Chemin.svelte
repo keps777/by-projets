@@ -3,6 +3,7 @@
   import Coque from '../../commun/Coque.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
+  import { dire } from '../../../ui/toast.svelte.ts';
   import Dessin from '../composants/Dessin.svelte';
   import Pastilles from '../composants/Pastilles.svelte';
   import VoletAction from '../composants/VoletAction.svelte';
@@ -39,6 +40,7 @@
     else if (i === 1) routeur.aller(`${base}/preparer`);
     else if (i === 2) ouvrir('inviter');
     else if (i === 3) routeur.aller(terminee(a!) ? `${base}/rapport` : `${base}/direct`);
+    else if (!a!.rapport && !terminee(a!) && a!.jour > aujourdhui()) dire('La sortie n’a pas encore eu lieu');
     else if (!a!.rapport) routeur.aller(`${base}/rapport`);
     else ouvrir('suivre');
   }
@@ -92,7 +94,7 @@
   .lien { fill: none; stroke: var(--gris); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 10; }
   .lien.fait { stroke: var(--encre); stroke-dasharray: none; }
   .arbres { fill: none; stroke: var(--gris); stroke-width: 1.2; }
-  .pas { position: absolute; transform: translate(-32px, -50%); display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; text-align: left; color: var(--gris); }
+  .pas { position: absolute; width: max-content; transform: translate(-32px, -50%); display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; text-align: left; color: var(--gris); }
   .pas.droite { flex-direction: row-reverse; text-align: right; transform: translate(calc(-100% + 32px), -50%); }
   .noeud { flex: none; box-sizing: border-box; width: 64px; height: 64px; border-radius: 32px; border: 1.6px solid var(--gris); background: var(--papier); display: flex; align-items: center; justify-content: center; color: var(--encre); }
   .texte { max-width: 150px; }

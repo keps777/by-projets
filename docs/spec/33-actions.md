@@ -22,7 +22,7 @@ Six genres (Sortie, Campus, Soirée film, Tracts, En ligne, Autre), nom (à déf
 Mois avec l'icône de chaque action, aujourd'hui cerclé de rouge, puis la liste des actions du mois. Toucher un jour ne montre que ses actions et permet d'en créer une à cette date.
 
 ### Le chemin d'une action (`/actions/action/<id>`)
-Cinq pas sur un chemin, de bas en haut, le pas courant cerclé de rouge :
+Cinq pas sur un chemin, de bas en haut, le pas courant cerclé de rouge (une sortie menée en direct prend la date où elle a eu lieu ; pas de rapport avant le jour prévu) :
 | Pas | Fait quand | Toucher |
 |---|---|---|
 | Prier | « J'ai prié » (Matthieu 9.38) | volet de prière |
