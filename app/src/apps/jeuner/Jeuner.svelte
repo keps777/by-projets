@@ -1,5 +1,32 @@
 <script lang="ts">
-  import Coque from '../commun/Coque.svelte';
+  // « Jeûner » : les jeûnes et ce qu'on y cherche (spec §26). Le sous-chemin choisit la page.
+  import './jeuner.css';
+  import { routeur } from '../../routeur.svelte.ts';
+  import Aujourdhui from './pages/Aujourdhui.svelte';
+  import Moment from './pages/Moment.svelte';
+  import Projets from './pages/Projets.svelte';
+  import Projet from './pages/Projet.svelte';
+  import Prevoir from './pages/Prevoir.svelte';
+  import Cahier from './pages/Cahier.svelte';
+  import Ecrire from './pages/Ecrire.svelte';
+  import Parcours from './pages/Parcours.svelte';
+  import Rompre from './pages/Rompre.svelte';
+
+  let { params = {} }: { params?: Record<string, string> } = $props();
+  const segs = $derived((params.reste ?? '').split('/').filter(Boolean));
+  const page = $derived(segs[0] ?? '');
+  const id = $derived(segs[1] ?? '');
 </script>
 
-<Coque titre="Jeûner"><p class="discret">En construction.</p></Coque>
+{#key segs.join('/') + routeur.recherche}
+  {#if page === 'moment'}<Moment {id} />
+  {:else if page === 'projets'}<Projets />
+  {:else if page === 'projet' && id}<Projet {id} />
+  {:else if page === 'prevoir'}<Prevoir />
+  {:else if page === 'modifier' && id}<Prevoir {id} />
+  {:else if page === 'cahier'}<Cahier />
+  {:else if page === 'ecrire'}<Ecrire {id} />
+  {:else if page === 'parcours'}<Parcours />
+  {:else if page === 'rompre' && id}<Rompre {id} />
+  {:else}<Aujourdhui />{/if}
+{/key}
