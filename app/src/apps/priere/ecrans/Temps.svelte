@@ -26,8 +26,9 @@
   const changer = (d: number) => (minutes = String(Math.min(24 * 60, Math.max(0, n + d))));
 
   function ajouter() {
-    if (!valide || !noterTemps(jour, total)) return;
-    terminer({ jour, debut: null, secondes: total, moments: { [moment]: total }, mercis: 0, demandes: 0, entendu: '', obeir: '' });
+    const saisie = valide ? noterTemps(jour, total) : null;
+    if (!saisie) return;
+    terminer({ saisie, jour, debut: null, secondes: total, moments: { [moment]: total }, mercis: 0, demandes: 0, entendu: '', obeir: '' });
     dire(`C’est noté : ${duree(total)}.`);
     routeur.retour('/priere/parcours');
   }

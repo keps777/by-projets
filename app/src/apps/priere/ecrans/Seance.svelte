@@ -34,14 +34,14 @@
   });
 
   // À la fin d'un moment : un son doux et le suivant. Jamais pendant qu'on écrit ; le dernier attend.
-  let sonne = '';
+  const sonnes = new Set<string>();
   $effect(() => {
     if (restant > 0 || pause || p.amen || !choix.durees[moment]) return;
     const champ = document.activeElement;
     if ((champ instanceof HTMLInputElement || champ instanceof HTMLTextAreaElement) && champ.value) return;
     const cle = `${p.debut}.${p.pas}`;
-    if (sonne === cle) return;
-    sonne = cle;
+    if (sonnes.has(cle)) return;
+    sonnes.add(cle);
     if (choix.son) sonner();
     if (!dernier) passerA(p.pas + 1, choix.durees[moment]);
   });

@@ -25,6 +25,8 @@ export interface Seance {
   moments: Partial<Record<Moment, number>>; mercis: number; demandes: number; entendu: string; obeir: string;
   /** Jour où la décision a été faite. */
   obei?: Jour;
+  /** La saisie du temps au point PA. */
+  saisie?: string;
 }
 
 export const DUREES_PROJET = [7, 21, 40, 90] as const;

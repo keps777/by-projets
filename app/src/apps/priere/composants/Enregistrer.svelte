@@ -17,8 +17,9 @@
 
   function enregistrer() {
     const jour = jourChrono();
-    if (!jour || total <= 0 || !noterTemps(jour, total)) return;
-    terminer({ jour, debut: null, secondes: total, moments: {}, mercis: 0, demandes: 0, entendu: '', obeir: '' });
+    const saisie = jour && total > 0 ? noterTemps(jour, total) : null;
+    if (!jour || !saisie) return;
+    terminer({ saisie, jour, debut: null, secondes: total, moments: {}, mercis: 0, demandes: 0, entendu: '', obeir: '' });
     abandonnerChrono();
     ui.fin = false;
     dire(`C’est noté : ${duree(total)}.`);

@@ -28,6 +28,7 @@ Les anciennes adresses (`jusquici`, `psaume`, `p/…`, `temps`) mènent à leur 
 **Louange → Repentance → Merci → Demandes → Attente → Amen → Ton psaume.** Chaque moment peut aussi se prier seul (puis Amen).
 - **Le chrono est celui du point PA** de Luther Life (même session que dans l'onglet Jour) : il survit au rechargement et à la fermeture.
 - Chaque moment a son **décompte** ; à la fin, on passe au suivant (pas pendant qu'on écrit ; le dernier moment attend). La barre en haut permet de **passer** d'un moment à l'autre. « Son doux » à chaque passage (réglable).
+- Quand le bouton principal fait un geste (pardon, « J'ai prié »), « Passer ce moment » reste proposé.
 - **Pause** : le temps ne compte plus ; « Reprendre » ou « Terminer maintenant ». **Fermer** met en pause et garde la séance ; l'accueil propose « Reprendre la prière » ou « Terminer ».
 - Louange : un nom de Dieu (Saint, Père, Rocher, Berger, Roi) et son verset.
 - Repentance : « Dis-Lui. » La confession n'est **jamais enregistrée** (ni sur l'appareil, ni sur le serveur). « Recevoir le pardon ».
@@ -56,7 +57,7 @@ Les anciennes adresses (`jusquici`, `psaume`, `p/…`, `temps`) mènent à leur 
 
 ## Parcours
 - L'année en rayons (un par jour, longueur = temps), le total « seul avec Lui », la part de chaque moment (séances guidées), cette semaine, grâces, réponses.
-- **Une journée** : les temps sur un cadran de 24 h, ce que j'ai dit, entendu, décidé (les deux derniers corrigeables).
+- **Une journée** : les temps sur un cadran de 24 h, ce que j'ai dit, entendu, décidé (les deux derniers corrigeables) ; « Retirer » (deux appuis) efface un temps noté par erreur, aussi au point PA.
 - **Un temps déjà fait** : minutes (± 5, ou saisie directe), aujourd'hui, hier ou une date passée, moment.
 - **Réglages** : durée de chaque moment (0 = on le saute), son doux, écran noir pendant l'attente.
 

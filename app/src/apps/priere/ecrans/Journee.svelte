@@ -6,11 +6,11 @@
   import { nouvelId } from '@core/ids.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { ecrireSeance, lignesDu, parJour, seances } from '../magasin.svelte.ts';
+  import { ecrireSeance, lignesDu, parJour, retirerSeance, seances } from '../magasin.svelte.ts';
   import { arcs } from '../annee.ts';
   import { duree, pluriel } from '../logique.ts';
   import { point } from '../dessins.ts';
-  import { jourCourt, jourEnLettres } from '../etat.svelte.ts';
+  import { heure, jourCourt, jourEnLettres } from '../etat.svelte.ts';
   import { onglets } from '../onglets.ts';
 
   let { jour: demande }: { jour?: string } = $props();
@@ -30,6 +30,7 @@
     return `M${x0.toFixed(1)} ${y0.toFixed(1)}A108 108 0 ${a - de > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
   };
 
+  let aRetirer = $state('');
   let champ = $state<'entendu' | 'obeir' | null>(null);
   let texte = $state('');
   function ouvrir(c: 'entendu' | 'obeir') { champ = c; texte = duJour.findLast((s) => s[c])?.[c] ?? ''; }
@@ -70,6 +71,16 @@
     <button type="button" class="carte" onclick={() => ouvrir('entendu')}><span class="petit">J’ai entendu</span><span class="sf">{entendu.join(' · ') || '—'}</span></button>
     <button type="button" class="carte" onclick={() => ouvrir('obeir')}><span class="petit">J’ai décidé d’obéir</span><span class="sf">{obeir.join(' · ') || '—'}</span></button>
   </div>
+  {#if duJour.some((s) => s.secondes > 0)}
+    <ul aria-label="Les temps de ce jour">
+      {#each duJour.filter((s) => s.secondes > 0) as s (s.id)}
+        <li>
+          <span>{s.debut !== null ? `${heure(s.debut)} · ` : ''}{duree(s.secondes)}</span>
+          <button type="button" class="lien gris" onclick={() => { if (aRetirer !== s.id) { aRetirer = s.id; return; } retirerSeance(s); }}>{aRetirer === s.id ? 'Toucher encore pour retirer' : 'Retirer'}</button>
+        </li>
+      {/each}
+    </ul>
+  {/if}
   <Volet ouvert={!!champ} onfermer={() => (champ = null)} label={champ === 'obeir' ? 'J’ai décidé d’obéir' : 'J’ai entendu'}>
     <form onsubmit={garder}>
       <h2 class="serif-titre">{champ === 'obeir' ? 'J’ai décidé d’obéir' : 'J’ai entendu'}</h2>
@@ -89,6 +100,8 @@
   b { font-family: var(--serif); font-weight: 500; font-size: 50px; line-height: 1; }
   .blocs { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .blocs .sf { display: block; margin-top: 3px; font-size: 21px; overflow-wrap: anywhere; }
+  ul { list-style: none; margin: 12px 0 0; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--trait); font-size: 14px; }
   form { display: flex; flex-direction: column; gap: 14px; }
   h2 { margin: 0; font-size: 28px; }
 </style>

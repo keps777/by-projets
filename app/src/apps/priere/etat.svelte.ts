@@ -88,8 +88,9 @@ export function enregistrer(secondes: number): boolean {
   if (!p) return false;
   const jour = jourPriere();
   const chrono = etatChrono() !== 'repos';
-  if (chrono && secondes > 0 && !noterTemps(jour, secondes)) return false;
-  terminer({ jour, debut: p.debut, secondes, moments: cours.secondesParMoment(p, Date.now()), mercis: p.mercis.length, demandes: p.portes.length, entendu: p.entendu.trim(), obeir: p.obeir.trim() });
+  const saisie = chrono && secondes > 0 ? noterTemps(jour, secondes) : undefined;
+  if (saisie === null) return false;
+  terminer({ saisie, jour, debut: p.debut, secondes, moments: cours.secondesParMoment(p, Date.now()), mercis: p.mercis.length, demandes: p.portes.length, entendu: p.entendu.trim(), obeir: p.obeir.trim() });
   abandonnerChrono();
   garder(null);
   return true;

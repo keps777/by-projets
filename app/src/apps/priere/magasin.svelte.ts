@@ -7,7 +7,7 @@ import { aujourdhui, maintenantLocal } from '../../data/temps.svelte.ts';
 import { magasin } from '../../data/magasin.svelte.ts';
 import { toasts } from '../../ui/toast.svelte.ts';
 import { ecrireFiche, enregistrerTemps, fiches, lireFiche, pointParCode, supprimerFiche, tempsParJour } from '../commun/donnees.ts';
-import { poserLigne, totaux } from './logique.ts';
+import { poserLigne } from './logique.ts';
 import { REGLAGES, type Ligne, type Personne, type Projet, type Reglages, type Seance, type Sujet } from './modele.ts';
 
 export const CODE = 'PA';
@@ -31,26 +31,14 @@ export function reprendreChrono(): void {
 export const jourPriere = (): Jour => chronos.sessions[cleChrono()]?.jour ?? aujourdhui();
 export const jourChrono = (): Jour | null => chronos.sessions[cleChrono()]?.jour ?? null;
 
-/** La dernière saisie faite ici, pour pouvoir l'annuler. */
-let derniere: string | null = null;
-
-export function noterTemps(jour: Jour, secondes: number): boolean {
-  derniere = enregistrerTemps(CODE, jour, secondes);
-  if (!derniere) toasts.dire('Temps non noté : relie le point « PA » à un projet dans les Réglages.', 5000);
-  return !!derniere;
-}
-
-export function annulerDernierTemps(): boolean {
-  const sid = derniere;
-  if (!sid) return false;
-  magasin.supprimer('saisie_valeurs', magasin.lignes.saisie_valeurs.filter((v) => v.saisie_id === sid).map((v) => v.id));
-  magasin.supprimer('saisies', sid);
-  derniere = null;
-  return true;
+/** Note le temps au point PA ; rend l'identifiant de la saisie (pour pouvoir la retirer), ou null. */
+export function noterTemps(jour: Jour, secondes: number): string | null {
+  const sid = enregistrerTemps(CODE, jour, secondes);
+  if (!sid) toasts.dire('Temps non noté : relie le point « PA » à un projet dans les Réglages.', 5000);
+  return sid;
 }
 
 export const parJour = () => tempsParJour(CODE);
-export const mesTemps = () => totaux(parJour(), aujourdhui());
 
 // ---- les fiches
 const SUJET = 'priere:sujet:', PERSONNE = 'priere:personne:', PSAUME = 'priere:psaume:', SEANCE = 'priere:seance:', PROJET = 'priere:projet:', CHOIX = 'priere:reglages';
@@ -96,7 +84,14 @@ export const psaumes = (): { jour: Jour; lignes: Ligne[] }[] =>
 // ---- temps terminés, projets, réglages
 export const seances = (): Seance[] => liste<Seance>(SEANCE);
 export const ecrireSeance = (s: Seance): void => ecrireFiche(SEANCE + s.id, s);
-export const retirerSeance = (id: string): void => supprimerFiche(SEANCE + id);
+/** Retire un temps noté par erreur : la fiche, et le temps au point PA. */
+export function retirerSeance(s: Seance): void {
+  if (s.saisie) {
+    magasin.supprimer('saisie_valeurs', magasin.lignes.saisie_valeurs.filter((v) => v.saisie_id === s.saisie).map((v) => v.id));
+    magasin.supprimer('saisies', s.saisie);
+  }
+  supprimerFiche(SEANCE + s.id);
+}
 
 export const projets = (): Projet[] => liste<Projet>(PROJET);
 export const ecrireProjet = (p: Projet): void => ecrireFiche(PROJET + p.id, p);

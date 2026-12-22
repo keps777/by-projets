@@ -161,6 +161,13 @@ test('le cahier : personnes, sujets, réponse, grâces ; jour difficile et temps
   await va(page, '/priere/parcours');
   await expect(page.getByRole('link', { name: /^45 min seul avec Lui/ })).toBeVisible();
 
+  // Un temps noté par erreur se retire, aussi au point PA.
+  await va(page, '/priere/journee');
+  await page.getByRole('button', { name: 'Retirer', exact: true }).click();
+  await page.getByRole('button', { name: 'Toucher encore pour retirer' }).click();
+  await va(page, '/priere/parcours');
+  await expect(page.getByRole('link', { name: /^35 min seul avec Lui/ })).toBeVisible();
+
   await va(page, '/priere/reglages');
   await page.getByRole('button', { name: 'Plus : Merci' }).click();
   await page.getByRole('button', { name: 'Enregistrer' }).click();
