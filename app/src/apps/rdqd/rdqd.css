@@ -1,0 +1,26 @@
+/* RDQD : surfaces « papier » et ajustements de la coque. Tout est sous .rdqd : les autres applications n'en héritent pas. */
+.rdqd .signet { --page: #ffffff; --page-encre: #111112; --page-doux: #6e6e72; --moyen: #b4b4ae; --ombre: #c6c6c0; }
+:root[data-theme='nuit'] .rdqd .signet { --page: #f4f4f1; --page-encre: #0e0e0f; --page-doux: #6e6e72; --moyen: #6e6e72; --ombre: #000000; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] .rdqd .signet { --page: #f4f4f1; --page-encre: #0e0e0f; --page-doux: #6e6e72; --moyen: #6e6e72; --ombre: #000000; }
+}
+.rdqd .signet.coque header .rubrique { font-size: 12px; letter-spacing: 0.14em; }
+
+/* Écran avec son propre en-tête (Entete.svelte). */
+.rdqd .signet.coque:has(.rdqd-propre) .defile > header { display: none; }
+
+/* Écriture : la barre des types reste en bas, même quand il y a peu de texte. */
+.rdqd .signet.coque:has(.rdqd-ecrire) .defile { display: flex; flex-direction: column; }
+.rdqd .signet.coque:has(.rdqd-ecrire) .defile > main { flex: 1 0 auto; display: flex; flex-direction: column; }
+
+/* Un grand bouton et un petit, côte à côte. */
+.rdqd .signet.coque:has(.rdqd-cote) footer { flex-direction: row; flex-wrap: wrap; column-gap: 10px; }
+.rdqd .signet.coque:has(.rdqd-cote) footer > .noir { order: 1; flex: 1 1 0; width: auto; border-radius: 16px; }
+.rdqd .signet.coque:has(.rdqd-cote) footer > .second { order: 2; flex: 1 1 100%; width: auto; padding: 0 20px; background: var(--cadre); border-color: var(--cadre); }
+.rdqd .signet.coque:has(.rdqd-cote) footer > .noir ~ .second, .rdqd .signet.coque:has(.rdqd-cote) footer > .second:has(~ .noir) { flex: 0 0 auto; min-width: 92px; }
+.rdqd .signet.coque:has(.rdqd-cote) footer > nav { order: 3; flex: 1 0 calc(100% + 40px); }
+
+/* Carte posée, avec son épaisseur. */
+.rdqd .signet .r-carte { background: var(--carte-papier); border: 1px solid var(--trait); border-bottom: 4px solid var(--ombre); border-radius: 16px; box-sizing: border-box; color: var(--encre); }
+.rdqd .signet .r-rayon { height: 6px; background: var(--moyen); border-radius: 1px; }
+.rdqd .signet .r-rayon + .r-ombre { height: 6px; margin: 0 6px; background: var(--ombre); border-radius: 0 0 4px 4px; }

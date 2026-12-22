@@ -1,13 +1,16 @@
 <script lang="ts">
-  // Méditer dans le texte : un toucher sur un verset ouvre ses points (spec §21).
+  // Méditer dans le texte : un toucher choisit un verset, un second (ou le grand bouton) ouvre ses points (spec §21).
   import { LIVRES } from '@core/bible.ts';
   import { nouvelId } from '@core/ids.ts';
   import { VERSIONS, chargerLivre, nomLivre } from '../../data/actions/bible.ts';
   import VoletPassage from './VoletPassage.svelte';
   import { enCours, retenirVersion } from './etat.svelte.ts';
-  import { blocDuVerset, changerPoint, citer, nomGenre, refBloc, trier, type Bloc, type Brouillon, type Lieu } from './modele.ts';
+  import { blocDuVerset, citer, refBloc, trier, type Bloc, type Brouillon, type Lieu } from './modele.ts';
 
-  let { b, viser, ouvrir }: { b: Brouillon; viser: number; ouvrir: (bloc: string, verset: number) => void } = $props();
+  let { b, viser, ouvrir, choisi, onchoisir }: {
+    b: Brouillon; viser: number; ouvrir: (bloc: string, verset: number) => void;
+    choisi: number | null; onchoisir: (n: number) => void;
+  } = $props();
 
   let chapitres = $state<string[][] | null>(null);
   let erreur = $state(false);
@@ -27,17 +30,18 @@
   const versets = $derived(chapitres?.[c - 1] ?? []);
   // On commence là où l'on en est, sauf si un passage plus haut est déjà noté.
   const debut = $derived(avant ? 1 : Math.min(b.lecture.v, ...b.blocs.filter((x) => x.l === l && x.c === c).map((x) => x.de), Math.max(1, versets.length)));
-  type Ligne = { n: number; bloc: Bloc | null };
+  type Ligne = { n: number; fin: number; bloc: Bloc | null };
   const lignes = $derived.by(() => {
     const sortie: Ligne[] = [];
     for (let n = debut; n <= versets.length; n++) {
       const x = blocDuVerset(b.blocs, l, c, n) ?? null;
-      sortie.push({ n, bloc: x });
+      sortie.push({ n, fin: x ? x.a : n, bloc: x });
       if (x) n = x.a;
     }
     return sortie;
   });
   const ailleurs = $derived(trier(b.blocs).filter((x) => x.l !== l || x.c !== c));
+  const estChoisi = (x: Ligne) => choisi != null && x.n <= choisi && choisi <= x.fin;
 
   // Au retour des points, on revient au verset qu'on méditait.
   $effect(() => {
@@ -56,6 +60,13 @@
     enCours.changer({ saisie: { bloc: x.id, texte: '', genre: 'point' } });
     ouvrir(x.id, x.de);
   }
+  /** Ouvre les points du verset choisi (appelé aussi par le grand bouton). */
+  export function ecrire(): void {
+    if (!choisi || !versets.length) return;
+    const x = blocDuVerset(b.blocs, l, c, choisi);
+    if (x) reprendre(x); else nouveau(choisi);
+  }
+  const toucher = (x: Ligne) => (estChoisi(x) ? ecrire() : onchoisir(x.n));
   function aller(x: Lieu) {
     avant = false; chapitres = x.l === l ? chapitres : null;
     enCours.changer({ lecture: x });
@@ -64,8 +75,8 @@
 </script>
 
 <div class="tete">
-  <button type="button" class="ref" aria-label="Changer de passage" onclick={() => (volet = true)}>{nomLivre(l, version)} {c} <span aria-hidden="true">▾</span></button>
-  <span class="rubrique">{VERSIONS.find((x) => x.id === version)?.court}</span>
+  <h1><button type="button" class="ref" aria-label={`Changer de passage : ${nomLivre(l, version)} ${c}`} onclick={() => (volet = true)}>{nomLivre(l, version)} {c}</button></h1>
+  <button type="button" class="version" onclick={() => (volet = true)}>{VERSIONS.find((x) => x.id === version)?.court} ▾</button>
 </div>
 
 {#if ailleurs.length}
@@ -79,28 +90,18 @@
 {:else if !chapitres}
   <p class="discret" aria-busy="true">Chargement du texte…</p>
 {:else}
-  {#if !b.blocs.length}<p class="discret aide">Touche un verset pour écrire ce que tu vois.</p>{/if}
+  {#if !b.blocs.length && !choisi}<p class="discret aide">Touche un verset pour écrire ce que tu vois.</p>{/if}
   {#if debut > 1}<button type="button" class="lien gris" onclick={() => (avant = true)}>Voir les versets 1 à {debut - 1}</button>{/if}
-  {#each lignes as { n, bloc } (n)}
-    {#if bloc}
-      <section class="note" id={`rdqd-v${n}`}>
-        <button type="button" class="verset ecriture" aria-label={`Ouvrir ${refBloc(bloc)}`} onclick={() => reprendre(bloc)}>
-          {#each versets.slice(bloc.de - 1, bloc.a) as t, i (i)}<sup>{bloc.de + i}</sup>{t}{' '}{/each}
-        </button>
-        <ol>
-          {#each bloc.points as p, i (p.id)}
-            <li>
-              <span class="num">{i + 1}.</span>
-              <button type="button" class="pt" onclick={() => reprendre(bloc)}>{#if p.g !== 'point'}<em>{nomGenre(p.g)} :</em>{' '}{/if}{p.t}</button>
-              <button type="button" class="etoile" aria-label="Point clé" aria-pressed={p.cle} onclick={() => enCours.changer({ blocs: changerPoint(b.blocs, p.id, { cle: !p.cle }) })}>{p.cle ? '★' : '☆'}</button>
-            </li>
-          {/each}
-        </ol>
-        <button type="button" class="lien plus" onclick={() => reprendre(bloc)}>+ Ajouter un point</button>
-      </section>
-    {:else}
-      <button type="button" class="verset ecriture" id={`rdqd-v${n}`} aria-label={`Verset ${n}`} onclick={() => nouveau(n)}><sup>{n}</sup>{versets[n - 1]}</button>
-    {/if}
+  {#each lignes as x (x.n)}
+    {@const pris = estChoisi(x)}
+    {@const n = x.bloc?.points.filter((p) => p.t.trim()).length ?? 0}
+    <button type="button" class="verset" class:pris class:apres={choisi != null && x.n > choisi} class:note={!!x.bloc} id={`rdqd-v${x.n}`}
+      aria-pressed={pris} aria-label={x.bloc ? `${refBloc(x.bloc)}, ${n} point${n > 1 ? 's' : ''}` : `Verset ${x.n}`} onclick={() => toucher(x)}>
+      <span class="boite">
+        {#each versets.slice(x.n - 1, x.fin) as t, i (i)}<sup>{x.n + i}</sup>{t}{' '}{/each}
+        {#if n}<span class="badge">{n}</span>{/if}
+      </span>
+    </button>
   {/each}
   <div class="suite">
     {#if c > 1}<button type="button" class="lien gris" onclick={() => aller({ l, c: c - 1, v: 1 })}>← Chapitre {c - 1}</button>{:else}<span></span>{/if}
@@ -112,23 +113,22 @@
   onchoisir={(x) => { volet = false; aller(x); }} onversion={(v) => { retenirVersion(v); chapitres = null; enCours.changer({ version: v }); volet = false; }} />
 
 <style>
-  .tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-  .ref { min-height: 44px; background: none; border: 0; padding: 0; font-family: var(--serif); font-size: 28px; color: var(--encre); text-align: left; }
-  .ref span { font-size: 16px; color: var(--gris); }
+  .tete { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 18px 0 8px; }
+  h1 { min-width: 0; }
+  .ref { min-height: 44px; background: none; border: 0; padding: 0; font: inherit; font-size: 40px; color: var(--encre); text-align: left; }
+  .version { flex: none; min-height: 44px; background: none; border: 0; padding: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.09em; color: var(--gris); }
   .ailleurs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .ailleurs .puce { min-height: 44px; }
   .aide { margin-bottom: 8px; }
-  .verset { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 8px 0; min-height: 44px; color: var(--encre); }
-  sup { font-family: var(--sans); font-size: 11px; font-weight: 600; color: var(--gris); margin-right: 5px; }
-  .note { border-top: 1px solid var(--encre); border-bottom: 1px solid var(--trait); margin: 8px 0; padding-bottom: 4px; }
-  ol { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid var(--trait); }
-  .num { flex: none; min-width: 20px; padding-top: 11px; color: var(--gris); font-size: 14px; }
-  .pt { flex: 1; min-width: 0; min-height: 44px; text-align: left; background: none; border: 0; padding: 10px 0; font-size: 16px; line-height: 1.45; color: var(--encre); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .pt em { font-style: normal; color: var(--gris); }
-  .etoile { flex: none; width: 44px; min-height: 44px; background: none; border: 0; font-size: 20px; color: var(--gris); margin-right: -10px; }
-  .etoile[aria-pressed='true'] { color: var(--encre); }
-  .plus { min-height: 44px; font-size: 14px; }
+  .verset { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 0; min-height: 44px; color: var(--encre); font-family: var(--serif); font-size: 20px; line-height: 1.5; }
+  .verset.apres { color: var(--gris); }
+  .boite { display: block; position: relative; }
+  /* Le verset choisi : une page posée sur le texte, la marque rouge à gauche. */
+  .verset.pris { position: relative; width: calc(100% + 20px); margin: 6px -10px 14px; padding: 16px 20px 16px 22px; border-radius: 16px; background: var(--page); color: var(--page-encre); font-size: 23px; line-height: 1.42; box-shadow: 0 8px 0 -3px var(--moyen); }
+  .verset.pris::before { content: ''; position: absolute; left: -6px; top: 14px; bottom: 14px; width: 5px; border-radius: 3px; background: var(--rouge); }
+  sup { font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--gris); margin-right: 5px; }
+  .pris sup { color: var(--page-doux); }
+  .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 11px; border: 1px solid var(--moyen); font-family: var(--sans); font-size: 12px; font-weight: 700; margin-left: 4px; vertical-align: 3px; }
   .suite { display: flex; justify-content: space-between; margin-top: 16px; }
-  .suite .lien, :global(.signet) .lien.gris { min-height: 44px; }
+  .suite .lien, .lien.gris { min-height: 44px; }
 </style>
