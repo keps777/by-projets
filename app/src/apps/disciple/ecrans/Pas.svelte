@@ -55,7 +55,7 @@
         <text x="196" y="258" text-anchor="middle" font-size="14" fill="var(--gris)">{coupe(rythme)}</text>
       </svg>
 
-      <div class="centre" role="group" aria-label="Durée">
+      <div class="durees" role="group" aria-label="Durée">
         {#each [3, 7, 14] as n (n)}<button type="button" class="puce" aria-pressed={duree === n} onclick={() => (duree = n)}>{n} jours</button>{/each}
       </div>
 
@@ -90,7 +90,8 @@
 {/if}
 
 <style>
-  .centre .puce { min-height: 40px; border-radius: 20px; }
+  .durees { display: flex; justify-content: center; gap: 8px; }
+  .durees .puce { min-height: 40px; border-radius: 20px; }
   .mien { min-height: 48px; }
   input[type='checkbox'] { width: 24px; height: 24px; accent-color: var(--encre); flex: none; }
   .carte .champ { margin-top: 10px; }

@@ -25,7 +25,7 @@
 {/if}
 
 <style>
-  .texte { max-height: 260px; overflow-y: auto; }
+  .texte { max-height: 216px; overflow-y: auto; }
   p { margin: 0; }
   sup { font-size: 11px; margin-right: 3px; color: var(--gris); }
   .sous { margin-top: 10px; font-size: 13px; color: var(--gris); }

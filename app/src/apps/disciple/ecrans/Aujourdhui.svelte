@@ -50,7 +50,6 @@
     : prochaine ? { label: enChrono ? 'Reprendre la rencontre' : 'Ouvrir la rencontre', onclick: ouvrir }
     : { label: 'Prévoir une rencontre', onclick: () => (volet = { rencontre: null, disciple: null }) }
   );
-  const secondaire = $derived(prochaine ? { label: 'Prévoir une autre rencontre', onclick: () => (volet = { rencontre: null, disciple: null }) } : null);
 </script>
 
 <Coque {titre} surtitre={long(auj)} {action} onglets={onglets('jour')}>
@@ -131,6 +130,7 @@
           </Rang>
         </li>
       </ul>
+      {#if prochaine}<div class="centre"><button type="button" class="lien" onclick={() => (volet = { rencontre: null, disciple: null })}>Prévoir une autre rencontre</button></div>{/if}
     {/if}
   </div>
 

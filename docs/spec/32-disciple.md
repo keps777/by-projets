@@ -18,7 +18,7 @@ Assurance · Parole · Prière · Communion · Témoignage · Former un autre. L
 | `/disciple/lignee` | Ma lignée | Arbre : moi, puis chaque génération ; 2 Timothée 2:2 (LSG 1910) ; ajouter un disciple. |
 | `/disciple/d/<id>` | Un disciple | Chemin en lacets (pas faits, en cours, à venir), engagement en cours, dernière note ; préparer la rencontre, prévoir, modifier, supprimer. |
 | `/disciple/lecons` | Leçons | Les leçons rangées en six colonnes (une par pas) : faites avec ce disciple, suivante, à venir. Chaque leçon (titre, passage, durée, question) est créée par l'utilisateur. |
-| `/disciple/rencontre/<id>` | La rencontre | Chrono en anneau de quatre moments : Écouter, Lire, Prier, S'engager (10, 20, 10, 5 pour 45 min, au prorata de la durée de la leçon) ; texte du passage (Bibles intégrées) ; question à poser. Le chrono survit au rechargement. |
+| `/disciple/rencontre/<id>` | La rencontre | Chrono en anneau de quatre moments : Écouter, Lire, Prier, S'engager (10, 20, 10, 5 pour 45 min, au prorata de la durée de la leçon) ; texte du passage (Bibles intégrées) ; question à poser. Sans leçon choisie, la rencontre prend la suivante du chemin. Le chrono survit au rechargement. |
 | `/disciple/pas/<id>` | Le prochain pas | Son pas (action, durée, rythme) sur 3, 7 ou 14 jours ; mes pas à moi : prier pour lui (heure), lui écrire un mot (jour). |
 | `/disciple/engagements` | Les engagements | Un anneau par disciple, jours tenus ; on coche les jours ; encourager (partage d'un mot par le téléphone). |
 | `/disciple/projets` | Projets | « Faire grandir » : frise de cinq mois (projets et événements), avancement en séances ; créer, modifier, supprimer. |

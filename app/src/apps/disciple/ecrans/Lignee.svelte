@@ -13,8 +13,8 @@
   const y = (gen: number) => HAUT + gen * PAS_Y;
   // La génération « à venir » : sous la première personne la plus loin de moi.
   const bout = $derived(a.noeuds.find((n) => n.gen === a.generations)!);
-  const aVenir = $derived(a.generations > 0 && a.generations < 3);
-  const lignes = $derived(a.generations + (aVenir || !a.generations ? 1 : 0));
+  const aVenir = $derived(a.generations < 3);
+  const lignes = $derived(a.generations + (aVenir ? 1 : 0));
   const hauteur = $derived(y(lignes) + 36);
   const lien = (px: number, py: number, x: number, yy: number) => `M${px} ${py}C${px} ${py + (yy - py) * 0.55} ${x} ${py + (yy - py) * 0.35} ${x} ${yy}`;
   const coupe = (t: string) => (t.length > 9 ? `${t.slice(0, 8)}…` : t);
@@ -41,8 +41,8 @@
           <path d={lien(n.parentX!, y(n.gen - 1) + (n.gen === 1 ? 34 : 29), n.x, y(n.gen) - 29)} fill="none" stroke="var(--moyen)" stroke-width="2.5" />
         {/each}
         {#if aVenir}
-          <path d={`M${bout.x} ${y(bout.gen) + 54}V${y(bout.gen + 1) - 24}`} stroke="var(--moyen)" stroke-width="2" stroke-dasharray="3 6" />
-          <a href={`/disciple/lignee`} aria-label={`Ajouter quelqu’un qu’accompagne ${bout.prenom}`} onclick={(e) => { e.preventDefault(); ajouter(bout.id); }}>
+          <path d={`M${bout.x} ${y(bout.gen) + (bout.gen ? 54 : 36)}V${y(bout.gen + 1) - 24}`} stroke="var(--moyen)" stroke-width="2" stroke-dasharray="3 6" />
+          <a href={`/disciple/lignee`} aria-label={bout.id ? `Ajouter quelqu’un qu’accompagne ${bout.prenom}` : 'Ajouter une première personne'} onclick={(e) => { e.preventDefault(); ajouter(bout.id); }}>
             <circle cx={bout.x} cy={y(bout.gen + 1)} r="24" fill="var(--papier)" stroke="var(--moyen)" stroke-width="1.5" stroke-dasharray="3 6" />
             <text class="t" x={bout.x} y={y(bout.gen + 1) + 8} text-anchor="middle" font-size="24" fill="var(--gris)">+</text>
           </a>

@@ -9,6 +9,7 @@
   import type { Donnees } from '../modele.ts';
   import { MOMENTS, arc, durees, point } from '../graphes.ts';
   import { chrono } from '../dates.ts';
+  import { leconSuivante, leconsFaites, pasEnCours } from '../logique.ts';
   import { terminerRencontre } from '../depot.svelte.ts';
   import { seance } from '../seance.svelte.ts';
 
@@ -16,7 +17,9 @@
 
   const r = $derived(donnees.rencontres.find((x) => x.id === id));
   const d = $derived(donnees.disciples.find((x) => x.id === r?.disciple));
-  const lecon = $derived(donnees.lecons.find((x) => x.id === r?.lecon) ?? null);
+  // Sans leçon choisie, la rencontre prend la suivante sur son chemin.
+  const lecon = $derived(donnees.lecons.find((x) => x.id === r?.lecon)
+    ?? (r && d && !r.faite ? leconSuivante(donnees.lecons, leconsFaites(donnees.rencontres, d.id), pasEnCours(d)) : null));
   const s = $derived(seance.courante?.rencontre === id ? seance.courante : null);
   const minutes = $derived(lecon?.minutes ?? 45);
   const parts = $derived(durees(minutes));
@@ -42,7 +45,7 @@
   }
   function terminer(): void {
     if (!s || !r) return;
-    const noted = terminerRencontre(r, (Date.now() - s.debut) / 1000, s.jour);
+    const noted = terminerRencontre({ ...r, lecon: lecon?.id ?? null }, (Date.now() - s.debut) / 1000, s.jour);
     seance.fermer();
     dire(noted ? 'Rencontre notée au point DISCIPLES' : 'Rencontre notée (aucun point DISCIPLES au rapport)');
   }
@@ -110,7 +113,6 @@
   ol li { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 20px; border: 1px solid var(--trait); font-size: 14px; font-weight: 600; color: var(--gris); white-space: nowrap; }
   ol li.fait { background: var(--carte-papier); border-color: var(--carte-papier); color: var(--encre); }
   ol li.ici { background: var(--encre); border-color: var(--encre); color: var(--papier); }
-  .centre { gap: 18px; }
   .centre .lien { min-height: 44px; display: inline-flex; align-items: center; }
   p { margin: 0; }
 </style>

@@ -74,5 +74,5 @@
 
 <style>
   .rang-carte svg.rond { width: 52px; height: 52px; flex: none; }
-  .nom.serif-titre { font-size: 20px; }
+  .nom.serif-titre { font-size: 20px; font-weight: 500; }
 </style>

@@ -134,7 +134,7 @@
   h2.rubrique { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.09em; margin: 8px 0 -6px; }
   .filets { gap: 0 !important; }
   .rang { color: var(--encre); }
-  .centre { align-items: center; margin-top: 4px; gap: 18px; }
+  .centre { align-items: center; margin-top: 4px; }
   .centre .puce { min-height: 44px; border-radius: 22px; }
   .centre a.lien, .centre button.lien { min-height: 44px; display: inline-flex; align-items: center; }
 </style>
