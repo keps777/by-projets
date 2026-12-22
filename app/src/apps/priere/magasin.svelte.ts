@@ -1,12 +1,14 @@
-// Ce que « Prier » lit et écrit (spec §22) : le chrono et le temps au point PA ; sujets, personnes et psaumes en fiches.
+// Ce que « Prier » lit et écrit (spec §22) : le chrono et le temps au point PA ; tout le reste en fiches.
 import type { Jour } from '@core/types.ts';
 import { nouvelId } from '@core/ids.ts';
+import { LIVRES } from '@core/bible.ts';
 import { chronos } from '../../data/chronos.svelte.ts';
-import { aujourdhui } from '../../data/temps.svelte.ts';
+import { aujourdhui, maintenantLocal } from '../../data/temps.svelte.ts';
 import { magasin } from '../../data/magasin.svelte.ts';
 import { toasts } from '../../ui/toast.svelte.ts';
 import { ecrireFiche, enregistrerTemps, fiches, lireFiche, pointParCode, supprimerFiche, tempsParJour } from '../commun/donnees.ts';
-import { poserLigne, totaux, type Ligne, type Personne, type Sujet } from './logique.ts';
+import { poserLigne, totaux } from './logique.ts';
+import { REGLAGES, type Ligne, type Personne, type Projet, type Reglages, type Seance, type Sujet } from './modele.ts';
 
 export const CODE = 'PA';
 
@@ -27,6 +29,7 @@ export function reprendreChrono(): void {
 }
 /** Le jour auquel rattacher ce qui se prie maintenant : celui du début du chrono, sinon aujourd'hui. */
 export const jourPriere = (): Jour => chronos.sessions[cleChrono()]?.jour ?? aujourdhui();
+export const jourChrono = (): Jour | null => chronos.sessions[cleChrono()]?.jour ?? null;
 
 /** La dernière saisie faite ici, pour pouvoir l'annuler. */
 let derniere: string | null = null;
@@ -46,37 +49,73 @@ export function annulerDernierTemps(): boolean {
   return true;
 }
 
-export const mesTemps = () => totaux(tempsParJour(CODE), aujourdhui());
+export const parJour = () => tempsParJour(CODE);
+export const mesTemps = () => totaux(parJour(), aujourdhui());
 
-// ---- sujets et personnes
-const SUJET = 'priere:sujet:', PERSONNE = 'priere:personne:', PSAUME = 'priere:psaume:';
+// ---- les fiches
+const SUJET = 'priere:sujet:', PERSONNE = 'priere:personne:', PSAUME = 'priere:psaume:', SEANCE = 'priere:seance:', PROJET = 'priere:projet:', CHOIX = 'priere:reglages';
 
-export const sujets = (): Sujet[] => fiches<Sujet>(SUJET).map((f) => f.valeur);
+const liste = <T>(prefixe: string): T[] => fiches<T>(prefixe).map((f) => f.valeur);
+
+export const sujets = (): Sujet[] => liste<Sujet>(SUJET);
 export const ecrireSujet = (s: Sujet): void => ecrireFiche(SUJET + s.id, s);
 export const retirerSujet = (id: string): void => supprimerFiche(SUJET + id);
-export function ajouterSujet(texte: string): void {
+export function ajouterSujet(texte: string, plus: Partial<Sujet> = {}): Sujet | null {
   const t = texte.trim();
-  if (t) ecrireSujet({ id: nouvelId(), texte: t, cree: aujourdhui(), porte: [] });
+  if (!t) return null;
+  const s: Sujet = { id: nouvelId(), texte: t, cree: aujourdhui(), porte: [], ...plus };
+  ecrireSujet(s);
+  return s;
 }
 
-export const personnes = (): Personne[] => fiches<Personne>(PERSONNE).map((f) => f.valeur);
+export const personnes = (): Personne[] => liste<Personne>(PERSONNE);
 export const ecrirePersonne = (p: Personne): void => ecrireFiche(PERSONNE + p.id, p);
 export const retirerPersonne = (id: string): void => supprimerFiche(PERSONNE + id);
-export function ajouterPersonne(nom: string, cercle: string): void {
+export function ajouterPersonne(nom: string, cercle = 'Autres', pour = ''): Personne | null {
   const n = nom.trim();
-  if (n) ecrirePersonne({ id: nouvelId(), nom: n, cercle, pour: '', porte: [] });
+  if (!n) return null;
+  const p: Personne = { id: nouvelId(), nom: n, cercle, pour: pour.trim(), porte: [] };
+  ecrirePersonne(p);
+  return p;
 }
 
-// ---- le psaume du jour
+// ---- les grâces (le psaume du jour)
 interface Psaume { lignes: Ligne[] }
 
 export const lignesDu = (jour: Jour): Ligne[] => lireFiche<Psaume>(PSAUME + jour)?.lignes ?? [];
 const ecrireLignes = (jour: Jour, lignes: Ligne[]) => ecrireFiche<Psaume>(PSAUME + jour, { lignes });
-export const ajouterLigne = (ligne: Ligne, jour: Jour = jourPriere()): void => { if (ligne.texte) ecrireLignes(jour, poserLigne(lignesDu(jour), ligne)); };
+export function ajouterLigne(texte: string, cle = `libre.${nouvelId()}`, jour: Jour = jourPriere()): void {
+  if (texte) ecrireLignes(jour, poserLigne(lignesDu(jour), { cle, texte, heure: Math.floor(maintenantLocal().minutes) }));
+}
+export const corrigerLigne = (jour: Jour, cle: string, texte: string): void => ecrireLignes(jour, lignesDu(jour).map((l) => (l.cle === cle ? { ...l, texte } : l)));
 export const retirerLigne = (cle: string, jour: Jour = jourPriere()): void => ecrireLignes(jour, lignesDu(jour).filter((l) => l.cle !== cle));
-/** Les jours qui ont un psaume, du plus récent au plus ancien. */
-export const psaumes = (): { jour: Jour; nombre: number }[] =>
-  fiches<Psaume>(PSAUME).map((f) => ({ jour: f.etiquette.slice(PSAUME.length), nombre: f.valeur.lignes.length })).filter((p) => p.nombre).sort((a, b) => b.jour.localeCompare(a.jour));
+/** Les jours qui ont des grâces, du plus récent au plus ancien. */
+export const psaumes = (): { jour: Jour; lignes: Ligne[] }[] =>
+  fiches<Psaume>(PSAUME).map((f) => ({ jour: f.etiquette.slice(PSAUME.length), lignes: f.valeur.lignes })).filter((p) => p.lignes.length).sort((a, b) => b.jour.localeCompare(a.jour));
 
-/** Une clé de ligne neuve pour ce qui est écrit librement. */
-export const cleLibre = (prefixe: string): string => `${prefixe}.${nouvelId()}`;
+// ---- temps terminés, projets, réglages
+export const seances = (): Seance[] => liste<Seance>(SEANCE);
+export const ecrireSeance = (s: Seance): void => ecrireFiche(SEANCE + s.id, s);
+export const retirerSeance = (id: string): void => supprimerFiche(SEANCE + id);
+
+export const projets = (): Projet[] => liste<Projet>(PROJET);
+export const ecrireProjet = (p: Projet): void => ecrireFiche(PROJET + p.id, p);
+export const retirerProjet = (id: string): void => supprimerFiche(PROJET + id);
+
+export function reglages(): Reglages {
+  const r = lireFiche<Partial<Reglages>>(CHOIX);
+  return { ...REGLAGES, ...r, durees: { ...REGLAGES.durees, ...r?.durees } };
+}
+export const ecrireReglages = (r: Reglages): void => ecrireFiche(CHOIX, r);
+
+// ---- la méditation RDQD du jour ou de la veille (lecture seule)
+interface Rencontre { jour: Jour; debut: number | null; blocs: { l: number; c: number; de: number; nom?: string; points: { cle: boolean; t: string }[] }[] }
+
+export function meditation(depuis: Jour): { ref: string; texte: string } | null {
+  const r = liste<Rencontre>('rdqd:r:').filter((x) => x.jour >= depuis).sort((a, b) => a.jour.localeCompare(b.jour) || (a.debut ?? 0) - (b.debut ?? 0)).at(-1);
+  const tous = (r?.blocs ?? []).flatMap((b) => (b.points ?? []).filter((p) => p.t?.trim()).map((p) => ({ b, p })));
+  const choisi = tous.find((x) => x.p.cle) ?? tous[0];
+  if (!choisi) return null;
+  const { b, p } = choisi;
+  return { ref: `${b.nom ?? LIVRES[b.l]?.nom ?? ''} ${b.c}${b.de ? `:${b.de}` : ''}`.trim(), texte: p.t.trim() };
+}

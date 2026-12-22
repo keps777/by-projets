@@ -1,6 +1,6 @@
-export const onglets = (actif: 'prier' | 'sujets' | 'jusquici' | 'eux') => [
-  { href: '/priere', label: 'Prier', actif: actif === 'prier' },
-  { href: '/priere/sujets', label: 'Sujets', actif: actif === 'sujets' },
-  { href: '/priere/jusquici', label: 'Jusqu’ici', actif: actif === 'jusquici' },
-  { href: '/priere/eux', label: 'Avec eux', actif: actif === 'eux' }
+export const onglets = (actif: 'aujourdhui' | 'projets' | 'cahier' | 'parcours') => [
+  { href: '/priere', label: 'Aujourd’hui', actif: actif === 'aujourdhui' },
+  { href: '/priere/projets', label: 'Projets', actif: actif === 'projets' },
+  { href: '/priere/cahier', label: 'Cahier', actif: actif === 'cahier' },
+  { href: '/priere/parcours', label: 'Parcours', actif: actif === 'parcours' }
 ];

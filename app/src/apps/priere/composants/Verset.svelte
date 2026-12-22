@@ -1,17 +1,15 @@
 <script lang="ts">
-  import { refAffichee, texteDe } from '../versets.ts';
-  let { ref, taille = 'normal' }: { ref: string; taille?: 'normal' | 'petit' | 'grand' } = $props();
+  import type { Verset } from '../contenu.ts';
+  let { verset, taille = 21 }: { verset: Verset; taille?: number } = $props();
 </script>
 
-<blockquote class={taille}>
-  <p class="ecriture">« {texteDe(ref)} »</p>
-  <cite>{refAffichee(ref)}</cite>
+<blockquote>
+  <p style:font-size="{taille}px">« {verset.texte} »</p>
+  <cite>{verset.ref}</cite>
 </blockquote>
 
 <style>
-  blockquote { margin: 0; }
-  p { margin: 0; }
-  cite { display: block; margin-top: 4px; font-style: normal; font-size: 13px; color: var(--gris); }
-  .petit p.ecriture { font-size: 17px; line-height: 1.5; }
-  .grand p.ecriture { font-size: 22px; line-height: 1.45; }
+  blockquote { margin: 0; text-align: center; flex: none; }
+  p { margin: 0; font-family: var(--serif); line-height: 1.35; text-wrap: balance; }
+  cite { display: block; margin-top: 6px; font-style: normal; font-size: 12px; color: var(--gris); }
 </style>

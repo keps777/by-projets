@@ -1,6 +1,7 @@
-// Logique pure de « Prier » (spec §22) : durées, totaux, psaume du jour, sujets et personnes.
+// Logique pure de « Prier » (spec §22) : durées, totaux, phrases du psaume, sujets et personnes.
 import { ajouterJours, ecartJours, lundiDe } from '@core/dates.ts';
 import type { Jour } from '@core/types.ts';
+import type { Ligne, Personne, Seance, Sujet } from './modele.ts';
 
 const deux = (n: number) => String(n).padStart(2, '0');
 
@@ -18,37 +19,22 @@ export function duree(secondes: number): string {
   return !h ? `${m} min` : m ? `${h} h ${deux(m)}` : `${h} h`;
 }
 
-export interface Totaux { jour: number; semaine: number; mois: number; annee: number; sept: { jour: Jour; secondes: number }[] }
+export interface Totaux { jour: number; semaine: number; annee: number }
 
 export function totaux(parJour: ReadonlyMap<Jour, number>, auj: Jour): Totaux {
-  const lundi = lundiDe(auj);
   const somme = (garder: (j: Jour) => boolean) => [...parJour].reduce((t, [j, s]) => (j <= auj && garder(j) ? t + s : t), 0);
-  return {
-    jour: parJour.get(auj) ?? 0,
-    semaine: somme((j) => j >= lundi),
-    mois: somme((j) => j.slice(0, 7) === auj.slice(0, 7)),
-    annee: somme((j) => j.slice(0, 4) === auj.slice(0, 4)),
-    sept: Array.from({ length: 7 }, (_, i) => { const jour = ajouterJours(auj, i - 6); return { jour, secondes: parJour.get(jour) ?? 0 }; })
-  };
+  const lundi = lundiDe(auj);
+  return { jour: parJour.get(auj) ?? 0, semaine: somme((j) => j >= lundi), annee: somme((j) => j.slice(0, 4) === auj.slice(0, 4)) };
 }
 
 // ---- le psaume du jour
 
-export interface Ligne { cle: string; texte: string }
-
-/** Ajoute la ligne, ou remplace celle de même clé (à la même place). */
+/** Ajoute la ligne, ou remplace celle de même clé (à la même place, en gardant son heure). */
 export function poserLigne(lignes: readonly Ligne[], ligne: Ligne): Ligne[] {
-  return lignes.some((l) => l.cle === ligne.cle) ? lignes.map((l) => (l.cle === ligne.cle ? ligne : l)) : [...lignes, ligne];
+  return lignes.some((l) => l.cle === ligne.cle) ? lignes.map((l) => (l.cle === ligne.cle ? { ...ligne, heure: l.heure ?? ligne.heure } : l)) : [...lignes, ligne];
 }
 
 const sansPoint = (t: string) => t.trim().replace(/[\s.,;:!]+$/, '');
-
-/** La phrase d'une invitation, avec les mots ajoutés s'il y en a. */
-export function phraseInvitation(amorce: string, detail = ''): string {
-  const d = sansPoint(detail);
-  return d ? `${amorce} : ${d}` : amorce;
-}
-
 const DETERMINANTS = /^((la|le|les|un|une|des|mon|ma|mes|ce|cet|cette|ces|son|sa|ses|notre|nos|ton|ta|tes)\s|l[’'])/i;
 
 /** « La santé » → « Merci pour la santé » ; une phrase déjà tournée (Merci, Tu, Père…) reste telle quelle. */
@@ -60,10 +46,16 @@ export function phraseLibre(saisie: string): string {
   return `Merci pour ${DETERMINANTS.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`;
 }
 
-/** La phrase d'une prière apprise « avec eux » : l'amorce puis les mots de la personne. */
+/** « D'avance » : la même phrase, dite avant de voir la réponse. */
+export function phraseAvance(saisie: string): string {
+  const t = sansPoint(saisie);
+  return t ? `Merci d’avance : ${t}` : '';
+}
+
+/** La phrase apprise « avec eux » : l'amorce (sans ses points de suspension) puis les mots de la personne. */
 export function phraseAmorcee(amorce: string, suite: string): string {
   const s = sansPoint(suite);
-  return s ? `${amorce} ${s}` : '';
+  return s ? `${amorce.replace(/…$/, '')} ${s}` : '';
 }
 
 /** Le psaume en texte simple, pour la copie. */
@@ -73,33 +65,49 @@ export function composerPsaume(lignes: readonly Ligne[], refrain: string): strin
 
 // ---- sujets de prière et personnes
 
-export interface Sujet { id: string; texte: string; cree: Jour; porte: Jour[]; exauce?: Jour; reponse?: string }
-export interface Personne { id: string; nom: string; cercle: string; pour: string; porte: Jour[] }
-
-export const CERCLES = ['Famille', 'Frères et sœurs', 'Conducteurs', 'Disciples', 'Âmes', 'Amis', 'Autres'] as const;
-
-/** « J'ai prié pour » aujourd'hui : bascule le jour (on garde les 90 derniers). */
+/** « J'ai prié pour » ce jour : bascule le jour. */
 export function basculerPorte<T extends { porte: Jour[] }>(x: T, jour: Jour): T {
-  return { ...x, porte: x.porte.includes(jour) ? x.porte.filter((j) => j !== jour) : [...x.porte, jour].slice(-90) };
+  return { ...x, porte: x.porte.includes(jour) ? x.porte.filter((j) => j !== jour) : [...x.porte, jour].slice(-3650) };
 }
 
+const dernier = (x: { porte: Jour[] }) => x.porte.reduce((m, j) => (j > m ? j : m), '');
+
 /** À porter d'abord : ceux pour qui l'on n'a pas prié depuis le plus longtemps. */
-export function aPorter<T extends { porte: Jour[]; id: string }>(liste: readonly T[]): T[] {
-  const dernier = (x: T) => x.porte.reduce((m, j) => (j > m ? j : m), '');
-  return [...liste].sort((a, b) => dernier(a).localeCompare(dernier(b)));
+export const aPorter = <T extends { porte: Jour[] }>(liste: readonly T[]): T[] => [...liste].sort((a, b) => dernier(a).localeCompare(dernier(b)));
+
+/** Attend-il encore d'être porté aujourd'hui, selon son rythme ? */
+export function attendu(x: { porte: Jour[]; rythme?: string }, auj: Jour): boolean {
+  if (x.porte.includes(auj)) return false;
+  if (x.rythme === 'fois') return !x.porte.length;
+  if (x.rythme === 'semaine') return !x.porte.some((j) => j > ajouterJours(auj, -7));
+  return true;
 }
 
 export const ouverts = (s: readonly Sujet[]) => s.filter((x) => !x.exauce);
 export const exauces = (s: readonly Sujet[]) => s.filter((x) => x.exauce).sort((a, b) => b.exauce!.localeCompare(a.exauce!));
 
-const jours = (n: number) => `${n} jour${n > 1 ? 's' : ''}`;
+/** Ce qui se porte : un sujet ou une personne, dans la même file. */
+export interface Porte { id: string; genre: 'sujet' | 'personne'; qui: string; texte: string; porte: Jour[]; rythme?: string }
 
-export function depuis(cree: Jour, auj: Jour): string {
-  const n = ecartJours(cree, auj);
-  return n <= 0 ? 'demandé aujourd’hui' : `depuis ${jours(n)}`;
+export function file(sujets: readonly Sujet[], personnes: readonly Personne[]): Porte[] {
+  const nom = new Map(personnes.map((p) => [p.id, p.nom]));
+  return aPorter<Porte>([
+    ...ouverts(sujets).map((s) => ({ id: s.id, genre: 'sujet' as const, qui: s.qui === 'moi' ? 'Moi' : nom.get(s.qui ?? '') ?? '', texte: s.texte, porte: s.porte, rythme: s.rythme })),
+    ...personnes.map((p) => ({ id: p.id, genre: 'personne' as const, qui: p.nom, texte: p.pour, porte: p.porte }))
+  ]);
 }
 
-export function apres(cree: Jour, exauce: Jour): string {
-  const n = ecartJours(cree, exauce);
-  return n <= 0 ? 'le jour même' : `après ${jours(n)} de prière`;
+/** Le mot court d'un porté, pour les résumés : son nom, sinon le début du sujet. */
+export const motCourt = (p: Porte): string => p.qui || (p.texte.length > 22 ? `${p.texte.slice(0, 21).trimEnd()}…` : p.texte);
+
+export const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+
+/** Jours de prière entre la demande et la réponse (au moins 1). */
+export const joursJusqua = (cree: Jour, exauce: Jour): number => Math.max(1, ecartJours(cree, exauce));
+
+/** La décision (ou ce qui a été entendu) à remettre sous les yeux. */
+export function aObeir(seances: readonly Seance[], auj: Jour): Seance | null {
+  const dites = seances.filter((s) => (s.obeir || s.entendu) && s.jour <= auj);
+  const derniere = dites.sort((a, b) => a.jour.localeCompare(b.jour) || (a.debut ?? 0) - (b.debut ?? 0)).at(-1);
+  return derniere && (!derniere.obei || derniere.obei >= auj) ? derniere : null;
 }
