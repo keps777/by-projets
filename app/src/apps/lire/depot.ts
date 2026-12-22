@@ -7,8 +7,8 @@ import { ecrireFiche, enregistrerTemps, fiches, lireFiche, pointParCode, supprim
 import { magasin } from '../../data/magasin.svelte.ts';
 import { ajouterLivre, modifierPoint, retirerLivre, type NouveauLivre } from '../../data/actions/reglages.ts';
 import {
-  dernierJour, finiLe, nouvelleNote, pageDe, retraitPages, seancesDe, statutDe,
-  type NoteLecture, type ProjetLecture, type Seance, type Statut, type Synthese, type TypeNote
+  aRelire, dernierJour, finiLe, nouvelleNote, relue, pageDe, retraitPages, seancesDe, statutDe,
+  type NoteLecture, type ProjetLecture, type SaisieNote, type Seance, type Statut, type Synthese
 } from './logique.ts';
 
 export const CODE = 'CL';
@@ -16,7 +16,9 @@ export const CODE = 'CL';
 export interface Pret { a: string; le: Jour; retour: Jour | null }
 export interface FicheLivre { pourquoi?: string; fin?: Jour | null; aRelire?: boolean; pret?: Pret | null; synthese?: Synthese | null; relectureDe?: string | null }
 export interface Souhait { titre: string; auteur: string; total: number | null; pourquoi: string; ajoute: Jour; pret?: Pret | null }
-export interface Regle { minutes: number; livresParAn: number; moment: string; principes: string[] }
+export interface Regle { minutes: number; livresParAn: number; moment: string; principes: string[]; caps?: Record<string, number> }
+/** L'objectif de livres d'une année : le cap choisi pour elle, sinon l'objectif courant. */
+export const objectifDe = (r: Regle, annee: string): number => r.caps?.[annee] ?? r.livresParAn;
 export const REGLE_VIDE: Regle = { minutes: 0, livresParAn: 0, moment: '', principes: [] };
 
 export interface LivreVu extends LivreSuivi { page: number; statut: Statut; finiLe: Jour | null; dernier: Jour | null; fiche: FicheLivre }
@@ -156,7 +158,7 @@ export function corrigerPage(l: LivreVu, page: number, jour: Jour, luesAujourdhu
 
 // ------------------------------------------------------------------ notes, synthèses, projets, règle
 
-export function ajouterNoteLecture(n: { livre: string | null; type: TypeNote; texte: string; page?: number | null }, jour: Jour): string | null {
+export function ajouterNoteLecture(n: SaisieNote, jour: Jour): string | null {
   if (!n.texte.trim()) return null;
   const id = nouvelId();
   ecrireFiche<NoteLecture>(E.note + id, nouvelleNote(n, jour));
@@ -188,4 +190,22 @@ export function noterActe(livre: string, texte: string, jour: Jour): void {
   if (!texte.trim()) { if (deja && !deja.vecu) retirerNote(id); return; }
   if (deja?.texte === texte.trim()) return;
   ecrireFiche<NoteLecture>(E.note + id, nouvelleNote({ livre, type: 'vivre', texte }, jour));
+}
+
+/** La file de relecture : les notes dues, puis les synthèses dues. */
+export function aRevoir(l: Lecture, jour: Jour): { note: NoteVue | null; livre: LivreVu | null }[] {
+  return [
+    ...aRelire(l.notes, jour).map((note) => ({ note, livre: null })),
+    ...l.livres.filter((b) => b.fiche.synthese?.prochain && b.fiche.synthese.prochain <= jour).map((livre) => ({ note: null, livre }))
+  ];
+}
+
+/** « Je m'en souviens » (su) ou « Demain » sur un élément de la file. */
+export function repondreRelecture(x: { note: NoteVue | null; livre: LivreVu | null }, su: boolean, jour: Jour): void {
+  if (x.note) return majNote(x.note, relue(x.note, su, jour));
+  const s = x.livre?.fiche.synthese;
+  if (!x.livre || !s) return;
+  // Une synthèse part de la marche des 14 jours ; « Demain » la ramène au début.
+  const r = relue({ rang: su ? Math.max(s.rang, 3) : 0, prochain: jour }, su, jour);
+  majFicheLivre(x.livre.id, { synthese: { ...s, rang: r.rang, prochain: r.prochain } });
 }

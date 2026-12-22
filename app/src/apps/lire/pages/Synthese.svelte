@@ -37,7 +37,7 @@
   }
 </script>
 
-<Coque titre="Résume." surtitre={livre?.titre ?? 'Livre introuvable'} retour="/lire/livre/{id}" action={{ label: 'Garder ma synthèse', onclick: garder, desactive: !livre || vide }}>
+<Coque titre="Résume." surtitre={livre?.titre ?? 'Livre introuvable'} retour="/lire/livre/{id}" ruban={false} action={{ label: 'Garder ma synthèse', onclick: garder, desactive: !livre || vide }}>
   <div class="champs">
     <label>En une phrase
       <textarea class="champ" rows="2" bind:value={phrase} placeholder="Ce livre dit que…"></textarea>

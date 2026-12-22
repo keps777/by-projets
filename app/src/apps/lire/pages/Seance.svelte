@@ -1,85 +1,65 @@
 <script lang="ts">
-  // La séance : le chrono, les notes au fil des pages, puis la page atteinte et un pas à vivre.
+  // La séance : le cadran, le livre ouvert, quatre façons de garder une pensée ; puis la page atteinte.
   import Coque from '../../commun/Coque.svelte';
-  import { horloge, aujourdhui } from '../../../data/temps.svelte.ts';
+  import { horloge } from '../../../data/temps.svelte.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { dire } from '../../../ui/toast.svelte.ts';
-  import FormNote from '../composants/FormNote.svelte';
+  import Cadran from '../composants/Cadran.svelte';
+  import Carte from '../composants/Carte.svelte';
   import Notes from '../composants/Notes.svelte';
-  import { ajouterNoteLecture, enCours, lecture } from '../depot.ts';
-  import { chronoTexte, duree } from '../logique.ts';
+  import FinSeance from './FinSeance.svelte';
+  import { enCours, lecture, notesDuLivre } from '../depot.ts';
+  import { TYPES } from '../logique.ts';
+  import { SIGNES } from '../signes.ts';
   import { seance } from '../seance.svelte.ts';
-  import { choisirLivre } from '../choix.ts';
 
   const l = $derived(lecture());
   const etat = $derived(seance.etat);
   const livre = $derived(etat && l.livres.find((b) => b.id === etat.livre));
   const notes = $derived(etat ? l.notes.filter((n) => etat.notes.includes(n.id)) : []);
+  const question = $derived(livre ? notesDuLivre(l, livre.id).find((n) => n.type === 'question') : undefined);
   const secondes = $derived(seance.secondes(horloge.maintenant));
   const pause = $derived(seance.chrono === 'arret');
+  const enPage = $derived(livre ? Math.max(livre.page + 1, ...notes.map((n) => n.page ?? 0)) : 0);
 
   let sorti = false;
   // Plus de chrono (validé ou annulé ailleurs) : retour à l'accueil.
   $effect(() => { if (seance.chrono === 'repos' && !sorti) routeur.aller('/lire', true); });
 
-  // Fin de séance : la page atteinte (au moins la dernière page notée) et le temps, corrigeables.
-  let page = $state<string | null>(null);
-  let minutes = $state<string | null>(null);
-  let pas = $state('');
-  const depart = $derived(livre?.page ?? 0);
-  const proposee = $derived(Math.max(depart, ...notes.map((n) => n.page ?? 0)));
-  const borne = (n: number) => Math.max(depart, livre?.total ? Math.min(n, livre.total) : n);
-  const saisie = $derived(page ?? String(proposee));
-  const atteinte = $derived(borne(parseInt(saisie, 10) || depart));
-  const minutesDites = $derived(minutes ?? String(Math.round(secondes / 60)));
-  const temps = $derived(minutes === null ? secondes : Math.max(0, Math.min(6000, parseInt(minutes, 10) || 0)) * 60);
-  const ajuster = (d: number) => (page = String(borne(atteinte + d)));
-
-  function terminer() {
-    if (!livre) return;
-    const pages = atteinte - depart, total = livre.total, id = livre.id;
-    sorti = true;
-    if (!seance.enregistrer({ secondes: temps, pages, page: atteinte, pas })) { sorti = false; dire('Rattache d’abord le point CL à un projet (Réglages)'); return; }
-    choisirLivre(null);
-    const fini = !!total && atteinte >= total;
-    dire(fini ? 'Livre terminé. Fais sa synthèse.' : temps || pages ? `Au point CL : ${[pages ? `+${pages} p` : '', temps ? duree(temps) : ''].filter(Boolean).join(' · ')}` : 'Rien à enregistrer');
-    routeur.aller(fini ? `/lire/livre/${id}` : '/lire', true);
-  }
+  let sur = $state(false);
   function annuler() {
     sorti = true;
     seance.annuler();
     dire(notes.length ? 'Séance annulée. Tes notes sont gardées.' : 'Séance annulée');
     routeur.aller('/lire', true);
   }
-  let sur = $state(false);
 </script>
 
 {#if etat && livre && etat.fin}
-  <Coque titre="Jusqu’où ?" surtitre="Séance finie" action={{ label: 'Terminé', onclick: terminer }} ruban={false}>
-    <p class="discret">{livre.titre}. Tu étais à la page {depart}{livre.total ? ` sur ${livre.total}` : ''}.</p>
-    <p class="etiquette-champ bloc">Page atteinte</p>
-    <div class="pas">
-      <button type="button" aria-label="Une page de moins" onclick={() => ajuster(-1)}>−</button>
-      <input inputmode="numeric" value={saisie} oninput={(e) => (page = e.currentTarget.value.replace(/\D/g, ''))} onblur={() => (page = String(atteinte))} onfocus={(e) => e.currentTarget.select()} aria-label="Page atteinte" />
-      <button type="button" aria-label="Une page de plus" onclick={() => ajuster(1)}>+</button>
-    </div>
-    <p class="centre discret">{atteinte - depart ? `+${atteinte - depart} pages` : 'Aucune page de plus'}{livre.total && atteinte >= livre.total ? ' · tu as fini le livre' : ''}</p>
-    <div class="champs bloc">
-      <label>Temps lu (minutes)
-        <input class="champ" inputmode="numeric" value={minutesDites} oninput={(e) => (minutes = e.currentTarget.value.replace(/\D/g, ''))} onfocus={(e) => e.currentTarget.select()} />
-      </label>
-      <label>Un pas à vivre
-        <textarea class="champ" rows="3" bind:value={pas} placeholder="Ce que je vais faire, précisément (facultatif)"></textarea>
-      </label>
-    </div>
-    <button type="button" class="lien bloc" onclick={() => seance.reprendre()}>Reprendre la lecture</button>
-  </Coque>
+  <FinSeance {livre} {notes} {secondes} onsortie={(s) => (sorti = s)} />
 {:else if etat && livre}
-  <Coque titre={pause ? 'En pause.' : 'Lis.'} surtitre="{livre.titre} · depuis la page {depart + 1}" retour="/lire"
+  <Coque titre={pause ? 'En pause.' : 'Lis.'} surtitre={livre.titre} retour="/lire"
     secondaire={{ label: pause ? 'Reprendre' : 'Pause', onclick: () => (pause ? seance.reprendre() : seance.pause()) }}
-    action={{ label: 'J’ai fini ma séance', onclick: () => seance.terminer() }} ruban={false}>
-    <p class="chrono" class:pause role="timer" aria-label="Temps de lecture">{chronoTexte(secondes)}</p>
-    <FormNote page={proposee || null} onenregistrer={(n) => { const id = ajouterNoteLecture({ livre: livre.id, ...n }, aujourdhui()); if (id) seance.noter(id); }} />
+    action={{ label: 'J’ai fini', onclick: () => seance.terminer() }} ruban={false}>
+    <span class="l-duo l-sanstitre l-centre" hidden></span>
+    <Cadran {secondes} page={enPage} but={l.regle.minutes} {pause} />
+
+    <svg class="ouvert" viewBox="0 0 392 106" aria-hidden="true">
+      <path class="pages" d="M6 26Q100 2 196 26Q292 2 386 26V92Q292 70 196 94Q100 70 6 92Z" />
+      <path d="M6 92v8Q100 78 196 102Q292 78 386 100v-8M196 26v76" />
+      {#each [0, 15, 30] as d (d)}<path class="ligne" d="M26 {40 + d}Q100 {20 + d} 178 {40 + d}M214 {40 + d}Q292 {20 + d} 366 {40 + d}" />{/each}
+    </svg>
+
+    {#if question}
+      <div class="question"><p class="l-sur">Ta question</p><p>{question.texte}</p></div>
+    {/if}
+
+    <div class="quatre" role="group" aria-label="Garder une pensée">
+      {#each TYPES as t (t.id)}
+        <a href="/lire/noter?type={t.id}"><span aria-hidden="true">{SIGNES[t.id]}</span><small>{t.nom}</small></a>
+      {/each}
+    </div>
+
     {#if notes.length}
       <section class="bloc">
         <p class="rubrique">Pendant cette séance</p>
@@ -89,10 +69,10 @@
     <button type="button" class="lien gris bloc" onclick={() => (sur ? annuler() : (sur = true))}>{sur ? 'Toucher encore pour annuler la séance' : 'Annuler la séance'}</button>
   </Coque>
 {:else if seance.chrono !== 'repos'}
-  <Coque titre="Quel livre ?" surtitre="Un chrono CL tourne" retour="/lire">
-    <div class="filets">
+  <Coque titre="Quel livre ?" surtitre="Un chrono CL tourne" retour="/lire" ruban={false}>
+    <div class="l-pile">
       {#each enCours(l) as b (b.id)}
-        <button type="button" class="rang" onclick={() => seance.demarrer(b.id)}><span class="gauche"><span class="titre">{b.titre}</span><span class="discret">Page {b.page}{b.total ? ` sur ${b.total}` : ''}</span></span><span class="fleche">→</span></button>
+        <Carte signe="▯" sur="Page {b.page}{b.total ? ` sur ${b.total}` : ''}" titre={b.titre} onclick={() => seance.demarrer(b.id)} />
       {/each}
     </div>
     <a class="lien" href="/lire/ajouter">Ajouter un livre</a>
@@ -101,7 +81,15 @@
 {/if}
 
 <style>
-  .chrono { font-family: var(--serif); font-size: 92px; line-height: 1; text-align: center; margin: 6vh 0 7vh; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
-  .chrono.pause { color: var(--gris); }
-  .centre { text-align: center; }
+  .ouvert { display: block; width: 100%; max-height: 12dvh; margin: 18px 0 0; }
+  .ouvert path { fill: none; stroke: var(--milieu); }
+  .ouvert .pages { fill: var(--cadre); stroke-width: 1.5; }
+  .ouvert .ligne { stroke-width: 2; stroke-linecap: round; }
+  .question { text-align: center; margin-top: 8px; }
+  .question p { margin: 2px 0; }
+  .question p:last-child { font-family: var(--serif); font-size: 22px; line-height: 1.3; }
+  .quatre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+  .quatre a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 14px; color: var(--encre); text-decoration: none; }
+  .quatre span { font-family: var(--serif); font-size: 26px; line-height: 1; }
+  .quatre small { font-size: 12px; color: var(--gris); }
 </style>
