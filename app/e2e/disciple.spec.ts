@@ -56,6 +56,7 @@ test('accompagner une personne du prénom jusqu’à son prochain pas', async ({
   await page.getByRole('dialog').locator('.jours button').first().click();
   await page.getByRole('dialog').getByRole('button', { name: 'Fermer' }).click();
   await expect(page.getByText('1 / 7')).toBeVisible();
+  await page.waitForTimeout(500);
 
   // Le chemin avance ; la note reste privée ; tout survit au rechargement.
   await page.goto('/disciple/lignee');
@@ -66,6 +67,7 @@ test('accompagner une personne du prénom jusqu’à son prochain pas', async ({
   await page.getByRole('button', { name: /Note privée/ }).click();
   await page.getByRole('textbox', { name: 'Note' }).fill('Aime les exemples.');
   await page.getByRole('button', { name: 'Garder', exact: true }).click();
+  await page.waitForTimeout(500); // l'écriture sur l'appareil suit le geste : la laisser finir avant de recharger
   await page.reload();
   await expect(page.getByText('Aime les exemples.')).toBeVisible();
 

@@ -35,6 +35,9 @@ test('les miens : ajouter, prier, ouvrir un chemin, noter, rendre grâce', async
   await page.getByRole('button', { name: 'Préparer ce pas' }).click();
   await page.getByRole('dialog', { name: 'Le prochain geste' }).getByRole('button', { name: 'Prévoir' }).click();
 
+  // L'écriture sur l'appareil suit le geste d'une fraction de seconde : la laisser finir avant de recharger la page.
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.waitForTimeout(500);
   // Le geste prévu mène l'accueil ; on le note après.
   await page.goto('/winning-famille');
   await expect(page.getByRole('heading', { name: 'Sers Mamie' })).toBeVisible();

@@ -43,6 +43,7 @@ test('Mes papiers : ranger un document, préparer son renouvellement, le retrouv
 
   // Supprimer, avec confirmation.
   await page.getByRole('link', { name: 'Papiers', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '1 papier' })).toBeVisible();
   await page.getByRole('link', { name: /Passeport/ }).click();
   await expect(page.getByText('Renouvelé. Ancienne échéance : 14 juin 2031.')).toBeVisible();
   await page.getByRole('button', { name: 'Supprimer ce papier' }).click();
