@@ -203,3 +203,15 @@ test('RDQD : projet, rencontre qui survit au rechargement, Amen, cahier, partage
   await expect(page.getByText(/· 10 minutes/)).toBeVisible();
   expect(erreurs).toEqual([]);
 });
+
+test('RDQD : un texte collé sans point numéroté reste entier après une correction', async ({ page }) => {
+  await page.goto('/rdqd/coller');
+  await page.getByRole('textbox', { name: 'Texte de la méditation' }).fill('Juste une pensée gardée.\n\nJean 3:16 « Car Dieu a tant aimé le monde »');
+  await page.getByRole('button', { name: 'Ajouter au cahier' }).click();
+  await page.getByRole('button', { name: 'Corriger ou supprimer' }).click();
+  await page.getByRole('button', { name: 'Corriger', exact: true }).click();
+  await page.getByRole('button', { name: 'Fin de la correction' }).click();
+  await expect(page.getByText('Juste une pensée gardée.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Jean 3:16' })).toBeVisible();
+  await expect(page.getByText('« Car Dieu a tant aimé le monde »')).toBeVisible();
+});
