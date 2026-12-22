@@ -1,0 +1,34 @@
+/* La richesse des maquettes : cartes à tranche, blocs en relief. Une seule encre, un seul rouge (« tu es ici »). */
+.finances { height: 100%; }
+.finances .signet {
+  --moyen: color-mix(in srgb, var(--encre) 66%, var(--papier));
+  --sombre: color-mix(in srgb, var(--encre) 44%, var(--papier));
+}
+.finances .carte { display: block; width: 100%; box-sizing: border-box; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 16px; box-shadow: 0 5px 0 var(--cadre); padding: 12px 18px; color: var(--encre); text-align: left; text-decoration: none; font: inherit; margin-bottom: 12px; }
+.finances .ligne { display: flex; align-items: center; gap: 14px; }
+.finances .grand { flex: 1; min-width: 0; }
+.finances .grand b { display: block; font-size: 16px; overflow-wrap: anywhere; }
+.finances .petit { display: block; font-size: 13px; color: var(--gris); margin-top: 2px; }
+.finances .somme { font-family: var(--serif); font-size: 24px; white-space: nowrap; }
+.finances .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.finances .deux .somme { display: block; font-size: 28px; }
+.finances .jauge { display: block; height: 10px; border-radius: 5px; background: var(--trait); margin-top: 12px; overflow: hidden; }
+.finances .jauge i { display: block; height: 100%; background: var(--encre); border-radius: 5px; }
+.finances svg.dessin { display: block; width: 100%; height: auto; max-width: 392px; margin: 0 auto 16px; overflow: visible; font-family: var(--sans); }
+.finances .segments { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--trait); border-radius: 14px; background: var(--carte-papier); margin-bottom: 18px; }
+.finances .segments a { min-height: 40px; display: flex; align-items: center; padding: 0 30px; border-radius: 10px; color: var(--gris); font-size: 14px; font-weight: 600; text-decoration: none; }
+.finances .segments a[aria-current='page'] { background: var(--encre); color: var(--papier); }
+.finances label.bloc { display: block; margin-bottom: 14px; }
+.finances label.bloc > span { display: block; font-size: 13px; color: var(--gris); margin-bottom: 6px; }
+.finances .choix { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.finances .alerte { font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.finances .vide { color: var(--gris); font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
+.finances .titre-bloc { font-family: var(--serif); font-size: 22px; margin: 22px 0 10px; }
+/* Quand le titre est un montant, il prend la place des maquettes. */
+.finances.somme-titre .signet h1 { font-size: 60px; }
+.finances.saisie .signet header { text-align: center; padding-right: 0; }
+.finances.saisie .signet h1 { font-size: 76px; }
+/* « Puis-je ? » à côté de « Noter une dépense », comme sur la maquette. */
+.finances.duo footer { display: grid; grid-template-columns: 118px 1fr; column-gap: 10px; }
+.finances.duo footer nav { grid-column: 1 / -1; }
+.finances.duo footer .second { border-color: var(--trait); background: var(--carte-papier); }
