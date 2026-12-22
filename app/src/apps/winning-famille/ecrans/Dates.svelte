@@ -16,11 +16,12 @@
   const venir = $derived(aVenir(dates(), jour));
   const passees = $derived(dates().filter((d) => !venir.some((e) => e.date.id === d.id)));
   let edite = $state<Date_ | 'nouveau' | null>(null);
+  const court = (t: string) => (t.length > 18 ? t.slice(0, 17) + '…' : t);
   const sous = (d: Date_) => [noms[d.proche], d.geste].filter(Boolean).join(' · ') || 'Qu’y apporteras-tu ?';
 </script>
 
 <Coque titre="Sois là" surtitre="Les dates" retour="/winning-famille/parcours" onglets={onglets('parcours')}
-  action={venir.length ? { label: `Préparer : ${venir[0].date.titre}`, onclick: () => (edite = venir[0].date) } : { label: 'Ajouter une date', onclick: () => (edite = 'nouveau') }}
+  action={venir.length ? { label: `Préparer : ${court(venir[0].date.titre)}`, onclick: () => (edite = venir[0].date) } : { label: 'Ajouter une date', onclick: () => (edite = 'nouveau') }}
   secondaire={venir.length ? { label: 'Ajouter', onclick: () => (edite = 'nouveau') } : null}>
   <Roue {jour} dates={venir} {noms} />
   <div class="pile">

@@ -8,10 +8,10 @@
   import Icone from '../composants/Icone.svelte';
   import Vide from '../composants/Vide.svelte';
   import FormProche from '../composants/FormProche.svelte';
-  import { gesteDu } from '../logique.ts';
+  import { gesteDu, pasCourant } from '../logique.ts';
   import { jourLong } from '../formats.ts';
   import { gesteDe, GESTES, MOTS, type Genre, type Mot } from '../modele.ts';
-  import { aPoint, compterPartage, ecrireEntree, ecrireProche, noterGeste, proche, proches } from '../magasin.ts';
+  import { aPoint, chemin, cocherPas, compterPartage, ecrireEntree, ecrireProche, noterGeste, proche, proches } from '../magasin.ts';
 
   let { id = '' }: { id?: string } = $props();
   let qui = $state(untrack(() => id));
@@ -34,7 +34,12 @@
     if (genre) {
       noterGeste(qui, genre, jour);
       // Le geste prévu est accompli.
-      if (gesteDu(lui, jour)?.genre === genre) prochain = undefined;
+      const prevu = gesteDu(lui, jour), pas = pasCourant(chemin(qui) ?? undefined);
+      if (prevu?.genre === genre) {
+        prochain = undefined;
+        // S'il venait du chemin, son pas est coché aussi.
+        if (pas && prevu.texte === pas.titre) cocherPas(qui, pas.id);
+      }
     }
     if (suite) prochain = { genre: suiteGenre, texte: '', jour: suiteJour || undefined };
     const demande = prier ? intention.trim() : '';

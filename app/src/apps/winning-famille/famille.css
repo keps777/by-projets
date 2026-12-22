@@ -4,7 +4,7 @@
 .famille .pile { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .famille a { color: var(--encre); text-decoration: none; }
 .famille button { color: var(--encre); cursor: pointer; }
-.famille footer { flex-direction: row; flex-wrap: wrap; gap: 6px 10px; }
+.famille .coque > footer { flex-direction: row; flex-wrap: wrap; gap: 6px 10px; }
 .famille footer .noir { order: 1; flex: 1; width: auto; color: var(--papier); min-height: 58px; }
 .famille footer .second { order: 2; flex: 0 0 auto; width: auto; min-width: 112px; padding: 0 14px; min-height: 58px; border-color: transparent; background: var(--carte-papier); }
 .famille footer nav { order: 3; width: calc(100% + 40px); }

@@ -22,7 +22,7 @@
     e.preventDefault();
     if (!nom.trim()) return;
     const p = proche(id || ajouterProche(nom, lien));
-    if (p) ecrireProche({ ...(p as Proche), nom: nom.trim(), lien: lien.trim(), etape, question: question.trim(), intentions: intentions.split('\n').map((t) => t.trim()).filter(Boolean) });
+    if (p) ecrireProche({ ...(p as Proche), nom: nom.trim(), lien: lien.trim(), etape, question: question.trim(), intentions: [...new Set(intentions.split('\n').map((t) => t.trim()).filter(Boolean))] });
     onfermer();
   }
   function supprimer() {

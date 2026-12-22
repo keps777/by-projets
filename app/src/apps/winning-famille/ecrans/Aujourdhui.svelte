@@ -11,7 +11,7 @@
   import FormProche from '../composants/FormProche.svelte';
   import FormGeste from '../composants/FormGeste.svelte';
   import { fileDuJour, gesteDu, semaine, titreDu } from '../logique.ts';
-  import { jourLong } from '../formats.ts';
+  import { jourLong, quand } from '../formats.ts';
   import { gesteDe } from '../modele.ts';
   import { dates, ecrireProche, gestes, proches } from '../magasin.ts';
   import { onglets } from '../onglets.ts';
@@ -44,7 +44,8 @@
       {#if geste}
         <Rang icone="goutte" titre="Prier d’abord" sous="{lui.nom}{lui.prie.includes(jour) ? ' · porté aujourd’hui' : geste.texte ? ' · ' + geste.texte : ''}" href="/winning-famille/prier/{lui.id}" />
       {:else}
-        <Rang icone="plus" titre="Prévoir un geste" sous="{lui.nom}{lui.prie.includes(jour) ? ' · porté aujourd’hui' : ''}" onclick={() => (prevoir = true)} />
+        <Rang icone={lui.prochain ? gesteDe(lui.prochain.genre).icone : 'plus'} titre={lui.prochain ? gesteDe(lui.prochain.genre).titre.replace('%', lui.nom) : 'Prévoir un geste'}
+          sous={lui.prochain?.jour ? 'Prévu ' + quand(lui.prochain.jour, jour) : lui.prie.includes(jour) ? lui.nom + ' · porté aujourd’hui' : lui.nom} onclick={() => (prevoir = true)} />
       {/if}
       <Rang icone="maison" titre="Ma famille" sous="{file.length} proche{file.length > 1 ? 's' : ''}" href="/winning-famille/famille" />
     </div>

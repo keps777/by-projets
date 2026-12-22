@@ -45,12 +45,16 @@ export const ecrireChemin = (c: Chemin): void => ecrireFiche(CHEMIN + c.proche, 
 export const retirerChemin = (procheId: string): void => supprimerFiche(CHEMIN + procheId);
 export const ouvrirChemin = (procheId: string): void => ecrireChemin({ proche: procheId, cree: aujourdhui(), pas: PAS_PROPOSES.map((x) => ({ ...x, id: nouvelId() })) });
 
+export function cocherPas(procheId: string, pasId: string): void {
+  const c = chemin(procheId);
+  if (c) ecrireChemin({ ...c, pas: c.pas.map((x) => (x.id === pasId ? { ...x, fait: aujourdhui() } : x)) });
+}
 /** « C'est fait » : le pas est coché, le geste compté, le prochain geste prévu (s'il venait de ce pas) effacé. */
 export function fairePas(procheId: string, pas: Pas): void {
   const c = chemin(procheId), p = proche(procheId);
   if (!c) return;
   const courant = pasCourant(c);
-  ecrireChemin({ ...c, pas: c.pas.map((x) => (x.id === pas.id ? { ...x, fait: aujourdhui() } : x)) });
+  cocherPas(procheId, pas.id);
   noterGeste(procheId, pas.genre);
   if (p?.prochain && courant?.id === pas.id && p.prochain.texte === pas.titre) ecrireProche({ ...p, prochain: undefined });
 }

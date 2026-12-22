@@ -9,7 +9,7 @@
   const prochain = $derived(dates[0]);
   // Deux marques trop proches sur la roue se décalent vers l'intérieur.
   const marques = $derived(dates.slice(0, 14).map((e) => ({ e, f: fractionAnnee(e.jour) })).sort((a, b) => a.f - b.f)
-    .reduce<{ e: Echeance; f: number; r: number }[]>((l, m) => { const a = l.at(-1); l.push({ ...m, r: a && m.f - a.f < 0.05 && a.r === 112 ? 86 : 112 }); return l; }, []));
+    .reduce<{ e: Echeance; f: number; r: number }[]>((l, m) => { const a = l.at(-1), gene = Math.abs(m.f - fractionAnnee(jour)) < 0.04 || (!!a && m.f - a.f < 0.05 && a.r === 112); l.push({ ...m, r: gene ? 84 : 112 }); return l; }, []));
 </script>
 
 <svg viewBox="0 0 392 328" role="img" aria-label="La roue de l’année">

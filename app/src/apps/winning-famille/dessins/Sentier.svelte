@@ -44,7 +44,7 @@
   .lit { fill: none; stroke: var(--papier); stroke-width: 16; stroke-linecap: round; }
   .trace { fill: none; stroke: var(--encre); stroke-width: 4; stroke-linecap: round; }
   .trace.avenir { stroke-dasharray: 1 10; }
-  .etape { position: absolute; display: flex; align-items: center; gap: 10px; transform: translate(-16px, -50%); background: none; border: 0; padding: 0; text-align: left; max-width: 62%; }
+  .etape { position: absolute; display: flex; align-items: center; gap: 10px; transform: translate(-16px, -50%); background: none; border: 0; padding: 0; text-align: left; width: max-content; max-width: 62%; }
   .etape.gauche { flex-direction: row-reverse; transform: translate(calc(-100% + 16px), -50%); }
   i { width: 30px; height: 30px; flex: none; border-radius: 15px; box-sizing: border-box; border: 2px solid var(--encre); background: var(--papier); display: flex; align-items: center; justify-content: center; }
   i.fait { background: var(--encre); color: var(--papier); }
