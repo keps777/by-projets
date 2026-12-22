@@ -1,65 +1,104 @@
 <script lang="ts">
   import Coque from '../../commun/Coque.svelte';
-  import Verset from '../composants/Verset.svelte';
-  import { PARCOURS } from '../contenu/parcours.ts';
-  import { ISOLES } from '../contenu/refs.ts';
-  import { etatChrono, mesTemps, secondesChrono } from '../magasin.svelte.ts';
-  import { duree, dureeChrono } from '../logique.ts';
-  import { amen, commencer, ui } from '../etat.svelte.ts';
+  import Ciel from '../composants/Ciel.svelte';
+  import { aujourdhui } from '../../../data/temps.svelte.ts';
+  import { routeur } from '../../../routeur.svelte.ts';
+  import { arreterChrono, ecrireSeance, etatChrono, personnes, psaumes, reglages, seances, secondesChrono, sujets } from '../magasin.svelte.ts';
+  import { graces } from '../annee.ts';
+  import { aObeir, attendu, duree, dureeChrono, file, motCourt } from '../logique.ts';
+  import { MOMENTS, NOMS_MOMENTS } from '../modele.ts';
+  import { amen, jourCourt, jourEnLettres, prier, ui } from '../etat.svelte.ts';
   import { onglets } from '../onglets.ts';
 
+  const jour = $derived(aujourdhui());
+  const n = $derived(graces(psaumes(), jour.slice(0, 4)));
+  const durees = $derived(reglages().durees);
+  const minutes = $derived(Math.round(MOMENTS.reduce((t, m) => t + durees[m], 0) / 60));
+  const attente = $derived(file(sujets(), personnes()).filter((p) => attendu(p, jour)));
+  const porte = $derived(file(sujets(), personnes()).length);
+  const dite = $derived(aObeir(seances(), jour));
+  const hier = $derived.by(() => {
+    if (!dite) return '';
+    const jours = Math.round((Date.parse(jour) - Date.parse(dite.jour)) / 86400000);
+    return jours === 0 ? 'Aujourd’hui, tu as dit' : jours === 1 ? 'Hier, tu as dit' : `Le ${jourCourt(dite.jour)}, tu as dit`;
+  });
+
   const etat = $derived(etatChrono());
-  const t = $derived(mesTemps());
   const action = $derived(
-    etat === 'cours' ? { label: `Revenir à la prière · ${dureeChrono(secondesChrono())}`, onclick: () => commencer('/priere/temps') }
-      : etat === 'arret' ? { label: `Enregistrer mon temps · ${duree(secondesChrono())}`, onclick: () => (ui.cacheFin = false) }
-        : { label: 'Commencer à prier', onclick: () => commencer('/priere/p/grace/0') });
+    ui.priere ? { label: `${ui.priere.depuis === null ? 'Reprendre la prière' : 'Revenir à la prière'} · ${dureeChrono(secondesChrono())}`, onclick: () => routeur.aller('/priere/seance') }
+      : etat === 'arret' ? { label: `Enregistrer mon temps · ${duree(secondesChrono())}`, onclick: () => (ui.fin = true) }
+        : { label: `Prier · ${minutes} min`, onclick: () => prier() });
   const secondaire = $derived(
-    etat === 'cours' ? { label: 'Amen, arrêter', onclick: amen }
-      : etat === 'repos' ? { label: 'Juste prier, avec le chrono', onclick: () => commencer('/priere/temps') }
+    ui.priere ? { label: 'Terminer', onclick: () => { amen(); routeur.aller('/priere/seance'); } }
+      : etat === 'cours' ? { label: `Amen, arrêter · ${dureeChrono(secondesChrono())}`, onclick: () => { arreterChrono(); ui.fin = true; } }
         : null);
 </script>
 
-<Coque titre="Prier." {action} {secondaire} onglets={onglets('prier')}>
-  <Verset ref={ISOLES.accueil} taille="petit" />
-
-  <a class="temps" href="/priere/jusquici" aria-label={`Aujourd’hui ${duree(t.jour)}, cette semaine ${duree(t.semaine)}. Voir tout`}>
-    <span><span class="rubrique">Aujourd’hui</span><b>{duree(t.jour)}</b></span>
-    <span><span class="rubrique">Cette semaine</span><b>{duree(t.semaine)}</b></span>
+<Coque titre="Rends grâce." surtitre={jourEnLettres(jour)} {action} {secondaire} onglets={onglets('aujourdhui')}>
+  <a class="vers" href="/priere/cahier" aria-label={`${n} grâces en ${jour.slice(0, 4)}. Ouvrir le cahier`}>
+    <Ciel {n} fantome={140} rouge etiquette="Ton ciel de grâces" centre={String(n)} sous={`grâce${n > 1 ? 's' : ''} en ${jour.slice(0, 4)}`} />
   </a>
 
-  <p class="rubrique titre-liste">Prier en étant guidé</p>
-  <button type="button" class="grace" onclick={() => commencer('/priere/p/grace/0')}>
-    <span><span class="nom serif-titre">{PARCOURS[0].nom}</span><span class="resume">{PARCOURS[0].resume}</span></span>
-    <span aria-hidden="true">→</span>
-  </button>
-  <div class="autres">
-    {#each PARCOURS.slice(1) as p (p.id)}
-      <button type="button" class="serif-titre" onclick={() => commencer(`/priere/p/${p.id}/0`)}>{p.nom}</button>
-    {/each}
-  </div>
+  <section class="carte priere-du-jour" aria-label="Ta prière">
+    <div class="tete"><h2 class="sf">Ta prière · {minutes} min</h2><a class="lien" href="/priere/reglages">Régler</a></div>
+    <div class="moments">
+      {#each MOMENTS as m (m)}
+        <button type="button" style:flex-grow={Math.max(1, Math.round(durees[m] / 60))} aria-label={`${NOMS_MOMENTS[m]} seul`} onclick={() => prier(m)}>
+          <i class:sans={!durees[m]}></i><span>{NOMS_MOMENTS[m]}</span><small>{Math.round(durees[m] / 60)} min</small>
+        </button>
+      {/each}
+    </div>
+  </section>
 
-  <div class="liens">
-    <button type="button" class="lien" onclick={() => (ui.rapide = true)}>Une grâce en 10 secondes</button>
-    <a class="lien" href="/priere/difficile">Jour difficile</a>
-    <button type="button" class="lien" onclick={() => (ui.saisie = true)}>Noter un temps déjà fait</button>
-    <a class="lien" href="/priere/psaume">Mon psaume du jour</a>
+  <a class="carte rangee bloc" href="/priere/sujets">
+    {#if attente.length}
+      <span class="ronds" aria-hidden="true">{#each attente.slice(0, 3) as p (p.id)}<b>{motCourt(p).charAt(0).toUpperCase()}</b>{/each}</span>
+      <span class="corps"><span class="petit">À porter aujourd’hui</span><strong>{attente.slice(0, 3).map(motCourt).join(', ')}{attente.length > 3 ? ` +${attente.length - 3}` : ''}</strong></span>
+    {:else}
+      <span class="corps"><span class="petit">À porter aujourd’hui</span><strong>{porte ? 'Tu as tout porté.' : 'Qui veux-tu porter devant Lui ?'}</strong></span>
+    {/if}
+    <span aria-hidden="true">›</span>
+  </a>
+
+  {#if dite}
+    <button type="button" class="carte rangee bloc" aria-pressed={!!dite.obei} onclick={() => ecrireSeance({ ...dite, obei: dite.obei ? undefined : jour })}>
+      <span class="coche" aria-hidden="true">{dite.obei ? '✓' : ''}</span>
+      <span class="corps">
+        <span class="petit">{dite.obeir ? hier : hier.replace('tu as dit', 'tu as entendu')}</span>
+        <span class="dit sf">{dite.obeir || dite.entendu}</span>
+        {#if dite.obeir && dite.entendu}<span class="petit">Entendu : {dite.entendu}</span>{/if}
+      </span>
+    </button>
+  {/if}
+
+  <div class="liens pousse">
+    <a class="lien fort" href="/priere/grace">+ Une grâce</a>
+    <a class="lien discret" href="/priere/difficile">Je n’ai pas envie</a>
   </div>
 </Coque>
 
 <style>
-  .temps { display: flex; margin: 16px 0 16px; padding: 14px 0; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--trait); color: var(--encre); text-decoration: none; }
-  .temps > span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-  .temps b { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .titre-liste { margin: 0 0 8px; }
-  .grace { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 0; background: none; border: 0; border-top: 1px solid var(--trait); text-align: left; }
-  .grace > span:first-child { display: flex; flex-direction: column; gap: 2px; }
-  .nom { font-size: 27px; }
-  .resume { font-size: 13px; color: var(--gris); }
-  .autres { display: flex; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
-  .autres button { flex: 1; min-height: 52px; background: none; border: 0; font-size: 19px; }
-  .autres button + button { border-left: 1px solid var(--trait); }
-  .liens { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; margin-top: 6px; }
-  .liens .lien { display: flex; align-items: center; min-height: 44px; font-size: 14px; text-align: left; }
-  .liens .lien:nth-child(even) { justify-content: flex-end; text-align: right; }
+  .vers { display: block; color: var(--encre); text-decoration: none; margin-top: -10px; }
+  .priere-du-jour { margin-top: 14px; padding: 10px 16px 8px; }
+  .tete { display: flex; justify-content: space-between; align-items: center; }
+  h2 { margin: 0; font-size: 21px; font-weight: 500; }
+  .tete .lien { color: var(--gris); font-size: 14px; text-decoration: none; }
+  .moments { display: flex; gap: 4px; }
+  .moments button { flex-basis: auto; min-width: 0; padding: 4px 0 6px; background: none; border: 0; text-align: left; color: var(--encre); }
+  i { display: block; height: 6px; border-radius: 3px; background: var(--encre); }
+  i.sans { background: var(--trait); }
+  .moments span, .moments small { display: block; font-size: 11px; margin-top: 6px; white-space: nowrap; }
+  .moments small { margin-top: 0; color: var(--gris); }
+  .bloc { margin-top: 8px; }
+  .corps { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  strong { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+  .dit { font-size: 19px; overflow-wrap: anywhere; }
+  .ronds { display: flex; }
+  .ronds b { width: 38px; height: 38px; border-radius: 19px; display: flex; align-items: center; justify-content: center; background: var(--cadre); border: 2px solid var(--carte-papier); font-family: var(--serif); font-weight: 500; font-size: 18px; }
+  .ronds b + b { margin-left: -10px; }
+  .coche { width: 34px; height: 34px; flex: none; border-radius: 17px; border: 1px solid var(--moyen); display: flex; align-items: center; justify-content: center; }
+  [aria-pressed='true'] .coche { background: var(--encre); border-color: var(--encre); color: var(--papier); }
+  .liens { display: flex; justify-content: space-between; padding-top: 12px; }
+  .liens a { font-size: 14px; text-decoration: none; }
+  .fort { font-weight: 600; color: var(--encre); }
 </style>

@@ -1,50 +1,80 @@
 # §22 — Prier (le temps de prière seul)
 
 Application de la suite (§20) à l'adresse `/priere`. Point du rapport **PA**, mesure `temps`. Fiches `priere:`.
-Une famille de temps de prière : **action de grâce** (d'abord), louange, repentance, attente.
+Référence visuelle : maquette « Prier, seul devant Dieu » (Le Signet, nuit par défaut et jour). L'application démarre vide : aucun nom ni chiffre d'exemple.
 
-## Le temps (le cœur)
-- **Le chrono est celui du point PA** de Luther Life (même session que dans l'onglet Jour) : il survit au rechargement et à la fermeture de l'app.
-- Accueil : « Commencer à prier » lance le chrono et ouvre l'action de grâce ; « Juste prier, avec le chrono » lance le chrono et l'écran sombre. Aujourd'hui et cette semaine sont affichés (toutes les saisies `temps` du projet du point PA).
-- **Écran sombre** (`/priere/temps`) : toujours noir, même en mode jour ; le temps, un verset, ses sujets et ses personnes à toucher (un sujet à ajouter), « Éteindre » (ne reste qu'un chrono très pâle), « Amen ». L'écran reste allumé quand l'appareil l'accepte.
-- **Amen** : le chrono s'arrête ; une feuille propose Enregistrer (durée corrigeable en heures et minutes), Reprendre (la pause n'est pas comptée) ou Ne pas enregistrer (deux appuis). Après l'enregistrement, « Annuler » reste possible. Au-delà de 4 h, on prévient que le chrono est peut-être resté lancé. Feuille fermée sans choisir : le temps attend sur l'accueil.
-- **Temps déjà fait** : heures, minutes, jour (aujourd'hui, hier ou une date passée).
+## Navigation
+Onglets : **Aujourd'hui · Projets · Cahier · Parcours**. Le Cahier a quatre vues : Mercis, Sujets, Personnes, Psaumes.
 
-## Parcours guidés
-Un parcours est une suite de mouvements. Chaque mouvement : une courte explication, un verset d'ouverture, des **invitations** (titre, passage, question concrète, phrase de départ), « avec tes mots ». On coche une invitation (+) ou on l'ouvre pour lire le verset et ajouter ses mots. On peut passer un mouvement (« Passer à… ») ou en choisir un par la barre.
-
-| Parcours | Mouvements |
+| Adresse | Écran |
 |---|---|
-| Action de grâce | Qui Il est · La croix · Aujourd'hui · Des personnes · Ce qui pèse · D'avance |
-| Louange | Sa grandeur · Son nom · Avec le ciel |
-| Repentance | Sonde-moi · Confesser · Recevoir · Repartir |
-| Attente | Le silence · Ses promesses · Persévérer |
+| `/priere` | Aujourd'hui |
+| `/priere/seance` | La prière guidée |
+| `/priere/grace` · `/priere/difficile` · `/priere/eux/:id` | Une grâce · Je n'ai pas envie · Prier avec eux |
+| `/priere/cahier` · `/sujets` · `/personnes` · `/psaumes/:jour` · `/exauce/:id` | Le Cahier |
+| `/priere/projets` · `/priere/projet/:id` | Projets |
+| `/priere/parcours` · `/journee/:jour` · `/temps-fait` · `/reglages` | Parcours |
 
-- « Aujourd'hui » propose aussi de remercier pour le temps de la rencontre du jour (RDQD, point DDEWG).
-- « Des personnes » montre les personnes pour qui je prie ; « D'avance » et « Persévérer » montrent les sujets en attente.
-- **Privé** : la zone « Ce qui pèse » et celle de « Confesser » ne sont **jamais enregistrées**. Seul un geste explicite transforme « ce qui pèse » en sujet de prière.
+Les anciennes adresses (`jusquici`, `psaume`, `p/…`, `temps`) mènent à leur remplaçant.
 
-## Psaume du jour
-Les mercis cochés forment « Ton psaume », chaque ligne suivie du refrain du Psaume 136. On peut retirer une ligne, le copier, le prier **à voix haute** (une ligne par écran). Une « grâce en 10 secondes » et le « jour difficile » y entrent aussi. Les psaumes des jours passés se relisent dans « Jusqu'ici ».
+## Aujourd'hui
+- Le **ciel** : un point par grâce de l'année, le nombre au centre.
+- « Ta prière · N min » : les cinq moments et leur durée ; toucher un moment le prie **seul** ; « Régler ».
+- « À porter aujourd'hui » : les sujets et personnes qui attendent.
+- « Hier, tu as dit » : la décision (ou ce qui a été entendu) du dernier temps, à cocher quand c'est fait. Elle reste tant qu'elle n'est pas faite ; faite, elle disparaît le lendemain.
+- « + Une grâce », « Je n'ai pas envie », bouton **Prier · N min**.
 
-## Sujets, personnes, « Jusqu'ici »
-- Sujets : un champ et Entrée ; « J'ai prié » (daté, une fois par jour) ; les moins portés viennent en premier ; « Dieu a répondu » date l'exaucement (date corrigeable, « comment » facultatif, retour en arrière possible) et propose de revenir remercier.
-- Personnes : prénom et cercle ; ce que je demande pour elles ; « J'ai prié ».
-- Jusqu'ici : temps (jour, semaine, mois, année, sept derniers jours), ce qu'Il a répondu, les psaumes.
+## La prière guidée
+**Louange → Repentance → Merci → Demandes → Attente → Amen → Ton psaume.** Chaque moment peut aussi se prier seul (puis Amen).
+- **Le chrono est celui du point PA** de Luther Life (même session que dans l'onglet Jour) : il survit au rechargement et à la fermeture.
+- Chaque moment a son **décompte** ; à la fin, on passe au suivant (pas pendant qu'on écrit ; le dernier moment attend). La barre en haut permet de **passer** d'un moment à l'autre. « Son doux » à chaque passage (réglable).
+- Quand le bouton principal fait un geste (pardon, « J'ai prié »), « Passer ce moment » reste proposé.
+- **Pause** : le temps ne compte plus ; « Reprendre » ou « Terminer maintenant ». **Fermer** met en pause et garde la séance ; l'accueil propose « Reprendre la prière » ou « Terminer ».
+- Louange : un nom de Dieu (Saint, Père, Rocher, Berger, Roi) et son verset.
+- Repentance : « Dis-Lui. » La confession n'est **jamais enregistrée** (ni sur l'appareil, ni sur le serveur). « Recevoir le pardon ».
+- Merci : trois invitations à cocher (Tu es bon, fidèle, patient) et « Merci pour… ». Chaque merci entre dans le psaume du jour.
+- Demandes : les sujets et les personnes qui attendent, un à un, « J'ai prié » ; « Il a répondu » (sujet) ; ajouter un sujet.
+- Attente : le décompte en grand, l'aube, « Éteindre l'écran » (automatique si réglé), « J'entends… ».
+- **Amen** : le chrono s'arrête. Minutes (corrigeables), « J'ai dit » (mercis, demandes), « J'ai entendu », « Je vais obéir », « Enregistrer N min », « Reprendre », « Ne pas enregistrer » (deux appuis ; les mercis et les demandes déjà écrits restent). Au-delà de 4 h, on prévient que le chrono est peut-être resté lancé.
+- **Ton psaume** : les mercis du jour, chacun suivi du refrain du Psaume 136 ; « À voix haute » (une ligne par écran).
 
-## Avec eux, jour difficile
-- Des prières de la Bible (la prière que Jésus enseigne, Anne, David, Marie, Jonas, Daniel, Siméon, le Samaritain, Jésus, Paul) avec des débuts de phrases à compléter.
-- « Jour difficile » : Habacuc 3:17-18, une seule grâce, ou « je reste juste là » (chrono), et quelques versets si rien ne vient.
+## Une grâce, jour difficile, avec eux
+- Une grâce : « Merci pour… » ; Aujourd'hui, Une personne, D'avance ; proposition tirée de la méditation RDQD du jour ou de la veille (lecture seule).
+- Je n'ai pas envie : Habacuc 3:17-18, une seule chose ; « Juste là » (chrono) ou « La Lui dire » ; « Amen » propose d'enregistrer le temps.
+- Prier avec eux : dix prières de la Bible, un début de phrase, « Ajouter à mon psaume ».
+
+## Le Cahier
+- **Mercis** : le dernier jour écrit (heure, texte) ; toucher une ligne pour la corriger ou la retirer ; dernière réponse de Dieu ; « Prier avec eux ».
+- **Sujets** : texte, pour qui (moi ou une personne), rythme (chaque jour, chaque semaine, une fois), jours portés ; « J'ai prié » (une fois par jour), « Il a répondu », modifier, supprimer.
+- **Personnes** : prénom, cercle, ce que je demande, nombre de fois priées.
+- **Psaumes** : un par jour, à relire, copier, prier à voix haute.
+- **Il a répondu** : la chaîne des jours jusqu'à la réponse ; date et « comment » corrigeables ; retour « encore en attente » ; « Revenir remercier » ajoute une ligne au psaume.
+
+## Projets
+- Un nom, une durée (7, 21, 40, 90 jours), un mode (Merci, Louange, Demandes, Attente).
+- Le **jour** courant = jours priés + 1 : un jour manqué ne fait rien perdre. Un jour est prié dès qu'une séance enregistrée contient le moment du projet ; on peut aussi toucher un jour du chemin pour le cocher ou le décocher.
+- « Prier le jour N » ouvre le moment du projet.
+
+## Parcours
+- L'année en rayons (un par jour, longueur = temps), le total « seul avec Lui », la part de chaque moment (séances guidées), cette semaine, grâces, réponses.
+- **Une journée** : les temps sur un cadran de 24 h, ce que j'ai dit, entendu, décidé (les deux derniers corrigeables) ; « Retirer » (deux appuis) efface un temps noté par erreur, aussi au point PA.
+- **Un temps déjà fait** : minutes (± 5, ou saisie directe), aujourd'hui, hier ou une date passée, moment.
+- **Réglages** : durée de chaque moment (0 = on le saute), son doux, écran noir pendant l'attente.
 
 ## Textes bibliques
-Version **Darby** (celle livrée avec l'app), numérotation française. Les passages cités sont copiés dans `apps/priere/textes.json`, produit depuis `app/public/bible/darby` et **vérifié par un test** ; après avoir ajouté une référence : `REGENERER_TEXTES=1 npx vitest run src/apps/priere`. Certains versets du fichier Darby ont des mots manquants : on ne les cite pas.
+Les passages affichés sont ceux de la maquette, en **Louis Segond 1910**, écrits dans `apps/priere/contenu.ts`.
 
 ## Données
 | Fiche | Contenu |
 |---|---|
-| `priere:sujet:<id>` | texte, date de la demande, jours portés, exaucement (date, comment) |
+| `priere:sujet:<id>` | texte, date, jours portés, exaucement (date, comment), *qui*, *rythme* |
 | `priere:personne:<id>` | prénom, cercle, ce que je demande, jours portés |
-| `priere:psaume:<jour>` | les lignes du psaume |
+| `priere:psaume:<jour>` | les lignes (mercis) du jour, avec *l'heure* |
+| `priere:seance:<id>` | jour, heure, durée, secondes par moment, mercis, demandes, entendu, obéir, fait le |
+| `priere:projet:<id>` | nom, durée, mode, jours priés |
+| `priere:reglages` | durées, son, écran noir |
 
-## Laissé pour plus tard
-Dictée intégrée (le clavier de l'iPhone la fait), partage direct, lien entre la méditation RDQD du jour et le psaume, rappels propres à l'application.
+Les champs en italique sont nouveaux et facultatifs : les fiches déjà écrites restent lisibles telles quelles. La séance en cours est gardée sur l'appareil.
+
+## Pas fait
+Rappels de prière (ils demandent un travail côté serveur), dictée intégrée (le clavier de l'iPhone la fait).

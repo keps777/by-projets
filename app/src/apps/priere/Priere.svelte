@@ -2,59 +2,61 @@
   // « Prier » (spec §22) : le temps de prière seul. `params.reste` choisit la vue.
   import './priere.css';
   import Accueil from './ecrans/Accueil.svelte';
-  import Mouvement from './ecrans/Mouvement.svelte';
-  import Psaume from './ecrans/Psaume.svelte';
-  import Voix from './ecrans/Voix.svelte';
-  import Temps from './ecrans/Temps.svelte';
-  import Porter from './ecrans/Porter.svelte';
-  import Exauce from './ecrans/Exauce.svelte';
-  import Jusquici from './ecrans/Jusquici.svelte';
-  import Eux from './ecrans/Eux.svelte';
+  import Seance from './ecrans/Seance.svelte';
+  import Grace from './ecrans/Grace.svelte';
   import Difficile from './ecrans/Difficile.svelte';
+  import Eux from './ecrans/Eux.svelte';
+  import Mercis from './ecrans/Mercis.svelte';
+  import Sujets from './ecrans/Sujets.svelte';
+  import Personnes from './ecrans/Personnes.svelte';
+  import Psaumes from './ecrans/Psaumes.svelte';
+  import Exauce from './ecrans/Exauce.svelte';
+  import Projets from './ecrans/Projets.svelte';
+  import Projet from './ecrans/Projet.svelte';
+  import Parcours from './ecrans/Parcours.svelte';
+  import Journee from './ecrans/Journee.svelte';
+  import Temps from './ecrans/Temps.svelte';
+  import Reglages from './ecrans/Reglages.svelte';
   import Enregistrer from './composants/Enregistrer.svelte';
-  import SaisieManuelle from './composants/SaisieManuelle.svelte';
-  import Rapide from './composants/Rapide.svelte';
-  import { parcoursDe } from './contenu/parcours.ts';
+  import { routeur } from '../../routeur.svelte.ts';
+  import { ui } from './etat.svelte.ts';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
   const segments = $derived((params.reste ?? '').split('/'));
   const vue = $derived(segments[0]);
-  const parcours = $derived(vue === 'p' ? parcoursDe(segments[1]) : undefined);
-  const rang = $derived(parcours ? Math.min(parcours.mouvements.length - 1, Math.max(0, Math.trunc(Number(segments[2])) || 0)) : 0);
+  const id = $derived(segments[1]);
+
+  // Les anciennes adresses mènent à leur remplaçant.
+  const ANCIENNES: Record<string, string> = { jusquici: '/priere/parcours', psaume: '/priere/psaumes', voix: '/priere/psaumes', p: '/priere', temps: '/priere' };
+  $effect(() => {
+    if (ANCIENNES[vue]) routeur.aller(ANCIENNES[vue], true);
+    // L'adresse réelle, pas la vue : après l'enregistrement, on est déjà parti vers « Ton psaume ».
+    else if (!ui.priere && routeur.chemin === '/priere/seance') routeur.aller('/priere', true);
+  });
 </script>
 
 <div class="priere">
-{#if parcours}
-  {#key `${parcours.id}/${rang}`}<Mouvement {parcours} {rang} />{/key}
-{:else if vue === 'temps'}
-  <Temps />
-{:else if vue === 'psaume'}
-  <Psaume jour={segments[1]} />
-{:else if vue === 'voix' && segments[1]}
-  <Voix jour={segments[1]} />
-{:else if vue === 'sujets'}
-  {#key segments[1]}<Porter segment={segments[1]} />{/key}
-{:else if vue === 'exauce' && segments[1]}
-  <Exauce id={segments[1]} />
-{:else if vue === 'jusquici'}
-  <Jusquici />
-{:else if vue === 'eux'}
-  <Eux id={segments[1]} />
-{:else if vue === 'difficile'}
-  <Difficile />
-{:else}
-  <Accueil />
-{/if}
+  {#if vue === 'seance' && ui.priere}<Seance />
+  {:else if vue === 'grace'}<Grace />
+  {:else if vue === 'difficile'}<Difficile />
+  {:else if vue === 'eux'}<Eux {id} />
+  {:else if vue === 'cahier'}<Mercis />
+  {:else if vue === 'sujets'}{#key id}<Sujets segment={id} />{/key}
+  {:else if vue === 'personnes'}<Personnes />
+  {:else if vue === 'psaumes'}<Psaumes jour={id} />
+  {:else if vue === 'exauce' && id}<Exauce {id} />
+  {:else if vue === 'projets'}<Projets />
+  {:else if vue === 'projet' && id}<Projet {id} />
+  {:else if vue === 'parcours'}<Parcours />
+  {:else if vue === 'journee'}<Journee jour={id} />
+  {:else if vue === 'temps-fait'}<Temps />
+  {:else if vue === 'reglages'}<Reglages />
+  {:else}<Accueil />{/if}
 
-<!-- Les feuilles vivent hors des écrans : elles gardent les couleurs du papier. -->
-<div class="signet hors">
-  <Enregistrer />
-  <SaisieManuelle />
-  <Rapide />
-</div>
+  <!-- La feuille vit hors des écrans : elle garde les couleurs du papier. -->
+  <div class="signet hors"><Enregistrer /></div>
 </div>
 
 <style>
-  .priere { height: 100%; }
   .hors { position: absolute; width: 0; height: 0; }
 </style>
