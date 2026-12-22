@@ -1,0 +1,23 @@
+/* Winning Muslim (spec §30) : ce qui complète le thème Le Signet. */
+.wm { height: 100%; }
+/* Deux boutons côte à côte, comme sur les maquettes ; les onglets gardent toute la largeur. */
+.wm .coque footer { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.wm .coque footer .second { flex: 0 1 auto; width: auto; padding: 0 20px; border-color: var(--trait); background: var(--carte-papier); }
+.wm .coque footer .noir { flex: 1 0 0; width: auto; }
+.wm .coque footer nav { flex: 0 0 calc(100% + 40px); margin-top: -4px; }
+.wm .carte { display: block; width: 100%; box-sizing: border-box; padding: 14px 18px; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 16px; text-align: left; color: var(--encre); text-decoration: none; font: inherit; }
+.wm button.carte, .wm a.carte { cursor: pointer; }
+.wm .pile { display: flex; flex-direction: column; gap: 10px; }
+.wm .duo { display: flex; gap: 10px; }
+.wm .duo > * { flex: 1; min-width: 0; }
+.wm .ligne { display: flex; align-items: center; gap: 14px; }
+.wm .grand { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wm .pastille { flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--cadre); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 20px; }
+.wm .serif { font-family: var(--serif); font-size: 20px; line-height: 1.3; }
+.wm .petit { font-size: 12px; color: var(--gris); }
+.wm .centre { text-align: center; }
+.wm .citation { margin: 0; text-align: center; font-family: var(--serif); font-size: 20px; line-height: 1.35; text-wrap: balance; }
+.wm .dessin { position: relative; width: 100%; max-width: 392px; margin: 0 auto; }
+.wm .dessin > svg { display: block; width: 100%; height: auto; }
+.wm .pose { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; color: var(--encre); font: inherit; text-align: center; cursor: pointer; }
+.wm svg text { font-family: var(--sans); fill: var(--encre); }
