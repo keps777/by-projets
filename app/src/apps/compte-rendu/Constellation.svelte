@@ -55,7 +55,7 @@
     </div>
     <div class="coins en-ligne">{@render coins?.()}</div>
   {:else}
-    <div class="champ">
+    <div class="ronde">
       <svg class="fond" viewBox="0 0 {RONDE.largeur} {RONDE.hauteur}" aria-hidden="true">
         <circle class="orbite" {cx} {cy} r={RONDE.rayon} />
         <circle class="bord" {cx} {cy} r="84" />
@@ -77,7 +77,7 @@
 
 <style>
   .constellation { display: flex; flex-direction: column; gap: 6px; }
-  .champ { container-type: inline-size; position: relative; width: 100%; max-width: 392px; margin: 0 auto; aspect-ratio: 392 / 414; }
+  .ronde { container-type: inline-size; position: relative; width: 100%; max-width: 392px; margin: 0 auto; aspect-ratio: 392 / 414; }
   .fond { position: absolute; inset: 0; width: 100%; height: 100%; }
   .orbite { fill: none; stroke: var(--trait); stroke-dasharray: 2 8; }
   .bord { fill: none; stroke: var(--cadre); }

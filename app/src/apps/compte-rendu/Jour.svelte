@@ -18,7 +18,7 @@
   import { atteint, calculerPoint, modifieDepuis, texteDuContenu, type PointCalcule } from '../../screens/rapports/calcul.ts';
   import { mesuresDuPoint } from '../../screens/rapports/mesures-point.ts';
   import { enregistrerSession, type ValeurSession } from '../../screens/rapports/session.ts';
-  import { jourAbrege, libelleJourCourt, libelleJourLong } from '../../screens/rapports/periodes.ts';
+  import { libelleJourCourt, libelleJourLong } from '../../screens/rapports/periodes.ts';
   import { chrono as formaterChrono } from '../../screens/fil/format.ts';
   import Cadre from './Cadre.svelte';
   import Constellation from './Constellation.svelte';
@@ -31,7 +31,7 @@
   import { compteRenduDuJour, noterEnvoi, noterJourEnvoye } from './envois.ts';
   import { etat, heureDe, onglets, quand } from './etat.svelte.ts';
   import { envoyer } from './partage.ts';
-  import { prochain } from './saisie.ts';
+  import { estRapide, prochain } from './saisie.ts';
   import { bandeEnvois, serieEnvois, valeurCourte } from './vue.ts';
 
   let { jour }: { jour: Jour } = $props();
@@ -50,9 +50,9 @@
   const ancienTexte = $derived(envoye ? texteDuContenu(envoye.contenu, etat.signature.nom, etat.signature.langue) : null);
   let ancienOuvert = $state(false);
 
-  const dateCourte = $derived(`${jourAbrege(jour).replace('.', '')} ${Number(jour.slice(8))}`);
+  const dateLongue = $derived(libelleJourLong(jour).replace(/ \d{4}$/, ''));
   const surtitre = $derived.by(() => {
-    const date = estAujourdhui ? dateCourte : libelleJourLong(jour);
+    const date = estAujourdhui ? dateLongue.split(' ').slice(0, 2).join(' ') : dateLongue;
     if (modifie) return `${date} · à renvoyer`;
     if (envoye) return `${date} · envoyé ${estAujourdhui ? `à ${heureDe(envoye.envoye_a!)}` : `le ${quand(envoye.envoye_a!)}`}`;
     if (!estAujourdhui) return `${date} · pas envoyé`;
@@ -99,7 +99,9 @@
     if (!x.point.projet_id) { dire('Ce point n’est lié à aucun projet : choisis-en un dans les Réglages de Luther Life.'); return; }
     if (!x.point.mesures?.length) { dire('Ce point n’a aucune mesure : choisis-les dans les Réglages de Luther Life.'); return; }
     horsOuvert = false;
-    edition = id;
+    // Rien à régler d'un doigt (note, heure, référence…) : la saisie complète s'ouvre directement.
+    if (mesuresDuPoint(x.point, etat.donnees, jour, jour).metriques.some((m) => estRapide(m.type)) || sessions.some((s) => s.point.id === id)) edition = id;
+    else complet = id;
   }
 
   // Chronos pas encore validés pour ce jour : leur temps n'est pas dans le message.
@@ -244,7 +246,7 @@
   .crans span { flex: 1; min-width: 0; height: 8px; border-radius: 2px; background: var(--trait); }
   .crans .fait { background: var(--encre); }
   .crans .ici { height: 12px; }
-  .suivi { flex: none; max-width: 46%; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 12px; border-radius: 22px; border: 1px solid var(--gris); background: none; color: var(--encre); font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .suivi { flex: none; max-width: 52%; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 12px; border-radius: 22px; border: 1px solid var(--gris); background: none; color: var(--encre); font-size: 13px; font-weight: 600; line-height: 1.2; }
   .suivi small { font-size: 11px; font-weight: 500; }
   .suivi[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
   .serie { text-decoration: none; padding-right: 10px; }

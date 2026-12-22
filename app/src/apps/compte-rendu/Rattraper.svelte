@@ -4,7 +4,7 @@
   import { aujourdhui } from '../../data/temps.svelte.ts';
   import { routeur } from '../../routeur.svelte.ts';
   import { atteint } from '../../screens/rapports/calcul.ts';
-  import { jourAbrege, libelleJourLong } from '../../screens/rapports/periodes.ts';
+  import { libelleJourLong } from '../../screens/rapports/periodes.ts';
   import Cadre from './Cadre.svelte';
   import Fanion from './Fanion.svelte';
   import LeMessage from './LeMessage.svelte';
@@ -74,7 +74,7 @@
           {#each jours as c (c.jour)}
             <li>
               <a href="/compte-rendu/jour/{c.jour}" aria-label="Relire le {libelleJourLong(c.jour)}">
-                <span class="ligne"><span class="date" title={jourAbrege(c.jour)}>{nomJour(c.jour)}</span><span class="res">{c.choisis.filter((p) => atteint(p.ratio)).length}/{c.choisis.length} tenus ›</span></span>
+                <span class="ligne"><span class="date">{nomJour(c.jour)}</span><span class="res">{c.choisis.filter((p) => atteint(p.ratio)).length}/{c.choisis.length} tenus ›</span></span>
                 <span class="ronds">{#each c.choisis as p (p.point.id)}<Rond ratio={p.ratio} />{/each}</span>
               </a>
               <button type="button" disabled={!pret} aria-label="Envoyer le {libelleJourLong(c.jour)}" onclick={() => envoyerUn(c)}>Envoyer</button>

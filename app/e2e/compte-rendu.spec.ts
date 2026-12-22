@@ -3,6 +3,11 @@ import { expect, test, type Page } from '@playwright/test';
 const ajd = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
 const ilYA = (n: number) => new Date(Date.parse(`${ajd}T12:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10);
 
+const moisCourant = new Intl.DateTimeFormat('fr-CA', { timeZone: 'UTC', month: 'long' }).format(new Date(`${ajd}T12:00:00Z`));
+
+/** Aujourd'hui et les deux jours d'avant sont envoyés ; on n'en compte que ceux du mois courant. */
+const envoyesCeMois = [0, 1, 2].filter((n) => ilYA(n).slice(0, 7) === ajd.slice(0, 7)).length;
+
 /** Feuille de partage simulée : le texte partagé est gardé dans la page. */
 async function simulerLePartage(page: Page) {
   await page.addInitScript(() => {
@@ -42,6 +47,7 @@ async function lireLeMessage(page: Page): Promise<string> {
 
 test('Compte-rendu : compléter, envoyer, rattraper, faire le point, relire', async ({ page }) => {
   await page.setViewportSize({ width: 440, height: 956 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await simulerLePartage(page);
   await page.goto('/compte-rendu');
   await expect(page.getByRole('heading', { name: 'Rendre compte.' })).toBeVisible();
@@ -134,6 +140,7 @@ test('Compte-rendu : compléter, envoyer, rattraper, faire le point, relire', as
 
   // L'historique garde ce qui est parti.
   await page.getByRole('link', { name: 'Historique' }).click();
+  await expect(page.getByRole('img', { name: /: \d+ jours? envoyés?$/ }).last()).toHaveAccessibleName(`${moisCourant} : ${envoyesCeMois} jour${envoyesCeMois > 1 ? 's' : ''} envoyé${envoyesCeMois > 1 ? 's' : ''}`);
   const envoyes = page.getByRole('list', { name: 'Comptes-rendus envoyés' }).getByRole('button');
   await expect(envoyes).toHaveCount(4);
   await expect(envoyes.filter({ hasText: 'Groupe de prière · 5' })).toHaveCount(4);
@@ -143,6 +150,7 @@ test('Compte-rendu : compléter, envoyer, rattraper, faire le point, relire', as
 });
 
 test('Compte-rendu : la croisade entre dans le message, un chrono oublié est signalé, douze points restent lisibles', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/rapports');
   await page.getByRole('button', { name: /Ajouter une croisade/ }).click();
   await page.getByRole('dialog').getByRole('button', { name: /Enregistrer/ }).click();
@@ -176,4 +184,43 @@ test('Compte-rendu : la croisade entre dans le message, un chrono oublié est si
   await photo(page, 'douze');
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'jour'));
   await photo(page, 'douze-jour');
+});
+
+test('Compte-rendu : « Atteint » comble l’objectif, et les pages d’un livre se notent d’un doigt', async ({ page }) => {
+  await page.setViewportSize({ width: 440, height: 956 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Un objectif de 2 h de prière, posé dans Luther Life.
+  await page.goto('/projets/nouveau-sous-projet');
+  await page.getByRole('button', { name: /^Prière/ }).first().click();
+  await page.getByRole('button', { name: 'Créer le sous-projet' }).click();
+  await expect(page).toHaveURL(/\/projets\/sous-projet\//);
+  // Le temps d'écrire dans le cache local avant de recharger.
+  await page.waitForTimeout(1500);
+
+  await page.goto('/compte-rendu');
+  await page.getByRole('button', { name: /^Compléter PA / }).click();
+  const volet = page.getByRole('dialog', { name: 'Saisie rapide' });
+  await expect(volet).toContainText('sur 2h00');
+  await photo(page, 'objectif');
+  await volet.getByRole('button', { name: /^Atteint · 2h00/ }).click();
+  // Le point est tenu : la saisie passe au suivant.
+  await expect(volet.getByRole('heading', { name: 'Prière seule' })).toBeHidden();
+  await volet.getByRole('button', { name: 'Fermer' }).last().click();
+  await expect(page.getByRole('button', { name: /^Compléter PA : .*2h00\/2h00.*tenu$/ })).toBeVisible();
+
+  // Un livre ajouté dans la saisie complète se suit ensuite d'un doigt.
+  await page.getByRole('button', { name: /^Compléter CL / }).click();
+  await volet.getByRole('button', { name: /^Tout saisir/ }).click();
+  const complet = page.getByRole('dialog', { name: 'Saisir un jour' });
+  await complet.getByRole('button', { name: '+ Ajouter un livre' }).click();
+  await complet.getByRole('textbox', { name: 'Titre du livre' }).fill('Un livre à moi');
+  await complet.getByRole('textbox', { name: 'Pages au total' }).fill('100');
+  await complet.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  await complet.getByRole('button', { name: 'Fermer' }).last().click();
+  await page.getByRole('button', { name: /^Compléter CL / }).click();
+  await volet.getByRole('button', { name: 'Cinq pages de plus : Un livre à moi' }).click();
+  await expect(volet).toContainText('Un livre à moi · 5/100 p');
+  await photo(page, 'livre');
+  await volet.getByRole('button', { name: 'Fermer' }).last().click();
+  expect(await lireLeMessage(page)).toContain('Un livre à moi : 5/100p (+5p auj.)');
 });

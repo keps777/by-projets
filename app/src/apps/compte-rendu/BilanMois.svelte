@@ -41,7 +41,7 @@
 <ul aria-label="Totaux par point">
   {#each lignes as l (l.code)}
     <li aria-label={l.code}>
-      <span class="rang"><strong>{l.code}</strong><span>{l.comptes ? `${l.tenus}/${l.comptes} j` : '—'}</span></span>
+      <span class="entete-tuile"><strong>{l.code}</strong><span>{l.comptes ? `${l.tenus}/${l.comptes} j` : '—'}</span></span>
       <span class="total">{l.total}</span>
       <span class="serie">{l.serie > 1 ? `série ${l.serie}` : ''}</span>
     </li>
@@ -71,7 +71,7 @@
   .aide { margin: -6px 0 0; text-align: center; font-size: 12px; color: var(--gris); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   li { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 9px 10px; border: 1px solid var(--trait); border-radius: 16px; background: var(--carte-papier); }
-  .rang { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 6px; font-size: 12px; color: var(--gris); }
+  .entete-tuile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 6px; font-size: 12px; color: var(--gris); }
   strong { color: var(--encre); overflow-wrap: anywhere; }
   .total { font-family: var(--serif); font-size: 17px; overflow-wrap: anywhere; }
   .serie { font-size: 12px; color: var(--gris); min-height: 15px; }

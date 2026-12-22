@@ -24,7 +24,8 @@
   // Trois mois d'étagères, jamais avant le début.
   const etageres = $derived.by(() => {
     const courant = periodeDe('mois', auj);
-    return [-2, -1, 0].map((n) => decaler(courant, n)).filter((p) => p.fin >= etat.premier).map((p) => {
+    const precedent = decaler(courant, -1);
+    return [decaler(precedent, -1), precedent, courant].filter((p) => p.fin >= etat.premier).map((p) => {
       const mois = moisDe(p.debut);
       const jours = Array.from({ length: joursDuMois(mois) }, (_, i) => `${premierDuMois(mois).slice(0, 8)}${String(i + 1).padStart(2, '0')}`);
       return { mois, jours, envoyes: jours.filter((j) => etat.envoyes.has(j)).length };
@@ -124,7 +125,7 @@
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   li button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 14px 10px 12px; border: 1px solid var(--trait); border-radius: 16px; background: var(--carte-papier); color: var(--encre); text-align: left; }
   .corps { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .titre { font-family: var(--serif); font-size: 19px; }
+  .titre { font-family: var(--serif); font-size: 19px; font-weight: 500; }
   .meta { margin: 0; font-size: 13px; color: var(--gris); }
   .chevron { color: var(--gris); font-size: 20px; }
   .plus { min-height: 44px; border: 0; background: none; color: var(--gris); font-size: 14px; }

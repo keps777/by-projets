@@ -1,5 +1,6 @@
 <script lang="ts">
   // Saisir sans quitter l'écran : la mesure d'un point en un geste. Mêmes écritures que la saisie du jour des Rapports.
+  import { untrack } from 'svelte';
   import { itemsDesLivres, type MesureRapport } from '@core/rapport.ts';
   import { cleDuLivre, type LivreSuivi } from '@core/lignes.ts';
   import type { Jour, Metrique, TypeMetrique } from '@core/types.ts';
@@ -24,12 +25,12 @@
   let exact = $state(false);
   // Ne repart de zéro qu'en changeant de point, pas à chaque écriture (le point est alors recalculé).
   const idPoint = $derived(point?.point.id);
-  $effect(() => { void idPoint; choix = null; exact = false; });
+  // La mesure choisie à l'ouverture reste sous le doigt, même une fois son objectif atteint.
+  $effect(() => { void idPoint; untrack(() => { choix = (rapides.find((m) => manque(mesureDe(m.cle)) > 0) ?? rapides[0])?.cle ?? null; }); exact = false; });
 
   const mesureDe = (cle: string): MesureRapport | undefined => point?.mesures[point.point.mesures.findIndex((m) => m.cle === cle)];
   const rapides = $derived(metriques.filter((m) => estRapide(m.type)));
-  // D'abord la mesure qui n'est pas encore atteinte.
-  const metrique = $derived(rapides.find((m) => m.cle === choix) ?? rapides.find((m) => manque(mesureDe(m.cle)) > 0) ?? rapides[0] ?? null);
+  const metrique = $derived(rapides.find((m) => m.cle === choix) ?? rapides[0] ?? null);
   const mesure = $derived(metrique ? mesureDe(metrique.cle) : undefined);
   const fait = $derived(mesure?.fait ?? 0);
   const reste = $derived(manque(mesure));
@@ -64,7 +65,7 @@
   const lectures = $derived((point?.valeurs ?? []).map((v) => ({ cle: v.cle, jour: v.jour, valeur: v.valeur })));
   const pagesDe = (l: LivreSuivi) => { const x = itemsDesLivres([l], lectures, jour, jour)[0]?.livre; return x ? `${x.cumul}${x.total ? `/${x.total}` : ''} p` : 'terminé'; };
   const grand = $derived(!mesure ? '—' : metrique!.type === 'temps' ? formatTemps(fait, mesure.approx) : valeurCourte([{ ...mesure, attendu: null }], etat.signature.langue));
-  const objectif = $derived(mesure?.attendu ? `sur ${metrique!.type === 'temps' || metrique!.type === 'montant' || metrique!.type === 'distance' ? objectifLisible(mesure) : objectifLisible(mesure).split('/')[0]}${metrique!.type === 'nombre' ? ` ${metrique!.unite}` : ''}` : '');
+  const objectif = $derived(!mesure?.attendu ? (metrique?.type === 'nombre' ? metrique.unite : '') : `sur ${metrique!.type === 'temps' || metrique!.type === 'montant' || metrique!.type === 'distance' ? objectifLisible(mesure) : objectifLisible(mesure).split('/')[0]}${metrique!.type === 'nombre' ? ` ${metrique!.unite}` : ''}`);
 </script>
 
 <Volet {ouvert} {onfermer} label="Saisie rapide">
@@ -88,14 +89,14 @@
     {/if}
 
     {#if chrono}
-      <div class="rang">
+      <div class="ligne-volet">
         <span>Chrono <strong>{chrono.texte}</strong> pas encore compté</span>
         <button type="button" class="puce fort" onclick={onchrono}>{chrono.enCours ? 'Arrêter et valider' : 'Valider'}</button>
       </div>
     {/if}
 
     {#each livres as l (l.id)}
-      <div class="rang">
+      <div class="ligne-volet">
         <span class="titre-livre"><em>{l.titre}</em> · {pagesDe(l)}</span>
         <span class="deux">
           <button type="button" class="puce" aria-label="Une page de plus : {l.titre}" onclick={() => ajouter(cleDuLivre(l.id), 'nombre', 1)}>+1 p</button>
@@ -104,9 +105,9 @@
       </div>
     {/each}
     {#if passages}
-      <button type="button" class="rang lien-rang" onclick={ontout}><span class="gris">Passages</span><span class="titre-livre">{passages.texte?.trim() || 'Choisir'} ›</span></button>
+      <button type="button" class="ligne-volet lien-rang" onclick={ontout}><span class="gris">Passages</span><span class="titre-livre">{passages.texte?.trim() || 'Choisir'} ›</span></button>
     {/if}
-    {#if hier}<div class="rang"><span class="gris">Veille</span><strong>{hier}</strong></div>{/if}
+    {#if hier}<div class="ligne-volet"><span class="gris">Veille</span><strong>{hier}</strong></div>{/if}
 
     {#if metrique?.type === 'oui_non'}
       <div class="quatre deux-col">
@@ -120,6 +121,7 @@
         {/each}
       </div>
     {:else if metrique}
+      {#if metrique.cle === 'nombre:pages' && livres.length}<p class="hors-livres">Pages hors livres suivis</p>{/if}
       <div class="quatre">
         {#each boutons(metrique.type, metrique.cle) as b (b.delta)}<button type="button" onclick={() => ajouter(metrique.cle, metrique.type, b.delta)}>{b.libelle}</button>{/each}
       </div>
@@ -146,10 +148,11 @@
   .objectif { font-size: 16px; color: var(--gris); }
   .barre { height: 6px; border-radius: 3px; background: var(--trait); margin-top: 8px; overflow: hidden; }
   .barre div { height: 6px; background: var(--encre); }
-  .rang { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; font-size: 14px; }
+  .ligne-volet { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; font-size: 14px; }
   .lien-rang { width: 100%; padding: 0; border: 0; background: none; color: var(--encre); text-align: left; }
   .titre-livre { min-width: 0; overflow-wrap: anywhere; }
   .gris { color: var(--gris); }
+  .hors-livres { margin: 0 0 -6px; font-size: 12px; color: var(--gris); }
   .deux { flex: none; display: flex; gap: 8px; }
   .puce { flex: none; min-height: 44px; border-radius: 22px; }
   .fort { border-color: var(--encre); font-weight: 600; }

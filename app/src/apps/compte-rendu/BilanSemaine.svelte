@@ -30,12 +30,12 @@
 </div>
 
 <div class="tableau">
-  <div class="rang tete" aria-hidden="true">
+  <div class="colonne-grille tete" aria-hidden="true">
     <span></span>{#each jours as j, i (j)}<span>{'LMMJVSD'[i]}</span>{/each}<span class="fin">Jours</span>
   </div>
   <ul aria-label="Totaux par point">
     {#each lignes as l (l.code)}
-      <li class="rang" aria-label={l.code}>
+      <li class="colonne-grille" aria-label={l.code}>
         <span class="point">
           <span class="nom"><strong>{l.code}</strong>{#if l.serie > 1}<small>série {l.serie}</small>{/if}</span>
           <span class="total">{l.total}</span>
@@ -63,8 +63,8 @@
   figcaption { font-size: 12px; color: var(--gris); text-align: right; margin-top: 4px; }
   .tableau { padding: 10px 10px 2px 12px; border: 1px solid var(--trait); border-radius: 16px; background: var(--carte-papier); }
   ul { list-style: none; margin: 0; padding: 0; }
-  .rang { display: grid; grid-template-columns: minmax(84px, 1.9fr) repeat(7, minmax(0, 1fr)) 30px; align-items: center; }
-  li.rang { min-height: 52px; padding: 5px 0; border-top: 1px solid var(--cadre); }
+  .colonne-grille { display: grid; grid-template-columns: minmax(84px, 1.9fr) repeat(7, minmax(0, 1fr)) 30px; align-items: center; }
+  li.colonne-grille { min-height: 52px; padding: 5px 0; border-top: 1px solid var(--cadre); }
   .tete { font-size: 12px; font-weight: 600; color: var(--gris); text-align: center; padding-bottom: 4px; }
   .point { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-right: 4px; }
   .nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
