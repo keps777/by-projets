@@ -1,0 +1,23 @@
+/* Winning : cartes et listes communes aux écrans (spec §29). Les couleurs sont celles du Signet. */
+.wg { display: contents; }
+.wg .carte { display: block; width: 100%; box-sizing: border-box; padding: 14px 18px; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 18px; color: var(--encre); text-align: left; }
+.wg .ligne { display: flex; align-items: center; gap: 14px; }
+.wg .ligne .rond { flex: none; width: 46px; height: 46px; border-radius: 23px; background: var(--cadre); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 21px; }
+.wg .ligne .corps { flex: 1; min-width: 0; }
+.wg .ligne .corps b { display: block; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.wg .ligne .corps small { display: block; margin-top: 3px; font-size: 13px; color: var(--gris); overflow-wrap: anywhere; }
+.wg .ligne .droite { flex: none; font-size: 14px; font-weight: 600; }
+.wg .pile { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.wg .dessin { display: block; width: 100%; max-width: 392px; height: auto; margin: 0 auto; }
+.wg .centre { text-align: center; }
+.wg .note { font-size: 12px; line-height: 1.45; color: var(--gris); }
+.wg .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.wg .bloc { margin-top: 18px; }
+.wg .bloc > .rubrique { margin-bottom: 8px; }
+.wg .vide { margin: 22px auto; max-width: 300px; text-align: center; font-size: 15px; line-height: 1.5; color: var(--gris); }
+.wg h1 { font-size: 34px; }
+.wg .formulaire { display: flex; flex-direction: column; gap: 12px; }
+.wg .formulaire label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--gris); }
+.wg .actions-volet { display: flex; flex-direction: column; gap: 6px; }
+.wg .bouton { width: 100%; min-height: 52px; border-radius: 16px; border: 1px solid var(--encre); background: var(--encre); color: var(--papier); font-size: 16px; font-weight: 600; }
+.wg .bouton:disabled { opacity: 0.35; }
