@@ -21,8 +21,10 @@ async function completerPA(page: Page, heures: string) {
   const temps = volet.getByRole('group', { name: 'Mesure' }).getByRole('button', { name: /Temps/ });
   if (await temps.count()) await temps.click();
   await volet.getByRole('button', { name: 'Exact' }).click();
-  await volet.getByRole('spinbutton', { name: 'h', exact: true }).fill(heures);
-  await volet.getByRole('spinbutton', { name: 'h', exact: true }).blur();
+  for (const [nom, v] of [['min', '0'], ['s', '0'], ['h', heures]]) {
+    await volet.getByRole('spinbutton', { name: nom, exact: true }).fill(v);
+    await volet.getByRole('spinbutton', { name: nom, exact: true }).blur();
+  }
   await expect(volet.getByTestId('valeur-saisie')).toHaveText(`${heures}h00`);
   await volet.getByRole('button', { name: 'Fermer' }).last().click();
   await expect(volet).toBeHidden();

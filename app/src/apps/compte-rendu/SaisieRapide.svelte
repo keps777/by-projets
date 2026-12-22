@@ -22,7 +22,9 @@
 
   let choix = $state<string | null>(null);
   let exact = $state(false);
-  $effect(() => { void point?.point.id; choix = null; exact = false; });
+  // Ne repart de zéro qu'en changeant de point, pas à chaque écriture (le point est alors recalculé).
+  const idPoint = $derived(point?.point.id);
+  $effect(() => { void idPoint; choix = null; exact = false; });
 
   const mesureDe = (cle: string): MesureRapport | undefined => point?.mesures[point.point.mesures.findIndex((m) => m.cle === cle)];
   const rapides = $derived(metriques.filter((m) => estRapide(m.type)));

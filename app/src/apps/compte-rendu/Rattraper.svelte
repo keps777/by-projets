@@ -37,7 +37,7 @@
   }
 
   const cta = $derived(jours.length > 1 ? `Envoyer les ${jours.length} jours` : 'Envoyer ce jour');
-  const action = $derived(jours.length ? { label: cta, onclick: () => void envoyerTous(), desactive: !pret } : etat.ids.length ? { label: 'Retour à aujourd’hui', onclick: (): void => routeur.aller('/compte-rendu') } : null);
+  const action = $derived(jours.length ? { label: cta, onclick: (): void => void envoyerTous(), desactive: !pret } : etat.ids.length ? { label: 'Retour à aujourd’hui', onclick: (): void => routeur.aller('/compte-rendu') } : null);
   const lire = $derived(jours.length ? { onclick: () => (messageOuvert = true), desactive: !pret } : null);
 </script>
 
