@@ -5,7 +5,7 @@ Projet **Luther Life** (nom de dépôt : By Projets) : PWA personnelle de pilota
 ## Langue et approche
 - **Français** partout (interface, docs, messages de commit).
 - **Spec-driven** : toute fonctionnalité existe d'abord dans `docs/spec/` ; mettre la spec à jour avant ou avec le code.
-- Principes : mobile d'abord (iPhone, PWA), nuit par défaut, données sur Supabase avec cache hors ligne, rappels par notifications push uniquement, **aucun e-mail**, « discipline avec grâce ». Ne jamais committer de clé secrète ni l'adresse e-mail de l'utilisateur.
+- Principes : mobile d'abord (iPhone, PWA), nuit par défaut, données sur Supabase avec cache hors ligne, rappels par notifications push uniquement, **aucun e-mail** (seule exception : le lien « mot de passe oublié » que l'utilisateur demande), « discipline avec grâce ». Ne jamais committer de clé secrète ni l'adresse e-mail de l'utilisateur.
 
 ## Carte
 - `docs/02-specification.md` : index de la spec (17 sections dans `docs/spec/`, ne lire que les sections utiles).

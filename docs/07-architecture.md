@@ -32,7 +32,7 @@ Il n'y a **aucun serveur à gérer** : Vercel sert les fichiers de l'app, Supaba
 | **Back-end** | **Supabase** : API générée à partir de la base, pas de serveur maison | Solide, hébergé, gratuit pour démarrer. |
 | **Base de données** | **PostgreSQL** (Supabase). Migrations SQL versionnées dans `supabase/migrations/`. Types TypeScript générés. | Une source de vérité ; le schéma est lisible et testable. |
 | **Sécurité** | **Règles d'accès par ligne** (`user_id = auth.uid()`) sur chaque table | Même si l'app se trompe, la base refuse l'accès aux données d'autrui. |
-| **Authentification** | Supabase Auth, **e-mail et mot de passe**, inscription fermée après création du compte, aucun e-mail envoyé | Spec §11. |
+| **Authentification** | Supabase Auth, **e-mail et mot de passe**, inscription fermée après création du compte, un seul e-mail possible (mot de passe oublié) | Spec §11. |
 | **Fonctions serveur** | **Edge Functions** (TypeScript) | `envoyer-rappels`, `generer-rapports`, `materialiser-occurrences`. |
 | **Planification** | **pg_cron** appelle les fonctions chaque minute (rappels, rapport) et chaque nuit (occurrences) | Rappels et rapport même app fermée. |
 | **Notifications** | **Web Push** (VAPID) : l'app s'abonne ; la fonction `envoyer-rappels` envoie | Seul canal de rappel (spec §10). |

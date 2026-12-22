@@ -6,7 +6,7 @@
 | Sujet | Décision |
 |---|---|
 | Calendrier externe | Aucun import. Les rendez-vous sont des tâches sans projet. |
-| E-mails | Aucun, y compris pour le compte. Connexion par e-mail et mot de passe seulement. |
+| E-mails | Aucun, sauf le lien « mot de passe oublié » demandé par l'utilisateur (22 déc. 2026). Connexion par e-mail et mot de passe seulement. |
 | Utilisateurs | Un seul en v1. |
 | Document final en PDF | Un **format type** commun à tous les sous-projets, dont le contenu s'adapte au type de projet (§6.1). Pas de reproduction à l'identique du modèle LaTeX. |
 | Hébergement | Vercel (front) et Supabase (données et fonctions). |

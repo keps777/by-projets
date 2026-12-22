@@ -251,3 +251,5 @@ Outil de comparaison : voir la méthode dans ce journal ; relancer une passe à 
 **Tableau d'obéissances prérempli (11 déc.)** : modèle par défaut (toutes les obéissances validées) avec rythme par jour de semaine (`revientCeJour`) ; testé (unit + e2e).
 
 **Calendrier rempli jusqu'à fin 2027 (12 déc.)** : les séries (horaire type, tâches récurrentes) sont matérialisées jusqu'au 31 déc. 2027 (`HORIZON_FIN`) ; écritures par lot du magasin rendues linéaires (index par id, bulkPut).
+
+**Mot de passe oublié (22 déc.)** : lien par e-mail depuis Connexion, saisie du nouveau mot de passe au retour (`data/recuperation.ts`, flux implicit) ; seule exception à « aucun e-mail » (spec §11). Non vérifié avec un vrai envoi.

@@ -4,7 +4,7 @@
 
 | Écran | Planche des maquettes | Contenu et règles |
 |---|---|---|
-| **Connexion** | Connexion | Se connecter / Créer un compte (utilisé une seule fois), e-mail, mot de passe (afficher), prénom à la création. |
+| **Connexion** | Connexion | Se connecter / Créer un compte (utilisé une seule fois), e-mail, mot de passe (afficher), prénom à la création. « Mot de passe oublié ? » : demande du lien, puis saisie du nouveau mot de passe au retour du lien. |
 | **Installation** | Installer | 4 étapes à cocher pour ajouter l'app à l'écran d'accueil. |
 | **Autorisation des notifications** | AutoriserNotifications | Aperçu, délai par défaut, titres visibles, bouton qui ouvre la demande du système. |
 | **Le Fil** (accueil) | Main, FilLance, FilConfirmer, FilVolet, FilReporter | Titre « {Prénom} Life », recherche, notifications, **+**. Sélecteur **Jour · Semaine · Mois**. Bandeau des jours **cliquable**. Journée de 24 h avec **ligne de l'heure en direct** et pastille de l'heure. Blocs de la couleur de la rubrique, ▶ pour lancer, bloc plein et coche si fait, cercle vide sinon, progression du mois du projet sur chaque bloc. Carte du bas : « En ce moment » / « Ensuite » avec Lancer, Pause, Terminer ; **glisser la carte vers le haut** affiche les blocs **non faits** qui suivent (demain, les jours d'après…), **vers le bas** ceux d'avant (en retard, jours passés) ; un bloc marqué fait n'y apparaît jamais ; le rang « 2/5 » s'affiche à côté du titre : le 2e des 5 blocs non faits **du jour du bloc affiché**, « Lancer » seulement pour un bloc d'aujourd'hui. |

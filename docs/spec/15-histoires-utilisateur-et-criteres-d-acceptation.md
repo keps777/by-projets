@@ -7,7 +7,7 @@ Format : *En tant que moi, je veux… afin de…*. Chaque critère est vérifiab
 **US-01 · Compte.** Je veux créer un compte et me connecter avec e-mail et mot de passe.
 - La création demande prénom, e-mail et mot de passe de 12 caractères au moins ; le prénom devient le titre « {Prénom} Life ».
 - Après connexion, mes projets par défaut (voir `04`) et mes modèles sont déjà présents.
-- Aucune récupération de mot de passe par e-mail en v1 ; l'inscription se ferme une fois mon compte créé.
+- « Mot de passe oublié ? » envoie un lien par e-mail ; le lien permet de choisir un nouveau mot de passe ; l'inscription se ferme une fois mon compte créé.
 
 **US-02 · Installation.** Je veux ajouter l'app à l'écran d'accueil de mon iPhone.
 - Un pas à pas en 4 étapes s'affiche au premier lancement.

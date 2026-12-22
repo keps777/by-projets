@@ -70,8 +70,8 @@ supabase.com. Ne jamais écrire une clé secrète dans le dépôt ni dans un cha
    - Sign In / Providers → Email : **Confirm email désactivé** (aucun e-mail envoyé).
    - **Longueur minimale du mot de passe : 12**.
    - Créer LE compte depuis l'app, puis **désactiver les inscriptions** (« Allow new users to sign up » = off).
-   - Aucun modèle d'e-mail ni SMTP à configurer : pas de récupération de mot de passe en v1 (spec §11) ; en cas d'oubli,
-     changer le mot de passe depuis Authentication → Users.
+   - Mot de passe oublié (spec §11) : URL Configuration → Site URL = adresse de l'app. L'envoi intégré ne livre qu'aux membres
+     de l'organisation Supabase ; pour une autre adresse, configurer un SMTP (Authentication → Emails).
 8. **Essai** : se connecter dans l'app (elle appelle `initialiser_compte`), autoriser les notifications, créer une tâche
    avec rappel, puis lancer à la main :
    ```sh
