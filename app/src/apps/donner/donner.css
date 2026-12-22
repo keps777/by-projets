@@ -1,0 +1,31 @@
+/* Styles partagés des écrans de « Donner » (thème Le Signet). */
+.dn-sans-titre header h1 { display: none; }
+.dn-sans-titre header { margin-bottom: 8px; }
+.signet .dn-grand { margin: 0; font-size: 46px; line-height: 1.04; overflow-wrap: anywhere; }
+.signet .dn-grand span { color: var(--gris); }
+.signet .dn-section { margin: 26px 0 12px; }
+.signet h2.rubrique { font-family: var(--sans); font-weight: 600; letter-spacing: 0.09em; }
+.signet .dn-carte { display: block; width: 100%; box-sizing: border-box; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 16px; padding: 14px 16px; color: var(--encre); text-decoration: none; text-align: left; }
+.signet .dn-pile { display: flex; flex-direction: column; gap: 8px; }
+.signet .dn-ligne { display: flex; align-items: center; gap: 14px; }
+.signet .dn-ligne .dn-corps { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.signet .dn-titre { display: block; font-size: 16px; font-weight: 600; }
+.signet .dn-sous { display: block; font-size: 13px; color: var(--gris); margin-top: 2px; }
+.signet .dn-droite { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.signet .dn-rond { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--cadre); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 19px; }
+.signet .dn-choix { display: flex; gap: 8px; }
+.signet .dn-choix > button { flex: 1; min-width: 0; min-height: 46px; border-radius: 23px; border: 1px solid var(--trait); background: var(--carte-papier); color: var(--encre); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.signet .dn-choix > button[aria-pressed='true'], .signet .dn-tuile[aria-pressed='true'], .signet .dn-avatar[aria-pressed='true'] .dn-lettre { background: var(--encre); border-color: var(--encre); color: var(--papier); }
+.signet .dn-avatars { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.signet .dn-avatar { flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; padding: 0; color: var(--encre); }
+.signet .dn-avatar .dn-lettre { width: 54px; height: 54px; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--trait); background: var(--carte-papier); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 22px; }
+.signet .dn-avatar .dn-nom { font-size: 12px; color: var(--gris); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.signet .dn-oeil { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--gris); font-size: 13px; }
+.signet .dn-entre { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.signet .dn-verset { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--trait); text-align: center; color: var(--gris); }
+.signet .dn-verset blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.45; }
+.signet .dn-verset figcaption { font-size: 12px; margin-top: 8px; }
+.signet .dn-vide { text-align: center; padding: 24px 8px; color: var(--gris); font-size: 15px; line-height: 1.5; }
+.signet .dn-champs { display: flex; flex-direction: column; gap: 6px; }
+.signet .dn-champs label { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gris); margin-top: 14px; }
+.signet .dn-liens { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
