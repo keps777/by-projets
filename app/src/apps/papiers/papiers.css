@@ -1,0 +1,14 @@
+/* Cartes et champs communs aux pages de « Mes papiers ». */
+.signet .carte { display: block; box-sizing: border-box; border: 1px solid var(--trait); border-radius: 18px; background: var(--carte-papier); color: var(--encre); padding: 16px 20px; text-decoration: none; }
+.signet .carte.encre { background: var(--encre); border-color: var(--encre); color: var(--papier); }
+.signet .carte .nom { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; overflow-wrap: anywhere; }
+.signet .champs { display: flex; flex-direction: column; gap: 14px; }
+.signet .champs label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--gris); }
+.signet .champs label.coche { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; color: var(--encre); }
+.signet .champs input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--encre); }
+.signet .champs input[type='date'] { min-height: 48px; }
+.signet .champs .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.signet .erreur { margin: 0; font-size: 14px; font-weight: 600; color: var(--encre); border-left: 3px solid var(--encre); padding-left: 10px; }
+.signet .actions { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.signet .actions .lien { min-height: 44px; }
+.signet .titre-bloc { margin: 26px 0 6px; font-size: 22px; }
