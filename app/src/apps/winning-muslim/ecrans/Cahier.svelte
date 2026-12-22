@@ -40,7 +40,7 @@
       <p class="centre discret">{choisie ? 'Rien de noté sur cette question.' : 'Après une conversation, note la question posée : tu sauras quoi travailler.'}</p>
     {/each}
   </div>
-  <p class="centre petit">Pour toi seul, dans ton compte.</p>
+  <p class="centre petit seul">Pour toi seul, dans ton compte.</p>
 </Coque>
 
 <style>
@@ -48,4 +48,5 @@
   .entete { display: flex; justify-content: space-between; gap: 8px; }
   .texte { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.3; margin-top: 3px; white-space: pre-line; }
   a.lien { display: inline-block; }
+  .seul { margin: 14px 0 0; }
 </style>

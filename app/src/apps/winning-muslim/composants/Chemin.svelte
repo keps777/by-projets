@@ -2,7 +2,7 @@
   // Le chemin avec un ami : les pas faits, le pas en cours (en rouge), la suite à son rythme.
   let { faits, courant, detail }: { faits: { nom: string; date: string }[]; courant: string; detail: string } = $props();
 
-  const PLACES: [number, number][] = [[34, 252], [196, 228], [90, 160]];
+  const PLACES: [number, number][] = [[34, 252], [196, 228], [128, 160]];
   const ICI: [number, number] = [240, 108];
   // Les derniers pas faits occupent les places les plus proches du pas en cours.
   const poses = $derived(faits.slice(-3).map((f, i, l) => ({ ...f, p: PLACES[3 - l.length + i] })));

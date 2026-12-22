@@ -45,7 +45,7 @@ export const QUESTIONS: Question[] = [
     garde: { titre: 'Sois franc', texte: 'Reconnais les variantes. N’avance aucun chiffre dont tu n’es pas sûr.' },
     aSavoir: [
       'Le grand rouleau d’Ésaïe, trouvé à Qumrân, a été copié avant Jésus-Christ.',
-      'Le papyrus P52, un petit fragment de l’Évangile de Jean, est généralement daté du IIe siècle.',
+      'Le papyrus P52 est un petit fragment de l’Évangile de Jean, parmi les plus anciens connus. Sa date exacte est débattue.',
       'Le Codex Sinaïticus, du IVe siècle, contient le Nouveau Testament entier.',
       'La fin de Marc (16:9-20) et le récit de Jean 7:53 à 8:11 manquent dans de très anciens manuscrits.'
     ]
@@ -68,7 +68,7 @@ export const QUESTIONS: Question[] = [
     montre: 'donne',
     demande: { texte: 'Si Dieu voulait montrer son amour jusqu’au bout, à quoi cela ressemblerait-il ?' },
     garde: { titre: 'Honore Jésus avec lui', texte: 'Il veut le protéger de la honte : commence par là.' },
-    aSavoir: ['Tacite, historien romain non chrétien, écrit au début du IIe siècle que « Christus » fut exécuté sous Ponce Pilate (Annales 15.44).']
+    aSavoir: ['Tacite, historien romain non chrétien, écrit au début du IIe siècle que « Christus » fut exécuté sous Ponce Pilate (Annales).']
   },
   {
     id: 'prophete', titre: 'Et le Prophète ?', roue: ['Et le', 'Prophète ?'], court: 'Prophète', icone: 'rouleau',

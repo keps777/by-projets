@@ -54,7 +54,7 @@
   <Coque titre={`${justes} sur ${seance.length}`} surtitre="Entraînement terminé" retour={BASE}
     secondaire={{ label: 'Encore', onclick: recommencer }}
     action={{ label: 'Voir mon parcours', onclick: () => routeur.aller(`${BASE}/parcours`) }}>
-    <p class="serif">Une question est prête après une bonne réponse sur trois jours différents.</p>
+    <p class="voix">Une question est prête après une bonne réponse sur trois jours différents.</p>
     <p class="discret">Avec une vraie personne, écoute jusqu’au bout avant de répondre.</p>
   </Coque>
 {/if}

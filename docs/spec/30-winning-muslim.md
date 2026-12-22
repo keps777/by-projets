@@ -48,8 +48,8 @@ Fiches (notes cachées, §20), synchronisées avec le compte, absentes du Carnet
 Les six réponses, les douze profils d'entraînement et les références sont un premier jet, **à faire relire** (un pasteur et, si possible, une personne qui connaît bien l'islam) avant de s'y fier.
 
 - Versets : Louis Segond 1910 (`contenu/versets.ts`), un extrait reprend un passage continu.
-- Coran : références 2:79, 3:45, 4:48, 4:157-158, 4:171, 5:13, 5:46-47, 5:116, 7:8-9, 19, 33:40, 61:6, 101:6-9, 112.
-- Manuscrits : dates volontairement larges (rouleau d'Ésaïe « avant Jésus-Christ », P52 « IIe siècle » — débattu —, Sinaïticus « IVe siècle », Coran « VIIe siècle »). « 250 ans et plus » découle des deux dernières.
+- Vérification faite : références du Coran (2:79, 3:45, 4:48, 4:157-158, 4:171, 5:13, 5:46-47, 5:116, 7:8-9, 19, 33:40, 61:6, 101:6-9, 112), manuscrits, Tacite et hadith ont été recoupés par **recherche web, sur les titres et adresses des résultats seulement**, sans lire les pages. La relecture doit ouvrir les sources.
+- Manuscrits : dates volontairement larges (rouleau d'Ésaïe « avant Jésus-Christ », Sinaïticus « IVe siècle », Coran « VIIe siècle »). « 250 ans et plus » découle des deux dernières. Le siècle du P52, non confirmé, n'est pas affiché.
 - Lien offert : Luc en Louis Segond sur levangile.com.
 
 ## Pas fait dans cette version

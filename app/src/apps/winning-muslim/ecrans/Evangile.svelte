@@ -31,13 +31,13 @@
       <li>
         <button type="button" aria-current={ici === i ? 'step' : undefined} onclick={() => { ici = i; }}>
           <span class="no">{i + 1}</span>
-          <span><span class="serif">{e.titre}</span><span class="texte">« {v.texte} »</span><span class="petit">{v.ref}{e.aussi ? ` · ${e.aussi}` : ''}</span></span>
+          <span><span class="voix">{e.titre}</span><span class="texte">« {v.texte} »</span><span class="petit">{v.ref}{e.aussi ? ` · ${e.aussi}` : ''}</span></span>
         </button>
       </li>
     {/each}
   </ol>
 
-  <div class="carte centre"><span class="rubrique">Puis demande</span><br><span class="serif">« {PUIS_DEMANDE} »</span></div>
+  <div class="carte centre"><span class="rubrique">Puis demande</span><br><span class="voix">« {PUIS_DEMANDE} »</span></div>
 </Coque>
 
 <style>

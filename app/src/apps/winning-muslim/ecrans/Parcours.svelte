@@ -56,7 +56,7 @@
   .grille span.priere, .legende .priere { background: var(--gris); border-color: var(--gris); }
   .grille span.rencontre, .legende .rencontre { background: var(--encre); border-color: var(--encre); }
   .grille span.courante { background: var(--rouge); border-color: var(--rouge); }
-  .legende { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .legende { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 0; }
   .legende i { width: 10px; height: 10px; border-radius: 3px; margin-left: 8px; border: 1px solid; }
   .legende .ici { background: var(--rouge); border-color: var(--rouge); }
   .citation { margin-top: 18px; }

@@ -13,7 +13,7 @@
 .wm .ligne { display: flex; align-items: center; gap: 14px; }
 .wm .grand { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .wm .pastille { flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--cadre); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 20px; }
-.wm .serif { font-family: var(--serif); font-size: 20px; line-height: 1.3; }
+.wm .voix { font-family: var(--serif); font-size: 20px; line-height: 1.3; }
 .wm .petit { font-size: 12px; color: var(--gris); }
 .wm .centre { text-align: center; }
 .wm .citation { margin: 0; text-align: center; font-family: var(--serif); font-size: 20px; line-height: 1.35; text-wrap: balance; }
@@ -21,3 +21,7 @@
 .wm .dessin > svg { display: block; width: 100%; height: auto; }
 .wm .pose { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; color: var(--encre); font: inherit; text-align: center; cursor: pointer; }
 .wm svg text { font-family: var(--sans); fill: var(--encre); }
+/* Le bouton qui masque les prénoms, à côté du signet, ne recouvre pas le titre. */
+.wm .coque:has(.verrou) header { padding-right: 94px; }
+.wm .coque:has(.verrou) header h1 { font-size: 36px; }
+.wm .coque:has(.verrou) header .retour ~ h1 { font-size: 40px; }

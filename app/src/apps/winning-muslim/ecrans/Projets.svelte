@@ -16,7 +16,7 @@
   const prochain = $derived(prochaineRencontre(tous, jour));
   const angle = (i: number) => (i * 360) / Math.max(1, assis.length);
   const x = (v: number) => `${(v / 392) * 100}%`;
-  const y = (v: number) => `${(v / 372) * 100}%`;
+  const y = (v: number) => `${(v / 382) * 100}%`;
 
   function plusUne(p: ProjetFiche): void {
     const { id, ...v } = p;
@@ -30,19 +30,19 @@
   <Verrou />
 
   <div class="dessin">
-    <svg viewBox="0 0 392 372" aria-hidden="true">
-      <circle cx="196" cy="182" r="108" fill="var(--carte-papier)" stroke="var(--gris)" stroke-width="1.5" />
-      <circle cx="196" cy="182" r="98" fill="none" stroke="var(--trait)" />
+    <svg viewBox="0 0 392 382" aria-hidden="true">
+      <circle cx="196" cy="200" r="102" fill="var(--carte-papier)" stroke="var(--gris)" stroke-width="1.5" />
+      <circle cx="196" cy="200" r="92" fill="none" stroke="var(--trait)" />
       {#each assis as a, i (a.id)}
-        {@const p = point(196, 182, 76, angle(i))}
+        {@const p = point(196, 200, 72, angle(i))}
         <g transform={`translate(${p[0]} ${p[1]})`} fill="none" stroke="var(--encre)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-8-6H8L6 15H-6zM-7 3H7M-3-20q3 3 0 6t0 5M3-20q3 3 0 6t0 5" /></g>
       {/each}
-      <circle cx="196" cy="182" r="36" fill="var(--papier)" stroke="var(--trait)" />
-      <text x="196" y="184" text-anchor="middle" font-size="30" style="font-family: var(--serif)">{tous.length}</text>
-      <text x="196" y="202" text-anchor="middle" font-size="11" style="fill: var(--gris)">{tous.length > 1 ? 'amis' : 'ami'}</text>
+      <circle cx="196" cy="200" r="36" fill="var(--papier)" stroke="var(--trait)" />
+      <text x="196" y="202" text-anchor="middle" font-size="30" style="font-family: var(--serif)">{tous.length}</text>
+      <text x="196" y="220" text-anchor="middle" font-size="11" style="fill: var(--gris)">{tous.length > 1 ? 'amis' : 'ami'}</text>
     </svg>
     {#each assis as a, i (a.id)}
-      {@const p = point(196, 182, 146, angle(i))}
+      {@const p = point(196, 200, 150, angle(i))}
       <a class="pose siege" class:prochain={a.id === prochain?.id} style:left={x(p[0])} style:top={y(p[1])} href={`${BASE}/ami/${a.id}`}>
         <span class="rond">{ecran.initiale(a)}</span>
         <b>{ecran.nom(a)}</b>

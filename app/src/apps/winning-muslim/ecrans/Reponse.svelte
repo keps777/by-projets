@@ -26,14 +26,14 @@
         <button type="button" class="carte" aria-current={ici === i ? 'step' : undefined} onclick={() => { ici = i; }}>
           <span class="rubrique">{i + 1} · {nom}</span>
           {#if i === 0}
-            <span class="serif">{q.ecoute.texte}</span><span class="note">{q.ecoute.source}</span>
+            <span class="voix">{q.ecoute.texte}</span><span class="note">{q.ecoute.source}</span>
           {:else if i === 1}
-            <span class="serif">{q.precise}</span>
+            <span class="voix">{q.precise}</span>
           {:else if i === 2}
-            <span class="serif">« {montre.texte} »</span><span class="note">{montre.ref}</span>
-            {#if aussi}<span class="serif">« {aussi.texte} »</span><span class="note">{aussi.ref}</span>{/if}
+            <span class="voix">« {montre.texte} »</span><span class="note">{montre.ref}</span>
+            {#if aussi}<span class="voix">« {aussi.texte} »</span><span class="note">{aussi.ref}</span>{/if}
           {:else}
-            <span class="serif">« {q.demande.texte} »</span>{#if q.demande.note}<span class="note">{q.demande.note}</span>{/if}
+            <span class="voix">« {q.demande.texte} »</span>{#if q.demande.note}<span class="note">{q.demande.note}</span>{/if}
           {/if}
         </button>
       </li>

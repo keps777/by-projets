@@ -22,7 +22,7 @@
   const autres = $derived(centre ? tous.filter((a) => a.id !== centre.id).slice(0, 4) : []);
   const prie = $derived(!!centre?.prie.includes(jour));
   const jours = $derived(centre ? joursPries(centre.prie, jour) : 0);
-  const titre = $derived(!centre ? 'Pour qui prier ?' : prie && !propose ? 'Tu as prié.' : `Prie pour ${ecran.nom(centre)}.`);
+  const titre = $derived(!centre ? 'Pour qui prier ?' : !prie ? `Prie pour ${ecran.nom(centre)}.` : propose ? `Prié pour ${ecran.nom(centre)}.` : 'Tu as prié.');
   const etude = $derived(questionDe(aMaitriser(QUESTIONS.map((q) => q.id), appris(), notes()) ?? undefined));
   const rdv = $derived(prochaineRencontre(tous, jour));
 
@@ -81,13 +81,13 @@
         <span class="pastille"><Icone nom={etude.icone} /></span>
         <span class="grand">
           <span class="rubrique">La question à maîtriser</span><br>
-          <span class="serif">{etude.titre}</span>
+          <span class="voix">{etude.titre}</span>
           <span class="crans" role="img" aria-label={`${n} sur ${NIVEAU_PRET}`}>{#each Array(NIVEAU_PRET) as _, i (i)}<i class:plein={i < n}></i>{/each}<span class="petit">{n} sur {NIVEAU_PRET}</span></span>
         </span>
         <span class="petit" aria-hidden="true">›</span>
       </a>
     {:else}
-      <a class="carte" href={`${BASE}/parcours`}><span class="serif">Les six réponses sont prêtes.</span></a>
+      <a class="carte" href={`${BASE}/parcours`}><span class="voix">Les six réponses sont prêtes.</span></a>
     {/if}
     {#if rdv && rdv.jour}
       <a class="carte ligne" href={`${BASE}/ami/${rdv.id}`}>

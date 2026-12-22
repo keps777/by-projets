@@ -25,18 +25,23 @@
     <Chemin {faits} courant={ecran.texte(a.pas) || 'Prochain pas ?'} detail="maintenant" />
     <div class="pile">
       <button type="button" class="carte ligne" onclick={modifier}>
-        <span class="grand"><span class="rubrique">Prochain pas</span><br><span class="serif">{ecran.texte(a.pas) || 'À choisir'}</span></span>
+        <span class="grand"><span class="rubrique">Prochain pas</span><br><span class="voix">{ecran.texte(a.pas) || 'À choisir'}</span></span>
         {#if a.jour}<b class="petit">{quand(a.jour, jour)} {heureCourte(a.heure)}</b>{/if}
       </button>
       <button type="button" class="carte ligne" aria-pressed={prie} onclick={() => prier(a.id, jour)}>
-        <span class="grand"><span class="rubrique">Prier pour {ecran.nom(a)}</span><br><span class="serif">{prie ? 'Prié aujourd’hui ✓' : 'J’ai prié aujourd’hui'}</span></span>
+        <span class="grand"><span class="rubrique">Prier pour {ecran.nom(a)}</span><br><span class="voix">{prie ? 'Prié aujourd’hui ✓' : 'J’ai prié aujourd’hui'}</span></span>
         <b class="petit">{a.prie.length} j</b>
       </button>
     </div>
-    <p class="centre petit">Sa sécurité d’abord : n’en parle pas sans son accord.</p>
+    <p class="centre petit securite">Sa sécurité d’abord : n’en parle pas sans son accord.</p>
   </Coque>
 {:else}
   <Coque titre="Introuvable" retour={`${BASE}/projets`} onglets={onglets('projets')}>
     <p class="discret">Cet ami n’est plus à ta table.</p>
   </Coque>
 {/if}
+
+<style>
+  .pile { margin-top: 14px; }
+  .securite { margin: 14px 0 0; }
+</style>
