@@ -20,6 +20,7 @@
   }
 </script>
 
+<div class="cahier">
 <Coque surtitre="Cahier · privé" titre="Ceux que tu accompagnes" onglets={onglets('cahier')}
   action={{ label: 'Noter une conversation', onclick: () => routeur.aller('/winning/noter') }}>
   <div class="orbite">
@@ -47,6 +48,7 @@
   {/if}
   <p class="centre"><button type="button" class="lien gris" onclick={() => (ouvert = true)}>Ajouter une personne sans conversation</button></p>
 </Coque>
+</div>
 
 <Volet ouvert={ouvert} onfermer={() => (ouvert = false)} label="Ajouter une personne">
   <form class="signet wg formulaire volet" onsubmit={(e) => { e.preventDefault(); if (prenom.trim()) ajouter(); }}>
@@ -58,6 +60,8 @@
 </Volet>
 
 <style>
+  .cahier { display: contents; }
+  .cahier :global(h1) { font-size: 29px; }
   .orbite { position: relative; width: 100%; max-width: 372px; aspect-ratio: 1; margin: 0 auto 8px; }
   svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--trait); }
   .centre-orbite { position: absolute; left: 33%; top: 33%; width: 34%; height: 34%; margin: 0; border-radius: 50%; background: var(--encre); color: var(--papier); display: flex; flex-direction: column; align-items: center; justify-content: center; }

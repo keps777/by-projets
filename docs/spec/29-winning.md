@@ -20,7 +20,7 @@ Application de la suite (§20), adresse `/winning` : gagner des âmes sur le ter
 Onglets : Aujourd'hui · Projets · Cahier · Parcours.
 
 ## Contenu intégré
-- Douze réponses, chacune avec son chemin complet ; versets Louis Segond 1910.
+- Douze réponses, chacune avec son chemin complet ; versets Louis Segond 1910 (saisis de mémoire : à relire sur une édition de référence avant de s’y fier mot à mot).
 - Le pont en cinq temps et la marche à suivre quand la personne veut croire.
 - Cinq situations d'entraînement (profils inventés, annoncés comme tels).
 

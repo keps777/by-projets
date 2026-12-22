@@ -64,7 +64,7 @@
   .accueil { display: contents; }
   .accueil :global(h1) { font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--gris); letter-spacing: 0; }
   .accueil :global(header) { margin-bottom: 8px; }
-  .compteur { font-family: var(--serif); font-size: clamp(72px, 24vw, 100px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 6px 0 16px; }
+  .compteur { font-family: var(--serif); font-size: clamp(72px, 24vw, 100px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 24px 0 16px; }
   circle.plein { fill: var(--encre); }
   circle.ici { fill: var(--rouge); }
   circle.vide { fill: none; stroke: var(--gris); stroke-width: 1.3; opacity: 0.7; }
