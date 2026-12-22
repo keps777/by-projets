@@ -30,7 +30,8 @@
   const ANCIENNES: Record<string, string> = { jusquici: '/priere/parcours', psaume: '/priere/psaumes', voix: '/priere/psaumes', p: '/priere', temps: '/priere' };
   $effect(() => {
     if (ANCIENNES[vue]) routeur.aller(ANCIENNES[vue], true);
-    else if (vue === 'seance' && !ui.priere) routeur.aller('/priere', true);
+    // L'adresse réelle, pas la vue : après l'enregistrement, on est déjà parti vers « Ton psaume ».
+    else if (!ui.priere && routeur.chemin === '/priere/seance') routeur.aller('/priere', true);
   });
 </script>
 
