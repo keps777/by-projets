@@ -9,8 +9,17 @@ Chaque application s'ajoute à part sur l'écran d'accueil de l'iPhone (ouvrir s
 | Prier | `/priere` | PA | §22 |
 | Dévorer | `/lire` | CL | §23 |
 | Compte-rendu | `/compte-rendu` | tous | §24 |
+| Finances | `/finances` | — | §25 |
+| Jeûner | `/jeuner` | — | §26 |
+| Donner | `/donner` | — | §27 |
+| Mes papiers | `/papiers` | — | §28 |
+| Winning | `/winning` | — | §29 |
+| Winning Muslim | `/winning-muslim` | — | §30 |
+| Winning Famille | `/winning-famille` | — | §31 |
+| Build disciple | `/disciple` | — | §32 |
+| Actions | `/actions` | — | §33 |
 
 ## Règles communes
 - **Thème « Le Signet »** : papier et encre, un seul rouge (« tu es ici »), un verbe en grand titre, un seul bouton noir en bas, des filets plutôt que des cadres, aucun halo ni dégradé. Jour / nuit suivent le réglage Apparence (nuit par défaut). Titres et Écriture en Newsreader, interface en Geist.
-- **Données** : aucune table ajoutée. Le temps et les mesures vont dans le point du rapport de l'application (le rapport de Luther Life les voit). Le reste est rangé en **fiches** : notes cachées (`source_label` préfixé `rdqd:`, `priere:`, `lire:` ou `rendu:`, `texte` en JSON), absentes du Carnet et du PDF. Elles sont numérotées à part (à partir de 1 000 000 000) : elles ne trouent pas la numérotation du Carnet (§18).
+- **Données** : aucune table ajoutée. Le temps et les mesures vont dans le point du rapport de l'application (le rapport de Luther Life les voit). Le reste est rangé en **fiches** : notes cachées (`source_label` préfixé `rdqd:`, `priere:`, `lire:`, `rendu:` ou celui de l'application (`apps/commun/donnees.ts`), `texte` en JSON), absentes du Carnet et du PDF. Elles sont numérotées à part (à partir de 1 000 000 000) : elles ne trouent pas la numérotation du Carnet (§18).
 - **Hors ligne** : comme Luther Life (cache local, envoi au retour du réseau).

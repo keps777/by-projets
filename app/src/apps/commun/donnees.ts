@@ -7,7 +7,8 @@ import { magasin } from '../../data/magasin.svelte.ts';
 import { ajouterNote, modifierNote, supprimerNote, toutesLesNotes } from '../../data/actions/notes.ts';
 import { enregistrerSession, type ValeurSession } from '../../screens/rapports/session.ts';
 
-export const PREFIXES = { rdqd: 'rdqd:', priere: 'priere:', lire: 'lire:', rendu: 'rendu:' } as const;
+export const PREFIXES = { rdqd: 'rdqd:', priere: 'priere:', lire: 'lire:', rendu: 'rendu:',
+  finances: 'finances:', jeuner: 'jeuner:', donner: 'donner:', papiers: 'papiers:', winning: 'winning:', muslim: 'muslim:', famille: 'famille:', disciple: 'disciple:', actions: 'actions:' } as const;
 
 export const pointParCode = (code: string): PointRapportLigne | undefined => magasin.lignes.points_rapport.find((p) => p.code === code && p.actif) ?? magasin.lignes.points_rapport.find((p) => p.code === code);
 

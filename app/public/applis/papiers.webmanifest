@@ -1,0 +1,25 @@
+{
+  "id": "/papiers",
+  "name": "Mes papiers",
+  "short_name": "Mes papiers",
+  "description": "Mes documents et leurs échéances",
+  "lang": "fr-CA",
+  "start_url": "/papiers",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/papiers-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/papiers-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

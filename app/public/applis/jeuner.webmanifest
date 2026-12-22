@@ -1,0 +1,25 @@
+{
+  "id": "/jeuner",
+  "name": "Jeûner",
+  "short_name": "Jeûner",
+  "description": "Mes jeûnes et ce que j’y cherche",
+  "lang": "fr-CA",
+  "start_url": "/jeuner",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/jeuner-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/jeuner-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

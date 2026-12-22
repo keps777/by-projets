@@ -1,0 +1,25 @@
+{
+  "id": "/winning",
+  "name": "Winning",
+  "short_name": "Winning",
+  "description": "Gagner des âmes",
+  "lang": "fr-CA",
+  "start_url": "/winning",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/winning-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/winning-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

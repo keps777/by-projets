@@ -33,6 +33,15 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 22 | [Prier](spec/22-priere.md) | Temps de prière, action de grâce guidée, sujets | 50 |
 | 23 | [Dévorer](spec/23-lire.md) | Littérature chrétienne : séance, livres, notes, projets | 28 |
 | 24 | [Compte-rendu](spec/24-compte-rendu.md) | Envoyer, rattraper, faire le bilan | 28 |
+| 25 | [Finances](spec/25-finances.md) | En développement | — |
+| 26 | [Jeûner](spec/26-jeuner.md) | En développement | — |
+| 27 | [Donner](spec/27-donner.md) | En développement | — |
+| 28 | [Mes papiers](spec/28-papiers.md) | En développement | — |
+| 29 | [Winning](spec/29-winning.md) | En développement | — |
+| 30 | [Winning Muslim](spec/30-winning-muslim.md) | En développement | — |
+| 31 | [Winning Famille](spec/31-winning-famille.md) | En développement | — |
+| 32 | [Build disciple](spec/32-disciple.md) | En développement | — |
+| 33 | [Actions évangéliques](spec/33-actions.md) | En développement | — |
 
 ## Quelle section lire selon la tâche
 
