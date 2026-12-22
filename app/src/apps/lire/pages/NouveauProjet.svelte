@@ -16,7 +16,7 @@
   }
 </script>
 
-<Coque titre="Prévois." surtitre="Nouveau projet" retour="/lire/projets" action={{ label: 'Créer le projet', onclick: creer, desactive: !titre.trim() }}>
+<Coque titre="Prévois." surtitre="Nouveau projet" retour="/lire/projets" ruban={false} action={{ label: 'Créer le projet', onclick: creer, desactive: !titre.trim() }}>
   <div class="champs">
     <label>Nom du projet
       <input class="champ" bind:value={titre} placeholder="Le sujet que je veux maîtriser" />
@@ -31,9 +31,9 @@
       <button type="button" aria-label="Un livre de plus" onclick={() => pas(1)}>+</button>
     </div>
     <p class="etiquette-champ">Rythme</p>
-    <div class="puces" role="group" aria-label="Rythme">
+    <div class="l-pilules" role="group" aria-label="Rythme">
       {#each [[1, 'Un par semaine'], [2, 'Un en 2 semaines'], [4, 'Un en 4 semaines']] as [v, nom] (v)}
-        <button type="button" class="puce" aria-pressed={semaines === v} onclick={() => (semaines = v as number)}>{nom}</button>
+        <button type="button" class="l-pilule" aria-pressed={semaines === v} onclick={() => (semaines = v as number)}>{nom}</button>
       {/each}
     </div>
     <label>Début <input class="champ" type="date" bind:value={debut} /></label>

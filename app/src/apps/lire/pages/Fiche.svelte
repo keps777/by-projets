@@ -1,36 +1,43 @@
 <script lang="ts">
-  // La fiche d'un livre : où j'en suis, quand je finirai, mes notes, ma synthèse.
+  // La fiche d'un livre : où j'en suis, quand je finirai, le livre page par page, mes notes, ma synthèse.
   import Coque from '../../commun/Coque.svelte';
-  import Volet from '../../../ui/Volet.svelte';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { dire } from '../../../ui/toast.svelte.ts';
-  import Barre from '../composants/Barre.svelte';
-  import FormNote from '../composants/FormNote.svelte';
+  import Carte from '../composants/Carte.svelte';
+  import Livre3D from '../composants/Livre3D.svelte';
   import Notes from '../composants/Notes.svelte';
+  import PageParPage from '../composants/PageParPage.svelte';
+  import VoletCorriger from '../composants/VoletCorriger.svelte';
+  import VoletPreter from '../composants/VoletPreter.svelte';
   import {
-    ajouterNoteLecture, ajouterPages, commencerSouhait, corrigerPage, lecture, majFicheLivre, majSouhait, mettreDeCote,
-    modifierLivre, notesDuLivre, relireDepuisLeDebut, reprendreLivre, retirerSouhait
+    commencerSouhait, lecture, majFicheLivre, majSouhait, mettreDeCote, modifierLivre, notesDuLivre,
+    relireDepuisLeDebut, reprendreLivre, retirerSouhait, type Pret
   } from '../depot.ts';
-  import { duree, enFinDePhrase, finPrevue, jourCourt, jourDit, rythmeDuLivre, tempsDuLivre, vitesse } from '../logique.ts';
+  import { duree, finPrevue, jourCourt, jourDit, rythmeDuLivre, tempsDuLivre, vitesse } from '../logique.ts';
+  import { pagesParJour } from '../vues.ts';
   import { seance } from '../seance.svelte.ts';
   import { choisirLivre } from '../choix.ts';
+  import { onglets } from '../onglets.ts';
 
   let { id }: { id: string } = $props();
   const auj = $derived(aujourdhui());
   const l = $derived(lecture());
   const livre = $derived(l.livres.find((b) => b.id === id));
   const souhait = $derived(l.souhaits.find((b) => b.id === id));
+  const b = $derived(livre ?? souhait);
   const notes = $derived(notesDuLivre(l, id));
   const reste = $derived(livre?.total ? Math.max(0, livre.total - livre.page) : null);
-  const rythme = $derived(livre ? rythmeDuLivre(id, l.seances, auj) : null);
-  const fin = $derived(reste ? finPrevue(reste, rythme, auj) : null);
+  const fin = $derived(reste ? finPrevue(reste, rythmeDuLivre(id, l.seances, auj), auj) : null);
   const passe = $derived(tempsDuLivre(id, l.seances));
-  const pagesHeure = $derived(vitesse(l.seances));
+  const pagesHeure = $derived(vitesse(l.seances.filter((s) => s.livres[id])) ?? vitesse(l.seances));
+  const jours = $derived(pagesParJour(id, l.seances, auj));
+  const max = $derived(Math.max(1, ...jours));
   const synthese = $derived(livre?.fiche.synthese);
   const pret = $derived(livre ? livre.fiche.pret : souhait?.pret);
+  const enCoursDeSeance = $derived(seance.chrono !== 'repos');
 
-  const lire = () => { if (seance.chrono === 'repos') seance.demarrer(id); routeur.aller('/lire/seance'); };
+  const lire = () => { if (!enCoursDeSeance) seance.demarrer(id); routeur.aller('/lire/seance'); };
   function commencer() {
     if (!souhait) return;
     const nouveau = commencerSouhait(souhait);
@@ -49,7 +56,7 @@
   const action = $derived(
     souhait ? { label: 'Commencer ce livre', onclick: commencer }
     : !livre ? null
-    : livre.statut === 'encours' ? { label: seance.chrono !== 'repos' ? 'Revenir à la séance' : `Reprendre à la page ${livre.page + 1}`, onclick: lire }
+    : livre.statut === 'encours' ? { label: enCoursDeSeance ? 'Revenir à la séance' : `Reprendre page ${livre.page + 1}`, onclick: lire }
     : livre.statut === 'cote' ? { label: 'Reprendre ce livre', onclick: () => { reprendreLivre(id); choisirLivre(id); dire('De retour au point CL'); } }
     : synthese ? { label: 'Enseigne-le en 5 minutes', onclick: () => routeur.aller(`/lire/enseigner/${id}`) }
     : { label: 'Faire la synthèse', onclick: () => routeur.aller(`/lire/synthese/${id}`) });
@@ -63,30 +70,8 @@
     pourquoi = null;
   }
 
-  let volet = $state<'note' | 'corriger' | 'preter' | null>(null);
-  let cTitre = $state(''), cAuteur = $state(''), cPage = $state(''), cTotal = $state(''), cAuj = $state(true);
-  function ouvrirCorriger() {
-    if (!livre) return;
-    cTitre = livre.titre; cAuteur = livre.auteur; cPage = String(livre.page); cTotal = livre.total ? String(livre.total) : ''; cAuj = true; volet = 'corriger';
-  }
-  const ecart = $derived(livre ? (parseInt(cPage, 10) || 0) - livre.page : 0);
-  function corriger() {
-    if (!livre || !cTitre.trim()) return;
-    const total = parseInt(cTotal, 10) > 0 ? parseInt(cTotal, 10) : null;
-    modifierLivre(id, { titre: cTitre.trim(), auteur: cAuteur.trim(), total });
-    const page = parseInt(cPage, 10);
-    if (page >= 0 && page !== livre.page) corrigerPage({ ...livre, titre: cTitre.trim(), total }, page, auj, cAuj);
-    volet = null;
-    dire('Corrigé');
-  }
-
-  let qui = $state(''), retour = $state('');
-  function preter() {
-    if (!qui.trim()) return;
-    const p = { a: qui.trim(), le: auj, retour: retour || null };
-    if (livre) majFicheLivre(id, { pret: p }); else if (souhait) majSouhait(souhait, { pret: p });
-    volet = null; qui = ''; retour = '';
-  }
+  let volet = $state<'corriger' | 'preter' | null>(null);
+  const preter = (p: Pret) => { if (livre) majFicheLivre(id, { pret: p }); else if (souhait) majSouhait(souhait, { pret: p }); };
   const rendu = () => { if (livre) majFicheLivre(id, { pret: null }); else if (souhait) majSouhait(souhait, { pret: null }); dire('Rendu'); };
   function finir() {
     if (!livre || !livre.page) return;
@@ -100,118 +85,112 @@
     retirerSouhait(id);
     routeur.aller('/lire/livres?v=lire', true);
   }
-  const b = $derived(livre ?? souhait);
 </script>
 
-<Coque titre={b?.titre ?? 'Introuvable.'} surtitre={b?.auteur || 'Livre'} retour="/lire/livres" {action}>
-  {#if (b?.titre.length ?? 0) > 16}<span class="titre-long" hidden></span>{/if}
-  {#if livre}
-    <p class="grand">{livre.statut === 'fini' ? 'Fini' : `Page ${livre.page}`}<span class="discret">{livre.total ? (livre.statut === 'fini' ? ` · ${livre.total} pages` : ` sur ${livre.total}`) : ''}</span></p>
-    <Barre valeur={livre.page} total={livre.total} />
-    <p class="discret chiffres">
-      {#if livre.statut === 'fini'}{livre.finiLe ? enFinDePhrase(`Terminé le ${jourDit(livre.finiLe, auj)}`) : 'Terminé.'}
-      {:else if fin && rythme}À {Math.max(1, Math.round(rythme))} pages par jour, fini vers le {enFinDePhrase(jourDit(fin, auj))}
-      {:else if reste && pagesHeure}Encore {reste} pages, environ {duree((reste / pagesHeure) * 3600)}.
-      {:else if reste}Encore {reste} pages.{/if}
-      {#if passe} {duree(passe)} passées dessus.{/if}
-    </p>
-  {:else if souhait}
-    <p class="discret">À lire{souhait.total ? ` · ${souhait.total} pages` : ''}{souhait.total && pagesHeure ? `, environ ${duree((souhait.total / pagesHeure) * 3600)}` : ''}. Il n’entrera au rapport que lorsque tu le commenceras.</p>
+<Coque titre={b?.titre ?? 'Introuvable.'} retour="/lire/livres" {action} onglets={onglets('auj')} ruban={false}>
+  {#if b}
+    <span class="l-sanstitre" hidden></span>
+    <div class="tete">
+      <Livre3D titre={b.titre} auteur={b.auteur} />
+      <div class="chiffre">
+        {#if livre}
+          <p class="grand">{livre.statut === 'fini' ? 'Fini' : livre.total ? `${Math.round((livre.page / livre.total) * 100)} %` : `p. ${livre.page}`}</p>
+          <p>
+            {#if livre.statut === 'fini'}{livre.finiLe ? `Terminé le ${jourDit(livre.finiLe, auj)}` : 'Terminé'}
+            {:else if fin}Fin prévue {fin === auj ? 'aujourd’hui' : `vers le ${jourDit(fin, auj)}`}
+            {:else if reste && pagesHeure}Environ {duree((reste / pagesHeure) * 3600)} restantes
+            {:else if !livre.total}Total de pages inconnu
+            {:else}Pas encore de rythme{/if}
+          </p>
+          <p>Page {livre.page}{livre.total ? ` sur ${livre.total}` : ''}</p>
+          {#if passe}<p>{duree(passe)} passées dedans</p>{/if}
+        {:else if souhait}
+          <p class="grand">À lire</p>
+          <p>{souhait.total ? `${souhait.total} pages` : 'Total inconnu'}{souhait.total && pagesHeure ? `, environ ${duree((souhait.total / pagesHeure) * 3600)}` : ''}</p>
+          <p>Il n’entrera au rapport que lorsque tu le commenceras.</p>
+        {/if}
+      </div>
+    </div>
   {:else}
     <p class="discret">Ce livre n’est plus là.</p>
   {/if}
+
   {#if pret}
-    <p class="prete"><span><span class="point-rouge"></span>Chez {pret.a} depuis le {jourCourt(pret.le)}{pret.retour ? `, retour le ${jourCourt(pret.retour)}` : ''}</span><button type="button" class="lien" onclick={rendu}>Rendu</button></p>
+    <div class="bloc">
+      <Carte signe={pret.a.slice(0, 1).toUpperCase()} sur="Chez {pret.a} depuis le {jourCourt(pret.le)}{pret.retour ? ` · retour le ${jourCourt(pret.retour)}` : ''}" titre="Prêté">
+        {#snippet droite()}<button type="button" class="lien" onclick={rendu}>Rendu</button>{/snippet}
+      </Carte>
+    </div>
+  {/if}
+
+  {#if livre}
+    {#if livre.total}
+      <PageParPage {l} {id} total={livre.total} page={livre.page} {notes} />
+    {:else}
+      <button type="button" class="lien bloc" onclick={() => (volet = 'corriger')}>Indiquer le nombre de pages</button>
+    {/if}
+    {#if jours.some(Boolean)}
+      <div class="quatorze">
+        <div><p class="l-sur">14 jours</p><p class="l-titre">{pagesHeure ? `${Math.round(pagesHeure)} p. / h` : `${jours.reduce((t, n) => t + n, 0)} pages`}</p></div>
+        <div class="barres" role="img" aria-label="Pages lues ces quatorze jours : {jours.join(', ')}">
+          {#each jours as n, i (i)}<span class:ici={i === jours.length - 1} style:height="{Math.max(3, Math.round((n / max) * 38))}px"></span>{/each}
+        </div>
+      </div>
+    {/if}
   {/if}
 
   {#if b}
-    <div class="champs bloc">
-      <label>Pourquoi je le lis
-        <textarea class="champ" rows="2" value={pourquoi ?? (livre ? livre.fiche.pourquoi : souhait?.pourquoi) ?? ''} oninput={(e) => (pourquoi = e.currentTarget.value)} onblur={garderPourquoi} placeholder="Ce que j’en attends"></textarea>
+    <div class="l-pile bloc">
+      <label class="l-carte">
+        <span class="l-rond" aria-hidden="true">?</span>
+        <span class="l-corps">
+          <span class="l-sur">Pourquoi je le lis</span>
+          <textarea class="pourquoi" rows="1" value={pourquoi ?? (livre ? livre.fiche.pourquoi : souhait?.pourquoi) ?? ''} oninput={(e) => (pourquoi = e.currentTarget.value)} onblur={garderPourquoi} placeholder="Ce que j’en attends"></textarea>
+        </span>
       </label>
+      {#if livre}
+        <Carte href={synthese ? `/lire/enseigner/${id}` : `/lire/synthese/${id}`} signe="5′" sur={livre.statut === 'fini' ? (synthese ? 'Ton exposé est prêt' : 'Maintenant qu’il est fini') : 'Quand tu l’as fini'} titre="Synthèse et enseignement" />
+      {/if}
+    </div>
+
+    <div class="gestes">
+      {#if livre}
+        <button type="button" onclick={() => (volet = 'corriger')}>Corriger</button>
+        {#if !pret}<button type="button" onclick={() => (volet = 'preter')}>Prêter</button>{/if}
+        {#if livre.statut === 'encours'}<button type="button" onclick={() => { mettreDeCote(id); choisirLivre(null); dire('Mis de côté : il sort du rapport'); }}>Mettre de côté</button>{/if}
+        {#if livre.statut === 'fini'}<button type="button" onclick={relire}>Relire</button>{/if}
+        <button type="button" role="switch" aria-checked={!!livre.fiche.aRelire} class:oui={livre.fiche.aRelire} onclick={() => majFicheLivre(id, { aRelire: !livre.fiche.aRelire })}>{livre.fiche.aRelire ? '✓ À relire' : 'À relire'}</button>
+        {#if !livre.total && livre.page}<button type="button" onclick={finir}>Marquer comme fini</button>{/if}
+      {:else}
+        {#if !pret}<button type="button" onclick={() => (volet = 'preter')}>Prêter</button>{/if}
+        <button type="button" onclick={retirer}>{sur ? 'Toucher encore pour retirer' : 'Retirer de ma liste'}</button>
+      {/if}
     </div>
   {/if}
 
   {#if livre}
     <section class="bloc">
-      <div class="entre"><p class="rubrique">Mes notes{notes.length ? ` · ${notes.length}` : ''}</p><button type="button" class="lien" onclick={() => (volet = 'note')}>Ajouter une note</button></div>
+      <div class="entre"><p class="rubrique">Mes notes{notes.length ? ` · ${notes.length}` : ''}</p><a class="lien" href="/lire/noter?livre={id}">Ajouter une note</a></div>
       <Notes {l} {notes} source={false} />
       {#if !notes.length}<p class="discret">Pas encore de note sur ce livre.</p>{/if}
     </section>
-
-    <section class="bloc">
-      <p class="rubrique">Synthèse</p>
-      {#if synthese}
-        <p class="ecriture">{synthese.phrase}</p>
-        {#if synthese.idees.some(Boolean)}<ol>{#each synthese.idees.filter(Boolean) as i, n (n)}<li>{i}</li>{/each}</ol>{/if}
-        {#if synthese.acte}<p class="discret">Un acte : {synthese.acte}</p>{/if}
-      {/if}
-      <div class="filets">
-        <a class="rang" href="/lire/synthese/{id}"><span>{synthese ? 'Modifier la synthèse' : 'Faire la synthèse'}</span><span class="fleche">→</span></a>
-        <a class="rang" href="/lire/enseigner/{id}"><span>Enseigne-le en 5 minutes</span><span class="fleche">→</span></a>
-      </div>
-    </section>
+    <VoletCorriger {livre} ouvert={volet === 'corriger'} onfermer={() => (volet = null)} />
   {/if}
-
-  {#if b}
-    <section class="bloc">
-      <p class="rubrique">Ce livre</p>
-      <div class="filets">
-        {#if livre}
-          <button type="button" class="rang" onclick={ouvrirCorriger}><span>Corriger la page, le titre, le total</span></button>
-          {#if !livre.total && livre.page}<button type="button" class="rang" onclick={finir}><span>Marquer comme fini</span></button>{/if}
-          <button type="button" class="rang" role="switch" aria-checked={!!livre.fiche.aRelire} onclick={() => majFicheLivre(id, { aRelire: !livre.fiche.aRelire })}><span>À relire un jour</span><span class:tu-es-ici={livre.fiche.aRelire} class="fleche">{livre.fiche.aRelire ? 'Oui' : 'Non'}</span></button>
-          {#if livre.statut === 'fini'}<button type="button" class="rang" onclick={relire}><span>Relire depuis le début</span></button>{/if}
-          {#if livre.statut === 'encours'}<button type="button" class="rang" onclick={() => { mettreDeCote(id); choisirLivre(null); dire('Mis de côté : il sort du rapport'); }}><span>Mettre de côté</span></button>{/if}
-        {/if}
-        {#if !pret}<button type="button" class="rang" onclick={() => (volet = 'preter')}><span>Prêter ce livre</span></button>{/if}
-        {#if souhait}<button type="button" class="rang" onclick={retirer}><span>{sur ? 'Toucher encore pour retirer' : 'Retirer de ma liste'}</span></button>{/if}
-      </div>
-    </section>
-  {/if}
-
-  <Volet ouvert={volet === 'note'} onfermer={() => (volet = null)} label="Ajouter une note">
-    <h2>Ajouter une note</h2>
-    <FormNote page={livre?.page || null} onenregistrer={(n) => { ajouterNoteLecture({ livre: id, ...n }, auj); volet = null; dire('Note gardée'); }} />
-  </Volet>
-
-  <Volet ouvert={volet === 'corriger'} onfermer={() => (volet = null)} label="Corriger le livre">
-    <h2>Corriger</h2>
-    <div class="champs">
-      <label>Titre <input class="champ" bind:value={cTitre} /></label>
-      <label>Auteur <input class="champ" bind:value={cAuteur} /></label>
-      <div class="deux">
-        <label>Ma page <input class="champ" bind:value={cPage} inputmode="numeric" /></label>
-        <label>Pages au total <input class="champ" bind:value={cTotal} inputmode="numeric" /></label>
-      </div>
-      {#if ecart > 0}
-        <div class="puces" role="group" aria-label="Quand les pages ont été lues">
-          <button type="button" class="puce" aria-pressed={cAuj} onclick={() => (cAuj = true)}>+{ecart} lues aujourd’hui</button>
-          <button type="button" class="puce" aria-pressed={!cAuj} onclick={() => (cAuj = false)}>Lues avant</button>
-        </div>
-      {:else if ecart < 0}
-        <p class="discret">{-ecart} pages seront retirées de tes dernières lectures.</p>
-      {/if}
-    </div>
-    <button type="button" class="valider" onclick={corriger}>Enregistrer</button>
-  </Volet>
-
-  <Volet ouvert={volet === 'preter'} onfermer={() => (volet = null)} label="Prêter ce livre">
-    <h2>Prêter</h2>
-    <div class="champs">
-      <label>À qui <input class="champ" bind:value={qui} placeholder="Prénom" /></label>
-      <label>Retour souhaité <input class="champ" type="date" bind:value={retour} min={auj} /></label>
-    </div>
-    <button type="button" class="valider" disabled={!qui.trim()} onclick={preter}>C’est prêté</button>
-  </Volet>
+  <VoletPreter ouvert={volet === 'preter'} onfermer={() => (volet = null)} onpret={preter} />
 </Coque>
 
 <style>
-  .grand { font-family: var(--serif); font-size: 36px; }
-  .grand .discret { font-size: 20px; }
-  .chiffres { margin-top: 10px; }
-  .prete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; }
-  ol { padding-left: 20px; margin: 8px 0; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
-  .valider { min-height: 52px; flex: none; border-radius: 16px; border: 1px solid var(--encre); background: var(--encre); color: var(--papier); font-size: 16px; font-weight: 600; }
-  .valider:disabled { opacity: 0.35; }
+  .tete { display: flex; align-items: flex-end; gap: 20px; }
+  .chiffre { min-width: 0; flex: 1; font-size: 14px; color: var(--gris); }
+  .chiffre p { margin: 0 0 2px; }
+  .chiffre .grand { font-family: var(--serif); font-size: 60px; line-height: 1.1; color: var(--encre); margin-bottom: 8px; }
+  .quatorze { display: flex; align-items: flex-end; gap: 18px; margin-top: 18px; padding: 12px 16px; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 14px; }
+  .quatorze p { margin: 0; white-space: nowrap; }
+  .barres { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; height: 40px; }
+  .barres span { flex: 1; background: var(--milieu); border-radius: 2px; }
+  .barres .ici { background: var(--encre); }
+  .pourquoi { width: 100%; box-sizing: border-box; border: 0; background: none; padding: 0; resize: none; field-sizing: content; min-height: 24px; font-family: var(--serif); font-size: 18px; line-height: 1.3; color: var(--encre); }
+  .gestes { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; margin-top: 14px; }
+  .gestes button { min-height: 44px; border: 0; background: none; padding: 0; font-size: 14px; font-weight: 600; color: var(--gris); }
+  .gestes .oui { color: var(--encre); }
 </style>

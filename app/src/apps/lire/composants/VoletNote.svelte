@@ -1,12 +1,13 @@
 <script lang="ts">
-  // Corriger une note : texte, type, page, « je l'ai vécu », suppression.
+  // Corriger une note : texte, type, page, fil, « je l'ai vécu », suppression.
   import Volet from '../../../ui/Volet.svelte';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { majNote, retirerNote, type NoteVue } from '../depot.ts';
+  import { majNote, retirerNote, type Lecture, type NoteVue } from '../depot.ts';
   import { jourCourt } from '../logique.ts';
+  import { filsDe } from '../vues.ts';
   import FormNote from './FormNote.svelte';
 
-  let { note, titre, onfermer }: { note: NoteVue | null; titre: string; onfermer: () => void } = $props();
+  let { l, note, titre, onfermer }: { l: Lecture; note: NoteVue | null; titre: string; onfermer: () => void } = $props();
   let sur = $state(false);
   $effect(() => { void note?.id; sur = false; });
 </script>
@@ -16,7 +17,7 @@
     <h2>La note</h2>
     <p class="discret">{titre}{note.page ? `, p. ${note.page}` : ''} · {jourCourt(note.jour)}</p>
     {#key note.id}
-      <FormNote type={note.type} texte={note.texte} page={note.page} bouton="Enregistrer" onenregistrer={(n) => { majNote(note, n); onfermer(); }} />
+      <FormNote type={note.type} texte={note.texte} page={note.page} fil={note.fil ?? ''} fils={filsDe(l.notes).map((f) => f.nom)} onenregistrer={(n) => { majNote(note, n); onfermer(); }} />
     {/key}
     {#if note.type === 'vivre'}
       <button type="button" class="lien" onclick={() => { majNote(note, { vecu: note.vecu ? null : aujourdhui() }); onfermer(); }}>

@@ -38,7 +38,7 @@
   }
 </script>
 
-<Coque titre="Ajoute." surtitre="Un livre" retour="/lire/livres" action={{ label: ou === 'maintenant' ? 'Ajouter et le lire' : 'Ajouter', onclick: ajouter, desactive: !titre.trim() || manque || !!doublon }}>
+<Coque titre="Ajoute." surtitre="Un livre" retour="/lire/livres" ruban={false} action={{ label: ou === 'maintenant' ? 'Ajouter et le lire' : 'Ajouter', onclick: ajouter, desactive: !titre.trim() || manque || !!doublon }}>
   <div class="champs">
     <label>Titre
       <input class="champ" bind:value={titre} oninput={() => (choisiDansListe = false)} autocomplete="off" placeholder="Titre du livre" />
@@ -54,10 +54,10 @@
     <label>Auteur
       <input class="champ" bind:value={auteur} autocomplete="off" placeholder="Nom ou initiales" />
     </label>
-    <div class="puces" role="group" aria-label="Où le ranger">
-      <button type="button" class="puce" aria-pressed={ou === 'maintenant'} onclick={() => (ou = 'maintenant')}>Je le lis</button>
-      <button type="button" class="puce" aria-pressed={ou === 'plus-tard'} onclick={() => (ou = 'plus-tard')}>À lire plus tard</button>
-      <button type="button" class="puce" aria-pressed={ou === 'lu'} onclick={() => (ou = 'lu')}>Déjà lu</button>
+    <div class="l-pilules" role="group" aria-label="Où le ranger">
+      <button type="button" class="l-pilule" aria-pressed={ou === 'maintenant'} onclick={() => (ou = 'maintenant')}>Je le lis</button>
+      <button type="button" class="l-pilule" aria-pressed={ou === 'plus-tard'} onclick={() => (ou = 'plus-tard')}>À lire plus tard</button>
+      <button type="button" class="l-pilule" aria-pressed={ou === 'lu'} onclick={() => (ou = 'lu')}>Déjà lu</button>
     </div>
     <div class="deux">
       <label>Pages au total

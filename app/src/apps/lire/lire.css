@@ -1,26 +1,52 @@
 /* « Dévorer » : quelques formes propres à l'application, sur le thème Le Signet. */
+.signet { --milieu: #8c8c90; }
+:root[data-theme='nuit'] .signet { --milieu: #6e6e72; }
+@media (prefers-color-scheme: dark) { :root[data-theme='auto'] .signet { --milieu: #6e6e72; } }
+
 .signet .bloc { margin-top: 28px; }
-.signet .bloc > .rubrique { margin-bottom: 4px; }
+.signet .bloc > .rubrique { margin-bottom: 8px; }
 .signet .entre { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.signet .barre { height: 3px; background: var(--trait); margin-top: 8px; }
-.signet .barre > span { display: block; height: 3px; background: var(--rouge); }
 .signet .rang .gauche { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.signet .rang .titre { font-family: var(--serif); font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
 .signet a.rang, .signet a.lien { color: var(--encre); text-decoration: none; }
 .signet a.lien { display: inline-block; text-decoration: underline; min-height: 44px; line-height: 28px; }
 .signet .lien { min-height: 44px; }
 .signet .fleche { color: var(--gris); flex: none; }
-.signet .puces { display: flex; flex-wrap: wrap; gap: 8px; }
-.signet .puces .puce { min-height: 44px; border-radius: 22px; }
 .signet .champs { display: flex; flex-direction: column; gap: 14px; }
 .signet .champs label, .signet .etiquette-champ { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gris); }
 .signet .champs label > .champ { font-weight: 400; }
 .signet .deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .signet .pas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.signet .pas button { flex: none; width: 52px; height: 52px; border-radius: 26px; border: 1px solid var(--trait); background: none; font-size: 24px; color: var(--encre); }
+.signet .pas button { flex: none; width: 60px; height: 60px; border-radius: 30px; border: 1px solid var(--milieu); background: var(--carte-papier); font-size: 24px; color: var(--encre); }
 .signet .pas input { flex: 1; min-width: 0; border: 0; background: none; text-align: center; font-family: var(--serif); font-size: 56px; color: var(--encre); padding: 0; }
 .signet .tu-es-ici { color: var(--rouge); font-weight: 600; }
-.signet .point-rouge { display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: var(--rouge); margin-right: 8px; vertical-align: 2px; }
-.signet.coque:has(.titre-long) h1 { font-size: 28px; line-height: 1.15; }
-/* Les feuilles qui montent gardent les couleurs du papier. */
 .signet .feuille h2 { font-size: 26px; }
+
+/* Cartes et pilules. */
+.signet .l-pile { display: flex; flex-direction: column; gap: 8px; }
+.signet .l-carte { display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; min-height: 66px; padding: 12px 16px; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 14px; color: var(--encre); text-align: left; text-decoration: none; font: inherit; }
+.signet .l-rond { flex: none; width: 40px; height: 40px; box-sizing: border-box; border-radius: 20px; border: 1px solid var(--milieu); background: var(--cadre); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 18px; color: var(--encre); padding: 0; }
+.signet .l-corps { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.signet .l-sur { font-size: 12px; color: var(--gris); }
+.signet .l-titre { font-family: var(--serif); font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.signet .l-chevron { flex: none; color: var(--gris); font-size: 18px; }
+.signet .l-pilules { display: flex; flex-wrap: wrap; gap: 8px; }
+.signet .l-pilule { min-height: 40px; padding: 0 15px; border-radius: 20px; border: 1px solid transparent; background: var(--carte-papier); color: var(--encre); font-size: 14px; font-weight: 600; }
+.signet .l-pilule[aria-pressed='true'] { background: var(--encre); color: var(--papier); }
+.signet .l-valider { min-height: 52px; flex: none; border-radius: 16px; border: 1px solid var(--encre); background: var(--encre); color: var(--papier); font-size: 16px; font-weight: 600; }
+.signet .l-valider:disabled { opacity: 0.35; }
+.signet .l-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 14px; padding: 14px 0; text-align: center; }
+.signet .l-trio > * { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 0 8px; min-width: 0; }
+.signet .l-trio > * + * { border-left: 1px solid var(--trait); }
+.signet .l-trio b { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.15; }
+.signet .l-trio small { font-size: 12px; color: var(--gris); }
+
+/* La coque : deux boutons côte à côte, titre réservé aux lecteurs d'écran, rubrique centrée, titre long. */
+.signet.coque:has(.l-duo) > footer { flex-direction: row; flex-wrap: wrap; column-gap: 10px; }
+.signet.coque:has(.l-duo) > footer .noir { flex: 1; width: auto; order: 0; }
+.signet.coque:has(.l-duo) > footer .second { width: auto; min-width: 104px; padding: 0 22px; order: 1; border-color: var(--trait); background: var(--carte-papier); }
+.signet.coque:has(.l-duo) > footer nav { order: 2; flex: 0 0 calc(100% + 40px); }
+.signet.coque:has(.l-sanstitre) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.signet.coque:has(.l-sanstitre) header { margin-bottom: 12px; }
+.signet.coque:has(.l-centre) header { text-align: center; padding-inline: 44px; position: relative; }
+.signet.coque:has(.l-centre) header .retour { position: absolute; left: 0; top: -12px; margin: 0 0 0 -12px; }
+.signet.coque:has(.titre-long) h1 { font-size: 32px; line-height: 1.12; }

@@ -1,6 +1,7 @@
 <script lang="ts">
   // « Dévorer » : la littérature chrétienne (spec §23). Le sous-chemin choisit la page.
   import './lire.css';
+  import { routeur } from '../../routeur.svelte.ts';
   import Aujourdhui from './pages/Aujourdhui.svelte';
   import Seance from './pages/Seance.svelte';
   import Livres from './pages/Livres.svelte';
@@ -11,15 +12,19 @@
   import Projets from './pages/Projets.svelte';
   import NouveauProjet from './pages/NouveauProjet.svelte';
   import Projet from './pages/Projet.svelte';
-  import Carnet from './pages/Carnet.svelte';
-  import Relire from './pages/Relire.svelte';
-  import Moi from './pages/Moi.svelte';
+  import Cahier from './pages/Cahier.svelte';
+  import Noter from './pages/Noter.svelte';
+  import Parcours from './pages/Parcours.svelte';
   import Regle from './pages/Regle.svelte';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
   const segs = $derived((params.reste ?? '').split('/').filter(Boolean));
   const page = $derived(segs[0] ?? '');
   const id = $derived(segs[1] ?? '');
+
+  // Les anciennes adresses (onglets d'avant) mènent aux nouvelles.
+  const ANCIENNES: Record<string, string> = { carnet: '/lire/cahier', relire: '/lire/cahier', moi: '/lire/parcours' };
+  $effect(() => { const cible = ANCIENNES[page]; if (cible) routeur.aller(cible + routeur.recherche, true); });
 </script>
 
 {#key segs.join('/')}
@@ -32,9 +37,9 @@
   {:else if page === 'projets'}<Projets />
   {:else if page === 'projet' && id === 'nouveau'}<NouveauProjet />
   {:else if page === 'projet' && id}<Projet {id} />
-  {:else if page === 'carnet'}<Carnet />
-  {:else if page === 'relire'}<Relire />
-  {:else if page === 'moi'}<Moi />
+  {:else if page === 'noter'}<Noter />
+  {:else if page === 'cahier' || page === 'carnet' || page === 'relire'}<Cahier />
+  {:else if page === 'parcours' || page === 'moi'}<Parcours />
   {:else if page === 'regle'}<Regle />
   {:else}<Aujourdhui />{/if}
 {/key}

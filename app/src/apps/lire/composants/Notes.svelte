@@ -1,29 +1,31 @@
 <script lang="ts">
-  // Une liste de notes : un toucher ouvre la note.
-  import { jourCourt, nomDuType } from '../logique.ts';
+  // Une liste de notes en cartes : un toucher ouvre la note.
+  import { nomDuType, type TypeNote } from '../logique.ts';
   import { titreDe, type Lecture, type NoteVue } from '../depot.ts';
+  import { jourCourt } from '../logique.ts';
+  import { SIGNES } from '../signes.ts';
   import VoletNote from './VoletNote.svelte';
 
   let { l, notes, source = true }: { l: Lecture; notes: NoteVue[]; source?: boolean } = $props();
   let choisie = $state<string | null>(null);
   const note = $derived(l.notes.find((n) => n.id === choisie) ?? null);
+  const citation = (t: string) => `« ${t.replace(/^«\s*|\s*»$/g, '')} »`;
+  const sur = (n: NoteVue) => [source ? titreDe(l, n.livre) : nomDuType(n.type as TypeNote), n.page ? `p. ${n.page}` : '', jourCourt(n.jour), n.fil ?? '', n.vecu ? 'vécu' : ''].filter(Boolean).join(' · ');
 </script>
 
-<div class="filets">
+<div class="l-pile">
   {#each notes as n (n.id)}
-    <button type="button" class="rang" onclick={() => (choisie = n.id)}>
-      <span class="gauche">
-        <span class="rubrique">{nomDuType(n.type)}{n.vecu ? ' · vécu' : ''}</span>
-        <span class="texte" class:citation={n.type === 'citation'}>{n.type === 'citation' ? `« ${n.texte.replace(/^«\s*|\s*»$/g, '')} »` : n.texte}</span>
-        <span class="discret">{source ? `${titreDe(l, n.livre)}${n.page ? ', ' : ''}` : ''}{n.page ? `p. ${n.page}` : ''}{source || n.page ? ' · ' : ''}{jourCourt(n.jour)}</span>
+    <button type="button" class="l-carte note" onclick={() => (choisie = n.id)}>
+      <span class="l-rond" aria-hidden="true">{SIGNES[n.type]}</span>
+      <span class="l-corps">
+        <span class="l-sur">{sur(n)}</span>
+        <span class="l-titre texte">{n.type === 'citation' ? citation(n.texte) : n.texte}</span>
       </span>
     </button>
   {/each}
 </div>
-<VoletNote {note} titre={titreDe(l, note?.livre)} onfermer={() => (choisie = null)} />
+<VoletNote {l} {note} titre={titreDe(l, note?.livre)} onfermer={() => (choisie = null)} />
 
 <style>
-  .rang { align-items: flex-start; }
-  .texte { font-family: var(--serif); font-size: 18px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .citation { font-style: italic; }
+  .texte { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
 </style>
