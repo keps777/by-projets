@@ -2,6 +2,7 @@
 // Service worker : pré-cache de l'app (hors ligne), réception des notifications push, ouverture directe depuis une notification.
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
+import { APPLIS } from '../apps/registre.ts';
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -16,8 +17,10 @@ registerRoute(({ url }) => url.pathname.startsWith('/bible/') && url.pathname.en
   if (rep.ok) void cache.put(request, rep.clone());
   return rep;
 });
+// Chaque application de la suite a sa page d'entrée (nom, icône, manifeste).
+for (const a of APPLIS) registerRoute(new NavigationRoute(createHandlerBoundToURL(`/applis/${a.id}.html`), { allowlist: [new RegExp(`^${a.base}(/|$)`)] }));
 // Toute navigation (SPA) retombe sur index.html, y compris hors ligne.
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//] }));
+registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, ...APPLIS.map((a) => new RegExp(`^${a.base}(/|$)`))] }));
 
 self.addEventListener('message', (e) => { if (e.data?.type === 'SKIP_WAITING') void self.skipWaiting(); });
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

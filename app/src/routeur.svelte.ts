@@ -43,6 +43,9 @@ class Routeur {
 }
 export const routeur = new Routeur();
 
+/** Où revenir après la connexion (une application ouverte depuis son icône). */
+export const retourApresConnexion = { cible: '/' };
+
 /** Intercepte les clics sur les liens internes pour naviguer sans recharger. */
 export function interceptionLiens(e: MouseEvent): void {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

@@ -5,7 +5,7 @@
   import Icone from '../../ui/Icone.svelte';
   import { couleurRubrique } from '../../ui/couleurs.ts';
   import { theme } from '../../ui/theme.svelte.ts';
-  import { routeur } from '../../routeur.svelte.ts';
+  import { routeur, retourApresConnexion } from '../../routeur.svelte.ts';
   import { session } from '../../data/auth.svelte.ts';
   import { estInstallee } from './push.ts';
 
@@ -29,7 +29,7 @@
     try {
       if (creation) {
         if (await session.creerCompte(prenom.trim(), email.trim(), motDePasse)) routeur.aller(estInstallee() ? '/autoriser-notifications' : '/installer', true);
-      } else if (await session.connecter(email.trim(), motDePasse)) routeur.aller('/', true);
+      } else if (await session.connecter(email.trim(), motDePasse)) routeur.aller(retourApresConnexion.cible, true);
     } finally { occupe = false; }
   }
 </script>

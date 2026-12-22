@@ -5,6 +5,8 @@ export interface Route {
   motif: string;
   /** Écran accessible sans être connecté. */
   public?: boolean;
+  /** Le motif couvre aussi tout ce qui le suit (une application de la suite gère ses sous-chemins ; `params.reste`). */
+  prefixe?: boolean;
   charger: () => Promise<{ default: Component<any> }>;
 }
 
@@ -17,6 +19,10 @@ export const ROUTES: Route[] = [
   { motif: '/recherche', charger: () => import('./screens/fil/Recherche.svelte') },
   { motif: '/tache/nouvelle', charger: () => import('./screens/fil/NouvelleTache.svelte') },
   { motif: '/tache/:id', charger: () => import('./screens/fil/NouvelleTache.svelte') },
+  { motif: '/rdqd', prefixe: true, charger: () => import('./apps/rdqd/Rdqd.svelte') },
+  { motif: '/priere', prefixe: true, charger: () => import('./apps/priere/Priere.svelte') },
+  { motif: '/lire', prefixe: true, charger: () => import('./apps/lire/Lire.svelte') },
+  { motif: '/compte-rendu', prefixe: true, charger: () => import('./apps/compte-rendu/CompteRendu.svelte') },
   { motif: '/bible', charger: () => import('./screens/bible/Bible.svelte') },
   { motif: '/carnet', charger: () => import('./screens/carnet/Bibliotheque.svelte') },
   { motif: '/projets', charger: () => import('./screens/projets/Projets.svelte') },
@@ -38,6 +44,10 @@ export function trouverRoute(chemin: string): Correspondance | null {
   const norm = chemin.length > 1 ? chemin.replace(/\/+$/, '') : chemin;
   const segs = norm.split('/');
   for (const route of ROUTES) {
+    if (route.prefixe) {
+      if (norm === route.motif || norm.startsWith(route.motif + '/')) return { route, params: { reste: norm.slice(route.motif.length + 1) } };
+      continue;
+    }
     const m = route.motif.split('/');
     if (m.length !== segs.length) continue;
     const params: Record<string, string> = {};

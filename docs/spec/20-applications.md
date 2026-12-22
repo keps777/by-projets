@@ -1,0 +1,16 @@
+# §20 — La suite d'applications
+
+Une seule base de code (`app/`), une seule base de données (Supabase « by-projects »), **une seule mise en production**.
+Chaque application s'ajoute à part sur l'écran d'accueil de l'iPhone (ouvrir son adresse dans Safari, Partager, « Sur l'écran d'accueil ») ; iOS demande alors une connexion par application, une seule fois.
+
+| Application | Adresse | Point du rapport | Spec |
+|---|---|---|---|
+| RDQD | `/rdqd` | DDEWG | §21 |
+| Prier | `/priere` | PA | §22 |
+| Dévorer | `/lire` | CL | §23 |
+| Compte-rendu | `/compte-rendu` | tous | §24 |
+
+## Règles communes
+- **Thème « Le Signet »** : papier et encre, un seul rouge (« tu es ici »), un verbe en grand titre, un seul bouton noir en bas, des filets plutôt que des cadres, aucun halo ni dégradé. Jour / nuit suivent le réglage Apparence (nuit par défaut). Titres et Écriture en Newsreader, interface en Geist.
+- **Données** : aucune table ajoutée. Le temps et les mesures vont dans le point du rapport de l'application (le rapport de Luther Life les voit). Le reste est rangé en **fiches** : notes cachées (`source_label` préfixé `rdqd:`, `priere:`, `lire:` ou `rendu:`, `texte` en JSON), absentes du Carnet et du PDF.
+- **Hors ligne** : comme Luther Life (cache local, envoi au retour du réseau).

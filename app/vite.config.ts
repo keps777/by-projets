@@ -1,13 +1,41 @@
 import { defineConfig } from 'vitest/config';
+import type { Plugin } from 'vite';
+import { APPLIS } from './src/apps/registre.ts';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
 
 const core = fileURLToPath(new URL('../supabase/functions/_shared/core', import.meta.url));
 
+// Une page d'entrée par application de la suite : même code, mais son nom, son icône et son manifeste (spec §20).
+function coquesApplis(): Plugin {
+  return {
+    name: 'coques-applis',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        const index = bundle['index.html'];
+        if (!index || index.type !== 'asset') return;
+        for (const a of APPLIS) {
+          const source = String(index.source)
+            .replace(/<link rel="manifest"[^>]*>/g, '')
+            .replace('<title>Luther Life</title>', `<title>${a.nom}</title>`)
+            .replace('name="apple-mobile-web-app-title" content="Luther Life"', `name="apple-mobile-web-app-title" content="${a.nom}"`)
+            .replace('/apple-touch-icon.png', `/applis/${a.id}-180.png`)
+            .replace('</head>', `<link rel="manifest" href="/applis/${a.id}.webmanifest">\n</head>`);
+          this.emitFile({ type: 'asset', fileName: `applis/${a.id}.html`, source });
+        }
+      }
+    }
+  };
+}
+
 export default defineConfig({
   plugins: [
     svelte(),
+    coquesApplis(),
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src/sw',

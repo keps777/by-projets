@@ -1,0 +1,30 @@
+/* Thème « Le Signet » : papier, encre, un seul rouge qui veut dire « tu es ici » (spec §20). Porté par .signet. */
+.signet {
+  --papier: #f7f7f5; --encre: #111112; --gris: #5c5c61; --trait: #d6d6d0; --cadre: #e0e0da; --rouge: #d7261e; --carte-papier: #ffffff;
+  --serif: 'Newsreader Variable', Georgia, serif; --sans: 'Geist Variable', system-ui, sans-serif;
+  /* Les composants partagés de Luther Life suivent le papier. */
+  --fond: var(--papier); --surface: var(--carte-papier); --surface-2: var(--cadre); --feuille: var(--carte-papier); --champ: var(--carte-papier);
+  --ligne: var(--trait); --texte: var(--encre); --muted: var(--gris); --faint: var(--gris); --accent: var(--encre); --accent-texte: var(--papier);
+  color-scheme: light;
+}
+:root[data-theme='nuit'] .signet {
+  --papier: #0e0e0f; --encre: #f4f4f1; --gris: #a5a5a8; --trait: #2c2c2f; --cadre: #232326; --rouge: #ff5245; --carte-papier: #17171a; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] .signet {
+    --papier: #0e0e0f; --encre: #f4f4f1; --gris: #a5a5a8; --trait: #2c2c2f; --cadre: #232326; --rouge: #ff5245; --carte-papier: #17171a; color-scheme: dark;
+  }
+}
+.signet { background: var(--papier); color: var(--encre); font-family: var(--sans); }
+.signet h1, .signet h2, .signet .serif-titre { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; }
+.signet .ecriture { font-family: var(--serif); font-size: 19px; line-height: 1.55; }
+.signet .rubrique { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gris); }
+.signet .filets > * + * { border-top: 1px solid var(--trait); }
+.signet .rang { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 0; width: 100%; background: none; border: 0; text-align: left; }
+.signet .discret { color: var(--gris); font-size: 14px; }
+.signet .champ { width: 100%; box-sizing: border-box; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 12px; padding: 12px 14px; font-size: 16px; color: var(--encre); }
+.signet textarea.champ { resize: vertical; line-height: 1.5; }
+.signet .puce { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--trait); background: none; font-size: 14px; color: var(--encre); }
+.signet .puce[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
+.signet .lien { background: none; border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; color: var(--encre); font-size: 15px; }
+.signet .lien.gris { color: var(--gris); }

@@ -8,7 +8,8 @@
   import { prolongerHorizon } from './data/actions/taches.ts';
   import { assurerHoraireType } from './data/actions/horaire.ts';
   import { assurerFinancesDuMois } from './data/actions/defauts.ts';
-  import { routeur, interceptionLiens } from './routeur.svelte.ts';
+  import { routeur, interceptionLiens, retourApresConnexion } from './routeur.svelte.ts';
+  import { appliDuChemin } from './apps/registre.ts';
   import { trouverRoute } from './routes.ts';
   import { theme } from './ui/theme.svelte.ts';
   import Toasts from './ui/Toasts.svelte';
@@ -40,12 +41,14 @@
   });
 
   const cible = $derived(trouverRoute(routeur.chemin));
+  // Application de la suite ouverte (RDQD, Prier, Dévorer) : elle a sa propre coque.
+  const appli = $derived(appliDuChemin(routeur.chemin));
 
   // Garde : sans session, seul l'écran de connexion est accessible ; connecté, on le quitte.
   $effect(() => {
     if (session.etat === 'demarrage') return;
-    if (session.etat === 'deconnecte' && routeur.chemin !== '/connexion') routeur.aller('/connexion', true);
-    else if (session.etat === 'connecte' && routeur.chemin === '/connexion') routeur.aller('/', true);
+    if (session.etat === 'deconnecte' && routeur.chemin !== '/connexion') { retourApresConnexion.cible = appliDuChemin(routeur.chemin) ? routeur.chemin : '/'; routeur.aller('/connexion', true); }
+    else if (session.etat === 'connecte' && routeur.chemin === '/connexion') routeur.aller(retourApresConnexion.cible, true);
   });
 
   let ecran = $state<Component<any> | null>(null);
@@ -57,7 +60,7 @@
     if (!c) { ecran = null; return; }
     let annule = false;
     const chemin = routeur.chemin;
-    void c.route.charger().then((m) => { if (!annule) { ecran = m.default; paramsEcran = c.params; cheminAffiche = chemin; } });
+    void c.route.charger().then((m) => { if (!annule) { ecran = m.default; paramsEcran = c.params; cheminAffiche = appliDuChemin(chemin)?.base ?? chemin; } });
     return () => { annule = true; };
   });
 
@@ -68,7 +71,7 @@
 <svelte:document onclick={interceptionLiens} />
 
 {#if !pret || (cible && !Ecran)}
-  <div class="attente" aria-busy="true"><span class="titre">Luther Life</span></div>
+  <div class="attente" aria-busy="true"><span class="titre">{appli?.nom ?? 'Luther Life'}</span></div>
 {:else if cible && Ecran}
   {#key cheminAffiche}
     <div class="vue" in:fly={{ y: 8, duration: 220, easing: cubicOut }}><Ecran params={paramsEcran} /></div>
@@ -78,15 +81,15 @@
 {/if}
 
 {#if session.etat === 'connecte' && synchro.etat !== 'local' && synchro.etat !== 'synchronise'}
-  <div class="synchro" class:alerte={synchro.etat === 'erreur'}>
+  <div class="synchro" class:haut={appli} class:alerte={synchro.etat === 'erreur'}>
     {synchro.etat === 'hors_ligne' ? 'Hors ligne' : synchro.etat === 'erreur' ? 'Synchronisation interrompue' : 'Synchronisation…'}
   </div>
 {/if}
 <!-- Fond opaque sous la barre d'état de l'iPhone : le contenu qui défile ne passe pas sous l'heure et les icônes. -->
-<div class="barre-statut" aria-hidden="true"></div>
+{#if !appli}<div class="barre-statut" aria-hidden="true"></div>{/if}
 <Toasts />
 <AlarmeEcran />
-<InviteRapport />
+{#if !appli}<InviteRapport />{/if}
 
 <style>
   .vue { height: 100%; }
@@ -94,5 +97,6 @@
   .attente { height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 24px; }
   .attente a { font-size: 14px; color: var(--accent); }
   .synchro { position: fixed; left: 50%; bottom: calc(76px + var(--bas-sûr)); transform: translateX(-50%); z-index: 80; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 14px; border: 1px solid var(--ligne); }
+  .synchro.haut { bottom: auto; top: calc(var(--haut-sûr) + 4px); }
   .synchro.alerte { color: var(--alerte); }
 </style>
