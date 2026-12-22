@@ -1,0 +1,13 @@
+/* Éléments communs aux écrans de « Prier », dans le thème Le Signet. Limités à la racine .priere ;
+   :where() laisse les styles des composants l’emporter. */
+:where(.priere) .noir, :where(.priere) .second { width: 100%; flex: none; min-height: 54px; border-radius: 16px; font-size: 16px; font-weight: 600; border: 1px solid var(--encre); }
+:where(.priere) .noir { background: var(--encre); color: var(--papier); }
+:where(.priere) .second { background: none; color: var(--encre); }
+:where(.priere) .noir:disabled { opacity: 0.35; cursor: default; }
+:where(.priere) ul.liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+:where(.priere) .coche { flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--trait); background: none; color: var(--encre); font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+:where(.priere) .coche[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
+:where(.priere) .ajout { display: flex; gap: 8px; }
+:where(.priere) .ajout .champ { flex: 1; min-width: 0; height: 48px; }
+:where(.priere) .ajout button { flex: none; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--encre); background: none; font-size: 22px; color: var(--encre); }
+:where(.priere) .lien { min-height: 44px; }
