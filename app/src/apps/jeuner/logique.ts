@@ -1,7 +1,7 @@
-// Planification et lecture des jeûnes (fonctions pures, spec §26).
+// Planification des jeûnes : bornes, séries, chemin (fonctions pures, spec §26).
 import type { Jour } from '@core/types.ts';
 import { ajouterJours, ajouterMois, ecart } from './dates.ts';
-import { DATES_MAX_SERIE, FORMES, JOURS_MAX_SUR_SEPT, type Forme, type Jeune, type Projet, type Rythme } from './modele.ts';
+import { DATES_MAX_SERIE, estNourriture, FORMES, formeDe, JOURS_MAX_SUR_SEPT, type Forme, type Jeune, type Projet, type Rythme } from './modele.ts';
 
 export interface Date_ { projet: Projet; jeune: Jeune; rang: number }
 
@@ -11,14 +11,27 @@ export function serie(premier: Jour, rythme: Rythme, fois: number): Jour[] {
   return Array.from({ length: n }, (_, i) => (rythme === 'mois' ? ajouterMois(premier, i) : ajouterJours(premier, i * 7)));
 }
 
-/** Pourquoi ces nouvelles dates dépassent les bornes, ou null. `prises` : les jours déjà prévus ou vécus. */
-export function refus(prises: Jour[], nouvelles: Jour[], aujourdhui: Jour): string | null {
+/** Les jours déjà pris : `occupes` (un jeûne prévu ou vécu) et `nourriture` (ceux qui comptent dans les 3 sur 7). */
+export interface Pris { occupes: Jour[]; nourriture: Jour[] }
+
+/** `memoire` : jours de nourriture vécus puis retirés ; `sauf` : jeûnes à ne pas compter (ceux qu'on déplace). */
+export function pris(projets: Projet[], memoire: Jour[] = [], sauf: string[] = []): Pris {
+  const restent = projets.flatMap((p) => p.jeunes.filter((j) => !sauf.includes(j.id)).map((j) => ({ jour: j.jour, repas: estNourriture(formeDe(p, j)) })));
+  return { occupes: restent.map((x) => x.jour), nourriture: [...restent.filter((x) => x.repas).map((x) => x.jour), ...memoire] };
+}
+
+/** Pourquoi ces nouvelles dates dépassent les bornes, ou null. */
+export function refus(deja: Pris, nouvelles: Jour[], aujourdhui: Jour, forme: Forme, minutes = 0): string | null {
   if (nouvelles.some((j) => j < aujourdhui)) return 'Choisis aujourd’hui ou un jour à venir.';
-  const tous = new Set(prises);
+  if (nouvelles.includes(aujourdhui) && minutes >= FORMES[forme].fin) return 'Il est tard pour aujourd’hui : choisis un jour à venir.';
+  const repas = estNourriture(forme);
+  const occupes = new Set([...deja.occupes, ...(repas ? deja.nourriture : [])]);
   for (const j of nouvelles) {
-    if (tous.has(j)) return 'Un jeûne est déjà prévu ce jour-là. Un seul par jour.';
-    tous.add(j);
+    if (occupes.has(j)) return 'Un jeûne est déjà prévu ou vécu ce jour-là. Un seul par jour.';
+    occupes.add(j);
   }
+  if (!repas) return null;
+  const tous = new Set([...deja.nourriture, ...nouvelles]);
   for (const j of nouvelles) {
     // Toutes les fenêtres de 7 jours qui contiennent le nouveau jour.
     for (let d = -6; d <= 0; d++) {
@@ -30,6 +43,21 @@ export function refus(prises: Jour[], nouvelles: Jour[], aujourdhui: Jour): stri
   }
   return null;
 }
+
+/** Un même jeûne compte 8 jours au plus. */
+export const plein = (p: Projet): string | null =>
+  p.jeunes.length >= DATES_MAX_SERIE ? `${DATES_MAX_SERIE} jours au plus pour un même jeûne. Tu peux en commencer un nouveau plus tard.` : null;
+
+/** Quand la forme change, les jours déjà vécus, passés ou commencés gardent l'ancienne. */
+export function figer(jeunes: Jeune[], ancienne: Forme, aujourdhui: Jour, minutes: number): Jeune[] {
+  return jeunes.map((j) => {
+    const commence = !!j.rompu || j.jour < aujourdhui || (j.jour === aujourdhui && minutes >= FORMES[j.forme ?? ancienne].debut);
+    return commence ? { ...j, forme: j.forme ?? ancienne } : { ...j, forme: undefined };
+  });
+}
+
+/** Les jours qui suivront la nouvelle forme (ni vécus, ni commencés). */
+export const aVenir = (p: Projet, aujourdhui: Jour, minutes: number): Jeune[] => figer(p.jeunes, p.forme, aujourdhui, minutes).filter((j) => !j.forme);
 
 const MILIEU = ['Écouter', 'Confier', 'Discerner', 'Persévérer', 'Attendre', 'Espérer'];
 /** Noms d'étapes proposés (modifiables) : demander d'abord, rendre grâce à la fin. */
@@ -45,31 +73,14 @@ export const toutesDates = (projets: Projet[]): Date_[] =>
 export const duJour = (projets: Projet[], jour: Jour): Date_ | null => toutesDates(projets).find((d) => d.jeune.jour === jour) ?? null;
 
 export const prochain = (projets: Projet[], apres: Jour): Date_ | null =>
-  toutesDates(projets).find((d) => d.jeune.jour > apres && !d.jeune.rompu && !d.projet.exauce) ?? null;
+  toutesDates(projets).find((d) => d.jeune.jour > apres && !d.jeune.rompu) ?? null;
 
 export type Etat = 'vecu' | 'auj' | 'avenir' | 'passe';
 export const etat = (j: Jeune, aujourdhui: Jour): Etat => (j.rompu ? 'vecu' : j.jour === aujourdhui ? 'auj' : j.jour > aujourdhui ? 'avenir' : 'passe');
 
 export const vecus = (p: Projet): number => p.jeunes.filter((j) => j.rompu).length;
 
-export interface Moment { minutes: number; nom: string }
-/** Les moments de prière d'un jour : au début, à midi, à la fin. */
-export function moments(forme: Forme): Moment[] {
-  const { debut, fin } = FORMES[forme];
-  if (forme === 'repas') return [{ minutes: debut, nom: 'prière de midi' }];
-  return [{ minutes: debut, nom: 'prière du matin' }, { minutes: 12 * 60, nom: 'prière de midi' }, { minutes: fin, nom: 'prière pour rompre' }];
-}
-
-export const prochainMoment = (forme: Forme, minutes: number): Moment | null => moments(forme).find((m) => m.minutes > minutes) ?? null;
-
-/** Part écoulée de la fenêtre, de 0 à 1. */
-export const avancement = (forme: Forme, minutes: number): number =>
-  Math.min(1, Math.max(0, (minutes - FORMES[forme].debut) / (FORMES[forme].fin - FORMES[forme].debut)));
-
-/** Un moment est « prié » si une prière a été notée dans les deux heures autour. */
-export const prie = (jeune: Jeune, m: Moment): boolean => jeune.prieres.some((p) => Math.abs(p - m.minutes) <= 120);
-
-/** Les projets rangés : en cours (le plus proche d'abord), puis les exaucés (le plus récent d'abord). */
+/** Les jeûnes rangés : en cours (le plus proche d'abord), puis les exaucés (le plus récent d'abord). */
 export function ranger(projets: Projet[], aujourdhui: Jour): { enCours: Projet[]; exauces: Projet[] } {
   const proche = (p: Projet) => trier(p.jeunes).find((j) => j.jour >= aujourdhui && !j.rompu)?.jour ?? '9999';
   return {

@@ -3,7 +3,8 @@
   import { maintenantLocal } from '../../../data/temps.svelte.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { heure, nomJour, nomMois, quantieme } from '../dates.ts';
-  import { ecrireMot, mots, projets, supprimerMot } from '../depot.ts';
+  import { projets } from '../depot.ts';
+  import { ecrireMot, mots, supprimerMot } from '../depot-mots.ts';
   import { GENRES, type Genre } from '../modele.ts';
 
   let { id = '' }: { id?: string } = $props();
@@ -13,7 +14,6 @@
   let genre = $state<Genre>(initial?.genre ?? (GENRES.some((g) => g.id === demande) ? demande! : 'demande'));
   let texte = $state(initial?.texte ?? '');
   let projetId = $state(initial?.projetId ?? routeur.params.get('projet') ?? '');
-  let suppression = $state(false);
 
   const moment = $derived(initial ?? maintenantLocal());
   const tous = $derived(projets());
@@ -23,7 +23,6 @@
     routeur.aller('/jeuner/cahier', true);
   }
   function supprimer() {
-    if (!suppression) { suppression = true; return; }
     supprimerMot(id);
     routeur.aller('/jeuner/cahier', true);
   }
@@ -32,7 +31,7 @@
 <div class="ecrire">
   <Coque titre={String(quantieme(moment.jour))} surtitre={`${nomJour(moment.jour)} · ${nomMois(moment.jour)} · ${heure(moment.minutes)}`}
     retour="/jeuner/cahier" action={{ label: 'Garder dans le cahier', onclick: garder, desactive: !texte.trim() }}
-    secondaire={initial ? { label: suppression ? 'Confirmer la suppression' : 'Supprimer', onclick: supprimer } : null}>
+    secondaire={initial ? { label: 'Supprimer ce mot', onclick: supprimer } : null}>
     <div class="choix" role="group" aria-label="Genre">
       {#each GENRES as g (g.id)}<button type="button" aria-pressed={genre === g.id} onclick={() => (genre = g.id)}>{g.nom}</button>{/each}
     </div>

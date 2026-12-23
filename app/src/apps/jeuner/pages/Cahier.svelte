@@ -2,18 +2,25 @@
   import Coque from '../../commun/Coque.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { heure, moisCourt, nomMois, quantieme } from '../dates.ts';
-  import { mots, projets } from '../depot.ts';
+  import { projets } from '../depot.ts';
+  import { mots } from '../depot-mots.ts';
+  import { chercher } from '../textes.ts';
   import { GENRES, type Mot } from '../modele.ts';
   import { onglets } from '../onglets.ts';
 
+  let requete = $state('');
   const tous = $derived(mots());
-  const dernier = $derived(tous[0]);
   const intentions = $derived(new Map(projets().map((p) => [p.id, p.intention])));
+  const trouves = $derived(chercher(tous, requete, intentions));
+  const dernier = $derived(trouves[0]);
   const genre = (m: Mot) => GENRES.find((g) => g.id === m.genre)!.nom;
   const pied = (m: Mot) => [genre(m), m.projetId ? intentions.get(m.projetId) : undefined].filter(Boolean).join(' · ');
 </script>
 
 <Coque titre="Ce que tu as reçu" surtitre="Cahier" onglets={onglets('cahier')} action={{ label: 'Écrire', onclick: () => routeur.aller('/jeuner/ecrire') }}>
+  {#if tous.length >= 4}
+    <input type="search" class="champ recherche" aria-label="Chercher dans le cahier" placeholder="Chercher un mot, une intention…" bind:value={requete} />
+  {/if}
   {#if dernier}
     <div class="paquet">
       <span class="dos un" aria-hidden="true"></span><span class="dos deux" aria-hidden="true"></span>
@@ -24,19 +31,22 @@
       </a>
     </div>
     <div class="pile">
-      {#each tous.slice(1) as m (m.id)}
+      {#each trouves.slice(1) as m (m.id)}
         <a class="carte ligne" href="/jeuner/ecrire/{m.id}">
           <span class="date"><b>{quantieme(m.jour)}</b><small>{moisCourt(m.jour)}</small></span>
           <span class="corps"><span class="titre-carte extrait">{m.texte}</span><span class="sous">{pied(m)}</span></span>
         </a>
       {/each}
     </div>
+  {:else if tous.length}
+    <p class="discret">Rien ne correspond à « {requete.trim()} ».</p>
   {:else}
     <p class="discret">Ton cahier est vide. Écris ce que tu demandes, ce que tu reçois et ce pour quoi tu dis merci.</p>
   {/if}
 </Coque>
 
 <style>
+  .recherche { margin-bottom: 14px; }
   .paquet { position: relative; padding-top: 30px; margin-bottom: 18px; }
   .dos { position: absolute; height: 80px; border-radius: 16px; border: 1px solid var(--trait); background: var(--carte-papier); }
   .dos.un { left: 28px; right: 28px; top: 0; }
