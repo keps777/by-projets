@@ -12,6 +12,7 @@
   const p = $derived(projet(id));
   const debut = maintenantLocal();
   const verset = versetDu(debut.jour, debut.minutes);
+  const ouvertes = $derived((p?.demandes ?? []).filter((d) => !d.reponse));
   const nomDuMoment = debut.minutes < 11 * 60 ? 'Matin' : debut.minutes < 17 * 60 ? 'Midi' : 'Soir';
 
   const vue = $derived([
@@ -22,9 +23,9 @@
 
   function avancer() {
     if (etape < 2) { etape++; return; }
-    const m = maintenantLocal();
-    const jeune = p?.jeunes.find((j) => j.jour === m.jour);
-    if (p && jeune) noterPriere(p.id, jeune.id, m.minutes);
+    // La prière compte pour le jour où elle a commencé, même si minuit est passé entre-temps.
+    const jeune = p?.jeunes.find((j) => j.jour === debut.jour);
+    if (p && jeune) noterPriere(p.id, jeune.id, debut.minutes);
     routeur.aller(`/jeuner/ecrire?genre=recu${p ? '&projet=' + p.id : ''}`, true);
   }
 </script>
@@ -48,6 +49,10 @@
     </div>
     <p class="texte" aria-live="polite">{vue.texte}</p>
     <p class="discret centre">{vue.source}</p>
+    {#if etape === 0}<p class="centre"><a class="lien bas" href="/jeuner/lire">Lire un passage plus long</a></p>{/if}
+    {#if etape === 2 && ouvertes.length}
+      <ul class="demandes" aria-label="Tes demandes">{#each ouvertes as d (d.id)}<li>{d.texte}</li>{/each}</ul>
+    {/if}
   </Coque>
 </div>
 
@@ -68,6 +73,8 @@
   h2 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 46px; }
   .texte { margin: 32px 6px 0; text-align: center; font-family: var(--serif); font-size: 23px; line-height: 1.42; text-wrap: balance; }
   .centre { margin-bottom: 0; }
+  .demandes { list-style: none; margin: 18px 0 0; padding: 0; }
+  .demandes li { border-top: 1px solid var(--trait); padding: 10px 0; text-align: center; overflow-wrap: anywhere; }
   @keyframes souffle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
   @media (prefers-reduced-motion: reduce) { .souffle { animation: none; } }
 </style>

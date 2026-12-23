@@ -5,7 +5,7 @@
   import { jourMois } from '../dates.ts';
   import { projets } from '../depot.ts';
   import { etat, ranger, trier, vecus } from '../logique.ts';
-  import { FORMES, type Projet } from '../modele.ts';
+  import { nomForme, type Projet } from '../modele.ts';
   import { onglets } from '../onglets.ts';
 
   const jour = $derived(maintenantLocal().jour);
@@ -14,7 +14,6 @@
   const autres = $derived([...r.enCours.slice(1), ...r.exauces]);
 
   const prochainDe = (p: Projet) => trier(p.jeunes).find((j) => j.jour >= jour && !j.rompu);
-  const forme = (p: Projet) => (p.forme === 'repas' ? 'Un repas' : FORMES[p.forme].nom);
   const detail = (p: Projet) => {
     if (p.exauce) return `Exaucée le ${jourMois(p.exauce.jour)} · merci`;
     const n = prochainDe(p);
@@ -24,9 +23,9 @@
   const points = (n: number) => Array.from({ length: n }, (_, i) => ({ x: n === 1 ? 195 : 44 + (i * 300) / (n - 1), y: 150 - (i * 108) / Math.max(1, n - 1) + (i % 2 ? 14 : -4) }));
 </script>
 
-<Coque titre="Pour quoi tu jeûnes" surtitre="Projets" onglets={onglets('projets')} action={{ label: 'Nouveau jeûne', onclick: () => routeur.aller('/jeuner/prevoir') }}>
+<Coque titre="Pour quoi tu jeûnes" surtitre="Mes jeûnes" onglets={onglets('projets')} action={{ label: 'Nouveau jeûne', onclick: () => routeur.aller('/jeuner/prevoir') }}>
   {#if !premier && !autres.length}
-    <p class="discret">Rien encore. Un projet, c’est une intention et les jours que tu lui donnes : une paix à retrouver, une décision à prendre, quelqu’un à porter.</p>
+    <p class="discret">Rien encore. Un jeûne, c’est une intention et les jours que tu lui donnes : une paix à retrouver, une décision à prendre, quelqu’un à porter.</p>
   {/if}
   {#if premier}
     {@const dates = trier(premier.jeunes)}
@@ -41,7 +40,7 @@
       </svg>
       <span class="bas">
         <span class="nom">{premier.intention}</span>
-        <span class="entre"><span>{forme(premier)} · {detail(premier)}</span><b>{vecus(premier)} sur {dates.length}</b></span>
+        <span class="entre"><span>{nomForme(premier)} · {detail(premier)}</span><b>{vecus(premier)} sur {dates.length}</b></span>
       </span>
     </a>
   {/if}

@@ -5,29 +5,34 @@
   import { heure } from '../dates.ts';
   import { marquerRompu, projets } from '../depot.ts';
   import { toutesDates } from '../logique.ts';
-  import { FORMES } from '../modele.ts';
+  import { estNourriture, FORMES, formeDe } from '../modele.ts';
   import { PSAUME_ROMPRE } from '../versets.ts';
 
   let { id }: { id: string } = $props();
 
   const m = $derived(maintenantLocal());
   const d = $derived(toutesDates(projets()).find((x) => x.jeune.id === id));
-  const ouvert = $derived(!!d && !d.jeune.rompu && d.jeune.jour <= m.jour);
-  const leSoir = $derived(!!d && (d.jeune.jour < m.jour || m.minutes >= FORMES[d.projet.forme].fin));
+  const forme = $derived(d ? FORMES[formeDe(d.projet, d.jeune)] : FORMES.repas);
+  const repas = $derived(!d || estNourriture(formeDe(d.projet, d.jeune)));
+  const commence = $derived(!!d && (d.jeune.jour < m.jour || (d.jeune.jour === m.jour && (!repas || m.minutes >= forme.debut))));
+  const ouvert = $derived(!!d && !d.jeune.rompu && commence);
+  const leSoir = $derived(!!d && (d.jeune.jour < m.jour || (d.jeune.jour === m.jour && m.minutes >= forme.fin)));
   const rayons = [-80, -68, -56, -44, -32, -20, -8, 4, 16, 28, 40, 52, 64, 76];
-  const PAS = [['Un verre d’eau', 'd’abord'], ['Un repas simple', 'sans te presser'], ['Un merci', 'dans ton cahier']];
+  const pas = $derived(repas
+    ? [['Un verre d’eau', 'd’abord'], ['Un repas simple', 'sans te presser'], ['Un merci', 'dans ton cahier']]
+    : [['Un silence', 'avant de reprendre'], ['Reprends doucement', 'sans tout rattraper'], ['Un merci', 'dans ton cahier']]);
+  const surtitre = $derived(!d ? '' : !commence && !d.jeune.rompu ? `Ce jeûne n’a pas commencé` : leSoir ? `${heure(forme.fin)} · le moment est là` : 'Avant l’heure · tu en es libre');
 
   function rompre() {
     if (!d) return;
     marquerRompu(d.projet.id, id, { jour: m.jour, minutes: Math.floor(m.minutes) });
-    routeur.aller(`/jeuner/ecrire?genre=merci&projet=${d.projet.id}`, true);
+    routeur.aller(`/jeuner/relecture/${id}`, true);
   }
 </script>
 
-<Coque titre="Rends grâce, puis mange doucement" retour="/jeuner" ruban={false}
-  surtitre={leSoir ? `${heure(FORMES[d!.projet.forme].fin)} · le moment est là` : 'Avant l’heure · tu en es libre'}
-  action={ouvert ? { label: 'J’ai rompu le jeûne', onclick: rompre } : { label: 'Revenir', onclick: () => routeur.aller('/jeuner', true) }}>
-  <svg viewBox="0 0 392 248" role="img" aria-label="Soleil couchant, un verre d’eau et un pain sur la table">
+<Coque titre={repas ? 'Rends grâce, puis mange doucement' : 'Rends grâce, puis reprends doucement'} retour="/jeuner" ruban={false} {surtitre}
+  action={ouvert ? { label: repas ? 'J’ai rompu le jeûne' : 'J’ai terminé', onclick: rompre } : { label: 'Revenir', onclick: () => routeur.aller('/jeuner', true) }}>
+  <svg viewBox="0 0 392 {repas ? 248 : 190}" role="img" aria-label={repas ? 'Soleil couchant, un verre d’eau et un pain sur la table' : 'Soleil couchant'}>
     {#each rayons as a (a)}
       {@const r = (a * Math.PI) / 180}
       <path class="rayon" d="M{196 + 92 * Math.sin(r)} {148 - 92 * Math.cos(r)}L{196 + 126 * Math.sin(r)} {148 - 126 * Math.cos(r)}" />
@@ -35,18 +40,20 @@
     <path class="soleil" d="M120 148A76 76 0 0 1 272 148Z" />
     <path class="horizon" d="M0 148H392" />
     <path class="ombre" d="M40 162H128M264 162H352M96 174H150M242 174H296" />
+    {#if repas}
     <path class="trait" d="M16 236H376" />
     <path class="verre" d="M92 176L100 234H134L142 176Z" />
     <path class="fin" d="M96 196C106 190 126 202 138 195" />
     <path class="pain" d="M196 234C196 196 222 184 254 184C290 184 312 200 312 234Z" />
     <path class="fin" d="M224 196l12 14M248 192l12 16M272 196l12 14" />
+    {/if}
   </svg>
   <figure>
     <blockquote>« {PSAUME_ROMPRE.texte} »</blockquote>
     <figcaption>{PSAUME_ROMPRE.ref}</figcaption>
   </figure>
   <ol class="pile">
-    {#each PAS as [quoi, comment], i (quoi)}
+    {#each pas as [quoi, comment], i (quoi)}
       <li class="carte ligne"><span class="num" aria-hidden="true">{i + 1}</span><span class="corps titre-carte">{quoi}</span><span class="discret">{comment}</span></li>
     {/each}
   </ol>

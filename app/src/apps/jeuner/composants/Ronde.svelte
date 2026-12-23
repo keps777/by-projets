@@ -9,7 +9,7 @@
   const angle = (s: number) => ((s + 0.5) * 360) / 52;
 </script>
 
-<svg viewBox="0 0 392 392" role="img" aria-label="Ton année : {jeunees.size} {jeunees.size > 1 ? 'semaines' : 'semaine'} de jeûne, {total} {total > 1 ? 'prières exaucées' : 'prière exaucée'}">
+<svg viewBox="0 0 392 392" role="img" aria-label="Ton année : {jeunees.size} {jeunees.size > 1 ? 'semaines' : 'semaine'} de jeûne, {total} {total > 1 ? 'réponses reçues' : 'réponse reçue'}">
   {#each MOIS as m, i (i)}
     {@const p = surCercle((i + 0.5) * 30, 196, 183)}
     <text class="mois" x={p.x} y={p.y + 4}>{m}</text>
@@ -25,8 +25,13 @@
     <rect x={p.x - 4.5} y={p.y - 4.5} width="9" height="9" transform="rotate(45 {p.x} {p.y})" />
   {/each}
   <circle cx="196" cy="196" r="90" />
-  <text class="grand" x="196" y="208">{total}</text>
-  <text class="sous" x="196" y="240">{total > 1 ? 'prières exaucées' : 'prière exaucée'}</text>
+  {#if total}
+    <text class="grand" x="196" y="208">{total}</text>
+    <text class="sous" x="196" y="240">{total > 1 ? 'réponses reçues' : 'réponse reçue'}</text>
+  {:else}
+    <text class="annee" x="196" y="200">Jour après jour</text>
+    <text class="sous" x="196" y="226">ton année se dessine</text>
+  {/if}
 </svg>
 
 <style>
@@ -40,4 +45,5 @@
   .mois { font-size: 12px; }
   .grand { font-family: var(--serif); font-size: 92px; font-weight: 500; fill: var(--encre); }
   .sous { font-size: 13px; }
+  .annee { font-family: var(--serif); font-size: 24px; fill: var(--encre); }
 </style>
