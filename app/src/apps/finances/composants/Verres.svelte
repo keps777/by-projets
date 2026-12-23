@@ -4,14 +4,15 @@
   import type { Ligne } from '../logique/etat.ts';
 
   let { lignes }: { lignes: Ligne[] } = $props();
-  const court: Record<string, string> = { dime: 'Dîme', offrande: 'Offr.', objectifs: 'Caps' };
+  const court: Record<string, string> = { dime: 'Dîme', offrande: 'Offr.', objectifs: 'Objectifs' };
   const PLEIN = 176, BAS = 238;
   const verres = $derived(lignes.map((l, i) => {
     const part = l.prevu > 0 ? l.reel / l.prevu : l.reel > 0 ? 1.25 : 0;
     const haut = BAS - Math.round(Math.min(1.25, part) * PLEIN);
     const budget = l.sorte === 'enveloppe';
     const depasse = budget && l.reel > l.prevu, ok = budget ? l.reel === l.prevu : l.reel >= l.prevu;
-    const ecart = ok ? '✓' : (l.reel > l.prevu ? '+' : '−') + chiffres(Math.abs(l.reel - l.prevu));
+    const reste = l.prevu - l.reel;
+    const ecart = ok ? '✓' : budget && reste > 0 ? `reste ${chiffres(reste - (reste % 100))}` : (reste < 0 ? '+' : '−') + chiffres(Math.abs(reste));
     return { ...l, x: 16 + i * 64, haut, depasse, ecart, plein: !budget && ok, nom: court[l.sorte] ?? (l.nom.length > 8 ? l.nom.slice(0, 7) + '.' : l.nom) };
   }));
   const large = $derived(Math.max(392, 16 + lignes.length * 64));

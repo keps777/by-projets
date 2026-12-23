@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { evenements, projection } from './calendrier.ts';
 import { historique, lePoint, net, titreDuPoint, variationDuMois } from './etat.ts';
-import { periodeDe } from './paie.ts';
 import { idVersement } from './repartition.ts';
 import type { Paie, Reglages, Solde } from './types.ts';
 
@@ -38,8 +37,7 @@ describe('mon état et le point', () => {
   });
   it('compare le prévu et le réel d’une paie', () => {
     const paie: Paie = { jour: '2026-12-18', validee: true, montant: 240000, dime: 24000, offrande: 0, charges: 0, objectifs: { m: 1000 }, enveloppes: { n: 22000 } };
-    const lignes = lePoint(paie, periodeDe('2026-12-18', '2026-12-18'), [{ id: 'n', nom: 'Nourriture', parPaie: 1, ordre: 1 }],
-      [{ id: '1', jour: '2026-12-19', cents: 24300, env: 'n', libelle: '', ts: 1 }],
+    const lignes = lePoint(paie, [{ id: 'n', nom: 'Nourriture', prevu: 22000, depense: 24300, reste: -2300 }],
       [{ id: 'd', type: 'dime', paie: '2026-12-18', jour: '2026-12-20', cents: 24000, libelle: '' }],
       [{ id: idVersement('2026-12-18', 'm'), objectif: 'm', jour: '2026-12-18', cents: 1000 }]);
     expect(lignes.map((x) => [x.nom, x.prevu, x.reel])).toEqual([['Dîme', 24000, 24000], ['Objectifs', 1000, 1000], ['Nourriture', 22000, 24300]]);

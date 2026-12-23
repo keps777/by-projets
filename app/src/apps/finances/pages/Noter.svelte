@@ -1,30 +1,35 @@
 <script lang="ts">
   // Noter une dépense : le montant au clavier, l'enveloppe, c'est fait. Avec un identifiant : corriger.
+  import { ajouterJours } from '@core/dates.ts';
   import Coque from '../../commun/Coque.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { dire } from '../../../ui/toast.svelte.ts';
   import Cylindre from '../composants/Cylindre.svelte';
   import Supprimer from '../composants/Supprimer.svelte';
   import { ecrireDepense, nouveau, supprimerDepense } from '../depot.ts';
-  import { brouillon, vue } from '../etat.svelte.ts';
+  import { annulation, brouillon, vue } from '../etat.svelte.ts';
   import { auDollar, champ, chiffres, dollars, libelleSur, lireMontant, REFUS_NUMERO } from '../logique/argent.ts';
-  import { raccourcis } from '../logique/budget.ts';
+  import { raccourcis, type Raccourci } from '../logique/budget.ts';
 
   let { id = '' }: { id?: string } = $props();
   // Valeurs de départ, lues une fois (la page est recréée quand l'adresse change).
   const depart = () => vue.tout.depenses.find((d) => d.id === id);
   const existante = depart();
   const dernier = [...vue.tout.depenses].sort((a, b) => b.ts - a.ts)[0];
-  let saisie = $state(champ(existante?.cents ?? brouillon.cents).replace(/ /g, ''));
+  const sansEspaces = (c: number) => champ(c).replace(/ /g, '');
+  let saisie = $state(sansEspaces(existante?.cents ?? brouillon.cents));
   let env = $state<string | null>(existante ? existante.env : brouillon.env ?? dernier?.env ?? vue.tout.enveloppes[0]?.id ?? null);
   let libelle = $state(existante?.libelle ?? '');
   let date = $state(existante?.jour ?? vue.jour);
+  let autreJour = $state(false);
   brouillon.cents = 0; brouillon.env = null;
 
   const cents = $derived(lireMontant(saisie) ?? 0);
   const touches = ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'];
   const frequentes = $derived(raccourcis(vue.tout.depenses));
   const refus = $derived(!libelleSur(libelle));
+  const hier = $derived(ajouterJours(vue.jour, -1));
+  const nom = (f: Raccourci) => f.libelle || vue.tout.enveloppes.find((e) => e.id === f.env)?.nom || 'Dépense';
 
   function taper(t: string) {
     if (t === '⌫') saisie = saisie.slice(0, -1);
@@ -43,9 +48,18 @@
 
   function garder() {
     if (!cents || refus) return;
-    ecrireDepense({ id: existante?.id ?? nouveau(), jour: date || vue.jour, cents, env, libelle: libelle.trim(), ts: existante?.ts ?? Date.now() });
-    dire(existante ? 'Dépense corrigée' : `Noté : ${dollars(cents)}`);
+    const nid = existante?.id ?? nouveau();
+    ecrireDepense({ id: nid, jour: date || vue.jour, cents, env, libelle: libelle.trim(), ts: existante?.ts ?? Date.now() });
+    if (existante) dire('Dépense corrigée');
+    else annulation.proposer(`Noté : ${dollars(cents)}`, () => supprimerDepense(nid));
     routeur.retour(existante ? '/finances/cahier' : '/finances');
+  }
+  function supprimer() {
+    if (!existante) return;
+    const copie = { ...existante };
+    supprimerDepense(copie.id);
+    annulation.proposer('Dépense supprimée', () => ecrireDepense(copie));
+    routeur.retour('/finances/cahier');
   }
 </script>
 
@@ -67,8 +81,8 @@
   {/if}
   {#if !existante && frequentes.length}
     <div class="raccourcis">
-      {#each frequentes as f (f.libelle + f.cents)}
-        <button type="button" class="puce" onclick={() => { saisie = champ(f.cents).replace(/ /g, ''); env = f.env; libelle = f.libelle; }}>{f.libelle} <span>{chiffres(f.cents)}</span></button>
+      {#each frequentes as f (f.libelle + f.cents + f.env)}
+        <button type="button" class="puce" onclick={() => { saisie = sansEspaces(f.cents); env = f.env; libelle = f.libelle; }}>{nom(f)} <span>{chiffres(f.cents)}</span></button>
       {/each}
     </div>
   {/if}
@@ -77,11 +91,18 @@
       <button type="button" aria-label={t === '⌫' ? 'Effacer' : t === ',' ? 'Virgule' : t} onclick={() => taper(t)}>{t}</button>
     {/each}
   </div>
+  <div class="choix" role="group" aria-label="Jour">
+    <button type="button" class="puce" aria-pressed={!autreJour && date === vue.jour} onclick={() => { date = vue.jour; autreJour = false; }}>Aujourd’hui</button>
+    <button type="button" class="puce" aria-pressed={!autreJour && date === hier} onclick={() => { date = hier; autreJour = false; }}>Hier</button>
+    <button type="button" class="puce" aria-pressed={autreJour || (date !== vue.jour && date !== hier)} onclick={() => (autreJour = true)}>Autre jour</button>
+  </div>
+  {#if autreJour || (date !== vue.jour && date !== hier)}
+    <label class="bloc"><span>Date</span><input class="champ" type="date" max={vue.jour} bind:value={date} /></label>
+  {/if}
   <label class="bloc"><span>Pour quoi ? (facultatif)</span><input class="champ" bind:value={libelle} maxlength="60" autocomplete="off" /></label>
   {#if refus}<p class="alerte" role="alert">{REFUS_NUMERO}</p>{/if}
   {#if existante}
-    <label class="bloc"><span>Date</span><input class="champ" type="date" bind:value={date} /></label>
-    <Supprimer libelle="Supprimer la dépense" onconfirme={() => { supprimerDepense(existante.id); routeur.retour('/finances/cahier'); }} />
+    <Supprimer libelle="Supprimer la dépense" onconfirme={supprimer} />
   {:else if id}
     <p class="vide">Cette dépense n’existe plus.</p>
   {/if}

@@ -1,9 +1,8 @@
 // Mon état (ce que j'ai moins ce que je dois) et le point sur une paie.
 import { moisDe } from '@core/dates.ts';
 import type { Jour } from '@core/types.ts';
-import { depensesEntre } from './budget.ts';
-import type { Periode } from './paie.ts';
-import type { Depense, Dette, Don, Enveloppe, MoisCle, Paie, Solde, Versement } from './types.ts';
+import type { Poche } from './budget.ts';
+import type { Dette, Don, MoisCle, Paie, Solde, Versement } from './types.ts';
 import { idVersement } from './repartition.ts';
 
 export const totalDettes = (dettes: Dette[]): number => dettes.reduce((t, d) => t + d.cents, 0);
@@ -28,9 +27,8 @@ export function variationDuMois(soldes: Solde[], netActuel: number, jour: Jour):
 export type Sorte = 'dime' | 'offrande' | 'objectifs' | 'enveloppe';
 export interface Ligne { sorte: Sorte; id: string; nom: string; prevu: number; reel: number }
 
-/** Prévu et réel d'une paie passée. */
-export function lePoint(paie: Paie, periode: Periode, enveloppes: Enveloppe[], depenses: Depense[], dons: Don[], versements: Versement[]): Ligne[] {
-  const de = depensesEntre(depenses, periode.debut, periode.fin);
+/** Prévu et réel d'une paie passée. `poches` : les enveloppes de la période (revenus et déplacements compris). */
+export function lePoint(paie: Paie, poches: Poche[], dons: Don[], versements: Versement[]): Ligne[] {
   const donne = (type: 'dime' | 'offrande') => dons.filter((d) => d.type === type && d.paie === paie.jour).reduce((t, d) => t + d.cents, 0);
   const objectifs = Object.entries(paie.objectifs);
   const lignes: Ligne[] = [
@@ -40,7 +38,7 @@ export function lePoint(paie: Paie, periode: Periode, enveloppes: Enveloppe[], d
       sorte: 'objectifs', id: 'objectifs', nom: 'Objectifs', prevu: objectifs.reduce((t, [, c]) => t + c, 0),
       reel: versements.filter((v) => objectifs.some(([o]) => v.id === idVersement(paie.jour, o))).reduce((t, v) => t + v.cents, 0)
     },
-    ...enveloppes.map((e): Ligne => ({ sorte: 'enveloppe', id: e.id, nom: e.nom, prevu: paie.enveloppes[e.id] ?? e.parPaie, reel: de.filter((d) => d.env === e.id).reduce((t, d) => t + d.cents, 0) }))
+    ...poches.map((p): Ligne => ({ sorte: 'enveloppe', id: p.id, nom: p.nom, prevu: p.prevu, reel: p.depense }))
   ];
   return lignes.filter((l) => l.prevu > 0 || l.reel > 0);
 }

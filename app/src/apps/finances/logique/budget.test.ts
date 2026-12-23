@@ -28,6 +28,28 @@ describe('tu peux dépenser', () => {
     expect(bilan(env, paie, [], periode, '2026-12-18').prevu).toBe(10000 + 22900);
   });
 
+  it('donne le montant de demain, et compte d’avance les dépenses datées plus tard', () => {
+    const b = bilan(env, undefined, [...depenses, dep('2026-12-30', 3450, 'l')], periode, '2026-12-22');
+    expect(b.parJour).toBe(Math.floor((34500 - 3450) / 10));
+    expect(b.demain).toBe(Math.floor((34500 - 3450) / 9));
+    expect(bilan(env, undefined, [], periode, '2026-12-31').demain).toBeNull();
+  });
+  it('dans la période entamée, part de ce qu’il reste vraiment', () => {
+    const depart = { paie: '2026-12-18', jour: '2026-12-22', vivre: 20000 };
+    const b = bilan(env, undefined, [], periode, '2026-12-22', { depart });
+    expect(b.prevu).toBe(20000);
+    expect(b.poches.map((p) => p.prevu)).toEqual([9799, 10201]);
+    expect(b.parJour).toBe(2000);
+    // Sans réponse : la part des jours restants (10 sur 14).
+    expect(bilan(env, undefined, [], periode, '2026-12-22', { depart: { ...depart, vivre: null } }).prevu).toBe(32071);
+    // La période suivante reprend le montant normal.
+    expect(bilan(env, undefined, [], periodeDe('2026-12-18', '2027-01-01'), '2027-01-01', { depart }).prevu).toBe(44900);
+  });
+  it('ajoute les autres revenus et les déplacements d’une enveloppe à l’autre', () => {
+    const revenus = [{ id: 'r', jour: '2026-12-20', cents: 5000, libelle: '', env: 'n', objectif: null, dime: 0 }, { id: 's', jour: '2026-11-20', cents: 900, libelle: '', env: 'n', objectif: null, dime: 0 }];
+    const virements = [{ id: 'v', paie: '2026-12-18', jour: '2026-12-21', de: 'l', vers: 'n', cents: 1000 }];
+    expect(bilan(env, undefined, [], periode, '2026-12-22', { revenus, virements }).poches.map((p) => p.prevu)).toEqual([28000, 21900]);
+  });
   it('répond à « Puis-je ? » par une addition', () => {
     const b = bilan(env, undefined, depenses, periode, '2026-12-22'); // N : 116 $, L : 229 $
     expect(puisJe(5000, 'l', b)).toMatchObject({ verdict: 'oui', surEnveloppe: 5000, surAutres: 0, manque: 0, parJourAvant: 3450, parJourApres: 2950 });
@@ -40,5 +62,7 @@ describe('tu peux dépenser', () => {
   it('propose les dépenses les plus répétées', () => {
     const l = [dep('2026-12-20', 375, 'n', 'Métro', 1), dep('2026-12-21', 375, 'l', 'métro', 2), dep('2026-12-22', 1400, 'n', 'Repas', 3), dep('2026-12-22', 100, 'n', '', 4)];
     expect(raccourcis(l)).toEqual([{ libelle: 'métro', cents: 375, env: 'l' }, { libelle: 'Repas', cents: 1400, env: 'n' }]);
+    // Sans libellé, un montant répété devient aussi un raccourci.
+    expect(raccourcis([dep('2026-12-20', 200, 'n'), dep('2026-12-21', 200, 'n', '', 2)])).toEqual([{ libelle: '', cents: 200, env: 'n' }]);
   });
 });

@@ -9,8 +9,11 @@
   import { moisAnnee } from '../logique/dates.ts';
   import { brique, pourcent } from '../logique/objectifs.ts';
   import { onglets } from '../onglets.ts';
+  import { phraseObjectif } from '../objectif-texte.ts';
 
   const l = $derived(vue.objectifs);
+  const requis = $derived(l.reduce((s, o) => s + (o.proj?.requis ?? 0), 0));
+  const prevu = $derived(l.reduce((s, o) => s + o.aVerser, 0));
   const principal = $derived(l.find((o) => o.genre === 'maison') ?? [...l].sort((a, b) => b.cible - a.cible)[0]);
   let ajout = $state(false);
   let choisi = $state<string | null>(null);
@@ -36,12 +39,22 @@
       {/if}
       {#key cible.id}<Verser objectif={cible} onfait={() => (ajout = false)} />{/key}
     {/if}
+    {#if vue.tout.reglages}
+      <div class="deux">
+        <div class="carte"><span class="petit">Requis par paie</span><span class="somme">{dollars(requis)}</span></div>
+        <div class="carte"><span class="petit">Prévu par paie</span><span class="somme">{dollars(prevu)}</span></div>
+      </div>
+    {/if}
     <p class="vide">1 brique = {dollars(brique(principal.cible))}</p>
     <Maison mis={principal.mis} cible={principal.cible} />
     {#each l as o (o.id)}
       <a class="carte" href="/finances/objectif/{o.id}">
         <span class="haut"><span class="nom">{o.nom} ›</span><span class="chiffre"><b>{chiffres(o.mis)}</b> / {dollars(o.cible)}</span></span>
         <span class="jauge" aria-hidden="true"><i style:width="{pourcent(o.mis, o.cible)}%"></i></span>
+        {#if o.proj}
+          <span class="petit etat" class:retard={o.proj.etat === 'retard' || o.proj.etat === 'echu'}>{phraseObjectif(o.proj)}</span>
+          {#if o.proj.etat !== 'atteint' && o.proj.etat !== 'echu'}<span class="petit">Requis {dollars(o.proj.requis)} · prévu {dollars(o.proj.prevu)} par paie</span>{/if}
+        {/if}
       </a>
     {/each}
   {/if}
@@ -61,4 +74,6 @@
   .chiffre { font-size: 14px; color: var(--gris); white-space: nowrap; }
   .chiffre b { color: var(--encre); }
   .nouveaux { margin-top: 8px; }
+  .etat { margin-top: 8px; color: var(--encre); font-weight: 600; }
+  .retard { color: var(--rouge); }
 </style>

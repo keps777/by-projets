@@ -46,7 +46,7 @@
       <div class="case" class:passe={c.jour < vue.jour} class:ici={c.jour === vue.jour} class:paie={c.paie} class:plein={c.evenements.length > 0}>
         <span class="num">{numero(c.jour)}</span>
         {#if c.evenements.length}
-          <b>{c.total > 0 ? '+' : '−'}{Math.round(Math.abs(c.total) / 100)}</b>
+          <b>{c.total > 0 ? '+' : '−'}{chiffres(Math.abs(c.total) - (Math.abs(c.total) % 100))}</b>
           <span class="nom">{court(c.evenements[0])}{c.evenements.length > 1 ? ' +' + (c.evenements.length - 1) : ''}</span>
         {/if}
       </div>
