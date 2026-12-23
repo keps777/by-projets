@@ -96,6 +96,7 @@ test('Jeûner : premier jeûne guidé, prier, rompre, relire, voir les réponses
   await expect(page.getByText('jeûne rompu à 18 h 05')).toBeVisible();
 
   // Le cahier : chercher (dès 4 mots), supprimer, annuler.
+  await page.waitForTimeout(500); // laisse l’écriture locale se terminer avant de recharger
   await page.goto('/jeuner/ecrire?genre=demande');
   await page.getByLabel('Ton texte').fill('La patience.');
   await page.getByRole('button', { name: 'Garder dans le cahier' }).click();
