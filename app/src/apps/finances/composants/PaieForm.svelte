@@ -21,7 +21,8 @@
     else if (off === null) erreur = 'L’offrande n’est pas un montant.';
     else {
       erreur = '';
-      ecrireReglages({ ref: date, paie, dimePct: pct, offrande: off });
+      // Le reste (lissage, réserve) est gardé ; la période entamée n'a plus de sens si le rythme change.
+      ecrireReglages({ ...vue.tout.reglages, ref: date, paie, dimePct: pct, offrande: off, ...(date !== r?.ref ? { depart: null } : {}) });
       onfait();
       return true;
     }

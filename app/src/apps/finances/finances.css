@@ -32,3 +32,8 @@
 .finances.duo footer { display: grid; grid-template-columns: 118px 1fr; column-gap: 10px; }
 .finances.duo footer nav { grid-column: 1 / -1; }
 .finances.duo footer .second { border-color: var(--trait); background: var(--carte-papier); }
+
+.finances fieldset.carte { margin: 0 0 14px; }
+.finances .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.finances .coche { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; margin-bottom: 8px; }
+.finances .coche input { width: 22px; height: 22px; accent-color: var(--encre); }

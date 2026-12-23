@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cellule, versCsv } from './csv.ts';
-import { entree } from './demarrage.ts';
+import { entree, erreurEtape, preparer, saisieVide } from './demarrage.ts';
 import { donnePour, enAttente, resteADonner } from './donner.ts';
 import { bilanDuMois, filtrer, moisApres, moisAvant } from './mois.ts';
 import type { Depense, Don, Paie, Revenu } from './types.ts';
@@ -63,5 +63,30 @@ describe('export', () => {
       'Date;Type;Libellé;Catégorie;Montant', '2026-12-01;Retrait;;;-7,00', '2026-12-04;Paie;;;1000,00', '2026-12-05;Dépense;"Pain; lait";Nourriture;12,05',
       '2026-12-06;Dîme;;;5,00', '2026-12-10;Autre revenu;Cadeau;;50,00', ''
     ]);
+  });
+});
+
+describe('réponses du démarrage', () => {
+  let n = 0;
+  const vide = saisieVide('2026-12-23', () => `i${n++}`);
+  it('propose juin 2028 et aucun montant', () => {
+    expect(vide.objectifs.map((o) => [o.genre, o.echeance, o.cible])).toEqual([['maison', '2028-06', ''], ['mariage', '2028-06', ''], ['urgence', '2028-06', '']]);
+    expect(erreurEtape(vide, 0)).toContain('montant');
+    expect(preparer(vide, '2026-12-23')).toMatchObject({ factures: [], objectifs: [], enveloppes: [], dons: [] });
+  });
+  it('ne crée que ce qui a un montant, et repère la période entamée', () => {
+    const s = { ...vide, paie: '2 000', date: '2027-01-01', offrande: '40', dejaDonne: true, vivre: '150', enveloppes: [{ id: 'a', nom: 'Libre', montant: '100' }, { id: 'b', nom: 'Vide', montant: '' }] };
+    s.objectifs = vide.objectifs.map((o, i) => (i ? o : { ...o, cible: '30000' }));
+    const p = preparer(s, '2026-12-23');
+    expect(p).toMatchObject({ premiere: '2027-01-01', entamee: '2026-12-18' });
+    expect(p.reglages).toMatchObject({ paie: 200000, dimePct: 10, offrande: 4000, depart: { paie: '2026-12-18', jour: '2026-12-23', vivre: 15000 } });
+    expect(p.objectifs.map((o) => o.cible)).toEqual([3000000]);
+    expect(p.enveloppes.map((e) => e.id)).toEqual(['a']);
+    expect(p.dons.map((d) => [d.id, d.cents])).toEqual([['dime-2026-12-18', 20000], ['offrande-2026-12-18', 4000]]);
+    expect(preparer({ ...s, date: '2026-12-23' }, '2026-12-23').reglages.depart).toBeNull();
+  });
+  it('refuse les montants illisibles', () => {
+    expect(erreurEtape({ ...vide, dime: '120' }, 1)).not.toBe('');
+    expect(erreurEtape({ ...vide, enveloppes: [{ id: 'a', nom: 'X', montant: 'abc' }] }, 4)).not.toBe('');
   });
 });

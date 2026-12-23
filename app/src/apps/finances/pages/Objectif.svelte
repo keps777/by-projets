@@ -4,20 +4,25 @@
   import Postes from '../composants/Postes.svelte';
   import Supprimer from '../composants/Supprimer.svelte';
   import Verser from '../composants/Verser.svelte';
-  import { supprimerVersement } from '../depot.ts';
+  import { ecrireObjectif, supprimerVersement } from '../depot.ts';
   import { vue } from '../etat.svelte.ts';
   import { dollars } from '../logique/argent.ts';
   import { dateLongue, moisAnnee } from '../logique/dates.ts';
-  import { couverture, pretLe } from '../logique/objectifs.ts';
+  import { couverture } from '../logique/objectifs.ts';
+  import { phraseObjectif } from '../objectif-texte.ts';
   import { onglets } from '../onglets.ts';
 
   let { id }: { id: string } = $props();
   const o = $derived(vue.objectifs.find((x) => x.id === id));
   const r = $derived(vue.tout.reglages);
-  const pret = $derived(o && r ? pretLe(o, o.mis, o.aVerser, r.ref, vue.depuis) : null);
+  const pret = $derived(o?.proj?.pret ?? null);
   const couverts = $derived(o ? couverture(o.postes, o.mis).filter((p) => p.couvert) : []);
   const historique = $derived(vue.tout.versements.filter((v) => v.objectif === id));
   let ajout = $state(false);
+  function revenirAuRequis() {
+    const fiche = vue.tout.objectifs.find((x) => x.id === id);
+    if (fiche) ecrireObjectif({ ...fiche, parPaie: null });
+  }
   function ajouter() { ajout = true; document.querySelector('.defile')?.scrollTo({ top: 0 }); }
 </script>
 
@@ -30,11 +35,13 @@
     {#if ajout}<Verser objectif={o} onfait={() => (ajout = false)} />{/if}
     <Postes objectif={o}>
       {#snippet milieu()}
+        {#if o!.proj}<p class="alerte etat" class:retard={o!.proj.etat === 'retard' || o!.proj.etat === 'echu'}>{phraseObjectif(o!.proj)}</p>{/if}
         <div class="deux">
-          <div class="carte"><span class="petit">Par paie</span><span class="somme">{dollars(o!.aVerser)}</span></div>
-          <div class="carte"><span class="petit">{o!.mis >= o!.cible ? 'Atteint' : 'Prêt en'}</span><span class="somme">{o!.mis >= o!.cible ? '✓' : pret ? moisAnnee(pret) : '—'}</span></div>
+          <div class="carte"><span class="petit">Requis par paie</span><span class="somme">{o!.proj ? dollars(o!.proj.requis) : '—'}</span></div>
+          <div class="carte"><span class="petit">Prévu par paie</span><span class="somme">{dollars(o!.aVerser)}</span></div>
         </div>
-        <p class="vide">Visé pour {moisAnnee(o!.echeance)}.{#if !r} Enregistre ta paie pour calculer le montant par paie.{:else if pret && pret.slice(0, 7) > o!.echeance && o!.mis < o!.cible} À ce rythme, ce sera après la date visée.{/if}</p>
+        {#if o!.parPaie !== null && o!.proj && o!.proj.supplement > 0}<button type="button" class="puce" onclick={revenirAuRequis}>Prévoir le montant requis</button>{/if}
+        <p class="vide">Visé pour {moisAnnee(o!.echeance)}{#if pret && o!.mis < o!.cible} · prêt en {moisAnnee(pret)}{/if}.{#if !r} Enregistre ta paie pour calculer le montant par paie.{/if}</p>
       {/snippet}
     </Postes>
     {#if historique.length || o.deja}
@@ -51,3 +58,7 @@
     <p><a class="lien" href="/finances/objectif/{o.id}/modifier">Modifier l’objectif</a></p>
   </Coque>
 {/if}
+
+<style>
+  .retard { color: var(--rouge); }
+</style>

@@ -17,6 +17,9 @@
   import Parcours from './pages/Parcours.svelte';
   import Etat from './pages/Etat.svelte';
   import Soldes from './pages/Soldes.svelte';
+  import Revenus from './pages/Revenus.svelte';
+  import Mois from './pages/Mois.svelte';
+  import Annuler from './composants/Annuler.svelte';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
   const segs = $derived((params.reste ?? '').split('/').filter(Boolean));
@@ -43,6 +46,9 @@
     {:else if page === 'parcours'}<Parcours />
     {:else if page === 'etat'}<Etat />
     {:else if page === 'soldes'}<Soldes />
+    {:else if page === 'revenus'}<Revenus />
+    {:else if page === 'mois'}<Mois />
     {:else}<Aujourdhui />{/if}
   {/key}
+  <Annuler />
 </div>

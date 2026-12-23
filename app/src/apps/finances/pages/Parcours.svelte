@@ -7,7 +7,8 @@
   import { vue } from '../etat.svelte.ts';
   import { auDollar, court, dollars } from '../logique/argent.ts';
   import { moisAnnee, moisCourt } from '../logique/dates.ts';
-  import { etapes, moitie, totalPrevu } from '../logique/objectifs.ts';
+  import { etapes, totalPrevu } from '../logique/objectifs.ts';
+  import { phraseObjectif } from '../objectif-texte.ts';
   import { paiesEntre } from '../logique/paie.ts';
   import { net } from '../logique/etat.ts';
   import { onglets } from '../onglets.ts';
@@ -19,7 +20,6 @@
   const totaux = $derived(mois.map((m, i) => (i === 0 || !r ? suivis.reduce((s, x) => s + x.mis, 0) : totalPrevu(suivis, r.ref, vue.depuis, dernierDuMois(m)))));
   const max = $derived(Math.max(1, ...totaux));
   const paies = $derived(fin && r ? paiesEntre(r.ref, vue.depuis, dernierDuMois(fin)).length : 0);
-  const demi = $derived(r ? moitie(suivis, r.ref, vue.depuis) : null);
   const dernier = $derived(vue.tout.soldes.at(-1));
   const mis = $derived(vue.objectifs.reduce((s, o) => s + o.mis, 0));
   const largeur = $derived(Math.min(56, 372 / Math.max(1, mois.length) - 13));
@@ -44,11 +44,22 @@
     </svg>
     <div class="deux">
       <div class="carte"><span class="petit">À chaque paie</span><span class="somme">{dollars(suivis.reduce((s, x) => s + x.parPaie, 0))}</span></div>
-      <div class="carte"><span class="petit">La moitié</span><span class="somme">{demi ? moisAnnee(demi) : '—'}</span></div>
+      <div class="carte"><span class="petit">Déjà mis de côté</span><span class="somme">{dollars(mis)}</span></div>
     </div>
+    {#each vue.objectifs as o (o.id)}
+      <a class="carte" href="/finances/objectif/{o.id}">
+        <b>{o.nom}</b>
+        {#if o.proj}<span class="petit" class:retard={o.proj.etat === 'retard' || o.proj.etat === 'echu'}>{phraseObjectif(o.proj)}</span>{/if}
+      </a>
+    {/each}
   {/if}
+  <a class="carte ligne" href="/finances/mois"><span class="grand"><b>Mon mois</b><span class="petit">Face au mois précédent</span></span><span aria-hidden="true">›</span></a>
   <a class="carte ligne" href="/finances/etat">
     <span class="grand"><b>Mon état</b><span class="petit">Ce que j’ai, ce que je dois</span></span>
     {#if dernier}<span class="somme">{dollars(net(dernier.courant, mis, dernier.dettes))}</span>{:else}<span aria-hidden="true">›</span>{/if}
   </a>
 </Coque>
+
+<style>
+  .retard { color: var(--rouge); }
+</style>

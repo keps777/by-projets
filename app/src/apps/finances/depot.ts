@@ -4,15 +4,16 @@ import { nouvelId } from '@core/ids.ts';
 import { ecrireFiche, fiches, supprimerFiche, PREFIXES } from '../commun/donnees.ts';
 import { clePayee } from './logique/factures.ts';
 import { idVersement } from './logique/repartition.ts';
-import type { Depense, Don, Enveloppe, Facture, Objectif, Paie, Reglages, Solde, TypeDon, Versement } from './logique/types.ts';
+import type { Depense, Don, Enveloppe, Facture, Objectif, Paie, Reglages, Revenu, Solde, TypeDon, Versement, Virement } from './logique/types.ts';
 
 export interface Tout {
   reglages: Reglages | null; enveloppes: Enveloppe[]; factures: Facture[]; payees: Set<string>;
   objectifs: Objectif[]; versements: Versement[]; depenses: Depense[]; paies: Map<Jour, Paie>; dons: Don[]; soldes: Solde[];
+  revenus: Revenu[]; virements: Virement[];
 }
 
 export function charger(): Tout {
-  const t: Tout = { reglages: null, enveloppes: [], factures: [], payees: new Set(), objectifs: [], versements: [], depenses: [], paies: new Map(), dons: [], soldes: [] };
+  const t: Tout = { reglages: null, enveloppes: [], factures: [], payees: new Set(), objectifs: [], versements: [], depenses: [], paies: new Map(), dons: [], soldes: [], revenus: [], virements: [] };
   for (const { etiquette, valeur } of fiches<unknown>(PREFIXES.finances)) {
     const [sorte, ...suite] = etiquette.slice(PREFIXES.finances.length).split(':');
     const cle = suite.join(':');
@@ -27,6 +28,8 @@ export function charger(): Tout {
       case 'paie': t.paies.set(cle, valeur as Paie); break;
       case 'don': t.dons.push(valeur as Don); break;
       case 'solde': t.soldes.push(valeur as Solde); break;
+      case 'rev': t.revenus.push(valeur as Revenu); break;
+      case 'vir': t.virements.push(valeur as Virement); break;
     }
   }
   t.enveloppes.sort((a, b) => a.ordre - b.ordre);
@@ -36,6 +39,8 @@ export function charger(): Tout {
   t.versements.sort((a, b) => b.jour.localeCompare(a.jour));
   t.dons.sort((a, b) => b.jour.localeCompare(a.jour));
   t.soldes.sort((a, b) => a.jour.localeCompare(b.jour));
+  t.revenus.sort((a, b) => b.jour.localeCompare(a.jour));
+  t.virements.sort((a, b) => b.jour.localeCompare(a.jour));
   return t;
 }
 
@@ -57,6 +62,7 @@ function oublier(champ: 'objectifs' | 'enveloppes', id: string): void {
 /** Les dépenses déjà notées restent : elles comptent toujours dans le total. */
 export function supprimerEnveloppe(id: string): void {
   oublier('enveloppes', id);
+  for (const v of charger().virements) if (v.de === id || v.vers === id) effacer(`vir:${v.id}`);
   effacer(`env:${id}`);
 }
 export const ecrireFacture = (f: Facture) => ecrire(`fac:${f.id}`, f);
@@ -92,3 +98,16 @@ export const ecrireDon = (d: Don) => ecrire(`don:${d.id}`, d);
 export const supprimerDon = (id: string) => effacer(`don:${id}`);
 export const ecrireSolde = (s: Solde) => ecrire(`solde:${s.jour}`, s);
 export const supprimerSolde = (jour: Jour) => effacer(`solde:${jour}`);
+
+/** Un revenu destiné à un objectif y est mis de côté ; le retirer le retire aussi. */
+export function ecrireRevenu(r: Revenu): void {
+  ecrire(`rev:${r.id}`, r);
+  if (r.objectif) ecrireVersement({ id: `rev-${r.id}`, objectif: r.objectif, jour: r.jour, cents: r.cents });
+  else supprimerVersement(`rev-${r.id}`);
+}
+export function supprimerRevenu(id: string): void {
+  supprimerVersement(`rev-${id}`);
+  effacer(`rev:${id}`);
+}
+export const ecrireVirement = (v: Virement) => ecrire(`vir:${v.id}`, v);
+export const supprimerVirement = (id: string) => effacer(`vir:${id}`);

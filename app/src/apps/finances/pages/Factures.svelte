@@ -9,11 +9,14 @@
   import { vue } from '../etat.svelte.ts';
   import { champ, dollars, libelleSur, lireMontant, REFUS_NUMERO } from '../logique/argent.ts';
   import { dateLongue } from '../logique/dates.ts';
-  import { clePayee, joursDe } from '../logique/factures.ts';
+  import { clePayee, joursDe, partReguliere, reserveAvant } from '../logique/factures.ts';
+  import { RYTHMES } from '../rythmes.ts';
   import { onglets } from '../onglets.ts';
   import type { Facture, Rythme } from '../logique/types.ts';
 
-  const RYTHMES: [Rythme, string][] = [['mois', 'Chaque mois'], ['paie', 'Chaque paie'], ['an', 'Chaque année'], ['fois', 'Une fois']];
+  const lisser = $derived(vue.tout.reglages?.lisser !== false);
+  const part = $derived(vue.tout.factures.reduce((t, f) => t + partReguliere(f), 0));
+  const reserve = $derived(vue.plan ? reserveAvant(vue.plan.reglages, vue.tout.factures, vue.tout.paies, vue.periode.suivante) : 0);
   let edition = $state<string | null>(null);
   let ouverte = $state(routeur.params.has('nouvelle'));
   let nom = $state('');
@@ -56,6 +59,17 @@
     {#if erreur}<p class="alerte" role="alert">{erreur}</p>{/if}
     <button type="button" class="lien gris" onclick={() => (ouverte = false)}>Annuler</button>
     {#if edition}<Supprimer libelle="Supprimer la facture" onconfirme={() => { supprimerFacture(edition!); ouverte = false; }} />{/if}
+  {/if}
+  {#if !ouverte && vue.tout.factures.length && vue.plan}
+    <div class="carte">
+      {#if lisser}
+        <span class="ligne"><span class="grand"><b>Part par paie</b><span class="petit">Mensuel × 12 ÷ 26, annuel ÷ 26</span></span><span class="somme">{dollars(part)}</span></span>
+        <span class="petit">Réserve attendue avant la prochaine paie : {dollars(reserve)}.</span>
+      {:else}
+        <span class="petit">Non lissées : chaque paie porte les factures qui tombent dans ses deux semaines.</span>
+      {/if}
+      <a class="lien" href="/finances/reglages">{lisser ? 'Ne plus lisser' : 'Lisser les factures'}</a>
+    </div>
   {/if}
   {#each lignes as { f, jour, payee } (f.id)}
     <div class="carte">
