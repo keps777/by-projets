@@ -46,7 +46,7 @@
     {#each SANS_SUGGERES as s (s)}<button type="button" class="puce" aria-pressed={quoi === s} onclick={() => (quoi = s)}>{s}</button>{/each}
   </div>
   <input class="champ libre" aria-label="Ce dont tu te prives" placeholder="Ou écris-le : mon téléphone le soir…" maxlength="40" bind:value={quoi} />
-  <p class="discret">Pendant la journée, chaque fois que l’envie vient, prends ce temps pour prier.</p>
+  <p class="discret note">Pendant la journée, chaque fois que l’envie vient, prends ce temps pour prier.</p>
 {/if}
 
 <style>
@@ -65,4 +65,5 @@
   .grand span { font-family: var(--serif); font-size: 48px; line-height: 1; }
   .grand small { font-size: 13px; color: var(--gris); margin-top: 6px; }
   .libre { margin-top: 12px; }
+  .note { margin: 12px 0 0; line-height: 1.5; }
 </style>

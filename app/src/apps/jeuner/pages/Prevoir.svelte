@@ -35,14 +35,19 @@
   });
   const pret = $derived(pretes[etape - 1]);
 
-  const TITRES = ['Pour quoi veux-tu jeûner ?', 'De quoi veux-tu jeûner ?', 'Quand ?', 'C’est prêt ?'];
+  const TITRES = ['Pour quoi veux-tu jeûner\u00a0?', 'De quoi veux-tu jeûner\u00a0?', 'Quand\u00a0?', 'C’est prêt\u00a0?'];
   const EXEMPLES = ['La sagesse', 'La paix', 'Quelqu’un que j’aime', 'Une décision à prendre'];
   const brouillon = $derived({ forme, quoi } as Projet);
   const dates = $derived(jours.map((d) => `${nomJour(d).slice(0, 3)}. ${jourCourt(d)}`).join(' · '));
 
   function continuer() {
     if (etape < 4) { routeur.aller(`/jeuner/prevoir?p=${etape + 1}`); return; }
-    routeur.aller(`/jeuner/projet/${creerProjet({ intention, forme, quoi, avec: accompagne ? avec : '', jours })}`, true);
+    // Lu avant de créer : une fois le jeûne écrit, ses jours sont « pris » et l'étape se recalcule.
+    const pas = etape - 1;
+    const cible = `/jeuner/projet/${creerProjet({ intention, forme, quoi, avec: accompagne ? avec : '', jours })}`;
+    // Referme les questions dans l'historique : « retour » depuis le jeûne ne doit pas y revenir.
+    addEventListener('popstate', () => routeur.aller(cible, true), { once: true });
+    history.go(-pas);
   }
 </script>
 
@@ -90,7 +95,7 @@
         <dt>{jours.length > 1 ? `${jours.length} jours` : 'Jour'}</dt><dd>{jours.length > 1 ? dates : jourLong(premier)}</dd>
       </dl>
       <AvecQui bind:avec bind:accompagne />
-      <p class="discret">Tu pourras tout changer ensuite, et ajouter des demandes précises.</p>
+      <p class="discret note">Tu pourras tout changer ensuite, et ajouter des demandes précises.</p>
     {/if}
   </Coque>
 </div>
@@ -100,6 +105,7 @@
   .explication { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--gris); }
   .intention { box-sizing: border-box; width: 100%; padding: 8px 0 12px; background: transparent; border: 0; border-bottom: 1px solid var(--gris); border-radius: 0; color: var(--encre); font-family: var(--serif); font-size: 24px; }
   .jour { margin-top: 8px; }
+  .note { margin: 14px 0 0; }
   .fois { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 15px; }
   .fois select { width: 90px; }
   .dates { margin: 10px 0 0; }

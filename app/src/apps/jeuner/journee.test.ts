@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LIVRES } from '@core/bible.ts';
 import { sentier, surArc } from './geometrie.ts';
@@ -8,6 +7,7 @@ import { extraire, PASSAGES } from './passages.ts';
 import { chercher, reponses, textePartage } from './textes.ts';
 import { versetDu } from './versets.ts';
 
+const TEXTES = import.meta.glob<string[][]>('../../../public/bible/{darby,martin}/*.json', { eager: true, import: 'default' });
 const jeune = (jour: string, extra: Partial<Jeune> = {}): Jeune => ({ id: jour, jour, etape: 'Demander', rompu: null, prieres: [], ...extra });
 /** Une fiche telle que la première version les écrivait. */
 const ancienne = { id: 'a', intention: 'La paix', forme: '18h', avec: '', creeLe: '2026-12-01', jeunes: [jeune('2026-12-22')], exauce: null } as Projet;
@@ -97,7 +97,7 @@ describe('passages', () => {
     for (const p of PASSAGES) {
       expect(p.ref.replace(/^Psaume/, 'Psaumes').startsWith(LIVRES[p.livre].nom), p.ref).toBe(true);
       for (const v of ['darby', 'martin']) {
-        const livre = JSON.parse(readFileSync(new URL(`../../../public/bible/${v}/${p.livre}.json`, import.meta.url), 'utf8')) as string[][];
+        const livre = TEXTES[`../../../public/bible/${v}/${p.livre}.json`];
         const versets = extraire(livre, p);
         expect(versets, `${v} ${p.ref}`).toHaveLength(p.a - p.de + 1);
         expect(versets[0].texte).not.toContain('*');

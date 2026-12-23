@@ -97,6 +97,9 @@
         </span>
       </a>
       {#if d.projet.avec}<Compagnons avec={d.projet.avec} titre={d.projet.avec} sous="avec toi pour ce jeûne" />{/if}
+      {#if (rompu || leSoir) && suivant && suivant.jeune.jour === ajouterJours(m.jour, 1) && !suivant.jeune.pret}
+        <a class="carte" href="/jeuner/veille/{suivant.jeune.id}"><span class="titre-carte">Demain aussi, tu jeûnes</span><span class="sous">{suivant.projet.intention} · préparer ›</span></a>
+      {/if}
     {:else if suivant}
       <a class="carte" href="/jeuner/projet/{suivant.projet.id}">
         <span class="titre-carte">{veille ? 'Demain' : `Prochain : ${jourLong(suivant.jeune.jour).toLowerCase()}`}</span>
