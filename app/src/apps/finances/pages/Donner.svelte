@@ -59,7 +59,7 @@
     {@const fait = !!l.don && !l.reste}
     <button type="button" class="carte ligne" aria-pressed={fait} onclick={() => (fait ? supprimerDon(l.don!.id) : donner(l.type, l.cents))}>
       <span class="rond" class:fait aria-hidden="true">{fait ? '✓' : ''}</span>
-      <span class="grand"><b>{l.nom}</b><span class="petit">{fait ? `Donnée ${quand(l.don!.jour, vue.jour).toLowerCase()} · toucher pour annuler` : l.don ? `Il reste ${dollars(l.reste)} sur ${dollars(l.cents)}` : `Dimanche ${dateLongue(dimancheSuivant(jour))}`}</span></span>
+      <span class="grand"><b>{l.nom}</b><span class="petit">{fait ? `${l.type === 'offrande' ? 'Données' : 'Donnée'} ${quand(l.don!.jour, vue.jour).toLowerCase()} · toucher pour annuler` : l.don ? `Il reste ${dollars(l.reste)} sur ${dollars(l.cents)}` : `Dimanche ${dateLongue(dimancheSuivant(jour))}`}</span></span>
       <span class="somme">{dollars(fait ? l.don!.cents : l.reste)}</span>
     </button>
   {/each}

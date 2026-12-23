@@ -14,7 +14,8 @@
   import { champ, dollars, lireMontant } from '../logique/argent.ts';
   import { depensesEntre } from '../logique/budget.ts';
   import { dateLongue, jourEtDate } from '../logique/dates.ts';
-  import { echeances, reserveAvant } from '../logique/factures.ts';
+  import { chargesDe, echeances, reserveAvant } from '../logique/factures.ts';
+  import { arriveeEnAvance } from '../logique/paie.ts';
   import { parts, proposer } from '../logique/repartition.ts';
   import type { Paie } from '../logique/types.ts';
   import { onglets } from '../onglets.ts';
@@ -28,6 +29,9 @@
   const jour = $derived(quand === 'precedente' ? precedente : quand === 'suivante' ? vue.periode.suivante : vue.periode.debut);
   const enregistree = $derived(t.paies.get(jour));
   const confirmee = $derived(!!enregistree?.validee);
+  // La prochaine paie n'est qu'un aperçu, sauf si elle est arrivée en avance.
+  const enAvance = $derived(quand === 'suivante' && (confirmee || arriveeEnAvance(vue.jour, vue.periode.suivante)));
+  const apercu = $derived(quand === 'suivante' && !enAvance);
 
   let recu = $state<string | null>(null);
   let ajuster = $state(false);
@@ -40,6 +44,7 @@
   const p = $derived(paie ? parts(paie) : null);
   const factures = $derived(echeances(t.factures, jour, ajouterJours(jour, 13)));
   const reserve = $derived(vue.plan ? reserveAvant(vue.plan.reglages, t.factures, t.paies, jour) : 0);
+  const part = $derived(chargesDe(true, t.factures, reserve, jour, ajouterJours(jour, 13)).part);
   // Une facture ou un objectif ajouté après la confirmation : proposer de recalculer.
   const perimee = $derived(confirmee && !!calculee && !ajustee && (calculee.charges !== enregistree!.charges || Object.keys(calculee.objectifs).some((k) => !(k in enregistree!.objectifs))));
   const changee = $derived(!confirmee || ajustee !== null || montant !== enregistree?.montant);
@@ -65,7 +70,7 @@
   </Coque>
 {:else}
   <Coque titre={dollars(paie.montant)} surtitre={jourEtDate(jour)} retour="/finances" onglets={onglets('jour')}
-    action={quand === 'suivante' ? null : changee
+    action={apercu ? null : changee
       ? { label: confirmee ? 'Confirmer les changements' : 'Confirmer ma paie', onclick: confirmer, desactive: p.reste < 0 || !paie.montant }
       : { label: 'Terminé', onclick: () => routeur.retour('/finances') }}>
     <div class="choix">
@@ -75,18 +80,20 @@
     </div>
     {#if quand === 'courante' && vue.entamee}<p class="vide">Cette période était déjà entamée à l’installation : la première paie à confirmer est celle du {dateLongue(vue.periode.suivante)}.</p>{/if}
 
+    {#if enAvance && !confirmee}<p class="vide">Arrivée en avance ? Tu peux la confirmer : elle reste datée du {dateLongue(jour)}.</p>{/if}
+
     {#if confirmee && !changee}
       <AFaire {paie} />
-    {:else if quand !== 'suivante'}
+    {:else if !apercu}
       <Montant libelle="Montant reçu" valeur={recu ?? champ(montant)} onsaisie={(v) => { recu = v; ajustee = null; ajuster = false; }} />
     {:else}
-      <p class="vide">Un aperçu : tu la confirmeras le jour venu.</p>
+      <p class="vide">Un aperçu : tu la confirmeras le jour venu, ou jusqu’à 4 jours avant si elle arrive en avance.</p>
     {/if}
 
-    <Partage {paie} parts={p} {factures} {reserve} lisser={t.reglages.lisser !== false} enveloppes={t.enveloppes} objectifs={t.objectifs}
-      onchange={quand === 'suivante' ? null : changer} />
+    <Partage {paie} parts={p} {factures} {reserve} {part} lisser={t.reglages.lisser !== false} enveloppes={t.enveloppes} objectifs={t.objectifs}
+      onchange={apercu ? null : changer} />
 
-    {#if quand !== 'suivante'}
+    {#if !apercu}
       {#if perimee}<button type="button" class="puce" onclick={() => changer(calculee!)}>Recalculer avec mes factures et objectifs</button>{/if}
       <button type="button" class="puce" aria-expanded={ajuster} onclick={() => (ajuster = !ajuster)}>{ajuster ? 'Fermer les montants' : 'Ajuster les montants'}</button>
     {/if}

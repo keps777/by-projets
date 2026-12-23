@@ -32,6 +32,8 @@ Le jour de paie est **une confirmation guidée** : montant reçu (modifiable, la
 - Si ça dépasse la paie : un geste réduit les objectifs en proportion de ce qui reste ; on peut aussi ajuster chaque montant.
 - Confirmer fige la répartition et met de côté les montants des objectifs (reconfirmer remplace, sans compter deux fois). Une répartition qui dépasse la paie ne se confirme pas.
 - Ensuite : la liste de ce que j'ai à faire moi-même (donner, mettre de côté, garder pour les factures).
+- La **prochaine paie** n'est qu'un aperçu, sauf si la banque l'a versée en avance (jour férié) : on peut la confirmer jusqu'à 4 jours avant. Elle reste datée de son jour prévu, n'est pas comptée deux fois dans les objectifs, et l'accueil le dit.
+- Quand les factures demandent plus que la part habituelle (réserve pas encore constituée), l'écran dit pourquoi.
 - On peut confirmer la paie précédente si elle a été oubliée. Une facture ou un objectif ajouté après coup : proposer de recalculer.
 
 ## Factures lissées

@@ -77,6 +77,6 @@
 </Coque>
 
 <style>
-  .filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .filtres { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; margin-bottom: 14px; }
   .lettre { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--cadre); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 19px; }
 </style>

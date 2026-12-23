@@ -82,7 +82,9 @@
     {#if attente.length}
       <a class="carte ligne" href="/finances/donner"><span class="grand"><b>Dons en attente</b><span class="petit">{attente.length} à marquer</span></span><span class="somme">{dollars(attente.reduce((t, a) => t + a.reste, 0))}</span></a>
     {/if}
-    {#if vue.entamee}
+    {#if vue.tout.paies.get(vue.periode.suivante)?.validee && (vue.entamee || vue.paie?.validee)}
+      <a class="carte ligne" href="/finances/paie"><span class="grand"><b>Paie répartie en avance</b><span class="petit">Celle du {dateLongue(vue.periode.suivante)}</span></span><span aria-hidden="true">›</span></a>
+    {:else if vue.entamee}
       <a class="carte ligne" href="/finances/paie"><span class="grand"><b>Première répartition</b><span class="petit">{jourEtDate(vue.periode.suivante)}, {dans(vue.periode.suivante, vue.jour)}</span></span><span class="somme">{dollars(r.paie)}</span></a>
     {:else if !vue.paie?.validee}
       <a class="carte ligne alerte-carte" href="/finances/paie">

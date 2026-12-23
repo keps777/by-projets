@@ -41,7 +41,7 @@
           <div class="carte"><span class="petit">Prévu par paie</span><span class="somme">{dollars(o!.aVerser)}</span></div>
         </div>
         {#if o!.parPaie !== null && o!.proj && o!.proj.supplement > 0}<button type="button" class="puce" onclick={revenirAuRequis}>Prévoir le montant requis</button>{/if}
-        <p class="vide">Visé pour {moisAnnee(o!.echeance)}{#if pret && o!.mis < o!.cible} · prêt en {moisAnnee(pret)}{/if}.{#if !r} Enregistre ta paie pour calculer le montant par paie.{/if}</p>
+        <p class="vide">Visé pour {moisAnnee(o!.echeance)}{pret && o!.mis < o!.cible ? ` · prêt en ${moisAnnee(pret)}` : ''}.{#if !r} Enregistre ta paie pour calculer le montant par paie.{/if}</p>
       {/snippet}
     </Postes>
     {#if historique.length || o.deja}

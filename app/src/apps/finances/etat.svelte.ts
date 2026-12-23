@@ -4,7 +4,7 @@ import { charger } from './depot.ts';
 import { definirVoile } from './logique/argent.ts';
 import { bilan } from './logique/budget.ts';
 import { misDeCote, projeter, type Projection } from './logique/objectifs.ts';
-import { periodeDe, periodeLibre } from './logique/paie.ts';
+import { periodeDe, periodeLibre, premiereAVenir } from './logique/paie.ts';
 import { proposer, type Plan } from './logique/repartition.ts';
 import type { Objectif } from './logique/types.ts';
 
@@ -23,7 +23,8 @@ class Vue {
   /** La répartition de la paie en cours : confirmée, sinon proposée. */
   repartition = $derived(this.paie?.validee ? this.paie : this.plan ? proposer(this.periode.debut, this.plan) : null);
   /** La première paie qui n'a pas encore été mise de côté. */
-  depuis = $derived(!this.tout.reglages ? this.jour : this.paie?.validee || this.entamee ? this.periode.suivante : this.periode.debut);
+  depuis = $derived(!this.tout.reglages ? this.jour
+    : premiereAVenir(this.periode, !!this.paie?.validee || this.entamee, !!this.tout.paies.get(this.periode.suivante)?.validee));
   objectifs: ObjectifSuivi[] = $derived(this.tout.objectifs.map((o) => {
     const mis = misDeCote(o, this.tout.versements);
     const r = this.tout.reglages;

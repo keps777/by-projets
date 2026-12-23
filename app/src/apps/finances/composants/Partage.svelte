@@ -6,8 +6,8 @@
   import { placerReste, reduireObjectifs, type Parts } from '../logique/repartition.ts';
   import type { Enveloppe, Objectif, Paie } from '../logique/types.ts';
 
-  let { paie, parts, factures, reserve, lisser, enveloppes, objectifs, onchange }: {
-    paie: Paie; parts: Parts; factures: Echeance[]; reserve: number; lisser: boolean;
+  let { paie, parts, factures, reserve, part, lisser, enveloppes, objectifs, onchange }: {
+    paie: Paie; parts: Parts; factures: Echeance[]; reserve: number; part: number; lisser: boolean;
     enveloppes: Enveloppe[]; objectifs: Objectif[]; onchange: ((p: Paie) => void) | null;
   } = $props();
   const detailObjectifs = $derived(objectifs.filter((o) => paie.objectifs[o.id]).map((o) => `${o.nom} ${dollars(paie.objectifs[o.id])}`).join(' · '));
@@ -28,6 +28,7 @@
     <span class="ligne"><span class="grand"><b>2 · Factures</b></span><span class="somme">{dollars(parts.charges)}</span></span>
     <span class="petit">{dues || 'Aucune facture dans ces deux semaines.'}</span>
     {#if lisser}<span class="petit">Lissées : une part par paie. Réserve déjà gardée : {dollars(reserve)}{#if paie.echu !== undefined}, après cette paie : {dollars(Math.max(0, reserve + parts.charges - paie.echu))}{/if}.</span>{/if}
+    {#if lisser && paie.echu !== undefined && paie.charges > part && paie.charges === paie.echu - reserve}<span class="petit">Plus que la part habituelle ({dollars(part)}) : la réserve ne couvre pas encore les factures de ces deux semaines.</span>{/if}
   </li>
   <li class="carte">
     <span class="ligne"><span class="grand"><b>3 · Objectifs</b></span><span class="somme">{dollars(parts.objectifs)}</span></span>

@@ -27,5 +27,14 @@ export function paiesEntre(ref: Jour, de: Jour, a: Jour): Jour[] {
   return jours;
 }
 
+/** La banque verse parfois avant la date (jour férié) : on peut alors confirmer la prochaine paie, 4 jours avant au plus. */
+export const arriveeEnAvance = (jour: Jour, suivante: Jour): boolean => jour >= ajouterJours(suivante, -4);
+
+/** La première paie pas encore mise de côté, selon ce qui est déjà confirmé (ou entamé) et confirmé en avance. */
+export function premiereAVenir(p: Periode, faite: boolean, suivanteFaite: boolean): Jour {
+  if (!faite) return p.debut;
+  return suivanteFaite ? ajouterJours(p.suivante, DUREE) : p.suivante;
+}
+
 /** Le dimanche du don : le jour même si la paie tombe un dimanche, sinon le suivant. */
 export const dimancheSuivant = (jour: Jour): Jour => ajouterJours(jour, 6 - jourSemaine(jour));

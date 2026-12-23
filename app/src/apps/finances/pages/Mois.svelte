@@ -10,6 +10,7 @@
   let mois = $state(vue.jour.slice(0, 7));
   const b = $derived(bilanDuMois(mois, vue.tout));
   const max = $derived(Math.max(1, ...b.enveloppes.flatMap((l) => [l.avant, l.apres])));
+  const vide = $derived([b.depenses, b.donne, b.misDeCote, b.revenus].every((l) => l.avant === 0));
   const ecart = (l: LigneMois) => {
     const avant = nomMois(moisAvant(mois));
     if (l.apres === l.avant) return `Comme en ${avant}`;
@@ -18,7 +19,7 @@
 </script>
 
 <Coque titre={dollars(b.depenses.apres)} surtitre={`Dépensé en ${moisAnnee(mois)}`} retour="/finances/parcours" onglets={onglets('parcours')}>
-  <p class="vide">{ecart(b.depenses)} ({dollars(b.depenses.avant)}).</p>
+  <p class="vide">{vide ? `Rien de noté en ${nomMois(moisAvant(mois))} : pas encore de comparaison.` : `${ecart(b.depenses)} (${dollars(b.depenses.avant)}).`}</p>
   <div class="choix">
     <button type="button" class="puce" onclick={() => (mois = moisAvant(mois))}>‹ {nomMois(moisAvant(mois))}</button>
     <button type="button" class="puce" disabled={mois >= vue.jour.slice(0, 7)} onclick={() => (mois = moisApres(mois))}>{nomMois(moisApres(mois))} ›</button>
