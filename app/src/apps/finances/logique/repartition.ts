@@ -1,7 +1,7 @@
-// La répartition d'une paie : donner, objectifs, charges, à vivre.
+// La répartition d'une paie : donner, factures, objectifs, à vivre.
 import type { Jour } from '@core/types.ts';
-import { echeances, totalEcheances } from './factures.ts';
-import { parPaieVoulu, misDeCote } from './objectifs.ts';
+import { chargesDe, reserveAvant } from './factures.ts';
+import { misDeCote, parPaieVoulu } from './objectifs.ts';
 import { periodeDe } from './paie.ts';
 import type { Enveloppe, Facture, Objectif, Paie, Reglages, Versement } from './types.ts';
 
@@ -16,21 +16,42 @@ export function parts(p: Paie): Parts {
   return { donner, objectifs, charges: p.charges, vivre, reste: p.montant - donner - objectifs - p.charges - vivre };
 }
 
-/** La répartition proposée pour la paie du `jour`, avant validation. */
-export function proposer(jour: Jour, reglages: Reglages, enveloppes: Enveloppe[], factures: Facture[], objectifs: Objectif[], versements: Versement[], montant = reglages.paie): Paie {
-  const { fin } = periodeDe(reglages.ref, jour);
+export interface Plan {
+  reglages: Reglages; enveloppes: Enveloppe[]; factures: Facture[];
+  objectifs: Objectif[]; versements: Versement[]; paies: Map<Jour, Paie>;
+}
+
+/** La répartition proposée pour la paie du `jour`, avant confirmation. */
+export function proposer(jour: Jour, plan: Plan, montant = plan.reglages.paie): Paie {
+  const r = plan.reglages;
+  const { fin } = periodeDe(r.ref, jour);
+  const { charges, echu } = chargesDe(r.lisser !== false, plan.factures, reserveAvant(r, plan.factures, plan.paies, jour), jour, fin);
   return {
     jour, validee: false, montant,
-    dime: dimeDe(montant, reglages.dimePct), offrande: reglages.offrande,
+    dime: dimeDe(montant, r.dimePct), offrande: r.offrande,
     // Les sommes déjà mises de côté par cette même paie ne comptent pas : on repropose le même montant.
-    objectifs: Object.fromEntries(objectifs.map((o) => {
-      const avant = versements.filter((v) => v.id !== idVersement(jour, o.id));
-      return [o.id, parPaieVoulu(o, misDeCote(o, avant), reglages.ref, jour)];
+    objectifs: Object.fromEntries(plan.objectifs.map((o) => {
+      const avant = plan.versements.filter((v) => v.id !== idVersement(jour, o.id));
+      return [o.id, parPaieVoulu(o, misDeCote(o, avant), r.ref, jour)];
     })),
-    charges: totalEcheances(echeances(factures, jour, fin)),
-    enveloppes: Object.fromEntries(enveloppes.map((e) => [e.id, e.parPaie]))
+    charges, echu,
+    enveloppes: Object.fromEntries(plan.enveloppes.map((e) => [e.id, e.parPaie]))
   };
 }
 
-/** Identifiant stable : revalider une paie remplace la somme mise de côté, sans la compter deux fois. */
+/** Si la paie ne suffit pas : réduit les objectifs en proportion, au dollar. */
+export function reduireObjectifs(p: Paie): Paie {
+  const { reste, objectifs } = parts(p);
+  if (reste >= 0 || !objectifs) return p;
+  const disponible = Math.max(0, objectifs + reste);
+  return { ...p, objectifs: Object.fromEntries(Object.entries(p.objectifs).map(([id, c]) => [id, Math.floor((c * disponible) / objectifs / 100) * 100])) };
+}
+
+/** Ajoute le reste non réparti à un objectif ou à une enveloppe. */
+export function placerReste(p: Paie, ou: 'objectifs' | 'enveloppes', id: string): Paie {
+  const { reste } = parts(p);
+  return reste > 0 ? { ...p, [ou]: { ...p[ou], [id]: (p[ou][id] ?? 0) + reste } } : p;
+}
+
+/** Identifiant stable : reconfirmer une paie remplace la somme mise de côté, sans la compter deux fois. */
 export const idVersement = (jour: Jour, objectifId: string): string => `paie-${jour}-${objectifId}`;

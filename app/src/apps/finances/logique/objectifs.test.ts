@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brique, briquesPosees, couverture, etapes, misDeCote, moitie, parPaieVoulu, pourcent, pretLe, totalPrevu } from './objectifs.ts';
+import { brique, briquesPosees, couverture, etapes, misDeCote, parPaieVoulu, pourcent, pretLe, projeter, totalPrevu } from './objectifs.ts';
 import type { Objectif } from './types.ts';
 
 const o: Objectif = { id: 'a', nom: 'A', genre: 'mariage', cible: 1000000, echeance: '2028-06', deja: 100000, parPaie: null, postes: [], ordre: 1 };
@@ -15,7 +15,20 @@ describe('objectifs', () => {
     expect(n * 22000).toBeGreaterThanOrEqual(900000);
     expect(parPaieVoulu(o, 1000000, ref, ref)).toBe(0);
     expect(parPaieVoulu({ ...o, parPaie: 50000 }, 980000, ref, ref)).toBe(20000);
-    expect(parPaieVoulu({ ...o, echeance: '2026-01' }, 0, ref, ref)).toBe(1000000);
+    expect(parPaieVoulu({ ...o, echeance: '2026-01' }, 0, ref, ref)).toBe(0); // échéance passée : rien d'office
+  });
+  it('dit si l’on est à l’heure pour juin 2028', () => {
+    const p = projeter(o, 100000, ref, ref, ref);
+    expect(p).toMatchObject({ etat: 'heure', requis: 22000, prevu: 22000, supplement: 0, moisRetard: null });
+    expect(p.pret! <= '2028-06-30').toBe(true);
+    // 100 $ par paie : 90 paies, soit jusqu'en mai 2030.
+    expect(projeter({ ...o, parPaie: 10000 }, 100000, ref, ref, ref)).toMatchObject({ etat: 'retard', requis: 22000, prevu: 10000, supplement: 12000, moisRetard: 23 });
+    expect(projeter({ ...o, parPaie: 0 }, 100000, ref, ref, ref)).toMatchObject({ etat: 'retard', pret: null, moisRetard: null });
+    expect(projeter({ ...o, echeance: '2026-11' }, 100000, ref, ref, ref)).toMatchObject({ etat: 'echu', prevu: 0 });
+    expect(projeter(o, 1000000, ref, ref, ref).etat).toBe('atteint');
+  });
+  it('ne descend pas sous zéro', () => {
+    expect(misDeCote({ ...o, deja: 0 }, [{ id: '1', objectif: 'a', jour: ref, cents: -5 }])).toBe(0);
   });
   it('dit quand ce sera prêt', () => {
     expect(pretLe(o, 970000, 20000, ref, ref)).toBe('2027-01-01');
@@ -35,14 +48,11 @@ describe('objectifs', () => {
     expect(pourcent(300000, 2500000)).toBe(12);
     expect(pourcent(5, 0)).toBe(0);
   });
-  it('trace la route : montant prévu, étapes et moitié', () => {
+  it('trace la route : montant prévu et étapes', () => {
     const suivis = [{ cible: 100000, mis: 0, parPaie: 20000 }, { cible: 30000, mis: 40000, parPaie: 0 }];
     expect(totalPrevu(suivis, ref, ref, '2027-01-01')).toBe(40000 + 40000);
     expect(totalPrevu(suivis, ref, ref, '2028-01-01')).toBe(100000 + 40000);
     expect(etapes('2026-12', '2028-06')).toEqual(['2026-12', '2027-03', '2027-06', '2027-09', '2027-12', '2028-03', '2028-06']);
     expect(etapes('2026-12', '2027-01')).toEqual(['2026-12', '2027-01']);
-    expect(moitie(suivis, ref, ref)).toBe('2027-01');
-    expect(moitie([{ cible: 100, mis: 0, parPaie: 0 }], ref, ref)).toBeNull();
-    expect(moitie([], ref, ref)).toBeNull();
   });
 });

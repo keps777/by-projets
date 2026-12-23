@@ -13,28 +13,36 @@ export function lireMontant(texte: string): number | null {
   return cents <= MAXIMUM ? cents : null;
 }
 
-/** Le nombre seul : « 1 250 », « 12,50 », « −5 ». */
-export function chiffres(cents: number): string {
+// « Masquer les montants » : la page fournit la réponse (réactive) ; les champs et l'export ne sont jamais voilés.
+let voile: () => boolean = () => false;
+export const definirVoile = (f: () => boolean): void => { voile = f; };
+export const VOILE = '•••';
+
+/** Le nombre seul, toujours en clair : « 1 250 », « 12,50 », « −5 ». */
+export function clair(cents: number): string {
   const c = Math.abs(Math.round(cents));
   const entier = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, FINE);
   const reste = c % 100;
   return (cents < 0 && c > 0 ? '−' : '') + entier + (reste ? ',' + String(reste).padStart(2, '0') : '');
 }
 
+export const chiffres = (cents: number): string => (voile() ? VOILE : clair(cents));
+
 export const dollars = (cents: number): string => chiffres(cents) + INSECABLE + '$';
 
-/** Arrondi au dollar inférieur (ce qu'on peut dépenser ne s'arrondit pas vers le haut). */
-export const auDollar = (cents: number): number => Math.floor(cents / 100) * 100;
+/** Au dollar inférieur ce qui reste à dépenser ; un dépassement reste exact (jamais grossi). */
+export const auDollar = (cents: number): number => (cents < 0 ? cents : Math.floor(cents / 100) * 100);
 
 /** Pour les graphiques : « 850 », « 5,7 k ». */
 export function court(cents: number): string {
+  if (voile()) return VOILE;
   const d = cents / 100;
   if (Math.abs(d) < 1000) return String(Math.round(d));
   return String(Math.round(d / 100) / 10).replace('.', ',') + INSECABLE + 'k';
 }
 
 /** Valeur à remettre dans un champ de saisie. */
-export const champ = (cents: number): string => (cents ? chiffres(cents).replace(/\u202f/g, ' ') : '');
+export const champ = (cents: number): string => (cents ? clair(cents).replace(/\u202f/g, ' ') : '');
 
 /** Aucun numéro de compte ni de carte : un libellé avec 6 chiffres ou plus à la suite est refusé. */
 export const libelleSur = (texte: string): boolean => !/\d(?:[\s.\-]?\d){5,}/.test(texte);

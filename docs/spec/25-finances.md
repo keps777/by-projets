@@ -5,62 +5,81 @@
 
 ## Principes
 - Dollars canadiens ; **tout montant est stocké en cents** (entiers). Affichage « 1 250 $ », « 12,50 $ ».
-- **Aucun numéro de compte ou de carte** : aucun champ prévu pour cela, et un libellé contenant une longue suite de chiffres (6 ou plus) est refusé.
-- « Puis-je ? » est un **simple calcul** sur les chiffres saisis, jamais un conseil financier ; l'écran le dit.
-- Aucune donnée au départ. Tout se crée, se corrige et se supprime.
+- **Aucun numéro de compte ou de carte** : aucun champ prévu pour cela, et un libellé contenant une longue suite de chiffres (6 ou plus) est refusé. Aucune connexion à une banque.
+- L'application **calcule**, elle ne conseille pas. « Puis-je ? », la faisabilité des objectifs et le lissage sont de l'arithmétique sur les chiffres saisis.
+- Aucune donnée ni aucun montant au départ. Tout se crée, se corrige et se supprime.
 - Discipline avec grâce : un dépassement se dit, sans reproche.
+- **Masquer les montants** (réglage de l'appareil) : un œil sur l'accueil remplace les montants par « ••• ».
 - Onglets : **Aujourd'hui**, **Projets**, **Cahier**, **Parcours**.
 
+## Premier lancement (guidé, environ deux minutes)
+Cinq pas, chacun passable sauf le premier, retour possible :
+1. **Ma paie** : montant et date de la prochaine paie (ou de celle d'aujourd'hui).
+2. **Donner** : dîme (10 % au départ) et offrande par paie.
+3. **Factures** : nom, montant, rythme, prochaine date. Aide à la saisie (loyer, téléphone, internet, transport, assurance) sans aucun montant.
+4. **Objectifs** : maison, mariage, urgence, chacun avec montant visé, mois visé (juin 2028 proposé) et déjà mis de côté. L'écran dit tout de suite ce qu'il faut par paie.
+5. **Vivre** : enveloppes (nourriture, transport, libre proposées) avec, en direct, ce qui reste de la paie après dîme, factures, objectifs ; si ça ne rentre pas, de combien.
+- Si la paie en cours est déjà entamée (installation entre deux paies) : on demande ce qu'il reste pour vivre jusqu'à la prochaine paie (vide : la part des jours restants) et l'argent déjà gardé pour les factures. La première répartition se fait à la prochaine paie.
+- On peut aussi « noter une dépense » sans rien configurer.
+
 ## La paie
-- Une date de paie connue (passée ou à venir) fixe le rythme : une paie tous les 14 jours. La **période** court d'une paie à la veille de la suivante.
-- Réglages : date d'une paie, montant habituel, dîme (pourcentage de la paie, 10 % au départ), offrande (montant fixe par paie).
+- Une date de paie connue fixe le rythme : une paie tous les 14 jours. La **période** court d'une paie à la veille de la suivante.
 
 ## Répartition (jour de paie)
-La paie se partage en quatre, dans cet ordre :
-1. **Donner** : dîme + offrande.
-2. **Objectifs** : montant par paie de chaque objectif.
-3. **Charges** : les factures qui tombent dans la période.
-4. **À vivre** : les enveloppes (ex. nourriture, transport, libre), chacune avec un montant par paie.
+La paie se partage, dans cet ordre : **Donner** (dîme + offrande), **Factures**, **Objectifs**, **À vivre** (enveloppes).
+Le jour de paie est **une confirmation guidée** : montant reçu (modifiable, la dîme suit), le partage expliqué ligne par ligne, puis « Confirmer ma paie ».
+- Le reste non réparti peut aller en un geste à un objectif ou à une enveloppe.
+- Si ça dépasse la paie : un geste réduit les objectifs en proportion de ce qui reste ; on peut aussi ajuster chaque montant.
+- Confirmer fige la répartition et met de côté les montants des objectifs (reconfirmer remplace, sans compter deux fois). Une répartition qui dépasse la paie ne se confirme pas.
+- Ensuite : la liste de ce que j'ai à faire moi-même (donner, mettre de côté, garder pour les factures).
+- On peut confirmer la paie précédente si elle a été oubliée. Une facture ou un objectif ajouté après coup : proposer de recalculer.
 
-Le reste non réparti (ou le manque) est affiché. Chaque montant de la paie en cours peut être ajusté. **Valider** fige la répartition et met de côté les montants des objectifs (revalider remplace, sans compter deux fois). Une répartition qui dépasse la paie ne se valide pas. Si une facture ou un objectif est ajouté après la validation, l'écran propose de recalculer.
+## Factures lissées
+Activé par défaut (réglable). Chaque paie met de côté la **part** des factures : mensuelle × 12 ÷ 26, annuelle ÷ 26, à chaque paie en entier, une seule fois : sur sa paie. L'argent gardé forme la **réserve des factures** (réserve de départ + mis de côté − factures échues des paies confirmées). Si la part et la réserve ne couvrent pas les factures de la période, la paie met ce qui manque. L'écran montre la part, la réserve et les factures de la période. Sans lissage : les factures de la période.
 
 ## Aujourd'hui
-- « Tu peux dépenser » : (enveloppes de la période − dépenses d'avant aujourd'hui) ÷ jours restants (aujourd'hui compris), moins les dépenses du jour. Une roue montre les 14 jours de la période, le jour actuel en rouge.
-- Le reste de chaque enveloppe (cylindre), la prochaine paie, le don à faire.
-- Boutons : **Puis-je ?** et **Noter une dépense**.
-- Premier lancement : saisir la paie, puis les enveloppes. Noter une dépense marche dès le début.
+- « Tu peux dépenser » : (enveloppes de la période − dépenses des autres jours) ÷ jours restants (aujourd'hui compris), moins les dépenses du jour.
+- **Pourquoi ce chiffre** : à vivre, déjà dépensé, reste, jours ; et ce que ça donnera demain.
+- Raccourcis des dépenses répétées : **un geste** pour noter, avec « Annuler ».
+- Le reste de chaque enveloppe, la paie à confirmer ou la prochaine, le don à faire.
 
 ## Noter une dépense
-Gros montant, clavier à l'écran (le clavier physique marche aussi), choix de l'enveloppe, raccourcis tirés des dépenses fréquentes, libellé facultatif. Depuis le Cahier, une dépense se corrige (montant, enveloppe, libellé, date) ou se supprime.
+Gros montant, clavier à l'écran (le clavier physique marche aussi), enveloppe, jour (aujourd'hui, hier, autre), libellé facultatif, raccourcis. Après l'enregistrement : « Annuler ».
+
+## Autres revenus et corrections
+- **Autre revenu** (montant, jour, libellé) : vers une enveloppe (il s'ajoute à la période), vers un objectif (mis de côté) ou non affecté ; dîme dessus en option (à donner comme les autres).
+- **Déplacer** un montant d'une enveloppe à une autre, pour la période en cours.
+- Tout se supprime.
 
 ## Puis-je ?
-On saisit un montant et l'enveloppe d'où le prendre. Réponse arithmétique :
-- « Oui. » si l'enveloppe suffit ; « Oui, mais serré. » si l'ensemble des enveloppes suffit ; « Pas cette fois. » sinon (avec le manque).
-- Effet sur le montant par jour ; si le montant dépasse les enveloppes, le retard approximatif que prendraient les objectifs si la somme en était retirée.
+Montant et enveloppe : « Oui. » / « Oui, mais serré. » / « Pas cette fois. » (avec le manque), effet sur le montant par jour et, au besoin, retard approximatif des objectifs.
 
 ## Projets (objectifs)
-- Objectif : nom, genre (maison, mariage, urgence, autre), montant visé, échéance (mois), déjà mis de côté, montant par paie (facultatif ; sinon calculé : reste ÷ paies jusqu'à l'échéance, au dollar supérieur).
-- La maison en 25 briques (une brique = 1/25 du montant visé) ; une barre par objectif.
-- Détail : montant atteint, par paie, mois où ce sera prêt ; **postes** (ex. salle, alliances), couverts dans l'ordre de la liste par la somme mise de côté ; ajouter ou retirer une somme ; historique.
+- Objectif : nom, genre, montant visé, échéance (mois), déjà mis de côté, montant par paie (facultatif ; sinon le montant requis : reste ÷ paies jusqu'à l'échéance, au dollar supérieur).
+- Pour chacun : **requis par paie**, **prévu par paie**, date à laquelle ce sera prêt, et l'état : atteint, à l'heure, en retard de N mois (avec le supplément par paie), ou échéance passée (rien n'est alors proposé tant qu'aucun montant ni nouvelle date n'est choisi).
+- La maison en 25 briques ; postes couverts dans l'ordre ; versements et retraits à la main, historique.
 
 ## Donner
-- Dîme et offrande de la paie en cours, à marquer données (et à annuler). Autre don libre possible.
-- Total donné dans l'année ; deux anneaux (un segment par paie de l'année) : dîme et offrandes.
+Dîme et offrande de la paie en cours, à marquer données (s'il manque une partie après une correction, seul le reste est demandé) ; dîmes en attente (paies passées confirmées, autres revenus) ; autre don ; total de l'année et anneaux.
 
-## Le point
-Sur la période précédente : dîme, offrandes, objectifs, chaque enveloppe (prévu / réel). Question « Qu'est-ce que tu changes ? » : une proposition tirée d'un dépassement (ajuste l'enveloppe) ou un texte libre. **Clore cette paie** garde la réponse.
+## Le point et le mois
+- **Le point** (paie précédente) : prévu et réel, « Qu'est-ce que tu changes ? », clore.
+- **Le mois** : dépenses par enveloppe, donné, mis de côté, autres revenus, comparés au mois précédent ; mois navigable.
 
 ## Cahier
-- **Dépenses** : total depuis la dernière paie sur le prévu, barres par jour, liste.
-- **Calendrier** : quatre semaines ; factures, paies, dons (dimanche suivant la paie). Si le solde courant est connu, courbe du solde prévu et point le plus bas. Prochaine échéance.
-- **Factures** : nom, montant, rythme (chaque mois, chaque paie, chaque année, une fois), première date ; marquer payée.
+- **Dépenses** : depuis la dernière paie ; liste avec **recherche** (libellé, enveloppe, montant) et filtre par enveloppe et par mois, total du filtre.
+- **Calendrier** : quatre semaines ; factures, paies, dons ; solde prévu si le solde courant est connu.
+- **Factures** : créer, corriger, supprimer, marquer payée.
 
 ## Parcours
-- « La route vers … » : somme mise de côté prévue à plusieurs dates jusqu'à la dernière échéance, au rythme actuel ; montant à chaque paie ; mois où la moitié est atteinte.
-- **Mon état** : (solde courant + objectifs) − dettes ; variation depuis le mois précédent ; six mois ; soldes et dettes (nom, montant, date limite) mis à jour à la main.
+- « La route vers … » : mis de côté prévu jusqu'à la dernière échéance ; état de chaque objectif.
+- **Mon état** : (solde courant + objectifs) − dettes ; six mois ; soldes et dettes à la main.
+
+## Exporter
+Un fichier CSV (dépenses, revenus, dons, versements, paies), séparateur « ; », lisible dans un tableur. Partage de l'iPhone, sinon téléchargement.
 
 ## Données
-Fiches préfixées `finances:` : `reglages`, `env:<id>`, `fac:<id>`, `payee:<facture>:<jour>`, `obj:<id>`, `vers:<id>`, `dep:<id>`, `paie:<jour>`, `don:<id>`, `solde:<jour>`. Calculs purs et testés dans `app/src/apps/finances/logique/`.
+Fiches préfixées `finances:` : `reglages`, `env:<id>`, `fac:<id>`, `payee:<facture>:<jour>`, `obj:<id>`, `vers:<id>`, `dep:<id>`, `paie:<jour>`, `don:<id>`, `solde:<jour>`, `rev:<id>`, `vir:<id>`. Les champs ajoutés sont facultatifs : les fiches de la première version restent lisibles. Calculs purs et testés dans `app/src/apps/finances/logique/`.
 
 ## Plus tard
-Rappels par notification (paie, dîme, facture) : demandent un travail côté serveur, non faits.
+Rappels par notification (paie, dîme, facture) : travail côté serveur, non faits.
