@@ -1,13 +1,15 @@
 <script lang="ts">
   // La barre « Annuler », au-dessus du bouton principal.
   import { tick } from 'svelte';
-  import { routeur } from '../../../routeur.svelte.ts';
   import { annulation } from '../annulation.svelte.ts';
+
+  /** La page affichée : la barre se replace quand elle change. */
+  let { page }: { page: string } = $props();
 
   // La barre se pose juste au-dessus du pied de l'écran, quel que soit son nombre de boutons.
   let bas = $state(130);
   $effect(() => {
-    void routeur.chemin;
+    void page;
     if (annulation.offre) void tick().then(() => { bas = (document.querySelector('.coque footer')?.clientHeight ?? 0) + 8; });
   });
 </script>

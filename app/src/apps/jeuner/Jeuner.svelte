@@ -42,4 +42,4 @@
   {:else if page === 'relecture' && id}<Relecture {id} />
   {:else}<Aujourdhui />{/if}
 {/key}
-<Annulation />
+<Annulation page={cle} />
