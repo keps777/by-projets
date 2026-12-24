@@ -18,6 +18,14 @@ Chaque application s'ajoute à part sur l'écran d'accueil de l'iPhone (ouvrir s
 | Winning Famille | `/winning-famille` | — | §31 |
 | Build disciple | `/disciple` | — | §32 |
 | Actions | `/actions` | — | §33 |
+| Servir | `/servir` | — | §34 |
+| Persévérer | `/perseverer` | — | §35 |
+| Bâtir | `/batir` | — | §36 |
+| Demander | `/demander` | — | §37 |
+| Parler | `/parler` | — | §37 |
+| Publier | `/publier` | — | §37 |
+| Travailler | `/travailler` | — | §37 |
+| Créer | `/creer` | — | §37 |
 
 ## Règles communes
 - **Thème « Le Signet »** : papier et encre, un seul rouge (« tu es ici »), un verbe en grand titre, un seul bouton noir en bas, des filets plutôt que des cadres, aucun halo ni dégradé. Jour / nuit suivent le réglage Apparence (nuit par défaut). Titres et Écriture en Newsreader, interface en Geist.

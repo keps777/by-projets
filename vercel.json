@@ -4,8 +4,8 @@
   "outputDirectory": "app/dist",
   "framework": null,
   "rewrites": [
-    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions)", "destination": "/applis/:appli.html" },
-    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions)/:reste*", "destination": "/applis/:appli.html" },
+    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions|servir|perseverer|batir|demander|parler|publier|travailler|creer)", "destination": "/applis/:appli.html" },
+    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions|servir|perseverer|batir|demander|parler|publier|travailler|creer)/:reste*", "destination": "/applis/:appli.html" },
     { "source": "/((?!assets/|sw\\.js|workbox-|manifest\\.webmanifest|applis/|icon-|favicon).*)", "destination": "/index.html" }
   ],
   "headers": [

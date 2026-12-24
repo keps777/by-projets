@@ -42,6 +42,10 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 31 | [Winning Famille](spec/31-winning-famille.md) | En développement | — |
 | 32 | [Build disciple](spec/32-disciple.md) | En développement | — |
 | 33 | [Actions évangéliques](spec/33-actions.md) | En développement | — |
+| 34 | [Servir](spec/34-servir.md) | En développement | — |
+| 35 | [Persévérer](spec/35-perseverer.md) | En développement | — |
+| 36 | [Bâtir](spec/36-batir.md) | En développement | — |
+| 37 | [Les portails](spec/37-portails.md) | En développement | — |
 
 ## Quelle section lire selon la tâche
 

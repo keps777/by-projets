@@ -1,0 +1,25 @@
+{
+  "id": "/publier",
+  "name": "Publier",
+  "short_name": "Publier",
+  "description": "Mes réseaux, avec une intention",
+  "lang": "fr-CA",
+  "start_url": "/publier",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/publier-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/publier-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

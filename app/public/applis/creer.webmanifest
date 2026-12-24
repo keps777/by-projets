@@ -1,0 +1,25 @@
+{
+  "id": "/creer",
+  "name": "Créer",
+  "short_name": "Créer",
+  "description": "Mes ateliers",
+  "lang": "fr-CA",
+  "start_url": "/creer",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/creer-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/creer-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -8,7 +8,8 @@ import { ajouterNote, modifierNote, supprimerNote, toutesLesNotes } from '../../
 import { enregistrerSession, type ValeurSession } from '../../screens/rapports/session.ts';
 
 export const PREFIXES = { rdqd: 'rdqd:', priere: 'priere:', lire: 'lire:', rendu: 'rendu:',
-  finances: 'finances:', jeuner: 'jeuner:', donner: 'donner:', papiers: 'papiers:', winning: 'winning:', muslim: 'muslim:', famille: 'famille:', disciple: 'disciple:', actions: 'actions:' } as const;
+  finances: 'finances:', jeuner: 'jeuner:', donner: 'donner:', papiers: 'papiers:', winning: 'winning:', muslim: 'muslim:', famille: 'famille:', disciple: 'disciple:', actions: 'actions:',
+  servir: 'servir:', perseverer: 'perseverer:', batir: 'batir:', portails: 'portails:' } as const;
 
 export const pointParCode = (code: string): PointRapportLigne | undefined => magasin.lignes.points_rapport.find((p) => p.code === code && p.actif) ?? magasin.lignes.points_rapport.find((p) => p.code === code);
 
