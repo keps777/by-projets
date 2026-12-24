@@ -35,7 +35,7 @@ export const REPONSES: Reponse[] = [
     demander: 'Est-ce que tu penses à quelque chose que tu as vécu ?',
     image: { nom: 'Le secouriste dans les décombres', dire: 'Dieu n’a pas regardé la souffrance de loin : il y est entré, jusqu’à la croix.' },
     verset: R('Jean 16:33', 'Je vous ai dit ces choses, afin que vous ayez la paix en moi. Vous aurez des tribulations dans le monde; mais prenez courage, j’ai vaincu le monde.'),
-    bonne: { ...R('Apocalypse 21:4', 'Il essuiera toute larme de leurs yeux, et la mort ne sera plus; et il n’y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu.'), dire: 'Le mal n’aura pas le dernier mot. Jésus ressuscité le garantit.' } },
+    bonne: { ...R('Apocalypse 21:4', 'Il essuiera toute larme de leurs yeux, et la mort ne sera plus, et il n’y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu.'), dire: 'Le mal n’aura pas le dernier mot. Jésus ressuscité le garantit.' } },
   { id: 'toutes-les-religions', titre: 'Toutes les religions se valent', bulle: ['Toutes les', 'religions', 'se valent'], mots: 'religion chemins islam bouddhisme tolérance',
     ecouter: 'Il y a du respect dans ce que tu dis. Que cherchent-elles toutes, selon toi ?',
     demander: 'Si elles disent le contraire sur Jésus, peuvent-elles toutes avoir raison ?',
