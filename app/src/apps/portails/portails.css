@@ -1,0 +1,63 @@
+/* Les portails (spec §37) : ce qui leur est commun, par-dessus Le Signet en relief. */
+.portails { display: contents; }
+.portails .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 10px; }
+.portails .tete h2 { font-size: 21px; min-width: 0; }
+.portails .tete .droite { display: flex; align-items: baseline; gap: 14px; font-size: 13px; color: var(--gris); white-space: nowrap; }
+/* Liens de texte avec une zone d'appui de 44 px, sans grossir la ligne. */
+.portails .action { position: relative; background: none; border: 0; padding: 0; font: 600 13px var(--sans); color: var(--encre); text-decoration: underline; text-underline-offset: 3px; }
+.portails .action::after { content: ''; position: absolute; inset: -14px -7px; }
+.portails .action.gris { color: var(--gris); font-weight: 500; }
+.portails .actions-carte { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; }
+.portails .petit { font-size: 13px; color: var(--gris); }
+.portails .vide { margin: 0; font-size: 14px; line-height: 1.5; color: var(--gris); }
+.portails .touche.modifier { border-style: dashed; }
+.portails .touche .crayon { position: absolute; top: 6px; right: 6px; opacity: 0.6; }
+.portails .touche span.nom { max-width: 100%; }
+/* Cinq touches de front : un peu plus petites, pour que les noms tiennent. */
+.portails .clavier.serre { column-gap: 7px; }
+.portails .clavier.serre .touche { min-height: 70px; padding: 8px 2px; font-size: min(11px, 2.75vw); }
+
+/* Une carte à deux zones : le corps (un bouton) et un crayon à droite. */
+.portails .rangee { display: flex; align-items: center; gap: 6px; padding-right: 8px; padding-top: 0; padding-bottom: 0; }
+.portails .rangee > .corps { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 0; background: none; border: 0; text-align: left; color: inherit; font: inherit; }
+.portails .rangee .textes { flex: 1; min-width: 0; }
+.portails .rangee strong { display: block; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.portails .rangee small { display: block; margin-top: 2px; font-size: 12px; color: var(--gris); overflow-wrap: anywhere; }
+.portails .rond { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--gris); }
+
+.portails .entete-carte { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.portails .entete-carte .grand { font: 500 25px/1.15 var(--serif); min-width: 0; overflow-wrap: anywhere; }
+.portails .entete-carte .cote { font-size: 13px; color: var(--gris); white-space: nowrap; }
+.portails .entete-carte .cote.alerte { color: var(--rouge); font-weight: 600; }
+
+/* Formulaires (feuilles du bas et page Ajouter). */
+.portails .formulaire { display: flex; flex-direction: column; gap: 14px; color: var(--encre); }
+.portails .formulaire h2 { font-size: 28px; }
+.portails .formulaire label, .portails .formulaire .groupe { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.portails .formulaire .rubrique { margin: 0; }
+.portails .formulaire .champ { min-height: 52px; font-family: var(--sans); }
+.portails .formulaire input[type='date'], .portails .formulaire input[type='time'] { appearance: none; -webkit-appearance: none; min-width: 0; }
+.portails .formulaire .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.portails .formulaire .puces .puce { min-height: 44px; }
+.portails .formulaire .noir { min-height: 54px; border: 0; border-radius: 16px; background: var(--encre); color: var(--papier); font: 600 16px var(--sans); box-shadow: 0 6px 0 var(--r-tranche-inv); margin-bottom: 6px; }
+.portails .formulaire .noir:disabled { opacity: 0.35; }
+.portails .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.portails .erreur { margin: 0; font-size: 13px; color: var(--rouge); }
+.portails .supprimer { align-self: center; min-height: 44px; background: none; border: 0; font: 600 14px var(--sans); color: var(--rouge); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Images : teintes des volumes. */
+.portails .scene :where(path, ellipse, circle, rect) { stroke: var(--arete); stroke-width: 1; stroke-linejoin: round; }
+.portails .scene .fort-1 { fill: var(--fort-1); } .portails .scene .fort-2 { fill: var(--fort-2); } .portails .scene .fort-3 { fill: var(--fort-3); }
+.portails .scene .moyen-1 { fill: var(--moyen-1); } .portails .scene .moyen-2 { fill: var(--moyen-2); } .portails .scene .moyen-3 { fill: var(--moyen-3); }
+.portails .scene .doux-1 { fill: var(--doux-1); } .portails .scene .doux-2 { fill: var(--doux-2); } .portails .scene .doux-3 { fill: var(--doux-3); }
+.portails .scene .rouge-1 { fill: var(--rouge-1); } .portails .scene .rouge-2 { fill: var(--rouge-2); } .portails .scene .rouge-3 { fill: var(--rouge-3); }
+.portails .scene .sol { fill: var(--sol); stroke: none; } .portails .scene .ombre { fill: var(--ombre); stroke: none; }
+.portails .scene .creux { fill: var(--r-creux); }
+.portails .scene .vide-forme { fill: none; stroke: var(--arete); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.portails .scene text { fill: var(--encre); stroke: none; font-family: var(--sans); }
+.portails .scene text.titre { font-family: var(--serif); font-weight: 500; }
+.portails .scene text.gris { fill: var(--gris); }
+.portails .scene text.sur-fort { fill: var(--sur-fort); }
+.portails .scene text.sur-rouge { fill: var(--sur-rouge); }
+.portails .scene [role='button'] { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.portails .scene [role='button']:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }

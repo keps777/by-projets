@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Coque from '../commun/Coque.svelte';
+  // Demander (spec §37) : écrire une fois, envoyer à l'IA choisie.
+  import Portail from '../portails/Portail.svelte';
+  import Accueil from './Accueil.svelte';
 </script>
 
-<Coque titre="Demander"><p class="discret">En construction.</p></Coque>
+<Portail portail="demander"><Accueil /></Portail>

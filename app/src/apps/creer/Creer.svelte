@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Coque from '../commun/Coque.svelte';
+  // Créer (spec §37) : l'établi, les créations en cours, les ateliers.
+  import Portail from '../portails/Portail.svelte';
+  import Accueil from './Accueil.svelte';
 </script>
 
-<Coque titre="Créer"><p class="discret">En construction.</p></Coque>
+<Portail portail="creer"><Accueil /></Portail>
