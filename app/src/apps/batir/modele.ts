@@ -1,0 +1,22 @@
+// Ce que « Bâtir » garde (spec §36) : un prénom, des gestes, des réponses, des promesses, des moments, des dates.
+import type { Jour } from '@core/types.ts';
+
+export interface Profil { prenom: string }
+/** Un geste fait : une pierre du pont. */
+export interface Geste { id: string; jour: Jour; texte: string }
+export const THEMES = [
+  { id: 'coeur', nom: 'Cœur', signe: 'main' },
+  { id: 'foi', nom: 'Foi', signe: 'carnet' },
+  { id: 'famille', nom: 'Famille', signe: 'cases' },
+  { id: 'argent', nom: 'Argent', signe: 'dossier' },
+  { id: 'avenir', nom: 'Avenir', signe: 'avion' }
+] as const;
+export type Theme = (typeof THEMES)[number]['id'];
+/** Ce qui est noté sous une question ; `posee` : les jours où elle a été posée. */
+export interface Reponse { n: number; entendu: string; moi: string; posee: Jour[] }
+export interface Promesse { id: string; texte: string; cree: Jour; jour?: Jour; tenue?: Jour; reports: number }
+export interface Moment { id: string; titre: string; jour?: Jour; detail: string; vecu: boolean; appris: string; cree: Jour }
+export interface Date_ { id: string; titre: string; jour: Jour; annuel: boolean; geste: string }
+export type Pierre =
+  | { genre: 'geste' | 'promesse' | 'moment'; id: string; jour: Jour; texte: string }
+  | { genre: 'question'; id: string; jour: Jour; texte: string; n: number };

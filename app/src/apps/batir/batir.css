@@ -1,0 +1,34 @@
+/* Bâtir (spec §36) : seulement ce que les feuilles communes ne donnent pas. */
+.batir { height: 100%; --serif: 'Newsreader Variable', Georgia, serif; --sans: 'Geist Variable', system-ui, sans-serif; }
+.batir header h1 { font-size: 36px; }
+.batir .liens { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; }
+.batir .lien { min-height: 44px; cursor: pointer; }
+.batir .sous-titre { margin: -14px 0 10px; }
+.batir h2 { margin: 10px 0 12px; font-size: 21px; }
+.batir .entete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.batir .droite { flex: none; font-size: 13px; font-weight: 600; text-align: right; }
+.batir .vide-ligne { margin: 0 0 12px; line-height: 1.45; }
+.batir figure { margin: 6px 0 0; }
+.batir blockquote { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.45; color: var(--gris); }
+.batir figcaption { margin-top: 5px; font-size: 12px; color: var(--gris); }
+.batir .etiquette { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); }
+.batir label.ecrit { display: block; margin: 0 0 14px; }
+.batir label.ecrit textarea { display: block; margin-top: 8px; font-family: var(--sans); resize: none; field-sizing: content; min-height: 76px; }
+.batir .passee { opacity: 0.55; }
+.batir .tache { display: block; width: 100%; }
+
+/* Les feuilles de saisie (le Volet est hors de la coque, mais sous .batir). */
+.batir .form { display: flex; flex-direction: column; gap: 12px; color: var(--texte); font-family: var(--sans); }
+.batir .form h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 26px; }
+.batir .form p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.batir .form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.batir .form label.case { flex-direction: row; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; color: var(--texte); }
+.batir .form input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--texte); }
+.batir .form .champ { width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid var(--ligne); border-radius: 14px; background: var(--champ); color: var(--texte); font: 16px var(--sans); }
+.batir .form textarea.champ { resize: vertical; line-height: 1.45; }
+.batir .form .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.batir .form .puce { min-height: 40px; padding: 0 14px; border: 1px solid var(--ligne); border-radius: 20px; background: none; color: var(--texte); font-size: 14px; }
+.batir .form .puce[aria-pressed='true'] { background: var(--texte); border-color: var(--texte); color: var(--feuille); }
+.batir .form .valider { flex: none; min-height: 54px; border: 1px solid var(--texte); border-radius: 16px; background: var(--texte); color: var(--feuille); font-size: 16px; font-weight: 600; }
+.batir .form .valider:disabled { opacity: 0.35; }
+.batir .form .lien { align-self: center; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
