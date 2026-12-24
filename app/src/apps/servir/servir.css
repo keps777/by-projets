@@ -1,0 +1,74 @@
+/* Servir (spec §34) : ce qui est propre à l'application, sur le relief commun. */
+.servir { display: contents; }
+.servir .marches { display: block; width: 100%; margin: -6px 0 0; padding: 0; background: none; border: 0; }
+.servir .scene.escalier { margin-bottom: 14px; }
+.servir .attente { margin-bottom: 18px; }
+.servir .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.servir .prenom { font: 500 25px var(--serif); min-width: 0; overflow-wrap: anywhere; }
+.servir .depuis { flex: none; font-size: 13px; font-weight: 600; color: var(--rouge); }
+.servir .sa-question { display: block; margin-top: 6px; font: 400 18px/1.35 var(--serif); overflow-wrap: anywhere; }
+.servir .autres { margin: -8px 0 14px; text-align: center; }
+.servir .autres a { display: inline-block; min-height: 28px; color: var(--gris); text-underline-offset: 3px; }
+.servir .citation { margin: 4px 0 0; color: var(--gris); }
+.servir .citation blockquote { margin: 0; font: 400 17px/1.45 var(--serif); }
+.servir .citation figcaption { margin-top: 5px; font-size: 12px; }
+
+.servir .titre-liste { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 10px; }
+.servir .titre-liste h2 { margin: 0; font-size: 21px; }
+.servir .nom { min-width: 0; font: 500 20px var(--serif); overflow-wrap: anywhere; }
+.servir .type { flex: none; max-width: 50%; font-size: 12px; color: var(--gris); text-align: right; overflow-wrap: anywhere; }
+.servir .segments { display: flex; gap: 6px; margin-top: 10px; }
+.servir .segments span { flex: 1; height: 8px; border-radius: 4px; background: var(--r-creux); }
+.servir .segments span.plein { background: var(--encre); }
+.servir .segments span.ici { background: var(--rouge); }
+
+.servir .priere .haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 28px; }
+.servir .priere h2 { margin: 0; font-family: var(--sans); font-weight: 600; }
+.servir .choisir { min-height: 44px; margin: -8px -6px -8px 0; padding: 0 6px; background: none; border: 0; color: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.servir .visages { display: flex; justify-content: space-around; gap: 8px; margin-top: 12px; }
+.servir .visage { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0; background: none; border: 0; color: inherit; }
+.servir .pion { width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--papier); color: var(--encre); box-shadow: 0 4px 0 var(--r-tranche-inv); font: 500 26px var(--serif); }
+.servir .visage[aria-pressed='true'] .pion { background: var(--rouge-1); color: var(--sur-rouge); box-shadow: 0 4px 0 var(--rouge-3); }
+.servir .visage .nom { max-width: 100%; font-size: 18px; text-align: center; }
+.servir .aide { margin: 12px 0 0; font-size: 13px; opacity: 0.7; text-align: center; }
+.servir .personne { display: flex; padding: 12px 16px; margin-bottom: 14px; }
+.servir .personne .corps strong, .servir .personne .corps small { overflow-wrap: anywhere; }
+.servir .quand { flex: none; font-size: 13px; font-weight: 600; }
+.servir .quand.passe { color: var(--rouge); }
+
+.servir .page .extrait { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font: 400 17px/1.4 var(--serif); overflow-wrap: anywhere; }
+.servir .page .suite { display: block; margin-top: 6px; font-size: 13px; color: var(--gris); overflow-wrap: anywhere; }
+.servir .page .suite.rouge { color: var(--rouge); }
+
+.servir .formulaire { display: flex; flex-direction: column; gap: 14px; color: var(--encre); }
+.servir .formulaire > * { flex: none; }
+.servir .formulaire h2 { margin: 0; font-size: 30px; overflow-wrap: anywhere; }
+.servir .formulaire label { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.servir .formulaire .rubrique { margin: 0; }
+.servir .formulaire .discret { margin: 0; line-height: 1.45; }
+.servir input.champ[type='date'], .servir select.champ { min-height: 48px; appearance: none; -webkit-appearance: none; }
+.servir .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.servir .deux > .seul { grid-column: 1 / -1; }
+.servir .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.servir .puces .puce { min-height: 44px; }
+.servir .puce:disabled { opacity: 0.35; }
+.servir .bouton { min-height: 48px; padding: 6px 12px; border-radius: 14px; border: 1px solid var(--r-bord); background: var(--r-touche); box-shadow: 0 4px 0 var(--r-tranche); margin-bottom: 4px; color: var(--encre); font-size: 14px; font-weight: 600; }
+.servir .valider { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 54px; margin-bottom: 6px; border: 0; border-radius: 16px; background: var(--encre); color: var(--papier); box-shadow: 0 6px 0 var(--r-tranche-inv); font-size: 16px; font-weight: 600; text-decoration: none; }
+.servir .bouton:disabled, .servir .valider:disabled { opacity: 0.35; }
+.servir .gauche { align-self: flex-start; }
+.servir .formulaire > .lien { min-height: 44px; }
+.servir .formulaire label.coche { flex-direction: row; align-items: center; gap: 12px; min-height: 44px; }
+.servir .coche input { flex: none; width: 22px; height: 22px; accent-color: var(--encre); }
+.servir .question { margin: 0; font: 400 19px/1.4 var(--serif); overflow-wrap: anywhere; }
+.servir .verset-servir { font-family: var(--serif); font-size: 15px; }
+.servir .reperes { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.45; }
+.servir .versets { list-style: none; margin: 0; padding: 0; }
+.servir .versets p { margin: 0 0 6px; }
+.servir .versets .texte { font: 400 18px/1.4 var(--serif); }
+.servir .versets .deux { margin-top: 10px; }
+
+.servir .retour-form .suites { gap: 10px 8px; margin: 0; }
+.servir .retour-form .suites .touche { min-height: 48px; font-size: 13px; }
+.servir .retour-form .prevu { flex-direction: row; align-items: center; gap: 14px; margin: 0; }
+.servir .prevu input { width: 100%; min-height: 32px; margin-top: 2px; padding: 0; background: none; border: 0; color: var(--gris); font-size: 16px; font-family: var(--sans); text-align: left; appearance: none; -webkit-appearance: none; }
+.servir .retour-form + .citation { margin-top: 18px; }
