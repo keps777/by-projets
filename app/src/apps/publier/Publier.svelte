@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Coque from '../commun/Coque.svelte';
+  // Publier (spec §37) : trois portes, une semaine, des idées.
+  import Portail from '../portails/Portail.svelte';
+  import Accueil from './Accueil.svelte';
 </script>
 
-<Coque titre="Publier"><p class="discret">En construction.</p></Coque>
+<Portail portail="publier"><Accueil /></Portail>

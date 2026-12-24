@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Coque from '../commun/Coque.svelte';
+  // Travailler (spec §37) : la pile des travaux, les réunions, les outils.
+  import Portail from '../portails/Portail.svelte';
+  import Accueil from './Accueil.svelte';
 </script>
 
-<Coque titre="Travailler"><p class="discret">En construction.</p></Coque>
+<Portail portail="travailler"><Accueil /></Portail>

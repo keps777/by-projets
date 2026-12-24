@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Coque from '../commun/Coque.svelte';
+  // Parler (spec §37) : les miens autour de la table.
+  import Portail from '../portails/Portail.svelte';
+  import Accueil from './Accueil.svelte';
 </script>
 
-<Coque titre="Parler"><p class="discret">En construction.</p></Coque>
+<Portail portail="parler"><Accueil /></Portail>
