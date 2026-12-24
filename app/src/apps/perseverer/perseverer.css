@@ -1,0 +1,58 @@
+/* Persévérer (spec §35) : ce qui lui est propre, sur « Le Signet » en relief. */
+.perseverer { display: contents; }
+.perseverer .coque h1 { font-size: 38px; line-height: 1.08; }
+.perseverer .scene { flex: none; margin-bottom: 14px; }
+.perseverer .epaisse { cursor: pointer; }
+.perseverer div.epaisse, .perseverer section.epaisse, .perseverer figure.epaisse { cursor: default; }
+.perseverer .corps strong, .perseverer .corps small { overflow-wrap: anywhere; }
+.perseverer .corps .extrait { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.perseverer .droite { flex: none; font-size: 13px; font-weight: 600; text-align: right; }
+.perseverer .chevron { flex: none; font-size: 22px; color: var(--gris); }
+.perseverer .aide { margin: -4px 0 12px; font-size: 13px; line-height: 1.45; color: var(--gris); }
+.perseverer .discret.centre { text-align: center; line-height: 1.5; margin: 0 8px 16px; }
+.perseverer .liens { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; margin-bottom: 8px; }
+.perseverer .lien { min-height: 44px; }
+.perseverer .lien.bloc { display: block; margin: 0 auto 8px; }
+.perseverer .verset { margin: 4px 0 0; }
+.perseverer .verset blockquote { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.45; color: var(--gris); }
+.perseverer .verset figcaption { margin-top: 5px; font-size: 12px; color: var(--gris); }
+.perseverer .parole { margin: 0 0 16px; }
+.perseverer .parole blockquote { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.3; }
+.perseverer .parole figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; }
+.perseverer .entete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 6px 0 12px; }
+.perseverer .entete h2 { margin: 0; font-size: 21px; }
+.perseverer .entete span { font-size: 13px; color: var(--gris); }
+.perseverer .clavier.haut { margin-top: 8px; }
+.perseverer .liste { list-style: none; margin: 0 0 16px; padding: 0; }
+.perseverer .liste .rang { color: var(--encre); font: inherit; cursor: pointer; }
+.perseverer .liste .rang strong { display: block; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.perseverer .liste .rang small { display: block; margin-top: 2px; font-size: 13px; color: var(--gris); }
+.perseverer .choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.perseverer .choix .puce { min-height: 44px; }
+.perseverer .choix.egaux .puce { flex: 1; }
+.perseverer .choix.annees { justify-content: center; margin-bottom: 12px; }
+.perseverer .priere { margin: 8px 0 0; font-family: var(--serif); font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
+.perseverer .priere small { display: block; font-family: var(--sans); font-size: 12px; margin-top: 2px; color: var(--papier); }
+
+/* Formulaires (volets et note). */
+.perseverer .forme { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
+.perseverer .forme.serre { margin-bottom: 16px; }
+.perseverer .forme h2 { margin: 0; font-size: 26px; overflow-wrap: anywhere; }
+.perseverer .forme label { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; color: var(--gris); }
+.perseverer .forme .champ { min-height: 48px; min-width: 0; font-family: var(--sans); }
+.perseverer .forme textarea.champ { resize: none; field-sizing: content; }
+.perseverer .forme input.champ[type='date'], .perseverer .forme input.champ[type='time'] { appearance: none; -webkit-appearance: none; }
+.perseverer .forme .question, .perseverer .forme legend { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.perseverer .forme .question textarea { letter-spacing: normal; text-transform: none; font-weight: 400; }
+.perseverer .forme .question .puce { text-transform: none; letter-spacing: normal; font-weight: 600; }
+.perseverer .forme fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.perseverer .forme legend { padding: 0; margin-bottom: 8px; color: var(--gris); }
+.perseverer .forme .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.perseverer .forme label.coche { flex-direction: row; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; color: var(--encre); }
+.perseverer .forme label.coche input { width: 22px; height: 22px; accent-color: var(--encre); flex: none; }
+.perseverer .forme .clavier { margin-bottom: 4px; }
+.perseverer .forme .valider { min-height: 54px; margin: 4px 0 6px; text-align: center; font-size: 16px; font-weight: 600; }
+.perseverer .forme .valider:disabled { opacity: 0.35; cursor: default; }
+.perseverer .forme .aide { margin: -6px 0 0; }
+.perseverer .dates { list-style: none; margin: 0; padding: 0; }
+.perseverer .dates li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--trait); font-size: 14px; }
