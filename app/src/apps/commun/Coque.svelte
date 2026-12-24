@@ -4,17 +4,18 @@
   import type { Snippet } from 'svelte';
   import '@fontsource-variable/newsreader/opsz.css';
   import './signet.css';
+  import './relief.css';
   import { routeur } from '../../routeur.svelte.ts';
   import { theme } from '../../ui/theme.svelte.ts';
 
   interface Action { label: string; onclick: () => void; desactive?: boolean }
   interface Onglet { href: string; label: string; actif: boolean }
 
-  let { titre, surtitre = '', retour = null, action = null, secondaire = null, onglets = [], ruban = true, children }: {
+  let { titre, surtitre = '', retour = null, action = null, secondaire = null, onglets = [], ruban = true, relief = false, children }: {
     titre: string; surtitre?: string;
     /** Chemin de repli du bouton retour (absent sur l'accueil d'une application). */
     retour?: string | null;
-    action?: Action | null; secondaire?: Action | null; onglets?: Onglet[]; ruban?: boolean; children: Snippet;
+    action?: Action | null; secondaire?: Action | null; onglets?: Onglet[]; ruban?: boolean; /** Cartes et boutons épais (relief.css). */ relief?: boolean; children: Snippet;
   } = $props();
 
   let racine = $state<HTMLElement>();
@@ -29,7 +30,7 @@
   });
 </script>
 
-<div class="signet coque" bind:this={racine}>
+<div class="signet coque" class:relief bind:this={racine}>
   {#if ruban}<span class="ruban" aria-hidden="true"></span>{/if}
   <div class="defile">
     <header>
