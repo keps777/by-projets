@@ -8,6 +8,7 @@ import { SURL, creerLivre, livres, ajouterChapitre, type Signature } from './liv
 export interface Version { id: string; court: string; nom: string; detail: string }
 export const VERSIONS: Version[] = [
   { id: 'darby', court: 'DARBY', nom: 'Darby', detail: 'Français · J. N. Darby' },
+  { id: 'lsg', court: 'LSG', nom: 'Louis Segond', detail: 'Français · 1910' },
   { id: 'martin', court: 'MARTIN', nom: 'Martin 1744', detail: 'Français · David Martin' },
   { id: 'kjv', court: 'KJV', nom: 'King James', detail: 'English · 1769' }
 ];

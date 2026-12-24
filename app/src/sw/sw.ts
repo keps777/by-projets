@@ -10,13 +10,15 @@ precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 // Textes de la Bible : gardés sur l'appareil à la première lecture de chaque livre (cache d'abord), puis lisibles hors ligne.
 registerRoute(({ url }) => url.pathname.startsWith('/bible/') && url.pathname.endsWith('.json'), async ({ request }) => {
-  const cache = await caches.open('bible-v1');
+  const cache = await caches.open('bible-v2');
   const connu = await cache.match(request);
   if (connu) return connu;
   const rep = await fetch(request);
   if (rep.ok) void cache.put(request, rep.clone());
   return rep;
 });
+// Les textes de la première édition (Darby incomplet) sont retirés de l'appareil.
+self.addEventListener('activate', (e) => e.waitUntil(caches.delete('bible-v1')));
 // Chaque application de la suite a sa page d'entrée (nom, icône, manifeste).
 for (const a of APPLIS) registerRoute(new NavigationRoute(createHandlerBoundToURL(`/applis/${a.id}.html`), { allowlist: [new RegExp(`^${a.base}(/|$)`)] }));
 // Toute navigation (SPA) retombe sur index.html, y compris hors ligne.
