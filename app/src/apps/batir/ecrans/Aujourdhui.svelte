@@ -8,6 +8,7 @@
   import FormDate from '../composants/FormDate.svelte';
   import FormGeste from '../composants/FormGeste.svelte';
   import PierresMois from '../composants/PierresMois.svelte';
+  import SurAccueil from '../composants/SurAccueil.svelte';
   import { badge, dansCombien, echeances, moisAvant, nomDe, nomMois, pierresDuMois, pluriel, suggestion, jourEnMots } from '../logique.ts';
   import { dates, gestes, pierres, poserGeste, prenom, retirerGeste } from '../magasin.ts';
   import type { Date_, Geste } from '../modele.ts';
@@ -24,6 +25,7 @@
   const prochaines = $derived(echeances(dates(), auj));
 
   let nommer = $state(false), liste = $state(false);
+  let epingler = $state(new URLSearchParams(location.search).has('accueil'));
   let date = $state<Date_ | 'nouveau' | null>(null);
   let geste = $state<Geste | 'nouveau' | null>(null);
 
@@ -32,8 +34,9 @@
     : { label: 'C’est fait', onclick: () => { poserGeste(idee); } });
 </script>
 
-<Coque relief surtitre="Bâtir" titre={`Toi et ${nom}`} {action} onglets={onglets('jour')}>
+<Coque relief surtitre="Bâtir" titre={`Moi et ${nom}`} retour="/batir" {action} onglets={onglets('jour')}>
   <button type="button" class="lien gris sous-titre" onclick={() => (nommer = true)}>{prenom() ? 'Modifier son prénom' : 'Donner son prénom'}</button>
+  <button type="button" class="lien sous-titre" onclick={() => (epingler = true)}>Mettre « Moi & {prenom() || 'X'} » sur l’écran d’accueil</button>
 
   <button type="button" class="pont" aria-label={`Le pont : ${pluriel(duMois.length, 'pierre')} ce mois. Voir les pierres du mois`} onclick={() => (liste = true)}>
     <Pont faits={duMois.length} {nom} />
@@ -71,6 +74,7 @@
   </figure>
 </Coque>
 
+<SurAccueil ouvert={epingler} onfermer={() => (epingler = false)} />
 <FormPrenom ouvert={nommer} onfermer={() => (nommer = false)} />
 <FormDate {date} onfermer={() => (date = null)} />
 <FormGeste {geste} onfermer={() => (geste = null)} />

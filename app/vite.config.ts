@@ -26,6 +26,8 @@ function coquesApplis(): Plugin {
             .replace('/apple-touch-icon.png', `/applis/${a.id}-180.png`)
             .replace('</head>', `<link rel="manifest" href="/applis/${a.id}.webmanifest">\n</head>`);
           this.emitFile({ type: 'asset', fileName: `applis/${a.id}.html`, source });
+          // « Moi & X » : sans manifeste, l'icône garde l'adresse et le nom de la personne (spec §36).
+          if (a.id === 'batir') this.emitFile({ type: 'asset', fileName: 'applis/batir-personne.html', source: source.replace(/<link rel="manifest"[^>]*>\n?/g, '') });
         }
       }
     }

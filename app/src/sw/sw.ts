@@ -19,6 +19,8 @@ registerRoute(({ url }) => url.pathname.startsWith('/bible/') && url.pathname.en
 });
 // Les textes de la première édition (Darby incomplet) sont retirés de l'appareil.
 self.addEventListener('activate', (e) => e.waitUntil(caches.delete('bible-v1')));
+// « Moi & X » (Bâtir) : une page sans manifeste, pour que chaque personne ait sa propre icône.
+registerRoute(new NavigationRoute(createHandlerBoundToURL('/applis/batir-personne.html'), { allowlist: [/^\/batir\/p\//] }));
 // Chaque application de la suite a sa page d'entrée (nom, icône, manifeste).
 for (const a of APPLIS) registerRoute(new NavigationRoute(createHandlerBoundToURL(`/applis/${a.id}.html`), { allowlist: [new RegExp(`^${a.base}(/|$)`)] }));
 // Toute navigation (SPA) retombe sur index.html, y compris hors ligne.

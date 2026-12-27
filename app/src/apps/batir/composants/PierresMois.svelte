@@ -1,5 +1,6 @@
 <script lang="ts">
   // Les pierres du mois : les gestes se corrigent ici, les autres dans leur onglet.
+  import { base } from '../magasin.ts';
   import Volet from '../../../ui/Volet.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { jourEnMots, nomMois } from '../logique.ts';
@@ -10,7 +11,7 @@
   function ouvrir(p: Pierre) {
     onfermer();
     if (p.genre === 'geste') ongeste({ id: p.id, jour: p.jour, texte: p.texte });
-    else routeur.aller(p.genre === 'question' ? `/batir/connaitre?q=${p.n}` : p.genre === 'moment' ? '/batir/moments' : '/batir/promesses');
+    else routeur.aller(p.genre === 'question' ? `${base()}/connaitre?q=${p.n}` : p.genre === 'moment' ? `${base()}/moments` : `${base()}/promesses`);
   }
 </script>
 

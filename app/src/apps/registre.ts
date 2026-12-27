@@ -18,7 +18,7 @@ export const APPLIS: Appli[] = [
   { id: 'actions', base: '/actions', nom: 'Actions', code: '', description: 'Mes actions évangéliques' },
   { id: 'servir', base: '/servir', nom: 'Servir', code: '', description: 'Servir Dieu avec EN VRAI' },
   { id: 'perseverer', base: '/perseverer', nom: 'Persévérer', code: '', description: 'La communion fraternelle' },
-  { id: 'batir', base: '/batir', nom: 'Bâtir', code: '', description: 'Toi et X' },
+  { id: 'batir', base: '/batir', nom: 'Bâtir', code: '', description: 'Moi et X' },
   { id: 'demander', base: '/demander', nom: 'Demander', code: '', description: 'Mes applications d’IA' },
   { id: 'parler', base: '/parler', nom: 'Parler', code: '', description: 'Mes proches et mes messageries' },
   { id: 'publier', base: '/publier', nom: 'Publier', code: '', description: 'Mes réseaux, avec une intention' },

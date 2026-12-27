@@ -3,12 +3,16 @@ import { expect, test } from '@playwright/test';
 // « Bâtir » (spec §36) : le prénom, une pierre, une date, une question, une promesse, un moment, puis corriger et supprimer.
 test('bâtir avec une personne : du premier geste au chemin', async ({ page }) => {
   await page.goto('/batir');
-  await expect(page.getByRole('heading', { name: 'Toi et X' })).toBeVisible();
+  await page.getByRole('button', { name: 'Ajouter une personne' }).click();
+  await page.getByLabel('Son prénom').fill('Alin');
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Moi et Alin' })).toBeVisible();
+  const adresse = new URL(page.url()).pathname;
   await expect(page.getByText('La première pierre du mois attend.')).toBeVisible();
-  await page.getByRole('button', { name: 'Donner son prénom' }).click();
+  await page.getByRole('button', { name: 'Modifier son prénom' }).click();
   await page.getByRole('dialog', { name: 'Son prénom' }).getByLabel(/Prénom/).fill('Aline');
   await page.getByRole('button', { name: 'Enregistrer' }).click();
-  await expect(page.getByRole('heading', { name: 'Toi et Aline' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Moi et Aline' })).toBeVisible();
 
   // La pierre du jour, annulée puis reposée.
   await page.getByRole('button', { name: 'C’est fait' }).click();
@@ -73,18 +77,25 @@ test('bâtir avec une personne : du premier geste au chemin', async ({ page }) =
 
   // Tout tient après un rechargement.
   await page.waitForTimeout(500);
-  await page.goto('/batir/moments');
+  await page.goto(`${adresse}/moments`);
   await expect(page.getByLabel('Après le dernier moment, j’ai appris…')).toHaveValue('Laisser le silence.');
   await page.getByRole('button', { name: /^Moment 1, vécu : Une longue marche/ }).click();
   await forme.getByRole('button', { name: 'Supprimer' }).click();
   await forme.getByRole('button', { name: /^Toucher encore/ }).click();
   await expect(page.getByText('Un premier pas')).toBeVisible();
 
-  // Tout effacer rend l'application vierge.
-  await page.getByRole('link', { name: 'Aujourd’hui' }).click();
-  await page.getByRole('button', { name: 'Modifier son prénom' }).click();
-  await page.getByRole('button', { name: 'Tout effacer' }).click();
-  await page.getByRole('button', { name: /^Toucher encore/ }).click();
-  await expect(page.getByRole('heading', { name: 'Toi et X' })).toBeVisible();
+  // Une deuxième personne est à part ; la retirer ne touche pas à la première.
+  await page.goto('/batir');
+  await expect(page.getByRole('link', { name: /Moi & Aline/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Ajouter une personne' }).click();
+  await page.getByLabel('Son prénom').fill('Noé');
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Moi et Noé' })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Le pont : 0 pierre ce mois/ })).toBeVisible();
+  await expect(page).toHaveTitle('Moi & Noé');
+  await page.getByRole('button', { name: 'Modifier son prénom' }).click();
+  await page.getByRole('button', { name: 'Retirer cette personne' }).click();
+  await page.getByRole('button', { name: /Toucher encore/ }).click();
+  await expect(page.getByRole('link', { name: /Moi & Noé/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Moi & Aline/ })).toBeVisible();
 });

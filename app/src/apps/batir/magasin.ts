@@ -7,27 +7,37 @@ import type { Date_, Geste, Moment, Profil, Promesse, Reponse } from './modele.t
 import { pierres as calculer } from './logique.ts';
 
 const P = PREFIXES.batir;
-const PROFIL = `${P}profil`, GESTE = `${P}geste:`, QUESTION = `${P}question:`, PROMESSE = `${P}promesse:`, MOMENT = `${P}moment:`, DATE = `${P}date:`;
+const AUTRES = `${P}p:`;
+/** La première personne garde les fiches d'origine (`batir:…`) ; les suivantes ont `batir:p:<id>:…`. */
+export const PREMIERE = 'un';
+let courante = PREMIERE;
+export const choisir = (id: string): void => { courante = id; };
+/** L'adresse de la personne choisie (celle que son icône d'écran d'accueil ouvre). */
+export const base = (): string => `/batir/p/${courante}`;
+const racine = (id = courante) => (id === PREMIERE ? P : `${AUTRES}${id}:`);
+const cle = (suite: string) => racine() + suite;
+/** Les fiches d'une personne (la première : tout ce qui n'est pas à une autre). */
+const fichesDe = (id: string) => fiches(racine(id)).filter((f) => id !== PREMIERE || !f.etiquette.startsWith(AUTRES));
 const valeurs = <T>(p: string): T[] => fiches<T>(p).map((f) => f.valeur);
 
-export const prenom = (): string => lireFiche<Profil>(PROFIL)?.prenom ?? '';
-export const ecrirePrenom = (v: string): void => ecrireFiche<Profil>(PROFIL, { prenom: v.trim() });
+export const prenom = (): string => lireFiche<Profil>(cle('profil'))?.prenom ?? '';
+export const ecrirePrenom = (v: string): void => ecrireFiche<Profil>(cle('profil'), { prenom: v.trim() });
 
-export const gestes = (): Geste[] => valeurs<Geste>(GESTE);
+export const gestes = (): Geste[] => valeurs<Geste>(cle('geste:'));
 export function poserGeste(texte: string, jour: Jour = aujourdhui()): string {
   const id = nouvelId();
-  ecrireFiche<Geste>(GESTE + id, { id, jour, texte: texte.trim() });
+  ecrireFiche<Geste>(cle('geste:') + id, { id, jour, texte: texte.trim() });
   return id;
 }
-export const ecrireGeste = (g: Geste): void => ecrireFiche(GESTE + g.id, g);
-export const retirerGeste = (id: string): void => supprimerFiche(GESTE + id);
+export const ecrireGeste = (g: Geste): void => ecrireFiche(cle('geste:') + g.id, g);
+export const retirerGeste = (id: string): void => supprimerFiche(cle('geste:') + id);
 
-export const reponses = (): Reponse[] => valeurs<Reponse>(QUESTION);
-export const reponse = (n: number): Reponse => lireFiche<Reponse>(QUESTION + n) ?? { n, entendu: '', moi: '', posee: [] };
+export const reponses = (): Reponse[] => valeurs<Reponse>(cle('question:'));
+export const reponse = (n: number): Reponse => lireFiche<Reponse>(cle('question:') + n) ?? { n, entendu: '', moi: '', posee: [] };
 /** Une carte sans rien (ni note, ni date) n'est pas gardée. */
 function ecrireReponse(r: Reponse): void {
-  if (!r.entendu && !r.moi && !r.posee.length) supprimerFiche(QUESTION + r.n);
-  else ecrireFiche(QUESTION + r.n, r);
+  if (!r.entendu && !r.moi && !r.posee.length) supprimerFiche(cle('question:') + r.n);
+  else ecrireFiche(cle('question:') + r.n, r);
 }
 export function noterReponse(n: number, champs: Partial<Pick<Reponse, 'entendu' | 'moi'>>): void {
   const r = reponse(n);
@@ -41,36 +51,55 @@ export function annulerPosee(n: number): void {
   const r = reponse(n), jour = aujourdhui();
   ecrireReponse({ ...r, posee: r.posee.filter((j) => j !== jour) });
 }
-export const effacerReponse = (n: number): void => supprimerFiche(QUESTION + n);
+export const effacerReponse = (n: number): void => supprimerFiche(cle('question:') + n);
 
-export const promesses = (): Promesse[] => valeurs<Promesse>(PROMESSE);
-export const ecrirePromesse = (p: Promesse): void => ecrireFiche(PROMESSE + p.id, p);
+export const promesses = (): Promesse[] => valeurs<Promesse>(cle('promesse:'));
+export const ecrirePromesse = (p: Promesse): void => ecrireFiche(cle('promesse:') + p.id, p);
 export function ajouterPromesse(texte: string, jour?: Jour): string {
   const id = nouvelId();
   ecrirePromesse({ id, texte: texte.trim(), cree: aujourdhui(), jour: jour || undefined, reports: 0 });
   return id;
 }
-export const retirerPromesse = (id: string): void => supprimerFiche(PROMESSE + id);
-const promesse = (id: string) => lireFiche<Promesse>(PROMESSE + id);
+export const retirerPromesse = (id: string): void => supprimerFiche(cle('promesse:') + id);
+const promesse = (id: string) => lireFiche<Promesse>(cle('promesse:') + id);
 export function tenir(id: string): void { const p = promesse(id); if (p) ecrirePromesse({ ...p, tenue: aujourdhui() }); }
 export function rouvrir(id: string): void { const p = promesse(id); if (p) ecrirePromesse({ ...p, tenue: undefined }); }
 export function reporter(id: string, jour: Jour): void { const p = promesse(id); if (p && jour) ecrirePromesse({ ...p, jour, reports: p.reports + 1 }); }
 
-export const moments = (): Moment[] => valeurs<Moment>(MOMENT);
-export const ecrireMoment = (m: Moment): void => ecrireFiche(MOMENT + m.id, m);
-export const retirerMoment = (id: string): void => supprimerFiche(MOMENT + id);
-const moment = (id: string) => lireFiche<Moment>(MOMENT + id);
+export const moments = (): Moment[] => valeurs<Moment>(cle('moment:'));
+export const ecrireMoment = (m: Moment): void => ecrireFiche(cle('moment:') + m.id, m);
+export const retirerMoment = (id: string): void => supprimerFiche(cle('moment:') + id);
+const moment = (id: string) => lireFiche<Moment>(cle('moment:') + id);
 export function vivre(id: string): void {
   const m = moment(id), auj = aujourdhui();
   if (m) ecrireMoment({ ...m, vecu: true, jour: m.jour && m.jour <= auj ? m.jour : auj });
 }
 export function noterAppris(id: string, appris: string): void { const m = moment(id); if (m) ecrireMoment({ ...m, appris: appris.trim() }); }
 
-export const dates = (): Date_[] => valeurs<Date_>(DATE);
-export const ecrireDate = (d: Date_): void => ecrireFiche(DATE + d.id, d);
-export const retirerDate = (id: string): void => supprimerFiche(DATE + id);
+export const dates = (): Date_[] => valeurs<Date_>(cle('date:'));
+export const ecrireDate = (d: Date_): void => ecrireFiche(cle('date:') + d.id, d);
+export const retirerDate = (id: string): void => supprimerFiche(cle('date:') + id);
 
 export const pierres = () => calculer({ gestes: gestes(), promesses: promesses(), reponses: reponses(), moments: moments() });
 
-/** Retire tout ce que Bâtir garde, prénom compris. */
-export function toutEffacer(): void { for (const f of fiches(P)) supprimerFiche(f.etiquette); }
+/** Retire la personne choisie et tout ce que Bâtir garde pour elle. */
+export function toutEffacer(): void { for (const f of fichesDe(courante)) supprimerFiche(f.etiquette); }
+
+export interface Personne { id: string; prenom: string }
+const prenomDe = (id: string) => lireFiche<Profil>(`${racine(id)}profil`)?.prenom ?? '';
+/** Les personnes avec qui je bâtis : la première si elle a des fiches, puis les autres dans l'ordre d'ajout. */
+export function personnes(): Personne[] {
+  const autres = fiches(AUTRES).filter((f) => f.etiquette.endsWith(':profil')).map((f) => f.etiquette.slice(AUTRES.length, -':profil'.length));
+  return [...(fichesDe(PREMIERE).length ? [PREMIERE] : []), ...autres].map((id) => ({ id, prenom: prenomDe(id) }));
+}
+export function ajouterPersonne(nom: string): string {
+  const id = nouvelId();
+  ecrireFiche<Profil>(`${racine(id)}profil`, { prenom: nom.trim() });
+  return id;
+}
+/** Les pierres d'une personne, sans changer la personne choisie à l'écran. */
+export function pierresDe(id: string) {
+  const avant = courante;
+  courante = id;
+  try { return pierres(); } finally { courante = avant; }
+}
