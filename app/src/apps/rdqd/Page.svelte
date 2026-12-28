@@ -9,6 +9,7 @@
   import Entete from './Entete.svelte';
   import Heures from './Heures.svelte';
   import VoletPartage from './VoletPartage.svelte';
+  import Cite from './Cite.svelte';
   import { onglets } from './onglets.ts';
   import { ajuste } from './ajuste.ts';
   import { enregistrer, rencontre, supprimer } from './etat.svelte.ts';
@@ -101,7 +102,7 @@
         {#each trier(r.blocs) as b (b.id)}
           <section>
             <h2>{refBloc(b)}</h2>
-            {#if b.cite}<p class="cite">« {b.cite} »</p>{/if}
+            {#if b.cite}<Cite {b} />{/if}
             <ol>
               {#each b.points as p, i (p.id)}
                 <li>
@@ -165,7 +166,6 @@
   .feuille { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 18px 20px 20px; border-radius: 16px; border: 1px solid var(--trait); background: var(--carte-papier); }
   .libre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5; margin-top: 4px; }
   h2 { font-size: 23px; }
-  .cite { font-family: var(--serif); font-size: 15px; line-height: 1.42; color: var(--gris); margin-top: 5px; overflow-wrap: anywhere; }
   ol { list-style: none; margin: 4px 0 0; padding: 0; }
   li { display: flex; gap: 12px; margin-top: 7px; font-size: 15px; line-height: 1.4; }
   .num { flex: none; min-width: 12px; font-family: var(--serif); font-size: 17px; color: var(--gris); }

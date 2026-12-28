@@ -40,6 +40,7 @@ export const ROUTES: Route[] = [
   { motif: '/publier', prefixe: true, charger: () => import('./apps/publier/Publier.svelte') },
   { motif: '/travailler', prefixe: true, charger: () => import('./apps/travailler/Travailler.svelte') },
   { motif: '/creer', prefixe: true, charger: () => import('./apps/creer/Creer.svelte') },
+  { motif: '/ma-bible', prefixe: true, charger: () => import('./apps/ma-bible/MaBible.svelte') },
   { motif: '/bible', charger: () => import('./screens/bible/Bible.svelte') },
   { motif: '/carnet', charger: () => import('./screens/carnet/Bibliotheque.svelte') },
   { motif: '/projets', charger: () => import('./screens/projets/Projets.svelte') },

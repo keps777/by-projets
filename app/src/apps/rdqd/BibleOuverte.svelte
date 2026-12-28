@@ -1,6 +1,8 @@
 <script lang="ts">
   // La Bible ouverte à l'endroit où l'on en est : le signet rouge dit « tu es ici ».
-  let { livre, chapitre, verset, versets, onclick }: { livre: string; chapitre: number; verset: number; versets: string[]; onclick: () => void } = $props();
+  import TexteMarque from '../ma-bible/composants/TexteMarque.svelte';
+  import type { Marque } from '../ma-bible/surlignages.ts';
+  let { livre, chapitre, verset, versets, marque, onclick }: { livre: string; chapitre: number; verset: number; versets: string[]; marque: (n: number) => Marque; onclick: () => void } = $props();
   const lus = $derived(versets.slice(verset - 1, verset + 5));
   const TRANCHES = ['var(--moyen)', 'var(--gris)', 'var(--moyen)', 'var(--gris)'];
 </script>
@@ -26,7 +28,7 @@
     <span class="v">verset {verset}</span>
   </span>
   <span class="droite">
-    <span class="texte">{#each lus as t, i (i)}<sup>{verset + i}</sup>{t}{' '}{/each}</span>
+    <span class="texte">{#each lus as t, i (i)}{@const m = marque(verset + i)}<sup>{verset + i}</sup><TexteMarque texte={t} k={m.k} mots={m.mots} />{' '}{/each}</span>
   </span>
 </button>
 
