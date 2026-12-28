@@ -1,62 +1,75 @@
 <script lang="ts">
-  // Les agents : Nathan en tête avec ce qu'il reproche aujourd'hui, puis chaque agent de veille et son état (spec §44).
+  // L'accueil : la salle de veille (les neuf agents autour de l'antenne), ce que dit Nathan, puis le clavier des agents (spec §44).
   import Coque from '../../commun/Coque.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { activite } from '../activite.ts';
   import { agents, editions, episodes } from '../depot.ts';
+  import { EMBLEMES } from '../emblemes.ts';
   import { etatAgent, reprises } from '../logique.ts';
-  import { etatMots } from '../textes.ts';
+  import { place } from '../vue.ts';
   import { onglets } from '../onglets.ts';
+  import Salle from '../composants/Salle.svelte';
   import VoletColler from '../composants/VoletColler.svelte';
 
   const jour = $derived(aujourdhui());
   const tous = $derived(agents());
-  const nathan = $derived(tous.find((a) => a.genre === 'rappels')!);
-  const veilleurs = $derived(tous.filter((a) => a.genre === 'veille'));
   const liste = $derived(reprises(activite(), jour));
   const graves = $derived(liste.filter((r) => r.jours !== null));
-  const lignes = $derived(veilleurs.map((a) => {
+  const places = $derived(tous.map((a) => {
     const eds = editions(a.id), eps = episodes(a.id);
-    const derniere = eds[0]?.jour ?? null;
-    const { etat } = etatAgent(a.rythme, derniere, jour);
-    return { a, etat, derniere, nouveau: eds.some((e) => !e.lue) || eps.some((e) => !e.vu) };
+    const { etat, jours } = etatAgent(a.rythme, eds[0]?.jour ?? null, jour);
+    return place(a, etat, jours, eds.some((e) => !e.lue) || eps.some((e) => !e.vu), graves.length);
   }));
-  const attendues = $derived(lignes.filter((l) => l.etat !== 'a-jour').length);
+  const nathan = $derived(tous.find((a) => a.genre === 'rappels')!);
+  const neufs = $derived(places.filter((p) => p.neuf).length);
+  const attendues = $derived(places.filter((p) => p.agent.genre === 'veille' && (p.etat === 'Attendue' || p.etat === 'En retard' || p.etat === 'À lancer')).length);
+  const dernier = $derived(tous.flatMap((a) => episodes(a.id).map((e) => ({ e, a }))).sort((x, y) => y.e.jour.localeCompare(x.e.jour))[0] ?? null);
   let coller = $state(false);
 </script>
 
 <Coque titre="Veiller." surtitre="Agents IA" relief action={{ label: 'Coller une veille', onclick: () => (coller = true) }} onglets={onglets('agents')}>
+  <p class="discret chapeau">{neufs ? `${neufs} agent${neufs > 1 ? 's ont' : ' a'} du neuf pour toi.` : attendues ? `${attendues} veille${attendues > 1 ? 's' : ''} à lancer ou attendue${attendues > 1 ? 's' : ''}.` : 'Tous tes agents sont à jour.'}</p>
+  <Salle {places} />
+
   <a class="epaisse inverse nathan" href="/agents/a/{nathan.id}">
-    <span class="rubrique">{nathan.nom} · {nathan.theme}</span>
-    {#if graves.length}
-      <span class="dit">{graves[0].texte}</span>
-      <span class="discret">{graves.length === 1 ? '1 application à reprendre' : `${graves.length} applications à reprendre`} ›</span>
-    {:else}
-      <span class="dit">Rien à te reprocher aujourd’hui. Continue.</span>
-      {#if liste.length}<span class="discret">{liste.length === 1 ? '1 application pas encore ouverte' : `${liste.length} applications pas encore ouvertes`} ›</span>{/if}
-    {/if}
+    <span class="rubrique">{nathan.nom} veille sur tes applications</span>
+    <span class="dit">{graves.length ? graves[0].texte : 'Rien à te reprocher aujourd’hui. Continue.'}</span>
+    {#if graves.length > 1}<span class="discret">Et {graves.length - 1} autre{graves.length > 2 ? 's' : ''} à reprendre ›</span>{/if}
   </a>
 
-  <h2 class="rubrique g-etiq">{attendues ? `${attendues} veille${attendues > 1 ? 's' : ''} attendue${attendues > 1 ? 's' : ''}` : 'Tous à jour'}</h2>
-  <ul class="g-liste">
-    {#each lignes as l (l.a.id)}
-      <li>
-        <a class="epaisse ligne-carte" href="/agents/a/{l.a.id}">
-          <span class="pastille" class:fort={l.etat === 'a-jour'}>{l.a.sigle}</span>
-          <span class="corps"><strong>{l.a.nom}</strong><small>{l.a.theme}</small>
-            <small class="g-etat" class:alerte={l.etat === 'en-retard'}>{etatMots(l.etat, l.derniere, jour)}</small></span>
-          {#if l.nouveau}<span class="g-pt" aria-label="Nouveau"></span>{/if}
-          <span aria-hidden="true">›</span>
-        </a>
-      </li>
+  {#if dernier}
+    <a class="epaisse ligne-carte episode" href="/agents/a/{dernier.a.id}">
+      <span class="lecture" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg></span>
+      <span class="corps"><strong>{dernier.e.titre}</strong><small>Dernier podcast · {dernier.a.nom}</small></span>
+      {#if !dernier.e.vu}<span class="g-pt" aria-label="Pas encore vu"></span>{/if}
+    </a>
+  {/if}
+
+  <h2 class="rubrique g-etiq">Tes agents</h2>
+  <div class="clavier" style="--col: 3">
+    {#each places as p (p.agent.id)}
+      <button type="button" class="touche agent" class:active={p.ton === 'fort' && p.agent.genre === 'veille'} onclick={() => routeur.aller(`/agents/a/${p.agent.id}`)}>
+        {#if p.neuf}<span class="g-pt coin" aria-label="Du neuf"></span>{/if}
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={EMBLEMES[p.agent.id]} /></svg>
+        <b>{p.agent.nom}</b>
+        <small class:alerte={p.ton === 'rouge' || p.etat === 'En retard'}>{p.etat}</small>
+      </button>
     {/each}
-  </ul>
+  </div>
 
   {#if coller}<VoletColler onfermer={() => (coller = false)} onrange={(id) => routeur.aller(`/agents/a/${id}`)} />{/if}
 </Coque>
 
 <style>
+  .chapeau { margin: -10px 0 4px; }
   .nathan span { display: block; }
-  .dit { margin: 8px 0 6px; font-family: var(--serif); font-size: 21px; line-height: 1.3; }
+  .nathan .dit { margin: 8px 0 6px; font-family: var(--serif); font-size: 21px; line-height: 1.3; }
+  .episode .lecture { flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--encre); color: var(--papier); box-shadow: 0 4px 0 var(--r-tranche-inv); }
+  .agent { min-height: 104px; gap: 4px; }
+  .agent b { font-size: 14px; }
+  .agent small { font-size: 11px; font-weight: 500; opacity: 0.7; }
+  .agent small.alerte { color: var(--rouge); opacity: 1; font-weight: 700; }
+  .agent.active small.alerte { color: var(--papier); }
+  .coin { position: absolute; top: 8px; right: 8px; }
 </style>

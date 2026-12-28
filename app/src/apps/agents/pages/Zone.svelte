@@ -13,6 +13,8 @@
   import { APPLIS } from '../../registre.ts';
   import type { Edition, Episode } from '../modele.ts';
   import { dateCourte, etatMots, ilYa, rythmeMots } from '../textes.ts';
+  import { avancee, etatCourt } from '../vue.ts';
+  import Medaille from '../composants/Medaille.svelte';
   import Supprimer from '../composants/Supprimer.svelte';
   import Video from '../composants/Video.svelte';
   import VoletColler from '../composants/VoletColler.svelte';
@@ -49,15 +51,17 @@
 </script>
 
 {#snippet points(e: Edition)}
-  {#each parSection(e.points) as s (s.rubrique)}
-  {#if s.rubrique}<h3 class="rubrique section">{s.rubrique}</h3>{/if}
-  <ul class="g-liste filets">
-    {#each s.points as { p, rang } (rang)}
-      <li class="g-point">
-        <h3>{p.titre}</h3>
-        {#if p.clair}<span class="qui">En clair</span><p>{p.clair}</p>{/if}
-        {#if p.implique}<span class="qui">Ce que ça implique</span><p>{p.implique}</p>{/if}
-        {#if p.source}{#if /^https?:\/\//.test(p.source)}<a href={p.source} target="_blank" rel="noopener">{adresseCourte(p.source)}</a>{:else}<p class="discret">{p.source}</p>{/if}{/if}
+  {#each parSection(e.points) as sec (sec.rubrique)}
+  {#if sec.rubrique}<h3 class="rubrique section">{sec.rubrique}</h3>{/if}
+  <ol class="g-liste bulletin">
+    {#each sec.points as { p, rang } (rang)}
+      <li class="epaisse point">
+        <div class="tete"><span class="pastille fort num">{rang + 1}</span><h3>{p.titre}</h3></div>
+        <ul class="puces-texte">
+          {#if p.clair}<li><b>En clair</b> {p.clair}</li>{/if}
+          {#if p.implique}<li class="implique"><b>Pour toi</b> {p.implique}</li>{/if}
+        </ul>
+        {#if p.source}{#if /^https?:\/\//.test(p.source)}<a class="source" href={p.source} target="_blank" rel="noopener">{adresseCourte(p.source)} ↗</a>{:else}<p class="discret source">{p.source}</p>{/if}{/if}
         {#if lie && estIdee(p)}
           {@const pub = e.publies?.[rang]}
           {#if pub}
@@ -71,15 +75,38 @@
         {/if}
       </li>
     {/each}
-  </ul>
+  </ol>
   {/each}
 {/snippet}
 
 <Coque titre={a.nom} surtitre={a.theme} retour="/agents" relief
   action={{ label: 'Préparer le podcast', onclick: () => (volet = 'notebook') }}
   secondaire={nathan ? null : { label: 'Coller la veille', onclick: () => (volet = 'coller') }}>
-  <p class="discret mission">{a.mission}</p>
-  {#if !nathan}<p class="g-etat" class:alerte={etat.etat === 'en-retard'}>{etatMots(etat.etat, derniere?.jour ?? null, jour)} · {rythmeMots(a.rythme)}{derniere && etat.etat === 'a-jour' ? ` · prochaine le ${dateCourte(prochaineVeille(a.rythme, derniere.jour, jour))}` : ''}</p>{/if}
+  <div class="epaisse carte-agent">
+    <svg class="medaille" viewBox="0 0 96 96" aria-hidden="true"><Medaille id={a.id} x={48} y={42} r={34} ton={nathan ? (liste.some((r) => r.jours !== null) ? 'rouge' : 'fort') : etat.etat === 'a-jour' ? 'fort' : 'doux'} /></svg>
+    <div class="infos">
+      <p class="mission">{a.mission}</p>
+      {#if !nathan}
+        <div class="jauge" role="img" aria-label="{etatMots(etat.etat, derniere?.jour ?? null, jour)}, {rythmeMots(a.rythme)}"><span style="width: {Math.round(avancee(a.rythme, derniere?.jour ?? null, etat.jours) * 100)}%" class:plein={etat.etat !== 'a-jour'}></span></div>
+        <p class="g-etat" class:alerte={etat.etat === 'en-retard'}>{etatCourt(etat.etat, etat.jours)} · {rythmeMots(a.rythme)}{derniere && etat.etat === 'a-jour' ? ` · prochaine le ${dateCourte(prochaineVeille(a.rythme, derniere.jour, jour))}` : ''}</p>
+      {/if}
+    </div>
+  </div>
+
+  {#if eps.length}
+    {@const e0 = eps[0]}
+    <div class="epaisse inverse podcast">
+      <p class="rubrique">Podcast · {dateCourte(e0.jour, true)}</p>
+      <p class="titre-ep">{e0.titre}</p>
+      {#if video === e0.id}<Video episode={e0} onvu={() => vu(e0)} />
+      {:else}<button type="button" class="lire" onclick={() => (video = e0.id)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>Regarder</button>{/if}
+    </div>
+  {:else if !nathan}
+    <button type="button" class="vide-podcast" onclick={() => (volet = 'notebook')}>
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v10H4zM15 11l5-3v8l-5-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+      <span><b>Le podcast de {a.nom} arrive ici</b><small>Préparer le podcast avec NotebookLM</small></span>
+    </button>
+  {/if}
 
   {#if lie}
     <a class="epaisse ligne-carte rythme" href={lie.base}>
@@ -105,20 +132,20 @@
     </ul>
     {#if !liste.length}<p class="discret">Toutes tes applications ont servi à temps. « Celui qui est fidèle dans les moindres choses l’est aussi dans les grandes » (Luc 16:10).</p>{/if}
   {:else if derniere}
-    <h2 class="rubrique g-etiq">Veille du {dateCourte(derniere.jour, true)}</h2>
+    <h2 class="rubrique g-etiq">L’essentiel · {dateCourte(derniere.jour, true)}</h2>
     {@render points(derniere)}
   {:else}
     <p class="discret vide">Pas encore de veille. Quand Claude t’envoie celle de {a.nom}, touche « Coller la veille ».</p>
   {/if}
 
-  <h2 class="rubrique g-etiq">Épisodes</h2>
-  {#if eps.length}
-    <ul class="g-liste filets">
-      {#each eps as e (e.id)}
-        <li class="g-point">
+  {#if eps.length > 1}
+  <h2 class="rubrique g-etiq">Épisodes d’avant</h2>
+    <ul class="g-liste">
+      {#each eps.slice(1) as e (e.id)}
+        <li class="epaisse">
           <button type="button" class="rang" aria-expanded={video === e.id} onclick={() => (video = video === e.id ? null : e.id)}>
             <span><span class="qui">{dateCourte(e.jour, true)}</span><b>{e.titre}</b></span>
-            {#if !e.vu}<span class="g-pt" aria-label="Pas encore vu"></span>{/if}
+            {#if !e.vu}<span class="g-pt" aria-label="Pas encore vu"></span>{:else}<span aria-hidden="true">▶</span>{/if}
           </button>
           {#if video === e.id}
             <Video episode={e} onvu={() => vu(e)} />
@@ -127,13 +154,13 @@
         </li>
       {/each}
     </ul>
-  {:else}<p class="discret">Aucun épisode encore. « Préparer le podcast » te guide dans NotebookLM.</p>{/if}
+  {/if}
 
   {#if eds.length > 1}
     <h2 class="rubrique g-etiq">Veilles d’avant</h2>
-    <ul class="g-liste filets">
+    <ul class="g-liste">
       {#each eds.slice(1) as e (e.id)}
-        <li>
+        <li class="epaisse">
           <button type="button" class="rang" aria-expanded={ancienne === e.id} onclick={() => (ancienne = ancienne === e.id ? null : e.id)}>
             <span>{dateCourte(e.jour, true)} · {e.points.length} point{e.points.length > 1 ? 's' : ''}</span><span class="discret">{ilYa(e.jour, jour)}</span>
           </button>
@@ -145,6 +172,7 @@
 
   <div class="g-bas">
     <button type="button" class="lien" onclick={() => (volet = 'episode')}>Ajouter l’épisode</button>
+    {#if eps.length}<Supprimer texte="Retirer le dernier épisode" onconfirme={() => retirer(eps[0])} />{/if}
     {#if derniere}<Supprimer texte="Supprimer la dernière veille" onconfirme={() => supprimerEdition(derniere.id)} />{/if}
     <button type="button" class="lien gris" onclick={() => (volet = 'reglage')}>Régler {a.nom}</button>
   </div>
@@ -156,7 +184,27 @@
 </Coque>
 
 <style>
-  .mission { margin: -6px 0 8px; line-height: 1.5; }
+  .carte-agent { display: flex; gap: 14px; align-items: center; margin-top: -6px; }
+  .medaille { flex: none; width: 92px; height: 92px; }
+  .infos { flex: 1; min-width: 0; }
+  .mission { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: var(--gris); }
+  .jauge { height: 8px; border-radius: 4px; background: var(--r-creux); box-shadow: inset 0 2px 0 var(--r-ombre-creux); overflow: hidden; margin-bottom: 6px; }
+  .jauge span { display: block; height: 100%; background: var(--encre); border-radius: 4px; }
+  .jauge span.plein { background: var(--rouge); }
+  .podcast .titre-ep { margin: 6px 0 12px; font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+  .podcast .lire { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 24px; border: 0; background: var(--papier); color: var(--encre); font-size: 16px; font-weight: 600; }
+  .vide-podcast { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px; margin: 0 0 16px; border: 1.5px dashed var(--r-bord); border-radius: 20px; background: none; color: var(--encre); text-align: left; font: inherit; }
+  .vide-podcast span { display: flex; flex-direction: column; gap: 2px; }
+  .vide-podcast small { font-size: 13px; color: var(--gris); }
+  .bulletin { counter-reset: none; }
+  .point .tete { display: flex; gap: 12px; align-items: flex-start; }
+  .point .num { width: 34px; height: 34px; font-size: 16px; }
+  .point h3 { margin: 4px 0 0; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+  .puces-texte { margin: 12px 0 8px; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; }
+  .puces-texte li { font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; }
+  .puces-texte b { font-weight: 700; margin-right: 4px; }
+  .puces-texte .implique::marker { color: var(--rouge); }
+  .source { display: inline-block; font-size: 13px; color: var(--gris); text-decoration: none; overflow-wrap: anywhere; }
   .vide { margin-top: 20px; line-height: 1.55; }
   .reprise .dit { margin: 8px 0; font-family: var(--serif); font-size: 19px; line-height: 1.35; }
   .reprise .verset { margin: 0 0 6px; font-size: 14px; line-height: 1.5; opacity: 0.8; }

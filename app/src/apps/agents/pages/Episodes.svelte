@@ -15,9 +15,9 @@
   {#if !liste.length}
     <p class="discret">Aucun épisode pour l’instant. Dans la zone d’un agent, « Préparer le podcast » te guide pas à pas dans NotebookLM.</p>
   {:else}
-    <ul class="g-liste filets">
+    <ul class="g-liste">
       {#each liste as { e, a } (e.id)}
-        <li class="g-point">
+        <li class="epaisse">
           <button type="button" class="rang" onclick={() => (ouvert = ouvert === e.id ? null : e.id)} aria-expanded={ouvert === e.id}>
             <span><span class="qui">{a.nom} · {dateCourte(e.jour, true)}</span><b>{e.titre}</b></span>
             {#if !e.vu}<span class="g-pt" aria-label="Pas encore vu"></span>{/if}
