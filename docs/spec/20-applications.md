@@ -13,12 +13,12 @@ Chaque application s'ajoute à part sur l'écran d'accueil de l'iPhone (ouvrir s
 | Jeûner | `/jeuner` | — | §26 |
 | Donner | `/donner` | — | §27 |
 | Mes papiers | `/papiers` | — | §28 |
-| Winning | `/winning` | — | §29 |
-| Winning Muslim | `/winning-muslim` | — | §30 |
-| Winning Famille | `/winning-famille` | — | §31 |
-| Build disciple | `/disciple` | — | §32 |
-| Actions | `/actions` | — | §33 |
-| Servir | `/servir` | — | §34 |
+| Winning - General | `/winning` | — | §29 |
+| Winning - Muslim | `/winning-muslim` | — | §30 |
+| Winning - Family | `/winning-famille` | — | §31 |
+| Discipleship | `/disciple` | — | §32 |
+| Actions évangéliques | `/actions` | — | §33 |
+| Winning - EN VRAI | `/servir` | — | §34 |
 | Persévérer | `/perseverer` | — | §35 |
 | Bâtir | `/batir` | — | §36 |
 | Demander | `/demander` | — | §37 |
