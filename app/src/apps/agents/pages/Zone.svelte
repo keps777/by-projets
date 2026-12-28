@@ -129,7 +129,7 @@
   {/if}
 
   {#if nathan}
-    <h2 class="rubrique g-etiq">{liste.filter((r) => r.jours !== null).length ? 'Ce que Appius te dit' : 'Rien à te reprocher aujourd’hui'}</h2>
+    <h2 class="rubrique g-etiq">{liste.filter((r) => r.jours !== null).length ? 'Ce qu’Appius te dit' : 'Rien à te reprocher aujourd’hui'}</h2>
     <ul class="g-liste">
       {#each liste as r (r.app.id)}
         <li>

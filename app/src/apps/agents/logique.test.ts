@@ -1,4 +1,4 @@
-// La logique pure d'« Agents IA » : lire une veille collée, préparer NotebookLM, l'état d'un agent, les reprises de Appius.
+// La logique pure d'« Agents IA » : lire une veille collée, préparer NotebookLM, l'état d'un agent, les reprises d’Appius.
 import { describe, expect, it } from 'vitest';
 import { SUIVIES } from './applis.ts';
 import { enTete, estIdee, etatAgent, parSection, lireVeille, messageNathan, reprise, reprises, sourcesNotebook, texteVeille } from './logique.ts';
@@ -62,7 +62,7 @@ describe('état d’un agent', () => {
   });
 });
 
-describe('les reprises de Appius', () => {
+describe('les reprises d’Appius', () => {
   const rdqd = SUIVIES.find((s) => s.id === 'rdqd')!, finances = SUIVIES.find((s) => s.id === 'finances')!;
   it('se tait quand l’application a servi à temps, puis monte d’un ton', () => {
     expect(reprise(rdqd, 'RDQD', '2027-01-09', '2027-01-10')).toBeNull();

@@ -20,7 +20,7 @@
 | Appius | Mes applications (rappels) | 1 j | l'application elle-même |
 | Olympe | Les JO 2028 (Los Angeles, 14 au 30 juillet 2028) | 14 j | la28.org, olympics.com |
 | Apollos | GodLogic sur YouTube | 7 j | youtube.com/@godlogicapologetics |
-| Zacharie | Les enseignements du Fr TA (ZTF Ministry) | 7 j | à compléter : adresse de la chaîne |
+| Théo | Les enseignements de Frère Théodore Andoseh, Fr TA (ZTF Ministry) | 7 j | soundcloud.com/rvcast, podcast Radio Voice of the Cross (Apple), liste de la chaîne ZTF Ministry sur articles4revival.com (non officiel) |
 | MentorIA | Luther AI : contenus et buzz (relié à Winning - Luther IA) | 3 j | producthunt.com, theresanaiforthat.com, news.ycombinator.com |
 
 ## Consignes (`prompts.ts`)
@@ -71,4 +71,4 @@ Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis b
 - Chaque reprise : un texte ferme, la raison de s'y remettre, un verset (Louis Segond 1910, **à relire**) et le lien vers l'application.
 
 ## Tâches programmées proposées (Claude Duet, sur accord de Luther)
-Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : IAlpha et MentorIA tous les 3 jours ; Kanata, Amerigo, Kamer, Apollos, Zacharie chaque semaine ; Olympe toutes les 2 semaines ; Appius chaque matin (à partir des données de l'application).
+Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : IAlpha et MentorIA tous les 3 jours ; Kanata, Amerigo, Kamer, Apollos, Théo chaque semaine ; Olympe toutes les 2 semaines ; Appius chaque matin (à partir des données de l'application).
