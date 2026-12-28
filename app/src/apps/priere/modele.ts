@@ -21,7 +21,10 @@ export const CERCLES = ['Famille', 'Frères et sœurs', 'Conducteurs', 'Disciple
 
 /** Un bulletin de prière : des sujets à cocher chaque jour. `faits` : les sujets priés, jour par jour. */
 export interface Point { id: string; texte: string }
-export interface Bulletin { id: string; titre: string; cree: Jour; sujets: Point[]; faits: Record<Jour, string[]> }
+export interface Bulletin { id: string; titre: string; cree: Jour; sujets: Point[]; faits: Record<Jour, string[]>; /** Clé du thème où il est rangé. */ theme?: string }
+
+/** Les thèmes ajoutés, et les moments d'origine retirés. */
+export interface Themes { ajoutes: { id: string; nom: string }[]; retires: Moment[] }
 
 /** Ce qu'un temps a donné à un bulletin. */
 export interface BulletinPrie { id: string; titre: string; secondes: number; pries: number }
@@ -35,6 +38,8 @@ export interface Seance {
   /** La saisie du temps au point PA. */
   saisie?: string;
   bulletins?: BulletinPrie[];
+  /** Le temps passé dans les thèmes ajoutés. */
+  themes?: { id: string; nom: string; secondes: number }[];
 }
 
 export const DUREES_PROJET = [7, 21, 40, 90] as const;

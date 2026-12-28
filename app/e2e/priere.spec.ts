@@ -193,7 +193,7 @@ test('un geste pour le chrono, des onglets qui se remplissent, un bulletin de vi
   await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 0 min/ })).toBeVisible();
 
   // Le bulletin : collé, lu, coché à la puce.
-  await onglet(page, 'Bulletins');
+  await onglet(page, 'Thèmes');
   await page.getByRole('button', { name: 'Nouveau bulletin' }).click();
   const feuille = page.getByRole('dialog', { name: 'Nouveau bulletin' });
   await feuille.getByLabel('Les sujets').fill(VINGT);
@@ -302,4 +302,59 @@ test('des objectifs comme dans Luther Life, nourris par la même saisie', async 
   await expect(page.getByRole('button', { name: /La garde du matin/ })).toHaveCount(0);
   await va(page, '/priere');
   await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 35 min, cette semaine 35 min/ })).toBeVisible();
+});
+
+test('ajouter et supprimer des thèmes, ranger un bulletin dans chacun', async ({ page }) => {
+  await page.goto('/priere/bulletins');
+  await page.getByRole('button', { name: 'Nouveau thème' }).click();
+  await page.getByLabel('Nom du thème').fill('Ma nation');
+  await page.getByRole('button', { name: 'Ajouter le thème' }).click();
+  await expect(page.getByRole('region', { name: 'Ma nation' })).toBeVisible();
+
+  // Un bulletin dans Repentance, un autre dans le thème ajouté.
+  for (const [theme, sujets] of [['Repentance', '1. L’orgueil\n2. La tiédeur'], ['Ma nation', '1. Les autorités\n2. La paix']]) {
+    await page.getByRole('button', { name: `Ajouter un bulletin dans ${theme}` }).click();
+    const feuille = page.getByRole('dialog', { name: 'Nouveau bulletin' });
+    await feuille.getByLabel('Titre').fill(`Liste ${theme}`);
+    await feuille.getByLabel('Les sujets').fill(sujets);
+    await feuille.getByRole('button', { name: 'Créer · 2 sujets' }).click();
+    await expect(page.getByRole('heading', { name: `Liste ${theme}` })).toBeVisible();
+    await onglet(page, 'Thèmes');
+  }
+
+  // Au chrono, on prie le bulletin dans son thème.
+  await page.getByRole('button', { name: 'Prier Repentance' }).click();
+  await expect(page.getByText('En prière · Repentance')).toBeVisible();
+  await page.getByRole('button', { name: /L’orgueil$/ }).click();
+  await expect(page.getByRole('button', { name: /^Repentance, .*1\/2, en prière/ })).toBeVisible();
+
+  // Un thème de plus, depuis le chrono : il devient actif.
+  await page.getByRole('button', { name: 'Thème', exact: false }).filter({ hasText: /^\+Thème$/ }).click();
+  await page.getByLabel('Nom du thème').fill('Intercession');
+  await page.getByRole('button', { name: 'Ajouter le thème' }).click();
+  await expect(page.getByText('En prière · Intercession')).toBeVisible();
+
+  // Supprimer Repentance (deux appuis) : sa tuile part, son bulletin reste, sans thème.
+  await page.getByRole('button', { name: /^Repentance, / }).click();
+  await page.getByRole('button', { name: 'Supprimer le thème Repentance' }).click();
+  await page.getByRole('button', { name: 'Confirmer : supprimer le thème Repentance' }).click();
+  await expect(page.getByRole('button', { name: /^Repentance, / })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Liste Repentance, / })).toBeVisible();
+  await page.getByRole('button', { name: 'Amen', exact: true }).click();
+  await page.getByRole('button', { name: 'Ne pas enregistrer' }).click();
+  await page.getByRole('button', { name: 'Toucher encore pour effacer ce temps' }).click();
+
+  // La prière guidée le saute ; on peut le remettre.
+  await va(page, '/priere');
+  await expect(page.getByRole('button', { name: 'Repentance seul' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Prier · 17 min' })).toBeVisible();
+  await va(page, '/priere/bulletins');
+  await expect(page.getByRole('region', { name: 'Sans thème' }).getByText('Liste Repentance')).toBeVisible();
+  await page.getByRole('button', { name: '+ Repentance' }).click();
+  await expect(page.getByRole('region', { name: 'Repentance' }).getByText('Liste Repentance')).toBeVisible();
+
+  // Un thème ajouté se supprime aussi.
+  await page.getByRole('button', { name: 'Supprimer le thème Ma nation' }).click();
+  await page.getByRole('button', { name: 'Confirmer : supprimer le thème Ma nation' }).click();
+  await expect(page.getByRole('region', { name: 'Ma nation' })).toHaveCount(0);
 });

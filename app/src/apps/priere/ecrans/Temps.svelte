@@ -5,7 +5,7 @@
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { dire } from '../../../ui/toast.svelte.ts';
-  import { noterTemps } from '../magasin.svelte.ts';
+  import { choixThemes, noterTemps } from '../magasin.svelte.ts';
   import { secondesDe } from '../annee.ts';
   import { duree } from '../logique.ts';
   import { point } from '../dessins.ts';
@@ -15,7 +15,8 @@
   let minutes = $state('30');
   let jour = $state(aujourdhui());
   let autre = $state(false);
-  let moment = $state<Moment>('merci');
+  const moments = MOMENTS.filter((m) => !choixThemes().retires.includes(m));
+  let moment = $state<Moment>(moments.includes('merci') ? 'merci' : moments[0] ?? 'merci');
   const auj = $derived(aujourdhui());
   const hier = $derived(ajouterJours(auj, -1));
   const total = $derived(secondesDe(minutes));
@@ -57,7 +58,7 @@
     {#if jour}<p class="petit">{jourEnLettres(jour)}</p>{/if}
   {/if}
   <div class="puces quoi" role="group" aria-label="Moment">
-    {#each MOMENTS as m (m)}<button type="button" class="puce" aria-pressed={moment === m} onclick={() => (moment = m)}>{NOMS_MOMENTS[m]}</button>{/each}
+    {#each moments as m (m)}<button type="button" class="puce" aria-pressed={moment === m} onclick={() => (moment = m)}>{NOMS_MOMENTS[m]}</button>{/each}
   </div>
 </Coque>
 

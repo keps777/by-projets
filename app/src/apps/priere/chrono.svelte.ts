@@ -4,7 +4,8 @@ import type { Jour } from '@core/types.ts';
 import { nouvelId } from '@core/ids.ts';
 import { routeur } from '../../routeur.svelte.ts';
 import { maintenantLocal } from '../../data/temps.svelte.ts';
-import { abandonnerChrono, ajouterLigne, arreterChrono, bulletins, cocher, commencerChrono, etatChrono, jourPriere, noterTemps, reprendreChrono, retirerLigne, secondesChrono } from './magasin.svelte.ts';
+import { abandonnerChrono, ajouterLigne, arreterChrono, bulletins, choixThemes, cocher, commencerChrono, ecrireThemes, etatChrono, jourPriere, noterTemps, reprendreChrono, retirerLigne, secondesChrono, themes } from './magasin.svelte.ts';
+import { ajouter, retirer } from './themes.ts';
 import { garderLibre, terminer, ui, type Libre } from './etat.svelte.ts';
 import { choisir, cleBulletin, detail, figer, momentsPries, relancer } from './libre.ts';
 import { faitsDu } from './bulletins.ts';
@@ -45,6 +46,21 @@ export function toucher(cle: string): void {
   if (!ui.libre) return;
   if (etatChrono() !== 'cours') relancerLibre();
   garderLibre({ ...choisir(ui.libre!, cle, Date.now()), amen: false });
+}
+
+/** Un nouveau thème ; rend sa clé. */
+export function nouveauTheme(nom: string): string | null {
+  const a = ajouter(choixThemes(), nom, nouvelId());
+  if (!a) return null;
+  ecrireThemes(a.themes);
+  return a.cle;
+}
+
+/** Retire un thème. Ses bulletins restent, sans thème ; le temps déjà prié reste compté. */
+export function supprimerTheme(cle: string): void {
+  ecrireThemes(retirer(choixThemes(), cle));
+  const l = ui.libre;
+  if (l?.actif === cle) garderLibre({ ...figer(l, Date.now()), actif: null, depuis: l.depuis === null ? null : Date.now() });
 }
 
 export function pauserLibre(): void {
@@ -93,7 +109,11 @@ export function enregistrerLibre(secondes: number): Jour | null {
     const coches = faitsDu(b, jour).filter((s) => l.coches.includes(`${b.id}:${s}`)).length;
     return duBulletin || coches ? [{ id: b.id, titre: b.titre, secondes: duBulletin, pries: coches }] : [];
   });
-  terminer({ saisie, jour, debut: l.debut, secondes, moments: momentsPries(l, maintenant), mercis: l.mercis.length, demandes: l.portes.length, entendu: l.entendu.trim(), obeir: l.obeir.trim(), bulletins: pries });
+  const ajoutes = themes().filter((t) => !t.moment).flatMap((t) => {
+    const s = parOnglet.find((x) => x.cle === t.cle)?.secondes ?? 0;
+    return s ? [{ id: t.cle, nom: t.nom, secondes: s }] : [];
+  });
+  terminer({ saisie, jour, debut: l.debut, secondes, moments: momentsPries(l, maintenant), mercis: l.mercis.length, demandes: l.portes.length, entendu: l.entendu.trim(), obeir: l.obeir.trim(), bulletins: pries, themes: ajoutes });
   abandonnerChrono();
   garderLibre(null);
   return jour;

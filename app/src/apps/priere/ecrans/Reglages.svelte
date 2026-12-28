@@ -4,11 +4,12 @@
   import Coque from '../../commun/Coque.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { dire } from '../../../ui/toast.svelte.ts';
-  import { ecrireReglages, reglages } from '../magasin.svelte.ts';
+  import { choixThemes, ecrireReglages, reglages } from '../magasin.svelte.ts';
   import { MOMENTS, NOMS_MOMENTS, type Moment, type Reglages } from '../modele.ts';
 
   let r = $state<Reglages>(untrack(reglages));
-  const total = $derived(Math.round(MOMENTS.reduce((t, m) => t + r.durees[m], 0) / 60));
+  const moments = $derived(MOMENTS.filter((m) => !choixThemes().retires.includes(m)));
+  const total = $derived(Math.round(moments.reduce((t, m) => t + r.durees[m], 0) / 60));
   const changer = (m: Moment, d: number) => (r.durees[m] = Math.min(3600, Math.max(0, r.durees[m] + d * 60)));
   function garder() {
     ecrireReglages($state.snapshot(r));
@@ -20,7 +21,7 @@
 <Coque titre="Ma prière." surtitre="Réglages" retour="/priere" action={{ label: 'Enregistrer', onclick: garder, desactive: total === 0 }}>
   <p class="total"><span class="sf">Chaque moment</span><b>{total} min</b></p>
   <ul>
-    {#each MOMENTS as m (m)}
+    {#each moments as m (m)}
       <li>
         <span class="sf">{NOMS_MOMENTS[m]}</span>
         <button type="button" class="rond" aria-label="Moins : {NOMS_MOMENTS[m]}" onclick={() => changer(m, -1)}>−</button>

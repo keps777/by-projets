@@ -9,7 +9,8 @@ import { toasts } from '../../ui/toast.svelte.ts';
 import { ecrireFiche, enregistrerTemps, fiches, lireFiche, pointParCode, supprimerFiche, tempsParJour } from '../commun/donnees.ts';
 import { poserLigne } from './logique.ts';
 import { basculer } from './bulletins.ts';
-import { REGLAGES, type Bulletin, type Ligne, type Personne, type Projet, type Reglages, type Seance, type Sujet } from './modele.ts';
+import { REGLAGES, type Bulletin, type Ligne, type Personne, type Projet, type Reglages, type Seance, type Sujet, type Themes } from './modele.ts';
+import { listeThemes, type Theme } from './themes.ts';
 
 export const CODE = 'PA';
 
@@ -68,14 +69,23 @@ export function ajouterPersonne(nom: string, cercle = 'Autres', pour = ''): Pers
   return p;
 }
 
+// ---- les thèmes de prière
+const THEMES = 'priere:themes';
+export function choixThemes(): Themes {
+  const t = lireFiche<Partial<Themes>>(THEMES);
+  return { ajoutes: t?.ajoutes ?? [], retires: t?.retires ?? [] };
+}
+export const ecrireThemes = (t: Themes): void => ecrireFiche(THEMES, t);
+export const themes = (): Theme[] => listeThemes(choixThemes());
+
 // ---- les bulletins de prière
 const BULLETIN = 'priere:bulletin:';
 export const bulletins = (): Bulletin[] => liste<Bulletin>(BULLETIN);
 export const ecrireBulletin = (b: Bulletin): void => ecrireFiche(BULLETIN + b.id, b);
 export const retirerBulletin = (id: string): void => supprimerFiche(BULLETIN + id);
-export function ajouterBulletin(titre: string, textes: readonly string[]): Bulletin | null {
+export function ajouterBulletin(titre: string, textes: readonly string[], theme?: string): Bulletin | null {
   if (!textes.length) return null;
-  const b: Bulletin = { id: nouvelId(), titre: titre.trim() || 'Mon bulletin', cree: aujourdhui(), sujets: textes.map((texte) => ({ id: nouvelId(), texte })), faits: {} };
+  const b: Bulletin = { id: nouvelId(), titre: titre.trim() || 'Mon bulletin', cree: aujourdhui(), sujets: textes.map((texte) => ({ id: nouvelId(), texte })), faits: {}, ...(theme ? { theme } : {}) };
   ecrireBulletin(b);
   return b;
 }

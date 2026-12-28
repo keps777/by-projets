@@ -11,7 +11,7 @@ Onglets : **Aujourd'hui · Bulletins · Projets · Cahier · Parcours**. Le Cahi
 | `/priere` | Aujourd'hui |
 | `/priere/chrono` | Le chrono libre, avec ses onglets de prière |
 | `/priere/seance` | La prière guidée |
-| `/priere/bulletins` · `/priere/bulletin/:id` | Les bulletins de prière |
+| `/priere/bulletins` · `/priere/bulletin/:id` | Les thèmes et leurs bulletins (onglet « Thèmes ») |
 | `/priere/grace` · `/priere/difficile` · `/priere/eux/:id` | Une grâce · Je n'ai pas envie · Prier avec eux |
 | `/priere/cahier` · `/sujets` · `/personnes` · `/psaumes/:jour` · `/exauce/:id` | Le Cahier |
 | `/priere/projets` · `/priere/projet/:id` | Projets |
@@ -39,6 +39,11 @@ Le bouton noir du bas est **Lancer le chrono** : un seul geste. Si un temps cour
 - **Pause** (le temps ne compte plus) puis « Reprendre » ; toucher une tuile reprend aussi.
 - **Amen** : bilan avec les minutes corrigeables, le détail par onglet, les sujets priés, « J'ai entendu », « Je vais obéir » ; « Enregistrer N min », « Reprendre », « Ne pas enregistrer » (deux appuis ; les coches des bulletins restent).
 - Un onglet effleuré moins de 30 secondes n'est pas compté dans les moments (il ne fait pas avancer un projet en jours).
+
+## Les thèmes de prière
+- Un **thème** est un onglet de prière. Au départ : Louange, Repentance, Merci, Demandes, Attente. On en **ajoute** (un nom suffit, 40 lettres au plus) depuis l'écran Thèmes ou la tuile « + Thème » du chrono, et on **supprime** n'importe lequel (deux appuis).
+- Chaque thème, d'origine ou ajouté, reçoit des **bulletins** : ils s'affichent sous son contenu quand il est actif, et le temps compte pour le thème. La tuile montre les sujets priés (« 3/20 »).
+- Supprimer un thème ne supprime rien d'autre : ses bulletins restent « sans thème » (leur propre onglet) et le temps déjà prié reste. Un thème d'origine se **remet** d'un toucher (écran Thèmes) ; la prière guidée le saute tant qu'il est retiré, sa durée réglée est gardée.
 
 ## Les bulletins de prière
 - **Nouveau bulletin** : un titre et un texte collé, un sujet par ligne. Les numéros et les puces (« 1. », « 1) », « - », « • ») sont reconnus ; les lignes de suite restent avec leur sujet ; ce qui précède le premier numéro sert de titre si le titre est vide. L'aperçu dit combien de sujets sont lus.
@@ -102,7 +107,8 @@ Les passages affichés sont ceux de la maquette, en **Louis Segond 1910**, écri
 | `priere:personne:<id>` | prénom, cercle, ce que je demande, jours portés |
 | `priere:psaume:<jour>` | les lignes (mercis) du jour, avec *l'heure* |
 | `priere:seance:<id>` | jour, heure, durée, secondes par moment, mercis, demandes, entendu, obéir, fait le, *bulletins priés* |
-| `priere:bulletin:<id>` | titre, date, sujets (identifiant, texte), coches par jour |
+| `priere:bulletin:<id>` | titre, date, sujets (identifiant, texte), coches par jour, *thème* |
+| `priere:themes` | thèmes ajoutés (identifiant, nom), moments retirés |
 | `priere:projet:<id>` | nom, durée, mode, jours priés |
 | `priere:reglages` | durées, son, écran noir |
 

@@ -1,23 +1,27 @@
 <script lang="ts">
   // Les bulletins et leur avancement du jour : un trait par sujet ; « Prier » lance le chrono dessus.
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { bulletins } from '../magasin.svelte.ts';
+  import { bulletins, themes } from '../magasin.svelte.ts';
   import { lancerChrono } from '../chrono.svelte.ts';
   import { faitsDu } from '../bulletins.ts';
   import { cleBulletin } from '../libre.ts';
+  import { themeDe } from '../themes.ts';
+  import type { Bulletin } from '../modele.ts';
+
+  let { liste }: { liste?: Bulletin[] } = $props();
 
   const jour = $derived(aujourdhui());
 </script>
 
 <div class="liste">
-  {#each bulletins() as b (b.id)}
+  {#each liste ?? bulletins() as b (b.id)}
     {@const faits = faitsDu(b, jour)}
     <div class="carte">
       <a href="/priere/bulletin/{b.id}" aria-label="{b.titre} : {faits.length} sur {b.sujets.length} priés aujourd’hui">
         <span class="tete"><span class="nom sf">{b.titre}</span><b>{faits.length === b.sujets.length && b.sujets.length ? '✓ ' : ''}{faits.length}/{b.sujets.length}</b></span>
         <span class="traits" aria-hidden="true">{#each b.sujets as s (s.id)}<i class:fait={faits.includes(s.id)}></i>{/each}</span>
       </a>
-      <button type="button" class="prier" aria-label="Prier {b.titre}" onclick={() => lancerChrono(cleBulletin(b.id))}>Prier</button>
+      <button type="button" class="prier" aria-label="Prier {b.titre}" onclick={() => lancerChrono(themeDe(b, themes()) ?? cleBulletin(b.id))}>Prier</button>
     </div>
   {/each}
 </div>

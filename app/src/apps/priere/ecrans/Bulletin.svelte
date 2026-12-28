@@ -6,7 +6,8 @@
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { ajouterJours } from '@core/dates.ts';
-  import { bulletins, cocher, jourPriere } from '../magasin.svelte.ts';
+  import { bulletins, cocher, jourPriere, themes } from '../magasin.svelte.ts';
+  import { themeDe } from '../themes.ts';
   import { cocherPendant, lancerChrono } from '../chrono.svelte.ts';
   import { dernierAvant, faitsDu, joursComplets } from '../bulletins.ts';
   import { cleBulletin } from '../libre.ts';
@@ -22,11 +23,12 @@
   const avant = $derived(b ? dernierAvant(b, jour) : null);
   const complets = $derived(b ? joursComplets(b) : 0);
   let feuille = $state<string | null>(null);
+  const theme = $derived(b ? themes().find((t) => t.cle === themeDe(b, themes())) : undefined);
 
-  const action = $derived(b ? { label: 'Prier ce bulletin', onclick: () => lancerChrono(cleBulletin(b.id)) } : null);
+  const action = $derived(b ? { label: 'Prier ce bulletin', onclick: () => lancerChrono(theme?.cle ?? cleBulletin(b.id)) } : null);
 </script>
 
-<Coque titre={b?.titre ?? 'Bulletin'} surtitre="Bulletin de prière" retour="/priere/bulletins" {action} onglets={onglets('bulletins')}>
+<Coque titre={b?.titre ?? 'Bulletin'} surtitre={theme ? `Bulletin · ${theme.nom}` : 'Bulletin de prière'} retour="/priere/bulletins" {action} onglets={onglets('bulletins')}>
   {#if b}
     <div class="compte">
       <p><b class="sf" role="status">{faits.length}/{b.sujets.length}</b><span class="petit">{faits.length === b.sujets.length ? 'Tout est porté aujourd’hui.' : 'priés aujourd’hui'}</span></p>

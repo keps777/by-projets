@@ -9,8 +9,9 @@
   import { routeur } from '../../../routeur.svelte.ts';
   import { amenLibre, lancerChrono } from '../chrono.svelte.ts';
   import { objectifs } from '../objectifs-ll.svelte.ts';
-  import { arreterChrono, bulletins, ecrireSeance, etatChrono, personnes, psaumes, reglages, seances, secondesChrono, sujets } from '../magasin.svelte.ts';
+  import { arreterChrono, bulletins, choixThemes, ecrireSeance, etatChrono, personnes, psaumes, reglages, seances, secondesChrono, sujets } from '../magasin.svelte.ts';
   import { graces } from '../annee.ts';
+  import { dureesSans } from '../themes.ts';
   import { aObeir, attendu, duree, dureeChrono, file, motCourt } from '../logique.ts';
   import { MOMENTS, NOMS_MOMENTS } from '../modele.ts';
   import { amen, jourCourt, jourEnLettres, prier, ui } from '../etat.svelte.ts';
@@ -18,7 +19,10 @@
 
   const jour = $derived(aujourdhui());
   const n = $derived(graces(psaumes(), jour.slice(0, 4)));
-  const durees = $derived(reglages().durees);
+  // Un thème retiré sort aussi de la prière guidée.
+  const retires = $derived(choixThemes().retires);
+  const durees = $derived(dureesSans(reglages().durees, retires));
+  const moments = $derived(MOMENTS.filter((m) => !retires.includes(m)));
   const minutes = $derived(Math.round(MOMENTS.reduce((t, m) => t + durees[m], 0) / 60));
   const attente = $derived(file(sujets(), personnes()).filter((p) => attendu(p, jour)));
   const porte = $derived(file(sujets(), personnes()).length);
@@ -60,10 +64,11 @@
     </button>
   {/if}
 
+  {#if minutes > 0}
   <section class="carte priere-du-jour" aria-label="Ta prière">
     <div class="tete"><h2 class="sf">Ta prière · {minutes} min</h2><a class="lien" href="/priere/reglages">Régler</a></div>
     <div class="moments">
-      {#each MOMENTS as m (m)}
+      {#each moments as m (m)}
         <button type="button" style:flex-grow={Math.max(1, Math.round(durees[m] / 60))} aria-label={`${NOMS_MOMENTS[m]} seul`} onclick={() => (libre ? lancerChrono(m) : prier(m))}>
           <i class:sans={!durees[m]}></i><span>{NOMS_MOMENTS[m]}</span><small>{Math.round(durees[m] / 60)} min</small>
         </button>
@@ -71,6 +76,7 @@
     </div>
     {#if !ui.priere && !libre}<button type="button" class="second guidee" onclick={() => prier()}>Prier · {minutes} min</button>{/if}
   </section>
+  {/if}
 
   <a class="carte rangee bloc" href="/priere/sujets">
     {#if attente.length}

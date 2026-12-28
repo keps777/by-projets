@@ -4,14 +4,16 @@
   import Volet from '../../../ui/Volet.svelte';
   import { nouvelId } from '@core/ids.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { ajouterBulletin, bulletins, ecrireBulletin, retirerBulletin } from '../magasin.svelte.ts';
+  import { ajouterBulletin, bulletins, ecrireBulletin, retirerBulletin, themes } from '../magasin.svelte.ts';
+  import { themeDe } from '../themes.ts';
   import { composer, lireSujets, remplacer } from '../bulletins.ts';
   import { pluriel } from '../logique.ts';
   import { jourCourt } from '../etat.svelte.ts';
 
   /** `id` : « nouveau », l'identifiant d'un bulletin, ou null (fermée). */
-  let { id, fermer, fait, supprime }: { id: string | null; fermer: () => void; fait?: (id: string) => void; supprime?: () => void } = $props();
-  let titre = $state(''), texte = $state(''), sur = $state(false);
+  /** `theme` : le thème proposé pour un nouveau bulletin. */
+  let { id, fermer, fait, supprime, theme = null }: { id: string | null; fermer: () => void; fait?: (id: string) => void; supprime?: () => void; theme?: string | null } = $props();
+  let titre = $state(''), texte = $state(''), sur = $state(false), range = $state<string | null>(null);
   const deja = $derived(bulletins().find((b) => b.id === id));
   const lu = $derived(lireSujets(texte));
 
@@ -21,6 +23,7 @@
     untrack(() => {
       const b = bulletins().find((x) => x.id === voulu);
       titre = b?.titre ?? ''; texte = b ? composer(b.sujets) : ''; sur = false;
+      range = b ? themeDe(b, themes()) : theme;
     });
   });
 
@@ -28,8 +31,8 @@
     e.preventDefault();
     if (!lu.sujets.length) return;
     const nom = titre.trim() || lu.titre || `Bulletin du ${jourCourt(aujourdhui())}`;
-    if (deja) ecrireBulletin({ ...remplacer(deja, lu.sujets, nouvelId), titre: nom });
-    else { const b = ajouterBulletin(nom, lu.sujets); if (b) fait?.(b.id); }
+    if (deja) ecrireBulletin({ ...remplacer(deja, lu.sujets, nouvelId), titre: nom, theme: range ?? undefined });
+    else { const b = ajouterBulletin(nom, lu.sujets, range ?? undefined); if (b) fait?.(b.id); }
     fermer();
   }
 </script>
@@ -37,6 +40,9 @@
 <Volet ouvert={!!id} onfermer={fermer} label={id === 'nouveau' ? 'Nouveau bulletin' : 'Modifier le bulletin'}>
   <form onsubmit={valider}>
     <h2 class="serif-titre">{id === 'nouveau' ? 'Nouveau bulletin' : 'Le bulletin'}</h2>
+    <div class="puces" role="group" aria-label="Dans quel thème">
+      {#each themes() as t (t.cle)}<button type="button" class="puce" aria-pressed={range === t.cle} onclick={() => (range = range === t.cle ? null : t.cle)}>{t.nom}</button>{/each}
+    </div>
     <input class="ligne-ecrite" aria-label="Titre" placeholder={lu.titre || 'Titre…'} bind:value={titre} />
     <textarea class="champ" rows="9" aria-label="Les sujets" placeholder={'Colle ta liste ici, un sujet par ligne.\n1. …\n2. …'} bind:value={texte}></textarea>
     <p class="petit" role="status">{lu.sujets.length ? `${pluriel(lu.sujets.length, 'sujet')} ${lu.sujets.length > 1 ? 'lus' : 'lu'}` : 'Les numéros et les puces sont reconnus.'}</p>

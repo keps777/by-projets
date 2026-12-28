@@ -4,7 +4,7 @@
   import Nu from './Nu.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { dire } from '../../../ui/toast.svelte.ts';
-  import { bulletins, secondesChrono } from '../magasin.svelte.ts';
+  import { bulletins, secondesChrono, themes } from '../magasin.svelte.ts';
   import { abandonnerLibre, changerLibre, enregistrerLibre, relancerLibre } from '../chrono.svelte.ts';
   import { secondesDe } from '../annee.ts';
   import { bulletinDe, detail, estMoment } from '../libre.ts';
@@ -17,7 +17,7 @@
   let minutes = $state(String(Math.max(1, Math.round(brut / 60))));
   let corrige = $state(false), sur = $state(false);
   const total = $derived(corrige ? secondesDe(minutes) : Math.max(brut, 60));
-  const nomDe = (cle: string) => (estMoment(cle) ? NOMS_MOMENTS[cle] : bulletins().find((b) => b.id === bulletinDe(cle))?.titre ?? 'Bulletin');
+  const nomDe = (cle: string) => (estMoment(cle) ? NOMS_MOMENTS[cle] : themes().find((t) => t.cle === cle)?.nom ?? bulletins().find((b) => b.id === bulletinDe(cle))?.titre ?? 'Thème retiré');
   const parts = $derived(detail(l, Date.now()));
   const dit = $derived([
     l.coches.length ? pluriel(l.coches.length, 'point') + (l.coches.length > 1 ? ' de bulletin priés' : ' de bulletin prié') : '',

@@ -2,9 +2,10 @@
 import { nouvelId } from '@core/ids.ts';
 import { routeur } from '../../routeur.svelte.ts';
 import { maintenantLocal } from '../../data/temps.svelte.ts';
-import { abandonnerChrono, arreterChrono, commencerChrono, ecrireProjet, ecrireSeance, etatChrono, jourPriere, noterTemps, projets, reglages, reprendreChrono, secondesChrono } from './magasin.svelte.ts';
+import { abandonnerChrono, arreterChrono, choixThemes, commencerChrono, ecrireProjet, ecrireSeance, etatChrono, jourPriere, noterTemps, projets, reglages, reprendreChrono, secondesChrono } from './magasin.svelte.ts';
 import { avances } from './projets.ts';
 import * as cours from './seance.ts';
+import { dureesSans } from './themes.ts';
 import type { Moment, Seance } from './modele.ts';
 import type { Onglets } from './libre.ts';
 import { preparerSon } from './son.ts';
@@ -67,7 +68,7 @@ export function prier(seul: Moment | null = null): void {
   if (ui.libre && etatChrono() !== 'repos') { routeur.aller('/priere/chrono'); return; }
   if (etatChrono() === 'arret') { ui.fin = true; return; }
   commencerChrono();
-  garder({ ...cours.creerCours(reglages().durees, seul, Date.now()), debut: Math.floor(maintenantLocal().minutes), amen: false, seul: !!seul, entendu: '', obeir: '', mercis: [], portes: [], pardonne: false });
+  garder({ ...cours.creerCours(dureesSans(reglages().durees, choixThemes().retires), seul, Date.now()), debut: Math.floor(maintenantLocal().minutes), amen: false, seul: !!seul, entendu: '', obeir: '', mercis: [], portes: [], pardonne: false });
   routeur.aller('/priere/seance');
 }
 

@@ -266,3 +266,5 @@ Restent : essai sur iPhone réel (« copier puis ouvrir », liens wa.me et appli
 Restent : essai sur iPhone réel ; rappels (travail serveur). Luther Life affiche un objectif « par semaine » au prorata du mois en cours (règle existante, spec §5).
 
 **Bible, Bâtir, Servir (28 déc., branche de travail, pas encore en production)** : application `/ma-bible` (lecture, compteur, surlignage, lien avec RDQD, spec §38) ; Bâtir donne une icône « Moi & X » par personne, logo cœurs fusionnés (en attente de son choix) ; logo Servir « EN VRAI » sur une ligne. Suite de parcours complète : 107/107 après les nouveautés de Prier.
+
+**Prier : thèmes de prière (28 déc., branche de travail, pas encore en production)** (spec §22) : thèmes ajoutés (chrono, onglet « Thèmes ») et supprimables, moments d'origine compris (« Remettre » les rend) ; bulletins rangés dans un thème, repris dans son onglet du chrono ; supprimer un thème garde bulletins (« Sans thème ») et temps prié. Fiche `priere:themes`, champ `theme` du bulletin ; aucune table ni migration. Logique pure testée (`themes.ts`).

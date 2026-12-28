@@ -4,7 +4,7 @@
   import Volet from '../../../ui/Volet.svelte';
   import { nouvelId } from '@core/ids.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { ecrireProjet, projets, retirerProjet } from '../magasin.svelte.ts';
+  import { choixThemes, ecrireProjet, projets, retirerProjet } from '../magasin.svelte.ts';
   import { NOMS_MODES } from '../contenu.ts';
   import { DUREES_PROJET, MODES, type Mode } from '../modele.ts';
 
@@ -13,13 +13,15 @@
   let nom = $state(''), jours = $state(21), mode = $state<Mode>('merci'), sur = $state(false);
   const propose = $derived(`${jours} jours ${{ merci: 'de merci', louange: 'de louange', demandes: 'de demandes', attente: 'd’attente' }[mode]}`);
   const deja = $derived(projets().find((p) => p.id === id));
+  // Pas de défi sur un thème retiré.
+  const modes = $derived(MODES.filter((m) => !choixThemes().retires.includes(m)));
 
   $effect(() => {
     const cible = id;
     if (!cible) return;
     untrack(() => {
       const p = projets().find((x) => x.id === cible);
-      nom = p?.nom ?? ''; jours = p?.jours ?? 21; mode = p?.mode ?? 'merci'; sur = false;
+      nom = p?.nom ?? ''; jours = p?.jours ?? 21; mode = p?.mode ?? modes[0] ?? 'merci'; sur = false;
     });
   });
 
@@ -38,7 +40,7 @@
     <input class="ligne-ecrite" aria-label="Son nom" placeholder="Son nom…" enterkeyhint="done" bind:value={nom} />
     <div class="puces" role="group" aria-label="Durée">{#each DUREES_PROJET as d (d)}<button type="button" class="puce" aria-pressed={jours === d} onclick={() => (jours = d)}>{d} j</button>{/each}</div>
     <div class="points" class:serre={jours > 40} aria-hidden="true">{#each { length: jours } as _, i (i)}<i class:premier={i < (deja?.faits.length ?? 0)}></i>{/each}</div>
-    <div class="puces" role="group" aria-label="Mode">{#each MODES as m (m)}<button type="button" class="puce" aria-pressed={mode === m} onclick={() => (mode = m)}>{NOMS_MODES[m]}</button>{/each}</div>
+    <div class="puces" role="group" aria-label="Mode">{#each modes as m (m)}<button type="button" class="puce" aria-pressed={mode === m} onclick={() => (mode = m)}>{NOMS_MODES[m]}</button>{/each}</div>
     <button type="submit" class="noir">{id === 'nouveau' ? `Commencer ${jours} jours` : 'Enregistrer'}</button>
     {#if deja}
       <button type="button" class="lien gris" onclick={() => { if (!sur) { sur = true; return; } retirerProjet(deja.id); fermer(); }}>{sur ? 'Toucher encore pour supprimer' : 'Supprimer ce projet'}</button>
