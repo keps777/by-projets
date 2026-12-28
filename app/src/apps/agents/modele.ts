@@ -62,9 +62,9 @@ export const AGENTS: Agent[] = [
     sources: [],
     consigne: `Fais une vidéo explicative en français à partir des enseignements du Fr TA. Pour chaque enseignement : le message central, les versets, et ce que je dois mettre en pratique cette semaine.`, notebook: '' },
   { id: 'wli', nom: 'Écho', theme: 'Luther AI : contenus et buzz', sigle: 'É', genre: 'veille', rythme: 3, lie: 'winning-luther-ia',
-    mission: 'Relié à Winning - Luther IA : des idées de contenu pour mes vidéos et LinkedIn, ce qui fait le buzz dans l’IA, et ce que les gens font de waouh avec l’IA sur les réseaux, surtout ce qui sert aux entrepreneurs et au monde du travail.',
+    mission: 'Relié à Winning - Luther IA : des idées de contenu pour mes vidéos et LinkedIn, ce qui fait le buzz dans l’IA, et ce que les gens font de waouh avec l’IA sur les réseaux : ce qui captive beaucoup de monde, et aussi ce qui sert aux entrepreneurs et au monde du travail.',
     sources: ['https://www.producthunt.com/', 'https://theresanaiforthat.com/', 'https://news.ycombinator.com/'],
-    consigne: `Fais une vidéo explicative en français (Canada) pour un créateur de contenu sur l'IA qui parle aux étudiants et aux entrepreneurs. Trois parties : ce qui fait le buzz dans l'IA, les usages waouh vus sur les réseaux (et pourquoi ils captivent), puis des idées de vidéos à tourner cette semaine. ${SIMPLE}`, notebook: '' }
+    consigne: `Fais une vidéo explicative en français (Canada) pour un créateur de contenu sur l'IA qui parle aux étudiants et aux entrepreneurs. Trois parties : ce qui fait le buzz dans l'IA, les usages waouh vus sur les réseaux, ceux qui captivent beaucoup de monde et aussi ceux qui servent aux entrepreneurs et au monde du travail (et pourquoi ils marchent), puis des idées de vidéos à tourner cette semaine. ${SIMPLE}`, notebook: '' }
 ];
 /** Les sections attendues dans la veille d'Écho. */
 export const SECTIONS_ECHO = ['Propositions de contenu', 'En buzz dans l’IA', 'Waouh sur les réseaux'];

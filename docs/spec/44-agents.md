@@ -52,7 +52,7 @@ Une ligne `# Section` (un seul dièse) range les points qui suivent dans cette s
 Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis bucket privé), ou lien de partage. Au-delà de 50 Mo : format « Court » de NotebookLM ou lien. Retirer un épisode efface la vidéo de l'appareil.
 
 ## Écho, relié à Winning - Luther IA
-- Sa veille a trois sections : `# Propositions de contenu`, `# En buzz dans l’IA`, `# Waouh sur les réseaux` (ce que les gens font de marquant avec l'IA et qui captive, surtout pour les entrepreneurs et le monde du travail).
+- Sa veille a trois sections : `# Propositions de contenu`, `# En buzz dans l’IA`, `# Waouh sur les réseaux` (ce que les gens font de marquant avec l'IA : ce qui captive beaucoup de monde, et aussi ce qui sert aux entrepreneurs et au monde du travail).
 - Sa zone montre le rythme de la semaine de Winning - Luther IA (vidéos, LinkedIn : faits / cible) et y mène.
 - Chaque idée d'une section de propositions porte « Publiée en vidéo » et « Publiée sur LinkedIn » : le point est marqué publié et le rond suivant de la semaine est coché dans Winning - Luther IA. « Annuler » retire la marque, et la coche si elle est de la semaine en cours.
 - L'écran « Cette semaine » de Winning - Luther IA mène à Écho, avec le nombre d'idées pas encore publiées de sa dernière veille.
