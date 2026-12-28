@@ -3,6 +3,7 @@
   import Volet from '../../../ui/Volet.svelte';
   import { regler, remettre } from '../depot.ts';
   import { estAdresse } from '../logique.ts';
+  import { consigneVideo } from '../prompts.ts';
   import type { Agent } from '../modele.ts';
   import { rythmeMots } from '../textes.ts';
   import Supprimer from './Supprimer.svelte';
@@ -21,7 +22,7 @@
   function garder(e: SubmitEvent) {
     e.preventDefault();
     if (!nom.trim()) return;
-    regler(agent.id, { nom: nom.trim(), rythme, sources: liste.filter(estAdresse), consigne: consigne.trim() || de.consigne, notebook: estAdresse(notebook) ? notebook.trim() : '' });
+    regler(agent.id, { nom: nom.trim(), rythme, sources: liste.filter(estAdresse), consigne: consigne.trim() === consigneVideo({ ...agent, nom: nom.trim() }) ? '' : consigne.trim(), notebook: estAdresse(notebook) ? notebook.trim() : '' });
     onfermer();
   }
 </script>

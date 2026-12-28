@@ -15,6 +15,8 @@
   import { dateCourte, etatMots, ilYa, rythmeMots } from '../textes.ts';
   import { avancee, etatCourt } from '../vue.ts';
   import Medaille from '../composants/Medaille.svelte';
+  import Copier from '../composants/Copier.svelte';
+  import { consigneVeille } from '../prompts.ts';
   import Supprimer from '../composants/Supprimer.svelte';
   import Video from '../composants/Video.svelte';
   import VoletColler from '../composants/VoletColler.svelte';
@@ -170,6 +172,15 @@
     </ul>
   {/if}
 
+  <details class="epaisse consignes">
+    <summary><b>Ce que {a.nom} a pour consigne</b><small>Sa veille et sa vidéo</small></summary>
+    <h3 class="rubrique">Sa veille</h3>
+    <pre>{consigneVeille(a)}</pre>
+    <div class="forme"><Copier texte={consigneVeille(a)} label="Copier la consigne de veille" fait="Consigne copiée" /></div>
+    <h3 class="rubrique">Sa vidéo (NotebookLM)</h3>
+    <pre>{a.consigne}</pre>
+  </details>
+
   <div class="g-bas">
     <button type="button" class="lien" onclick={() => (volet = 'episode')}>Ajouter l’épisode</button>
     {#if eps.length}<Supprimer texte="Retirer le dernier épisode" onconfirme={() => retirer(eps[0])} />{/if}
@@ -218,4 +229,8 @@
   .publie { font-size: 14px; color: var(--gris); }
   .publie .lien { padding: 0; font-size: 14px; }
   .rythme { margin-top: 12px; }
+  .consignes summary { display: flex; flex-direction: column; gap: 2px; cursor: pointer; list-style: none; }
+  .consignes summary small { font-size: 13px; color: var(--gris); }
+  .consignes h3 { margin: 16px 0 6px; }
+  .consignes pre { white-space: pre-wrap; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; overflow-wrap: anywhere; }
 </style>

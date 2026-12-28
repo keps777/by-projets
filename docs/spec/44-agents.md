@@ -23,6 +23,11 @@
 | Timothée | Les enseignements du Fr TA (ZTF Ministry) | 7 j | à compléter : adresse de la chaîne |
 | Écho | Luther AI : contenus et buzz (relié à Winning - Luther IA) | 3 j | producthunt.com, theresanaiforthat.com, news.ycombinator.com |
 
+## Consignes (`prompts.ts`)
+- **Veille** (donnée à Claude à chaque passage) : un tronc commun (mission, où chercher dans l'ordre, 5 à 7 points, vérification non négociable, explication « En clair » / « Ce que ça implique », format exact lu par l'application) et, par agent, ce qu'il chasse, ses sources prioritaires (sites officiels, médias de référence, chaînes YouTube, réseaux), son filtre et son angle.
+- **Vidéo** (NotebookLM, Thème personnalisé) : tirée du même profil ; Luther peut la réécrire dans « Régler », un texte laissé tel quel suit la consigne de départ.
+- La zone de chaque agent montre ses deux consignes (« Ce que … a pour consigne »).
+
 ## Écrans
 
 | Adresse | Écran | Contenu |

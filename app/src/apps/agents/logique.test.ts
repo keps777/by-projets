@@ -84,3 +84,20 @@ describe('les reprises de Nathan', () => {
     expect(messageNathan([])).toContain('rien à te reprocher');
   });
 });
+
+describe('les consignes des agents', () => {
+  it('donnent à chaque agent son terrain, la vérification et le format lu par l’application', async () => {
+    const { consigneVeille, consigneVideo } = await import('./prompts.ts');
+    const { AGENTS } = await import('./modele.ts');
+    for (const a of AGENTS) {
+      const v = consigneVeille(a);
+      expect(v).toContain(`Tu es ${a.nom}`);
+      expect(v).toContain(`[${a.nom} · date du jour]`);
+      expect(v).toContain('En clair : …');
+      expect(consigneVideo(a)).toContain(a.nom);
+    }
+    const echo = AGENTS.find((a) => a.id === 'wli')!;
+    expect(lireVeille(consigneVeille(echo).split('FORMAT EXACT')[1])).not.toBeNull();
+    expect(consigneVeille(echo)).toContain('# Nom de la section');
+  });
+});

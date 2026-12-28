@@ -5,6 +5,7 @@ import { PREFIXES, ecrireFiche, fiches, lireFiche, supprimerFiche } from '../com
 import { lundi } from '../winning-luther-ia/logique.ts';
 import { semaine, toucher } from '../winning-luther-ia/depot.ts';
 import { lireVeille } from './logique.ts';
+import { consigneVideo } from './prompts.ts';
 import { AGENTS, agentDeBase, type Agent, type Edition, type Episode, type IdAgent, type Publie, type Reglage } from './modele.ts';
 
 const P = PREFIXES.agents;
@@ -15,7 +16,8 @@ export function agent(id: string): Agent | null {
   const base = agentDeBase(id);
   if (!base) return null;
   const r = lireFiche<Partial<Reglage>>(A + id);
-  return r ? { ...base, ...r, nom: r.nom?.trim() || base.nom, rythme: r.rythme && r.rythme > 0 ? r.rythme : base.rythme } : base;
+  const a = r ? { ...base, ...r, nom: r.nom?.trim() || base.nom, rythme: r.rythme && r.rythme > 0 ? r.rythme : base.rythme } : base;
+  return { ...a, consigne: a.consigne?.trim() || consigneVideo(a) };
 }
 export const agents = (): Agent[] => AGENTS.map((a) => agent(a.id)!);
 
