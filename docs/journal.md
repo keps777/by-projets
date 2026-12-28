@@ -2,6 +2,11 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 28 déc. 2026 — Bâtir : trois liens (dirigeant, codisciple, future compagne)
+
+- Chaque personne peut avoir un lien, choisi à l'ajout ou dans la feuille du prénom ; sans lien, rien ne change. Quatre onglets propres à chaque lien, fonctions communes (pont, dates, questions, promesses, moments, icône) au bas d'Aujourd'hui. Spec §36, aucune migration.
+- Limites : textes « Dirigeant » et « Codisciple » au masculin ; les marques de l'autre sont notées par moi ; pas de rappel ; « Appeler » demande un numéro la première fois ; essai sur iPhone à faire.
+
 ## 22 déc. 2026 — Suite d'applications : RDQD, Prier, Dévorer, Compte-rendu
 
 - Quatre applications installables sur l'écran d'accueil (`/rdqd`, `/priere`, `/lire`, `/compte-rendu`), thème « Le Signet », même dépôt et même mise en production ; aucune table ajoutée (spec §20 à §24, code dans `app/src/apps/`).

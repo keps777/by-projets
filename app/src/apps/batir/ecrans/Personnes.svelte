@@ -7,17 +7,19 @@
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { nomsDe, pierresDuMois, pluriel, titreDe } from '../logique.ts';
   import { ajouterPersonne, personnes, pierresDe } from '../magasin.ts';
+  import { GENRES, genreDit } from '../liens.ts';
+  import type { Genre } from '../modele.ts';
 
   const mois = $derived(moisDe(aujourdhui()));
   const liste = $derived(personnes());
-  let ajout = $state(false), valeur = $state('');
+  let ajout = $state(false), valeur = $state(''), lien = $state<Genre | undefined>();
 
   function ajouter(e: Event) {
     e.preventDefault();
     const noms = nomsDe(valeur, liste.map((p) => p.prenom));
     if (!noms.length) return;
-    const ids = noms.map(ajouterPersonne);
-    ajout = false; valeur = '';
+    const ids = noms.map((n) => ajouterPersonne(n, lien));
+    ajout = false; valeur = ''; lien = undefined;
     // Un seul nom : on entre dans la relation ; plusieurs : on reste sur la liste.
     if (ids.length === 1) routeur.aller(`/batir/p/${ids[0]}`);
   }
@@ -26,7 +28,7 @@
 <Coque relief surtitre="Bâtir" titre="Moi et qui ?" action={{ label: 'Ajouter une personne', onclick: () => (ajout = true) }}>
   {#each liste as p (p.id)}
     <a class="epaisse ligne-carte" href={`/batir/p/${p.id}`}>
-      <span class="corps"><strong>{titreDe(p.prenom)}</strong><small>{pluriel(pierresDuMois(pierresDe(p.id), mois).length, 'pierre')} ce mois</small></span>
+      <span class="corps"><strong>{titreDe(p.prenom)}</strong><small>{p.genre ? `${genreDit(p.genre)} · ` : ''}{pluriel(pierresDuMois(pierresDe(p.id), mois).length, 'pierre')} ce mois</small></span>
       <span class="droite">→</span>
     </a>
   {:else}
@@ -38,6 +40,10 @@
   <form class="form" onsubmit={ajouter}>
     <h2>Une personne</h2>
     <label>Son nom (un par ligne pour en ajouter plusieurs)<textarea class="champ" rows="4" bind:value={valeur} maxlength="600" autocomplete="off" autocapitalize="words" required></textarea></label>
+    <div class="puces" role="group" aria-label="Quel lien ?">
+      <button type="button" class="puce" aria-pressed={!lien} onclick={() => (lien = undefined)}>Sans préciser</button>
+      {#each GENRES as g (g.id)}<button type="button" class="puce" aria-pressed={lien === g.id} onclick={() => (lien = g.id)}>{g.nom}</button>{/each}
+    </div>
     <button type="submit" class="valider">Ajouter</button>
   </form>
 </Volet>

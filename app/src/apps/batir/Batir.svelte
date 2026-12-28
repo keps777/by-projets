@@ -7,7 +7,8 @@
   import Promesses from './ecrans/Promesses.svelte';
   import Moments from './ecrans/Moments.svelte';
   import { titreDe } from './logique.ts';
-  import { choisir, PREMIERE, prenom } from './magasin.ts';
+  import { choisir, genre, PREMIERE, prenom } from './magasin.ts';
+  import { LIENS } from './ecrans/liens.ts';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
   const morceaux = $derived((params.reste ?? '').split('/'));
@@ -15,6 +16,10 @@
   const id = $derived(morceaux[0] === 'p' ? (morceaux[1] ?? '') : morceaux[0] ? PREMIERE : '');
   const vue = $derived(morceaux[0] === 'p' ? (morceaux[2] ?? '') : morceaux[0]);
   const personne = $derived.by(() => { if (id) choisir(id); return id; });
+
+  // Les écrans du lien choisi (vide : « Aujourd'hui ») ; le pont, les questions, les promesses et les moments restent à tous.
+  const lie = $derived(personne ? genre() : undefined);
+  const Ecran = $derived(lie && !['pont', 'connaitre', 'promesses', 'moments'].includes(vue) ? (LIENS[lie][vue] ?? LIENS[lie]['']) : null);
 
   // L'iPhone prend le nom de l'icône dans la page : « X et Moi », sans le manifeste de Bâtir.
   $effect(() => {
@@ -28,8 +33,9 @@
 <div class="batir">
   {#if !personne}<Personnes />
   {:else}
-    {#key personne}
-      {#if vue === 'connaitre'}<Connaitre />
+    {#key `${personne}/${lie ?? ''}`}
+      {#if Ecran}{#key vue}<Ecran />{/key}
+      {:else if vue === 'connaitre'}<Connaitre />
       {:else if vue === 'promesses'}<Promesses />
       {:else if vue === 'moments'}<Moments />
       {:else}<Aujourdhui />{/if}

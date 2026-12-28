@@ -9,7 +9,7 @@
   import Note from '../composants/Note.svelte';
   import { nomDe, que, jourEnMots } from '../logique.ts';
   import { QUESTIONS } from '../questions.ts';
-  import { annulerPosee, effacerReponse, marquerPosee, noterReponse, prenom, reponse, reponses } from '../magasin.ts';
+  import { annulerPosee, base, effacerReponse, genre, marquerPosee, noterReponse, prenom, reponse, reponses } from '../magasin.ts';
   import { THEMES, type Theme } from '../modele.ts';
   import { onglets } from '../onglets.ts';
 
@@ -66,7 +66,7 @@
   }
 </script>
 
-<Coque relief surtitre="Connaître" titre="Une question à la fois" action={{ label: poseeAuj ? 'Question suivante' : 'Question posée', onclick: posee }} onglets={onglets('connaitre')}>
+<Coque relief surtitre="Connaître" retour={genre() ? base() : null} titre="Une question à la fois" action={{ label: poseeAuj ? 'Question suivante' : 'Question posée', onclick: posee }} onglets={onglets('connaitre')}>
   <div class="clavier" style="--col: 5" role="group" aria-label="Thème">
     {#each THEMES as t (t.id)}
       <button type="button" class="touche" aria-pressed={question.theme === t.id} onclick={() => aller(premiere(t.id))}><Signe nom={t.signe} />{t.nom}</button>

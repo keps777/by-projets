@@ -9,7 +9,7 @@
   import FormPrevenir from '../composants/FormPrevenir.svelte';
   import { aTenir, tenues } from '../chemin.ts';
   import { badge, jourEnMots, nomDe, pluriel, dans } from '../logique.ts';
-  import { prenom, promesses, rouvrir, tenir } from '../magasin.ts';
+  import { base, genre, prenom, promesses, rouvrir, tenir } from '../magasin.ts';
   import type { Promesse } from '../modele.ts';
   import { onglets } from '../onglets.ts';
 
@@ -44,7 +44,7 @@
   }
 </script>
 
-<Coque relief surtitre="Promesses" {titre} action={{ label: 'Ajouter une promesse', onclick: () => (forme = 'nouveau') }} onglets={onglets('promesses')}>
+<Coque relief surtitre="Promesses" retour={genre() ? base() : null} {titre} action={{ label: 'Ajouter une promesse', onclick: () => (forme = 'nouveau') }} onglets={onglets('promesses')}>
   <Mur promesses={liste} choisie={choisie?.id ?? ''} {auj} />
   {#if !liste.length}<p class="discret vide-ligne">Une promesse tenue pose une brique. Commence petit : un appel, un livre rendu, une heure donnée.</p>{/if}
   {#if justeTenue}<p class="discret vide-ligne" role="status">Tenue. Une brique de plus. <button type="button" class="lien" onclick={() => { rouvrir(justeTenue.id); derniere = ''; }}>Annuler</button></p>{/if}

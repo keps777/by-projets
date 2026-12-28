@@ -10,10 +10,11 @@
   import PierresMois from '../composants/PierresMois.svelte';
   import SurAccueil from '../composants/SurAccueil.svelte';
   import { badge, dansCombien, echeances, moisAvant, nomDe, nomMois, pierresDuMois, pluriel, suggestion, jourEnMots } from '../logique.ts';
-  import { dates, gestes, pierres, poserGeste, prenom, retirerGeste } from '../magasin.ts';
+  import { base, dates, genre, gestes, pierres, poserGeste, prenom, retirerGeste } from '../magasin.ts';
   import type { Date_, Geste } from '../modele.ts';
   import { onglets } from '../onglets.ts';
 
+  const lie = $derived(genre());
   const auj = $derived(aujourdhui());
   const nom = $derived(nomDe(prenom()));
   const toutes = $derived(pierres());
@@ -25,7 +26,7 @@
   const prochaines = $derived(echeances(dates(), auj));
 
   let nommer = $state(false), liste = $state(false);
-  let epingler = $state(new URLSearchParams(location.search).has('accueil'));
+  let epingler = $state(!genre() && new URLSearchParams(location.search).has('accueil'));
   let date = $state<Date_ | 'nouveau' | null>(null);
   let geste = $state<Geste | 'nouveau' | null>(null);
 
@@ -34,9 +35,12 @@
     : { label: 'C’est fait', onclick: () => { poserGeste(idee); } });
 </script>
 
-<Coque relief surtitre="Bâtir" titre={`${nom} et Moi`} retour="/batir" {action} onglets={onglets('jour')}>
-  <button type="button" class="lien gris sous-titre" onclick={() => (nommer = true)}>{prenom() ? 'Modifier son prénom' : 'Donner son prénom'}</button>
-  <button type="button" class="lien sous-titre" onclick={() => (epingler = true)}>Mettre « {prenom() || 'X'} et Moi » sur l’écran d’accueil</button>
+<!-- Avec un lien précisé, cet écran devient « Notre pont » : le nom et l'icône se règlent sur son Aujourd'hui. -->
+<Coque relief surtitre={lie ? `${nom} et Moi` : 'Bâtir'} titre={lie ? 'Notre pont' : `${nom} et Moi`} retour={lie ? base() : '/batir'} {action} onglets={onglets(lie ? 'pont' : '')}>
+  {#if !lie}
+    <button type="button" class="lien gris sous-titre" onclick={() => (nommer = true)}>{prenom() ? 'Modifier son prénom' : 'Donner son prénom'}</button>
+    <button type="button" class="lien sous-titre" onclick={() => (epingler = true)}>Mettre « {prenom() || 'X'} et Moi » sur l’écran d’accueil</button>
+  {/if}
 
   <button type="button" class="pont" aria-label={`Le pont : ${pluriel(duMois.length, 'pierre')} ce mois. Voir les pierres du mois`} onclick={() => (liste = true)}>
     <Pont faits={duMois.length} {nom} />
