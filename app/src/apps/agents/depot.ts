@@ -51,7 +51,7 @@ export function marquerLue(id: string, lue = true): void {
 }
 export const supprimerEdition = (id: string): void => supprimerFiche(E + id);
 
-/** Une idée d'Écho publiée : notée dans la veille et cochée dans le rythme de la semaine de Winning - Luther IA (spec §42, §44). */
+/** Une idée de Winston publiée : notée dans la veille et cochée dans le rythme de la semaine de Winning - Luther IA (spec §42, §44). */
 export function publier(editionId: string, rang: number, geste: Publie['geste']): void {
   const e = edition(editionId);
   if (!e || e.publies?.[rang]) return;

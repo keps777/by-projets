@@ -13,15 +13,15 @@
 
 | Agent | Thème | Rythme | Sources de départ |
 |---|---|---|---|
-| Ti-Jean | Le Canada | 7 j | canada.ca (IRCC), quebec.ca/nouvelles, ici.radio-canada.ca |
-| Sam | Les États-Unis | 7 j | whitehouse.gov/news, reuters.com/world/us, travel.state.gov |
-| Essomba | Le Cameroun | 7 j | cameroon-tribune.cm, prc.cm, journalducameroun.com |
-| Turing | L'intelligence artificielle | 3 j | anthropic.com/news, openai.com/news, blog.google/technology/ai, huggingface.co/papers |
-| Nathan | Mes applications (rappels) | 1 j | l'application elle-même |
+| Kanata | Le Canada | 7 j | canada.ca (IRCC), quebec.ca/nouvelles, ici.radio-canada.ca |
+| Amerigo | Les États-Unis | 7 j | whitehouse.gov/news, reuters.com/world/us, travel.state.gov |
+| Kamer | Le Cameroun | 7 j | cameroon-tribune.cm, prc.cm, journalducameroun.com |
+| IAlpha | L'intelligence artificielle | 3 j | anthropic.com/news, openai.com/news, blog.google/technology/ai, huggingface.co/papers |
+| Appius | Mes applications (rappels) | 1 j | l'application elle-même |
 | Olympe | Les JO 2028 (Los Angeles, 14 au 30 juillet 2028) | 14 j | la28.org, olympics.com |
-| Logos | GodLogic sur YouTube | 7 j | youtube.com/@godlogicapologetics |
-| Timothée | Les enseignements du Fr TA (ZTF Ministry) | 7 j | à compléter : adresse de la chaîne |
-| Écho | Luther AI : contenus et buzz (relié à Winning - Luther IA) | 3 j | producthunt.com, theresanaiforthat.com, news.ycombinator.com |
+| Apollos | GodLogic sur YouTube | 7 j | youtube.com/@godlogicapologetics |
+| Zacharie | Les enseignements du Fr TA (ZTF Ministry) | 7 j | à compléter : adresse de la chaîne |
+| Winston | Luther AI : contenus et buzz (relié à Winning - Luther IA) | 3 j | producthunt.com, theresanaiforthat.com, news.ycombinator.com |
 
 ## Consignes (`prompts.ts`)
 - **Veille** (donnée à Claude à chaque passage) : un tronc commun (mission, où chercher dans l'ordre, 5 à 7 points, vérification non négociable, explication « En clair » / « Ce que ça implique », format exact lu par l'application) et, par agent, ce qu'il chasse, ses sources prioritaires (sites officiels, médias de référence, chaînes YouTube, réseaux), son filtre et son angle.
@@ -32,13 +32,13 @@
 
 | Adresse | Écran | Contenu |
 |---|---|---|
-| `/agents` | « Veiller. » | Nathan en tête (sa reprise la plus grave) ; chaque agent : état (à jour, veille attendue, en retard), point rouge si veille non lue ou épisode non vu. Bouton : « Coller une veille » (l'agent est deviné d'après l'en-tête `[Nom · date]`, ou choisi). |
+| `/agents` | « Veiller. » | Appius en tête (sa reprise la plus grave) ; chaque agent : état (à jour, veille attendue, en retard), point rouge si veille non lue ou épisode non vu. Bouton : « Coller une veille » (l'agent est deviné d'après l'en-tête `[Nom · date]`, ou choisi). |
 | `/agents/a/<id>` | Zone de l'agent | Mission, état et rythme ; la dernière veille point par point ; épisodes (lecture sur place) ; veilles d'avant ; ajouter un épisode ; supprimer ; régler. Boutons : « Préparer le podcast », « Coller la veille ». Ouvrir la zone marque la dernière veille lue. |
 | `/agents/episodes` | « Regarder. » | Tous les épisodes, du plus récent au plus ancien. |
 
 ## Format de la veille collée
 ```
-[Turing · 31 déc. 2026]
+[IAlpha · 31 déc. 2026]
 ## Titre du point
 En clair : …
 Ce que ça implique : …
@@ -49,7 +49,7 @@ Une ligne `# Section` (un seul dièse) range les points qui suivent dans cette s
 ## Préparer le podcast (feuille)
 1. Ouvrir le notebook de l'agent (ou NotebookLM la première fois, puis coller l'adresse du notebook pour le garder).
 2. Copier les liens (sources de l'agent puis sources de la dernière veille, sans doublon) : « Site web » / « YouTube ».
-3. Copier la veille (ou, pour Nathan, ses reprises) : « Texte copié ».
+3. Copier la veille (ou, pour Appius, ses reprises) : « Texte copié ».
 4. Copier la consigne : Studio, Résumé vidéo, personnaliser (format Explication, français (Canada)), Générer.
 5. Télécharger la vidéo et « Ajouter l'épisode ».
 
@@ -59,16 +59,16 @@ Une ligne `# Section` (un seul dièse) range les points qui suivent dans cette s
 - « L'essentiel » (le résumé en points) est un volet qui s'ouvre et se referme. La barre du bas reste sur toutes les pages.
 Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis bucket privé), ou lien de partage. Au-delà de 50 Mo : format « Court » de NotebookLM ou lien. Retirer un épisode efface la vidéo de l'appareil.
 
-## Écho, relié à Winning - Luther IA
+## Winston, relié à Winning - Luther IA
 - Sa veille a trois sections : `# Propositions de contenu`, `# En buzz dans l’IA`, `# Waouh sur les réseaux` (ce que les gens font de marquant avec l'IA : ce qui captive beaucoup de monde, et aussi ce qui sert aux entrepreneurs et au monde du travail).
 - Sa zone montre le rythme de la semaine de Winning - Luther IA (vidéos, LinkedIn : faits / cible) et y mène.
 - Chaque idée d'une section de propositions porte « Publiée en vidéo » et « Publiée sur LinkedIn » : le point est marqué publié et le rond suivant de la semaine est coché dans Winning - Luther IA. « Annuler » retire la marque, et la coche si elle est de la semaine en cours.
-- L'écran « Cette semaine » de Winning - Luther IA mène à Écho, avec le nombre d'idées pas encore publiées de sa dernière veille.
+- L'écran « Cette semaine » de Winning - Luther IA mène à Winston, avec le nombre d'idées pas encore publiées de sa dernière veille.
 
-## Nathan
+## Appius
 - Pour chaque application suivie (`applis.ts`, les portails non compris) : le dernier jour d'activité = la fiche la plus récemment écrite de son préfixe (heure locale) ou le dernier jour avec du temps au point du rapport (DDEWG, PA, BR, CL, PWO, DON-DIEU).
 - Au-delà du seuil (1 jour pour RDQD, Prier, Bible, Compte-rendu ; 3 pour Dévorer ; 7, 14 ou 30 pour les autres) : **rappel** ; au-delà de 2 seuils : **reprise** ; au-delà de 4 : **sévère** (carte d'encre). Jamais ouverte : un rappel, en fin de liste.
 - Chaque reprise : un texte ferme, la raison de s'y remettre, un verset (Louis Segond 1910, **à relire**) et le lien vers l'application.
 
 ## Tâches programmées proposées (Claude Duet, sur accord de Luther)
-Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : Turing et Écho tous les 3 jours ; Ti-Jean, Sam, Essomba, Logos, Timothée chaque semaine ; Olympe toutes les 2 semaines ; Nathan chaque matin (à partir des données de l'application).
+Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : IAlpha et Winston tous les 3 jours ; Kanata, Amerigo, Kamer, Apollos, Zacharie chaque semaine ; Olympe toutes les 2 semaines ; Appius chaque matin (à partir des données de l'application).

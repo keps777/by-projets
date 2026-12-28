@@ -27,23 +27,23 @@ export interface Agent {
 }
 
 export const AGENTS: Agent[] = [
-  { id: 'canada', nom: 'Ti-Jean', theme: 'Le Canada', sigle: 'TJ', genre: 'veille', rythme: 7,
+  { id: 'canada', nom: 'Kanata', theme: 'Le Canada', sigle: 'K', genre: 'veille', rythme: 7,
     mission: 'Ce qui change au Canada et au Québec : immigration et études, emploi, logement, argent, grandes décisions.',
     sources: ['https://www.canada.ca/fr/immigration-refugies-citoyennete.html', 'https://www.quebec.ca/nouvelles', 'https://ici.radio-canada.ca/'],
     consigne: '', notebook: '' },
-  { id: 'usa', nom: 'Sam', theme: 'Les États-Unis', sigle: 'S', genre: 'veille', rythme: 7,
+  { id: 'usa', nom: 'Amerigo', theme: 'Les États-Unis', sigle: 'A', genre: 'veille', rythme: 7,
     mission: 'Ce qui bouge aux États-Unis et touche le monde : politique, économie, technologie, visas et études.',
     sources: ['https://www.whitehouse.gov/news/', 'https://www.reuters.com/world/us/', 'https://travel.state.gov/'],
     consigne: '', notebook: '' },
-  { id: 'cameroun', nom: 'Essomba', theme: 'Le Cameroun', sigle: 'E', genre: 'veille', rythme: 7,
+  { id: 'cameroun', nom: 'Kamer', theme: 'Le Cameroun', sigle: 'Km', genre: 'veille', rythme: 7,
     mission: 'Le pays : vie publique, économie, éducation, jeunesse, Église. Ce qui compte pour quelqu’un qui le porte de loin.',
     sources: ['https://www.cameroon-tribune.cm/', 'https://www.prc.cm/', 'https://www.journalducameroun.com/'],
     consigne: '', notebook: '' },
-  { id: 'ia', nom: 'Turing', theme: 'L’intelligence artificielle', sigle: 'T', genre: 'veille', rythme: 3,
+  { id: 'ia', nom: 'IAlpha', theme: 'L’intelligence artificielle', sigle: 'IA', genre: 'veille', rythme: 3,
     mission: 'Les nouveautés de l’IA, en profondeur : modèles, outils, usages pour les étudiants, ce qu’il faut savoir maîtriser.',
     sources: ['https://www.anthropic.com/news', 'https://openai.com/news/', 'https://blog.google/technology/ai/', 'https://huggingface.co/papers'],
     consigne: '', notebook: '' },
-  { id: 'applis', nom: 'Nathan', theme: 'Mes applications', sigle: 'N', genre: 'rappels', rythme: 1,
+  { id: 'applis', nom: 'Appius', theme: 'Mes applications', sigle: 'Ap', genre: 'rappels', rythme: 1,
     mission: 'Il regarde mes applications chaque jour et me reprend quand je laisse tomber ce que j’ai décidé de faire pour Dieu.',
     sources: [],
     consigne: '', notebook: '' },
@@ -51,20 +51,20 @@ export const AGENTS: Agent[] = [
     mission: 'Los Angeles 2028 (14 au 30 juillet) : dates, billets, sports, qualifications, ce qu’il faut préparer à l’avance.',
     sources: ['https://la28.org/', 'https://www.olympics.com/fr/'],
     consigne: '', notebook: '' },
-  { id: 'godlogic', nom: 'Logos', theme: 'GodLogic sur YouTube', sigle: 'L', genre: 'veille', rythme: 7,
+  { id: 'godlogic', nom: 'Apollos', theme: 'GodLogic sur YouTube', sigle: 'Al', genre: 'veille', rythme: 7,
     mission: 'Les nouvelles vidéos de GodLogic Apologetics : les arguments, les réponses aux objections, comment s’en servir pour témoigner.',
     sources: ['https://www.youtube.com/@godlogicapologetics/videos'],
     consigne: '', notebook: '' },
-  { id: 'ztf', nom: 'Timothée', theme: 'Les enseignements du Fr TA', sigle: 'Ti', genre: 'veille', rythme: 7,
+  { id: 'ztf', nom: 'Zacharie', theme: 'Les enseignements du Fr TA', sigle: 'Z', genre: 'veille', rythme: 7,
     mission: 'Les enseignements du Fr TA sur la chaîne ZTF Ministry : le message, les versets, ce que je dois mettre en pratique.',
     sources: [],
     consigne: '', notebook: '' },
-  { id: 'wli', nom: 'Écho', theme: 'Luther AI : contenus et buzz', sigle: 'É', genre: 'veille', rythme: 3, lie: 'winning-luther-ia',
+  { id: 'wli', nom: 'Winston', theme: 'Luther AI : contenus et buzz', sigle: 'W', genre: 'veille', rythme: 3, lie: 'winning-luther-ia',
     mission: 'Relié à Winning - Luther IA : des idées de contenu pour mes vidéos et LinkedIn, ce qui fait le buzz dans l’IA, et ce que les gens font de waouh avec l’IA sur les réseaux : ce qui captive beaucoup de monde, et aussi ce qui sert aux entrepreneurs et au monde du travail.',
     sources: ['https://www.producthunt.com/', 'https://theresanaiforthat.com/', 'https://news.ycombinator.com/'],
     consigne: '', notebook: '' }
 ];
-/** Les sections attendues dans la veille d'Écho. */
+/** Les sections attendues dans la veille de Winston. */
 export const SECTIONS_ECHO = ['Propositions de contenu', 'En buzz dans l’IA', 'Waouh sur les réseaux'];
 export const IDS = AGENTS.map((a) => a.id);
 export const agentDeBase = (id: string): Agent | undefined => AGENTS.find((a) => a.id === id);
@@ -73,7 +73,7 @@ export const agentDeBase = (id: string): Agent | undefined => AGENTS.find((a) =>
 export interface Point { titre: string; clair: string; implique: string; source: string; /** La section (« # … ») où il est rangé. */ rubrique?: string }
 /** Une veille collée dans la zone de l'agent. */
 export type Publie = { geste: 'video' | 'linkedin'; jour: Jour };
-export interface Edition { id: string; agent: IdAgent; jour: Jour; points: Point[]; lue: boolean; /** Idées publiées, par rang du point (Écho, cochées aussi dans Winning - Luther IA). */ publies?: Record<number, Publie> }
+export interface Edition { id: string; agent: IdAgent; jour: Jour; points: Point[]; lue: boolean; /** Idées publiées, par rang du point (Winston, cochées aussi dans Winning - Luther IA). */ publies?: Record<number, Publie> }
 /** Un épisode vidéo fait avec NotebookLM, rangé dans la zone. */
 export interface Episode { id: string; agent: IdAgent; jour: Jour; titre: string; media: string | null; lien: string; vu: boolean }
 

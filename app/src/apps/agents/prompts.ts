@@ -45,7 +45,7 @@ export const PROFILS: Record<IdAgent, Profil> = {
     ou: ['les données de l’application (dernière activité par application)'],
     filtre: 'une application qui a dépassé son délai, la plus importante pour Dieu d’abord',
     angle: 'la raison de s’y remettre aujourd’hui, un verset, et un premier pas de cinq minutes',
-    video: 'Ton d’un ami fidèle qui reprend avec fermeté et amour, comme le prophète Nathan. Pas de honte, pas de mollesse. Court.'
+    video: 'Ton d’un ami fidèle qui reprend avec fermeté et amour, comme un censeur romain juste qui aime celui qu’il reprend. Pas de honte, pas de mollesse. Court.'
   },
   jo2028: {
     chasse: 'les Jeux olympiques et paralympiques de Los Angeles 2028 (14 au 30 juillet 2028) : billets, calendrier, sites, sports nouveaux, qualifications, athlètes canadiens et camerounais, voyages',

@@ -1,4 +1,4 @@
-// Logique pure d'« Agents IA » (spec §44) : lire une veille collée, préparer NotebookLM, l'état de chaque agent, les reprises de Nathan.
+// Logique pure d'« Agents IA » (spec §44) : lire une veille collée, préparer NotebookLM, l'état de chaque agent, les reprises de Appius.
 import { ajouterJours, ecartJours } from '@core/dates.ts';
 import type { Jour } from '@core/types.ts';
 import type { Suivie } from './applis.ts';
@@ -23,7 +23,7 @@ const titreDe = (ligne: string): string | null => {
 };
 const ajouter = (a: string, b: string) => (a ? `${a} ${b}` : b);
 
-/** L'en-tête facultatif « [Turing · 31 déc. 2026] » ou « Agent : Turing ». */
+/** L'en-tête facultatif « [IAlpha · 31 déc. 2026] » ou « Agent : IAlpha ». */
 export function enTete(texte: string): string | null {
   const l = texte.trim().split('\n')[0] ?? '';
   const m = /^\s*\[([^\]·|]+)/.exec(l) ?? /^\s*agent\s*:\s*([^·|\n]+)/i.exec(l);
@@ -103,7 +103,7 @@ export type Niveau = 'rappel' | 'reprise' | 'severe';
 export interface Reprise { app: Suivie; nom: string; jours: number | null; niveau: Niveau; texte: string }
 
 const joursMots = (n: number) => (n === 1 ? 'un jour' : `${n} jours`);
-/** Ce que Nathan dit pour une application laissée de côté ; null si elle est à jour. */
+/** Ce que Appius dit pour une application laissée de côté ; null si elle est à jour. */
 export function reprise(app: Suivie, nom: string, derniere: Jour | null, jour: Jour): Reprise | null {
   if (!derniere) return { app, nom, jours: null, niveau: 'rappel', texte: `${nom} n’a encore rien vu de toi. Tu l’as voulue : ouvre-la aujourd’hui. ${app.motif}` };
   const jours = ecartJours(derniere, jour);
@@ -124,8 +124,8 @@ export function reprises(apps: { app: Suivie; nom: string; derniere: Jour | null
     .sort((a, b) => (a.jours === null ? 1 : 0) - (b.jours === null ? 1 : 0) || POIDS[b.niveau] - POIDS[a.niveau] || (b.jours ?? 0) / b.app.seuil - (a.jours ?? 0) / a.app.seuil);
 }
 
-/** Le message de Nathan, à copier dans NotebookLM ou à garder. */
+/** Le message de Appius, à copier dans NotebookLM ou à garder. */
 export function messageNathan(liste: Reprise[]): string {
-  if (!liste.length) return 'Nathan : rien à te reprocher aujourd’hui. Continue, et reste humble.';
-  return ['Nathan, à Luther :', '', ...liste.map((r) => `• ${r.texte} « ${r.app.verset} » (${r.app.ref})`)].join('\n');
+  if (!liste.length) return 'Appius : rien à te reprocher aujourd’hui. Continue, et reste humble.';
+  return ['Appius, à Luther :', '', ...liste.map((r) => `• ${r.texte} « ${r.app.verset} » (${r.app.ref})`)].join('\n');
 }

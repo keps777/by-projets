@@ -1,10 +1,10 @@
-// La logique pure d'« Agents IA » : lire une veille collée, préparer NotebookLM, l'état d'un agent, les reprises de Nathan.
+// La logique pure d'« Agents IA » : lire une veille collée, préparer NotebookLM, l'état d'un agent, les reprises de Appius.
 import { describe, expect, it } from 'vitest';
 import { SUIVIES } from './applis.ts';
 import { enTete, estIdee, etatAgent, parSection, lireVeille, messageNathan, reprise, reprises, sourcesNotebook, texteVeille } from './logique.ts';
 import type { Edition } from './modele.ts';
 
-const VEILLE = `[Turing · 31 déc. 2026]
+const VEILLE = `[IAlpha · 31 déc. 2026]
 ## Un nouveau modèle sort
 En clair : un modèle plus rapide et moins cher.
 Ce que ça implique : tu peux l'utiliser pour tes cours dès demain.
@@ -18,7 +18,7 @@ https://exemple.org/loi`;
 
 describe('lire une veille collée', () => {
   it('lit l’en-tête et chaque point avec ses champs', () => {
-    expect(enTete(VEILLE)).toBe('Turing');
+    expect(enTete(VEILLE)).toBe('IAlpha');
     const p = lireVeille(VEILLE);
     expect(p).toHaveLength(2);
     expect(p[0]).toEqual({ titre: 'Un nouveau modèle sort', clair: 'un modèle plus rapide et moins cher.', implique: 'tu peux l\'utiliser pour tes cours dès demain.', source: 'https://exemple.org/modele' });
@@ -27,7 +27,7 @@ describe('lire une veille collée', () => {
   it('un texte libre devient un seul point ; un texte vide, rien', () => {
     expect(lireVeille('Rien de neuf cette semaine, sauf une hausse des loyers.')).toEqual([{ titre: 'La veille', clair: 'Rien de neuf cette semaine, sauf une hausse des loyers.', implique: '', source: '' }]);
     expect(lireVeille('  \n ')).toEqual([]);
-    expect(enTete('Agent : Ti-Jean · 2 janv.\n## A')).toBe('Ti-Jean');
+    expect(enTete('Agent : Kanata · 2 janv.\n## A')).toBe('Kanata');
   });
 });
 
@@ -46,8 +46,8 @@ describe('préparer NotebookLM', () => {
     expect(sourcesNotebook({ sources: ['https://exemple.org/modele', 'pas une adresse', 'https://a.org/'] }, ed)).toEqual(['https://exemple.org/modele', 'https://a.org/', 'https://exemple.org/loi']);
   });
   it('écrit la veille à coller', () => {
-    const t = texteVeille({ nom: 'Turing', theme: 'L’IA' }, ed, '31 déc. 2026');
-    expect(t.split('\n')[0]).toBe('Veille de Turing sur l’ia, 31 déc. 2026');
+    const t = texteVeille({ nom: 'IAlpha', theme: 'L’IA' }, ed, '31 déc. 2026');
+    expect(t.split('\n')[0]).toBe('Veille de IAlpha sur l’ia, 31 déc. 2026');
     expect(t).toContain('1. Un nouveau modèle sort\nEn clair : un modèle plus rapide et moins cher.');
     expect(t).toContain('Source : https://exemple.org/loi');
   });
@@ -62,7 +62,7 @@ describe('état d’un agent', () => {
   });
 });
 
-describe('les reprises de Nathan', () => {
+describe('les reprises de Appius', () => {
   const rdqd = SUIVIES.find((s) => s.id === 'rdqd')!, finances = SUIVIES.find((s) => s.id === 'finances')!;
   it('se tait quand l’application a servi à temps, puis monte d’un ton', () => {
     expect(reprise(rdqd, 'RDQD', '2027-01-09', '2027-01-10')).toBeNull();

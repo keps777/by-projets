@@ -1,4 +1,4 @@
-// Les écritures d'« Agents IA » : régler un agent, coller une veille, ranger un épisode, et ce que voit Nathan.
+// Les écritures d'« Agents IA » : régler un agent, coller une veille, ranger un épisode, et ce que voit Appius.
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nouvelId } from '@core/ids.ts';
@@ -22,7 +22,7 @@ afterEach(() => { vi.useRealTimers(); });
 
 describe('les agents', () => {
   it('démarrent avec les huit agents de départ, sans veille ni épisode', () => {
-    expect(agents().map((x) => x.nom)).toEqual(['Ti-Jean', 'Sam', 'Essomba', 'Turing', 'Nathan', 'Olympe', 'Logos', 'Timothée', 'Écho']);
+    expect(agents().map((x) => x.nom)).toEqual(['Kanata', 'Amerigo', 'Kamer', 'IAlpha', 'Appius', 'Olympe', 'Apollos', 'Zacharie', 'Winston']);
     expect(editions('ia')).toEqual([]);
     expect(episodes('ia')).toEqual([]);
   });
@@ -33,7 +33,7 @@ describe('les agents', () => {
     expect(agent('ztf')?.nom).toBe('Tite');
     expect(agent('ztf')?.rythme).toBe(14);
     remettre('ztf');
-    expect(agent('ztf')).toMatchObject({ nom: 'Timothée', sources: [], rythme: 7, notebook: 'https://notebooklm.google.com/notebook/abc' });
+    expect(agent('ztf')).toMatchObject({ nom: 'Zacharie', sources: [], rythme: 7, notebook: 'https://notebooklm.google.com/notebook/abc' });
     expect(agent('inconnu')).toBeNull();
   });
 });
@@ -51,8 +51,8 @@ describe('veilles et épisodes', () => {
     expect(editions('ia')).toHaveLength(1);
   });
   it('range un épisode par son lien, le marque vu, le retire', () => {
-    const id = ajouterEpisode('canada', { titre: ' Ti-Jean · 10 janv. ', media: null, lien: 'https://notebooklm.google.com/notebook/x' });
-    expect(episodes('canada')).toEqual([{ id, agent: 'canada', jour: '2027-01-10', titre: 'Ti-Jean · 10 janv.', media: null, lien: 'https://notebooklm.google.com/notebook/x', vu: false }]);
+    const id = ajouterEpisode('canada', { titre: ' Kanata · 10 janv. ', media: null, lien: 'https://notebooklm.google.com/notebook/x' });
+    expect(episodes('canada')).toEqual([{ id, agent: 'canada', jour: '2027-01-10', titre: 'Kanata · 10 janv.', media: null, lien: 'https://notebooklm.google.com/notebook/x', vu: false }]);
     modifierEpisode(id, { vu: true });
     expect(episodes('canada')[0].vu).toBe(true);
     supprimerEpisode(id);
@@ -60,7 +60,7 @@ describe('veilles et épisodes', () => {
   });
 });
 
-describe('Écho et Winning - Luther IA', () => {
+describe('Winston et Winning - Luther IA', () => {
   it('publier une idée coche le rythme de la semaine, annuler la retire', () => {
     const id = collerVeille('wli', '# Propositions de contenu\n## 3 outils pour réviser\nEn clair : une vidéo courte.\n# En buzz dans l’IA\n## Un nouveau modèle')!;
     const e = editions('wli')[0];
@@ -75,7 +75,7 @@ describe('Écho et Winning - Luther IA', () => {
   });
 });
 
-describe('ce que voit Nathan', () => {
+describe('ce que voit Appius', () => {
   it('prend le dernier jour où une application a écrit une fiche', () => {
     expect(activite().find((x) => x.app.id === 'finances')?.derniere).toBeNull();
     ecrireFiche('finances:reglage', { x: 1 });

@@ -9,7 +9,7 @@
 
   let { agent, edition, texte, onfermer, onepisode }: {
     agent: Agent; edition: Edition | null;
-    /** Le texte à coller comme source (la veille, ou le message de Nathan). */ texte: string;
+    /** Le texte à coller comme source (la veille, ou le message de Appius). */ texte: string;
     onfermer: () => void; onepisode: () => void;
   } = $props();
   const NOTEBOOKLM = 'https://notebooklm.google.com/';
@@ -40,7 +40,7 @@
     {/if}
     <div class="etape"><b>{liens.length ? 3 : 2}</b><div>
       <p>Ajoute la {agent.genre === 'rappels' ? 'reprise du jour' : 'veille'} : « Texte copié », colle-la.</p>
-      <Copier texte={texte} label={agent.genre === 'rappels' ? 'Copier ce que dit Nathan' : 'Copier la veille'} fait="Texte copié" />
+      <Copier texte={texte} label={agent.genre === 'rappels' ? 'Copier ce que dit Appius' : 'Copier la veille'} fait="Texte copié" />
       {#if !texte.trim()}<p class="rappel">Colle d’abord une veille dans la zone de {agent.nom}.</p>{/if}
     </div></div>
     <div class="etape"><b>{liens.length ? 4 : 3}</b><div>

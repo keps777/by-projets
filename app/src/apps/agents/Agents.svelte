@@ -1,5 +1,5 @@
 <script lang="ts">
-  // « Agents IA » : un agent par thème, chacun sa zone (veilles, épisodes vidéo, réglages) ; Nathan reprend sur mes applications (spec §44).
+  // « Agents IA » : un agent par thème, chacun sa zone (veilles, épisodes vidéo, réglages) ; Appius reprend sur mes applications (spec §44).
   import './agents.css';
   import Accueil from './pages/Accueil.svelte';
   import Zone from './pages/Zone.svelte';

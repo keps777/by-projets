@@ -1,5 +1,5 @@
 <script lang="ts">
-  // L'accueil : la salle de veille (les neuf agents autour de l'antenne), ce que dit Nathan, puis le clavier des agents (spec §44).
+  // L'accueil : la salle de veille (les neuf agents autour de l'antenne), ce que dit Appius, puis le clavier des agents (spec §44).
   import Coque from '../../commun/Coque.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
