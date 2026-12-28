@@ -5,7 +5,7 @@
 ## 28 déc. 2026 — « Mes apps » : recherche et icônes (spec §49)
 
 - Barre de recherche (sans accents, sur le nom de l'application ou du thème) et une icône par tuile : les nôtres pour la suite, les vraies pour les autres (lues chez Apple, aucun fichier copié dans le dépôt), un signe pour Réglages, banque, nouveau mail et Higgsfield.
-- Les adresses d'icônes ont été ouvertes une à une ; l'écran complet avec les icônes d'Apple n'a pas pu être capturé ici (serveurs d'Apple bloqués pour l'environnement de test). Pas encore en production : attend l'accord de Luther.
+- Les adresses d'icônes ont été ouvertes une à une ; l'écran complet avec les icônes d'Apple n'a pas pu être capturé ici (serveurs d'Apple bloqués pour l'environnement de test). Mis en production avec l’accord de Luther.
 
 ## 28 déc. 2026 — « Mes apps » et les 4 icônes « JESUS » (spec §45, §49)
 
