@@ -7,6 +7,19 @@ import { SUGGESTIONS } from './suggestions.ts';
 
 export const INCONNU = 'X';
 export const nomDe = (prenom: string): string => prenom.trim() || INCONNU;
+/** Le nom d'une relation, tel qu'il l'écrit : « Luc et Moi ». */
+export const titreDe = (prenom: string): string => `${nomDe(prenom)} et Moi`;
+/** Des noms collés, un par ligne : sans « et Moi », sans vides ni doublons (ni ceux déjà là). */
+export function nomsDe(saisie: string, deja: string[] = []): string[] {
+  const vus = new Set(deja.map((n) => n.trim().toLocaleLowerCase('fr')));
+  return saisie.split('\n').flatMap((ligne) => {
+    const nom = ligne.replace(/\s+et\s+moi\s*$/i, '').trim().slice(0, 30);
+    const cle = nom.toLocaleLowerCase('fr');
+    if (!nom || vus.has(cle)) return [];
+    vus.add(cle);
+    return [nom];
+  });
+}
 const elide = (nom: string): boolean => /^[aeiouàâäéèêëîïôöùûüh]|^yv/i.test(nom);
 export const que = (nom: string): string => (elide(nom) ? `qu’${nom}` : `que ${nom}`);
 export const de = (nom: string): string => (elide(nom) ? `d’${nom}` : `de ${nom}`);

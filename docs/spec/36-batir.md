@@ -4,15 +4,15 @@ Application `batir` (`/batir`) : bâtir ma relation avec les personnes que je ch
 
 ## Personnes et écran d'accueil
 
-- `/batir` : « Moi et qui ? », une carte « Moi & <prénom> » par personne (pierres du mois) et « Ajouter une personne ».
-- `/batir/p/<id>` : la personne, titre « Moi et <prénom> », retour vers la liste.
-- « Mettre « Moi & <prénom> » sur l'écran d'accueil » : l'iPhone ne le permet que depuis Safari. La page `/batir/p/…` est servie sans manifeste (`applis/batir-personne.html`), avec « Moi & <prénom> » comme nom d'icône ; depuis l'app installée, on copie le lien pour l'ouvrir dans Safari.
+- `/batir` : « Moi et qui ? », une carte « <nom> et Moi » par personne (pierres du mois) et « Ajouter une personne » (un nom par ligne pour en ajouter plusieurs ; « et Moi » à la fin est retiré, les doublons ignorés).
+- `/batir/p/<id>` : la personne, titre « <nom> et Moi », retour vers la liste.
+- « Mettre « <nom> et Moi » sur l'écran d'accueil » : l'iPhone ne le permet que depuis Safari. La page `/batir/p/…` est servie sans manifeste (`applis/batir-personne.html`), avec « <nom> et Moi » comme nom d'icône ; depuis l'app installée, on copie le lien pour l'ouvrir dans Safari.
 - Icône : deux cœurs qui se fondent, la partie commune en rouge.
 - « Retirer cette personne » (feuille du prénom, deux touchers) n'efface que ses fiches.
 
 ## Prénom et élisions
 
-Le prénom se donne, se change ou se retire avec le lien sous le titre « Moi et … » (« Donner son prénom », puis « Modifier son prénom »). Devant une voyelle ou un h, « de » et « que » s'élident (« d’Aline », « qu’Hélène »). Les textes proposés ne supposent pas le genre de la personne.
+Le prénom se donne, se change ou se retire avec le lien sous le titre « … et Moi » (« Donner son prénom », puis « Modifier son prénom »). Devant une voyelle ou un h, « de » et « que » s'élident (« d’Aline », « qu’Hélène »). Les textes proposés ne supposent pas le genre de la personne.
 
 ## Onglets
 

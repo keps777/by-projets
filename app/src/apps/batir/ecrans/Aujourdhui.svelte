@@ -34,9 +34,9 @@
     : { label: 'C’est fait', onclick: () => { poserGeste(idee); } });
 </script>
 
-<Coque relief surtitre="Bâtir" titre={`Moi et ${nom}`} retour="/batir" {action} onglets={onglets('jour')}>
+<Coque relief surtitre="Bâtir" titre={`${nom} et Moi`} retour="/batir" {action} onglets={onglets('jour')}>
   <button type="button" class="lien gris sous-titre" onclick={() => (nommer = true)}>{prenom() ? 'Modifier son prénom' : 'Donner son prénom'}</button>
-  <button type="button" class="lien sous-titre" onclick={() => (epingler = true)}>Mettre « Moi & {prenom() || 'X'} » sur l’écran d’accueil</button>
+  <button type="button" class="lien sous-titre" onclick={() => (epingler = true)}>Mettre « {prenom() || 'X'} et Moi » sur l’écran d’accueil</button>
 
   <button type="button" class="pont" aria-label={`Le pont : ${pluriel(duMois.length, 'pierre')} ce mois. Voir les pierres du mois`} onclick={() => (liste = true)}>
     <Pont faits={duMois.length} {nom} />

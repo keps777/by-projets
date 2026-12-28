@@ -6,7 +6,7 @@
   import Connaitre from './ecrans/Connaitre.svelte';
   import Promesses from './ecrans/Promesses.svelte';
   import Moments from './ecrans/Moments.svelte';
-  import { nomDe } from './logique.ts';
+  import { titreDe } from './logique.ts';
   import { choisir, PREMIERE, prenom } from './magasin.ts';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
@@ -16,9 +16,9 @@
   const vue = $derived(morceaux[0] === 'p' ? (morceaux[2] ?? '') : morceaux[0]);
   const personne = $derived.by(() => { if (id) choisir(id); return id; });
 
-  // L'iPhone prend le nom de l'icône dans la page : « Moi & Prénom », sans le manifeste de Bâtir.
+  // L'iPhone prend le nom de l'icône dans la page : « X et Moi », sans le manifeste de Bâtir.
   $effect(() => {
-    const titre = personne ? `Moi & ${nomDe(prenom())}` : 'Bâtir';
+    const titre = personne ? titreDe(prenom()) : 'Bâtir';
     document.title = titre;
     document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', titre);
     if (personne) document.querySelector('link[rel="manifest"]')?.remove();
