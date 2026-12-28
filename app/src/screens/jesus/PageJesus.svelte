@@ -22,7 +22,7 @@
       <li>Sur chaque page : Partager, «&nbsp;Sur l’écran d’accueil&nbsp;», Ajouter.</li>
       <li>Libère le dock et glisses-y JE, S, U, S, de gauche à droite.</li>
     </ol>
-    <p class="discret">Le nom de chaque icône est écrit dedans : l’iPhone n’affiche aucun nom sous les icônes du dock.</p>
+    <p class="discret">L’iPhone n’affiche aucun nom sous les icônes du dock : ils sont écrits sur ton fond d’écran.</p>
     <nav aria-label="Les 4 icônes">
       {#each ICONES_JESUS as i (i.id)}
         <a href="/jesus/{i.id}">

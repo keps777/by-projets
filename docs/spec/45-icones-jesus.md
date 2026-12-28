@@ -2,7 +2,7 @@
 
 Quatre icônes de Luther Life, côte à côte dans le dock de l'iPhone (qui n'en accepte que 4), écrivent **JE · S · U · S**. Toutes ouvrent Luther Life, chacune à un endroit.
 
-**Le nom est écrit à l'intérieur de chaque icône**, sous les lettres : iOS masque les libellés dans le dock. Le même nom est donné à l'iPhone (il s'affiche si l'icône est posée hors du dock).
+**Chaque icône ne porte que ses lettres** : iOS masque les libellés dans le dock, les noms sont écrits sur le fond d'écran. Le même nom est donné à l'iPhone (il s'affiche si l'icône est posée hors du dock).
 
 | Icône | Nom | Page d'installation | Ouvre |
 |---|---|---|---|
@@ -25,5 +25,5 @@ Quatre icônes de Luther Life, côte à côte dans le dock de l'iPhone (qui n'en
 - Liste des 4 icônes : `app/src/screens/jesus/icones.ts` (lue par la page, `vite.config.ts` et le service worker). Page : `PageJesus.svelte`, à la place de l'app.
 - Au build, pour chaque icône : `jesus/<id>.html` (la page d'index avec son nom, son `apple-touch-icon` et son manifeste) et `jesus/<id>.webmanifest` (`id` et `start_url` = `/jesus/<id>`, `scope` = `/`).
 - Service worker et `vercel.json` servent `jesus/<id>.html` pour `/jesus/<id>`. L'installation de Luther Life et des autres applications ne change pas.
-- Icônes : `app/public/jesus/<id>-{180,192,512}.png`, carrées sans coins arrondis. Fond `#f7f7f5`, encre `#111112`, ruban `#d7261e` en haut à droite. Pour une case de 150 px : lettres en Newsreader 600, 76 px pour toutes, sur la même ligne de base (décalage de 12 px) ; nom en Geist 600, 21 px, à 14 px du bas ; ruban de 18 × 37 px.
+- Icônes : `app/public/jesus/<id>-{180,192,512}.png`, carrées sans coins arrondis. Fond `#f7f7f5`, encre `#111112`, ruban `#d7261e` en haut à droite. Pour une case de 150 px : lettres en Newsreader 600, 76 px pour toutes, ligne de base à 104 px ; ruban de 18 × 42 px.
 - Parcours : `app/e2e/jesus.spec.ts`.

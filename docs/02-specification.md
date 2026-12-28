@@ -53,6 +53,8 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 42 | [Winning - Luther IA](spec/42-winning-luther-ia.md) | Gagner des étudiants avec Luther AI | 45 |
 | 43 | [Assemblée de maison](spec/43-assemblee.md) | Rencontres, personnes, suivi | 55 |
 | 44 | [Agents IA](spec/44-agents.md) | Veilles par thème, podcasts NotebookLM, reprises de Nathan | 60 |
+| 45 | [Icônes JESUS](spec/45-icones-jesus.md) | Les 4 icônes du dock, lettres seules | 29 |
+| 49 | [Mes apps](spec/49-mes-apps.md) | Les applications du téléphone et de la suite, par thèmes | 40 |
 
 ## Quelle section lire selon la tâche
 
