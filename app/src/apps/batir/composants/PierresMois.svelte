@@ -7,11 +7,12 @@
   import type { Geste, Pierre } from '../modele.ts';
 
   let { ouvert, liste, mois, auj, onfermer, ongeste }: { ouvert: boolean; liste: Pierre[]; mois: string; auj: string; onfermer: () => void; ongeste: (g: Geste) => void } = $props();
-  const OU = { geste: 'Geste', promesse: 'Promesse tenue', question: 'Question posée', moment: 'Moment vécu' };
+  const OU = { geste: 'Geste', promesse: 'Promesse tenue', question: 'Question posée', moment: 'Moment vécu', priere: 'Prière', consigne: 'Consigne faite', defi: 'Défi relevé' };
+  const CHEMIN = { promesse: '/promesses', moment: '/moments', priere: '', consigne: '/consignes', defi: '/defis' };
   function ouvrir(p: Pierre) {
     onfermer();
     if (p.genre === 'geste') ongeste({ id: p.id, jour: p.jour, texte: p.texte });
-    else routeur.aller(p.genre === 'question' ? `${base()}/connaitre?q=${p.n}` : p.genre === 'moment' ? `${base()}/moments` : `${base()}/promesses`);
+    else routeur.aller(p.genre === 'question' ? `${base()}/connaitre?q=${p.n}` : `${base()}${CHEMIN[p.genre]}`);
   }
 </script>
 

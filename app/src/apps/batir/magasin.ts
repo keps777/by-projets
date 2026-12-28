@@ -3,7 +3,8 @@ import type { Jour } from '@core/types.ts';
 import { nouvelId } from '@core/ids.ts';
 import { aujourdhui } from '../../data/temps.svelte.ts';
 import { ecrireFiche, fiches, lireFiche, PREFIXES, supprimerFiche } from '../commun/donnees.ts';
-import type { Date_, Geste, Moment, Profil, Promesse, Reponse } from './modele.ts';
+import type { Date_, Geste, Genre, Moment, Pierre, Profil, Promesse, Reponse } from './modele.ts';
+import type { Consigne, Defi, Priee } from './liens-modele.ts';
 import { pierres as calculer } from './logique.ts';
 
 const P = PREFIXES.batir;
@@ -15,13 +16,17 @@ export const choisir = (id: string): void => { courante = id; };
 /** L'adresse de la personne choisie (celle que son icône d'écran d'accueil ouvre). */
 export const base = (): string => `/batir/p/${courante}`;
 const racine = (id = courante) => (id === PREMIERE ? P : `${AUTRES}${id}:`);
-const cle = (suite: string) => racine() + suite;
+export const cle = (suite: string): string => racine() + suite;
 /** Les fiches d'une personne (la première : tout ce qui n'est pas à une autre). */
 const fichesDe = (id: string) => fiches(racine(id)).filter((f) => id !== PREMIERE || !f.etiquette.startsWith(AUTRES));
 const valeurs = <T>(p: string): T[] => fiches<T>(p).map((f) => f.valeur);
 
-export const prenom = (): string => lireFiche<Profil>(cle('profil'))?.prenom ?? '';
-export const ecrirePrenom = (v: string): void => ecrireFiche<Profil>(cle('profil'), { prenom: v.trim() });
+const profil = () => lireFiche<Profil>(cle('profil'));
+export const prenom = (): string => profil()?.prenom ?? '';
+export const genre = (): Genre | undefined => profil()?.genre;
+export const telephone = (): string => profil()?.tel ?? '';
+export const ecrireProfil = (champs: Partial<Profil>): void => ecrireFiche<Profil>(cle('profil'), { prenom: '', ...profil(), ...champs });
+export const ecrirePrenom = (v: string): void => ecrireProfil({ prenom: v.trim() });
 
 export const gestes = (): Geste[] => valeurs<Geste>(cle('geste:'));
 export function poserGeste(texte: string, jour: Jour = aujourdhui()): string {
@@ -80,21 +85,28 @@ export const dates = (): Date_[] => valeurs<Date_>(cle('date:'));
 export const ecrireDate = (d: Date_): void => ecrireFiche(cle('date:') + d.id, d);
 export const retirerDate = (id: string): void => supprimerFiche(cle('date:') + id);
 
-export const pierres = () => calculer({ gestes: gestes(), promesses: promesses(), reponses: reponses(), moments: moments() });
+function pierresDuLien(): Pierre[] {
+  return [
+    ...valeurs<Priee>(cle('prie:')).map((p): Pierre => ({ genre: 'priere', id: p.jour, jour: p.jour, texte: p.texte })),
+    ...valeurs<Consigne>(cle('consigne:')).flatMap((c): Pierre[] => (c.faite ? [{ genre: 'consigne', id: c.id, jour: c.faite, texte: c.texte }] : [])),
+    ...valeurs<Defi>(cle('defi:')).flatMap((d): Pierre[] => (d.releve ? [{ genre: 'defi', id: d.id, jour: d.releve, texte: d.texte }] : []))
+  ];
+}
+export const pierres = () => calculer({ gestes: gestes(), promesses: promesses(), reponses: reponses(), moments: moments(), autres: pierresDuLien() });
 
 /** Retire la personne choisie et tout ce que Bâtir garde pour elle. */
 export function toutEffacer(): void { for (const f of fichesDe(courante)) supprimerFiche(f.etiquette); }
 
-export interface Personne { id: string; prenom: string }
-const prenomDe = (id: string) => lireFiche<Profil>(`${racine(id)}profil`)?.prenom ?? '';
+export interface Personne { id: string; prenom: string; genre?: Genre }
+const profilDe = (id: string) => lireFiche<Profil>(`${racine(id)}profil`);
 /** Les personnes avec qui je bâtis : la première si elle a des fiches, puis les autres dans l'ordre d'ajout. */
 export function personnes(): Personne[] {
   const autres = fiches(AUTRES).filter((f) => f.etiquette.endsWith(':profil')).map((f) => f.etiquette.slice(AUTRES.length, -':profil'.length));
-  return [...(fichesDe(PREMIERE).length ? [PREMIERE] : []), ...autres].map((id) => ({ id, prenom: prenomDe(id) }));
+  return [...(fichesDe(PREMIERE).length ? [PREMIERE] : []), ...autres].map((id) => ({ id, prenom: profilDe(id)?.prenom ?? '', genre: profilDe(id)?.genre }));
 }
-export function ajouterPersonne(nom: string): string {
+export function ajouterPersonne(nom: string, lien?: Genre): string {
   const id = nouvelId();
-  ecrireFiche<Profil>(`${racine(id)}profil`, { prenom: nom.trim() });
+  ecrireFiche<Profil>(`${racine(id)}profil`, { prenom: nom.trim(), ...(lien ? { genre: lien } : {}) });
   return id;
 }
 /** Les pierres d'une personne, sans changer la personne choisie à l'écran. */

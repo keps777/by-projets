@@ -6,7 +6,7 @@
   import Note from '../composants/Note.svelte';
   import FormMoment from '../composants/FormMoment.svelte';
   import { chemin, dernierVecu, pasMontres, sousTitre } from '../chemin.ts';
-  import { moments, noterAppris, vivre } from '../magasin.ts';
+  import { base, genre, moments, noterAppris, vivre } from '../magasin.ts';
   import type { Moment } from '../modele.ts';
   import { onglets } from '../onglets.ts';
 
@@ -20,7 +20,7 @@
   const ouvrir = (id: string) => { forme = pas.find((p) => p.moment.id === id)?.moment ?? null; };
 </script>
 
-<Coque relief surtitre="Moments" titre="Votre chemin" action={{ label: 'Prévoir un moment', onclick: () => (forme = 'nouveau') }} onglets={onglets('moments')}>
+<Coque relief surtitre="Moments" retour={genre() ? base() : null} titre="Votre chemin" action={{ label: 'Prévoir un moment', onclick: () => (forme = 'nouveau') }} onglets={onglets('moments')}>
   <Sentier pas={montres} {auj} onouvrir={ouvrir} />
   {#if !pas.length}<p class="discret vide-ligne">Une marche, un repas, un service ensemble : note ce que vous avez vécu et ce que vous prévoyez.</p>{/if}
   {#if montres.length < pas.length || tout}<div class="liens"><button type="button" class="lien" onclick={() => (tout = !tout)}>{tout ? 'Voir moins' : 'Voir tout le chemin'}</button></div>{/if}

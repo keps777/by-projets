@@ -37,12 +37,14 @@ export const PIERRES_DU_PONT = 13;
 /** Ordre de pose d'une pierre du pont (0 = la première) : en alternance depuis les deux rives, la clef en dernier. */
 export const rangDeArche = (i: number, total = PIERRES_DU_PONT): number => Math.min(2 * i, 2 * (total - 1 - i) + 1);
 
-export function pierres(d: { gestes: Geste[]; promesses: Promesse[]; reponses: Reponse[]; moments: Moment[] }): Pierre[] {
+/** `autres` : les gestes propres à un lien (une prière, une consigne faite, un défi relevé). */
+export function pierres(d: { gestes: Geste[]; promesses: Promesse[]; reponses: Reponse[]; moments: Moment[]; autres?: Pierre[] }): Pierre[] {
   const tout: Pierre[] = [
     ...d.gestes.map((g): Pierre => ({ genre: 'geste', id: g.id, jour: g.jour, texte: g.texte })),
     ...d.promesses.flatMap((p): Pierre[] => (p.tenue ? [{ genre: 'promesse', id: p.id, jour: p.tenue, texte: p.texte }] : [])),
     ...d.reponses.flatMap((r) => r.posee.map((jour): Pierre => ({ genre: 'question', id: `${r.n}-${jour}`, jour, n: r.n, texte: QUESTIONS[r.n - 1]?.texte ?? '' }))),
-    ...d.moments.flatMap((m): Pierre[] => (m.vecu ? [{ genre: 'moment', id: m.id, jour: m.jour ?? m.cree, texte: m.titre }] : []))
+    ...d.moments.flatMap((m): Pierre[] => (m.vecu ? [{ genre: 'moment', id: m.id, jour: m.jour ?? m.cree, texte: m.titre }] : [])),
+    ...(d.autres ?? [])
   ];
   return tout.sort((a, b) => b.jour.localeCompare(a.jour));
 }
