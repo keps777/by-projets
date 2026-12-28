@@ -46,6 +46,7 @@ export const ROUTES: Route[] = [
   { motif: '/donner-a-dieu', prefixe: true, charger: () => import('./apps/donner-a-dieu/DonnerADieu.svelte') },
   { motif: '/winning-luther-ia', prefixe: true, charger: () => import('./apps/winning-luther-ia/WinningLutherIA.svelte') },
   { motif: '/assemblee', prefixe: true, charger: () => import('./apps/assemblee/Assemblee.svelte') },
+  { motif: '/apps', charger: () => import('./screens/apps/Apps.svelte') },
   { motif: '/bible', charger: () => import('./screens/bible/Bible.svelte') },
   { motif: '/carnet', charger: () => import('./screens/carnet/Bibliotheque.svelte') },
   { motif: '/projets', charger: () => import('./screens/projets/Projets.svelte') },

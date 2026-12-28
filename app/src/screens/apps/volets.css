@@ -1,0 +1,18 @@
+/* Feuilles du bas et boutons de « Mes apps » (spec §44). Porté par .mes-apps. */
+.mes-apps { display: contents; }
+.mes-apps form { display: flex; flex-direction: column; gap: 14px; }
+.mes-apps .feuille h2 { font-size: 24px; }
+.mes-apps label { display: flex; flex-direction: column; gap: 8px; }
+.mes-apps input { width: 100%; min-height: 52px; padding: 12px 14px; font-size: 16px; border: 1px solid var(--ligne); border-radius: var(--rayon-petit); background: var(--champ); }
+.mes-apps .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.mes-apps .puces button { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--ligne); background: none; font-size: 14px; }
+.mes-apps .puces button[aria-pressed='true'] { background: var(--inverse); border-color: var(--inverse); color: var(--inverse-texte); }
+.mes-apps .principal, .mes-apps .second { flex: none; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; border: 1px solid var(--ligne); }
+.mes-apps .principal { background: var(--inverse); border-color: var(--inverse); color: var(--inverse-texte); }
+.mes-apps .principal:disabled { opacity: 0.35; }
+.mes-apps .second { background: none; padding: 0 16px; }
+.mes-apps .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mes-apps .petit { font-size: 13px; line-height: 1.5; }
+.mes-apps .erreur { font-size: 13px; color: var(--mauvais); }
+.mes-apps .action { min-height: 44px; padding: 0; background: none; border: 0; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.mes-apps .supprimer { flex: none; align-self: center; min-height: 44px; background: none; border: 0; font-size: 14px; font-weight: 600; color: var(--mauvais); text-decoration: underline; text-underline-offset: 3px; }
