@@ -123,8 +123,8 @@ Source : https://…
 Rien avant la première ligne, rien après le dernier point.`;
 }
 
-/** La consigne de la vidéo, collée dans NotebookLM (Studio, Résumé vidéo, Thème personnalisé). */
+/** La consigne du podcast, collée dans NotebookLM (Studio, Résumé audio à deux voix, « Que doivent aborder les animateurs ? »). */
 export function consigneVideo(a: Pick<Agent, 'id' | 'nom' | 'theme'>): string {
   const p = PROFILS[a.id];
-  return `Vidéo explicative en français de ${a.nom} sur ${a.theme.toLowerCase()}, pour Luther. Niveau : celui d’une production qui vaut un milliard de dollars. Ouvre sur l’information la plus forte en une phrase. Pour chaque point : ce qui s’est passé, ce que ça veut dire en mots simples, puis ce que ça implique concrètement (${p.angle}). Pas de jargon sans explication, pas de remplissage, chiffres et dates exacts tirés des sources. ${p.video}`;
+  return `Podcast audio en français à deux voix, de ${a.nom} sur ${a.theme.toLowerCase()}, pour Luther. Niveau : celui d’une production qui vaut un milliard de dollars. Les deux animateurs dialoguent vraiment : l’un explique, l’autre pose les questions que Luther se poserait. Ils ouvrent sur l’information la plus forte en une phrase. Pour chaque point : ce qui s’est passé, ce que ça veut dire en mots simples, puis ce que ça implique concrètement (${p.angle}). Pas de jargon sans explication, pas de remplissage, chiffres et dates exacts tirés des sources. ${p.video}`;
 }

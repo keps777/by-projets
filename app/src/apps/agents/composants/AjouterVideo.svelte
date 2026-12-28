@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Mettre la vidéo téléchargée de NotebookLM dans un épisode existant (50 Mo au plus) : elle se lit ensuite dans l'application.
+  // Mettre le podcast (audio, ou vidéo) téléchargé de NotebookLM dans un épisode existant (50 Mo au plus) : elle se lit ensuite dans l'application.
   import { dire } from '../../../ui/toast.svelte.ts';
   import { enregistrerMedia, VIDEO_MAX } from '../../../data/media.svelte.ts';
   import { modifierEpisode } from '../depot.ts';
@@ -10,17 +10,17 @@
   async function choisir(e: Event) {
     const f = (e.currentTarget as HTMLInputElement).files?.[0];
     if (!f) return;
-    if (f.size > VIDEO_MAX) { dire('Vidéo trop lourde (50 Mo au plus) : choisis le format Court dans NotebookLM'); return; }
+    if (f.size > VIDEO_MAX) { dire('Fichier trop lourd (50 Mo au plus)'); return; }
     occupe = true;
-    try { modifierEpisode(episode.id, { media: await enregistrerMedia(f, 'video') }); dire('Vidéo rangée dans l’app'); }
-    catch (err) { dire(err instanceof Error ? err.message : 'Impossible de garder la vidéo'); }
+    try { modifierEpisode(episode.id, { media: await enregistrerMedia(f, 'video') }); dire('Podcast rangé dans l’app'); }
+    catch (err) { dire(err instanceof Error ? err.message : 'Impossible de garder le podcast'); }
     finally { occupe = false; }
   }
 </script>
 
 <label class="ajouter">
-  <input type="file" accept="video/*" onchange={choisir} disabled={occupe} />
-  <span>{occupe ? 'Rangement…' : 'Mettre la vidéo dans l’app'}</span>
+  <input type="file" accept="audio/*,video/*" onchange={choisir} disabled={occupe} />
+  <span>{occupe ? 'Rangement…' : 'Mettre le podcast dans l’app'}</span>
 </label>
 
 <style>

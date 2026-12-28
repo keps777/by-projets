@@ -104,7 +104,7 @@
       {#if video === e0.id && (e0.media || e0.lien)}
         <Video episode={e0} onvu={() => vu(e0)} />
       {:else}
-        <button type="button" class="poster" aria-label="Regarder {e0.titre}" onclick={() => { if (e0.media) video = e0.id; else if (e0.lien) { vu(e0); window.open(e0.lien, '_blank', 'noopener'); } }}>
+        <button type="button" class="poster" aria-label="Écouter {e0.titre}" onclick={() => { if (e0.media) video = e0.id; else if (e0.lien) { vu(e0); window.open(e0.lien, '_blank', 'noopener'); } }}>
           <Affiche agent={a} episode={e0} />
         </button>
       {/if}
@@ -185,11 +185,11 @@
   {/if}
 
   <details class="epaisse consignes">
-    <summary><b>Ce que {a.nom} a pour consigne</b><small>Sa veille et sa vidéo</small></summary>
+    <summary><b>Ce que {a.nom} a pour consigne</b><small>Sa veille et son podcast</small></summary>
     <h3 class="rubrique">Sa veille</h3>
     <pre>{consigneVeille(a)}</pre>
     <div class="forme"><Copier texte={consigneVeille(a)} label="Copier la consigne de veille" fait="Consigne copiée" /></div>
-    <h3 class="rubrique">Sa vidéo (NotebookLM)</h3>
+    <h3 class="rubrique">Son podcast (NotebookLM)</h3>
     <pre>{a.consigne}</pre>
   </details>
 

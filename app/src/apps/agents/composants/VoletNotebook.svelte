@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Préparer le podcast vidéo dans NotebookLM : tout est prêt à copier, Luther fait les gestes là-bas (spec §44).
+  // Préparer le podcast audio à deux voix dans NotebookLM : tout est prêt à copier, Luther fait les gestes là-bas (spec §44).
   // NotebookLM n'offre pas d'accès automatique pour un compte gratuit : rien ne s'y envoie depuis l'application.
   import Volet from '../../../ui/Volet.svelte';
   import { regler } from '../depot.ts';
@@ -44,13 +44,13 @@
       {#if !texte.trim()}<p class="rappel">Colle d’abord une veille dans la zone de {agent.nom}.</p>{/if}
     </div></div>
     <div class="etape"><b>{liens.length ? 4 : 3}</b><div>
-      <p>Studio, « Résumé vidéo » (Video Overview), le crayon pour personnaliser : format Explication, langue français (Canada), colle la consigne, puis Générer.</p>
+      <p>Studio, « Résumé audio » (Audio Overview), le crayon pour personnaliser : format Discussion approfondie, langue français, colle la consigne dans « Que doivent aborder les animateurs ? », puis Générer.</p>
       <Copier texte={agent.consigne} label="Copier la consigne" fait="Consigne copiée" />
     </div></div>
     <div class="etape"><b>{liens.length ? 5 : 4}</b><div>
-      <p>Quand la vidéo est prête (parfois plus de 30 minutes), télécharge-la (⋮, Télécharger), puis range-la ici.</p>
+      <p>Quand le podcast est prêt (souvent quelques minutes), télécharge-le (⋮, Télécharger), puis range-le ici.</p>
       <button type="button" class="valider" onclick={onepisode}>Ajouter l’épisode</button>
     </div></div>
-    <p class="rappel">Le compte NotebookLM est le tien : c’est toi qui le crées et qui génères la vidéo. L’application prépare tout le reste.</p>
+    <p class="rappel">Le compte NotebookLM est le tien : c’est toi qui le crées et qui génères le podcast. L’application prépare tout le reste.</p>
   </div>
 </Volet>

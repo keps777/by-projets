@@ -74,7 +74,7 @@ export function urlMedia(id: string): Promise<string | null> {
         if (!sb || !magasin.userId) return null;
         const { data, error } = await sb.storage.from(BUCKET).download(chemin(id));
         if (error || !data) return null;
-        const type: MediaLocal['type'] = data.type.startsWith('video/') ? 'video' : 'image';
+        const type: MediaLocal['type'] = data.type.startsWith('video/') || data.type.startsWith('audio/') ? 'video' : 'image';
         m = { id, type, mime: data.type, taille: data.size, blob: data, envoye: 1, cree: Date.now() };
         await db.media.put(m);
       }
