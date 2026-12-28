@@ -7,7 +7,7 @@ Application `batir` (`/batir`) : bâtir ma relation avec les personnes que je ch
 - `/batir` : « Moi et qui ? », une carte « <nom> et Moi » par personne (pierres du mois) et « Ajouter une personne » (un nom par ligne pour en ajouter plusieurs ; « et Moi » à la fin est retiré, les doublons ignorés).
 - `/batir/p/<id>` : la personne, titre « <nom> et Moi », retour vers la liste.
 - « Mettre « <nom> et Moi » sur l'écran d'accueil » : l'iPhone ne le permet que depuis Safari. La page `/batir/p/…` est servie sans manifeste (`applis/batir-personne.html`), avec « <nom> et Moi » comme nom d'icône ; depuis l'app installée, on copie le lien pour l'ouvrir dans Safari.
-- Icône : deux cœurs qui se fondent, la partie commune en rouge.
+- Icône (Bâtir et chaque « … et Moi ») : un seul cœur, contour noir sans remplissage, ruban rouge de la suite.
 - « Retirer cette personne » (feuille du prénom, deux touchers) n'efface que ses fiches.
 - Le lien se choisit à l'ajout (« Sans préciser » par défaut ; en collant plusieurs noms, il vaut pour tous) et se change dans la feuille du prénom. Changer de lien n'efface rien : ce qui a été noté sous un autre lien reste et revient si on y retourne. La liste montre le lien sous le nom.
 
