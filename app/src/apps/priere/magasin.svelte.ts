@@ -8,7 +8,8 @@ import { magasin } from '../../data/magasin.svelte.ts';
 import { toasts } from '../../ui/toast.svelte.ts';
 import { ecrireFiche, enregistrerTemps, fiches, lireFiche, pointParCode, supprimerFiche, tempsParJour } from '../commun/donnees.ts';
 import { poserLigne } from './logique.ts';
-import { REGLAGES, type Ligne, type Personne, type Projet, type Reglages, type Seance, type Sujet } from './modele.ts';
+import { basculer } from './bulletins.ts';
+import { REGLAGES, type Bulletin, type Ligne, type Personne, type Projet, type Reglages, type Seance, type Sujet } from './modele.ts';
 
 export const CODE = 'PA';
 
@@ -65,6 +66,32 @@ export function ajouterPersonne(nom: string, cercle = 'Autres', pour = ''): Pers
   const p: Personne = { id: nouvelId(), nom: n, cercle, pour: pour.trim(), porte: [] };
   ecrirePersonne(p);
   return p;
+}
+
+// ---- les bulletins de prière
+const BULLETIN = 'priere:bulletin:';
+export const bulletins = (): Bulletin[] => liste<Bulletin>(BULLETIN);
+export const ecrireBulletin = (b: Bulletin): void => ecrireFiche(BULLETIN + b.id, b);
+export const retirerBulletin = (id: string): void => supprimerFiche(BULLETIN + id);
+export function ajouterBulletin(titre: string, textes: readonly string[]): Bulletin | null {
+  if (!textes.length) return null;
+  const b: Bulletin = { id: nouvelId(), titre: titre.trim() || 'Mon bulletin', cree: aujourdhui(), sujets: textes.map((texte) => ({ id: nouvelId(), texte })), faits: {} };
+  ecrireBulletin(b);
+  return b;
+}
+/** « J'ai prié » sur un point ; rend vrai s'il est maintenant coché. */
+export function cocher(id: string, sujet: string, jour: Jour): boolean {
+  const b = bulletins().find((x) => x.id === id);
+  if (!b) return false;
+  const apres = basculer(b, sujet, jour);
+  ecrireBulletin(apres);
+  return !!apres.faits[jour]?.includes(sujet);
+}
+
+/** Le temps par jour, le chrono en cours compris. */
+export function parJourVif(base: Map<Jour, number> = parJour()): Map<Jour, number> {
+  const jour = jourChrono();
+  return jour ? new Map(base).set(jour, (base.get(jour) ?? 0) + secondesChrono()) : base;
 }
 
 // ---- les grâces (le psaume du jour)

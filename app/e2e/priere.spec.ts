@@ -13,6 +13,15 @@ async function vieillir(page: Page, secondes: number): Promise<void> {
   await page.reload();
 }
 
+/** Le chrono libre lancé il y a plus longtemps : le temps total et l'onglet actif vieillissent ensemble. */
+async function vieillirOnglet(page: Page, secondes: number): Promise<void> {
+  await page.evaluate((s) => {
+    const l = JSON.parse(localStorage.getItem('luther-life:priere:libre') ?? 'null') as { depuis: number } | null;
+    if (l?.depuis) localStorage.setItem('luther-life:priere:libre', JSON.stringify({ ...l, depuis: l.depuis - s * 1000 }));
+  }, secondes);
+  await vieillir(page, secondes);
+}
+
 /** Change d'écran sans recharger (un rechargement dans la milliseconde couperait l'écriture locale en cours). */
 const va = (page: Page, chemin: string) => page.evaluate((c) => { history.pushState(null, '', c); dispatchEvent(new PopStateEvent('popstate')); }, chemin);
 
@@ -175,4 +184,122 @@ test('le cahier : personnes, sujets, réponse, grâces ; jour difficile et temps
   await page.getByRole('button', { name: 'Merci seul' }).click();
   await expect(page.getByRole('heading', { name: 'Merci' })).toBeAttached();
   await expect(page.getByRole('button', { name: 'Amen', exact: true })).toBeVisible();
+});
+
+const VINGT = ['Sujets de la semaine', ...Array.from({ length: 20 }, (_, i) => `${i + 1}. Sujet numéro ${i + 1}`)].join('\n');
+
+test('un geste pour le chrono, des onglets qui se remplissent, un bulletin de vingt sujets', async ({ page }) => {
+  await page.goto('/priere');
+  await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 0 min/ })).toBeVisible();
+
+  // Le bulletin : collé, lu, coché à la puce.
+  await onglet(page, 'Bulletins');
+  await page.getByRole('button', { name: 'Nouveau bulletin' }).click();
+  const feuille = page.getByRole('dialog', { name: 'Nouveau bulletin' });
+  await feuille.getByLabel('Les sujets').fill(VINGT);
+  await expect(feuille.getByText('20 sujets lus')).toBeVisible();
+  await feuille.getByRole('button', { name: 'Créer · 20 sujets' }).click();
+  await expect(page.getByRole('heading', { name: 'Sujets de la semaine' })).toBeVisible();
+  await page.getByRole('button', { name: /Sujet numéro 1$/ }).click();
+  await page.getByRole('button', { name: /Sujet numéro 2$/ }).click();
+  await expect(page.getByRole('main').getByRole('status')).toHaveText('2/20');
+
+  // Un seul geste depuis l'accueil.
+  await onglet(page, 'Aujourd’hui');
+  await page.getByRole('button', { name: 'Lancer le chrono' }).click();
+  await expect(page.getByRole('heading', { name: 'Chrono de prière' })).toBeAttached();
+  await page.getByRole('button', { name: /^Merci, / }).click();
+  await expect(page.getByRole('button', { name: /^Merci, .*en prière/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('En prière · Merci')).toBeVisible();
+  await page.getByLabel('Merci pour').fill('La santé');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Merci pour la santé')).toBeVisible();
+  await page.waitForTimeout(500);
+  await vieillirOnglet(page, 300);
+
+  // Tout est là après un rechargement ; on passe au bulletin, le merci garde son temps.
+  await expect(page.getByRole('button', { name: /^Merci, 05:0\d, en prière/ })).toBeVisible();
+  await page.getByRole('button', { name: /^Sujets de la semaine, 00:0\d, 2\/20/ }).click();
+  await expect(page.getByRole('button', { name: /^Merci, 05:0\d$/ })).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: /Sujet numéro 3$/ }).click();
+  await expect(page.getByRole('main').getByRole('status')).toHaveText('3/20');
+  await page.waitForTimeout(500);
+  await vieillirOnglet(page, 600);
+  await expect(page.getByRole('button', { name: /^Sujets de la semaine, 10:0\d, 3\/20, en prière/ })).toBeVisible();
+
+  // Fermer laisse courir ; la pause arrête tout.
+  await page.getByRole('button', { name: '‹ Fermer' }).click();
+  await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 15 min/ })).toBeVisible();
+  await page.getByRole('button', { name: /^Revenir au chrono · 15:/ }).click();
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByText('En pause', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Reprendre' }).click();
+
+  await page.getByRole('button', { name: 'Amen', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Amen.' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Merci' })).toContainText('5 min');
+  await expect(page.getByText('1 point de bulletin prié · 1 merci')).toBeVisible();
+  await page.getByRole('button', { name: 'Enregistrer 15 min' }).click();
+  await expect(page.getByRole('heading', { name: 'Ton psaume.' })).toBeVisible();
+
+  await va(page, '/priere');
+  await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 15 min, cette semaine 15 min/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Lancer le chrono' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Sujets de la semaine : 3 sur 20 priés aujourd’hui' })).toBeVisible();
+
+  // Modifier garde les coches ; « Prier » sur la carte relance le chrono sur le bulletin.
+  await page.getByRole('link', { name: /^Sujets de la semaine/ }).click();
+  await page.getByRole('button', { name: 'Modifier' }).click();
+  const corriger = page.getByRole('dialog', { name: 'Modifier le bulletin' });
+  await corriger.getByLabel('Les sujets').fill((await corriger.getByLabel('Les sujets').inputValue()).replace('Sujet numéro 20', 'Le réveil'));
+  await corriger.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByRole('main').getByRole('status')).toHaveText('3/20');
+  await expect(page.getByRole('button', { name: /Le réveil$/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Prier ce bulletin' }).click();
+  await expect(page.getByRole('button', { name: /^Sujets de la semaine, .*en prière/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Amen', exact: true }).click();
+  await page.getByRole('button', { name: 'Ne pas enregistrer' }).click();
+  await page.getByRole('button', { name: 'Toucher encore pour effacer ce temps' }).click();
+  await expect(page.getByRole('button', { name: 'Lancer le chrono' })).toBeVisible();
+
+  // Le compte-rendu (point PA) a le temps.
+  await va(page, '/rapports');
+  await expect(page.getByRole('button', { name: 'PA : modifier les valeurs' })).toContainText(/15/);
+});
+
+test('des objectifs comme dans Luther Life, nourris par la même saisie', async ({ page }) => {
+  await page.goto('/priere/projets');
+  await page.getByRole('button', { name: 'Nouvel objectif' }).click();
+  const feuille = page.getByRole('dialog', { name: 'Nouvel objectif' });
+  await feuille.getByRole('button', { name: 'Par semaine' }).click();
+  await feuille.getByRole('button', { name: '7 h', exact: true }).click();
+  await feuille.getByRole('button', { name: 'Me le fixer' }).click();
+  await expect(page.getByRole('button', { name: /Prier 7 h par semaine 0 min \/ 7 h Reste 7 h cette semaine/ })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Nouvel objectif' }).click();
+  await feuille.getByLabel('Minutes').fill('30');
+  await feuille.getByLabel('Heures').fill('');
+  await feuille.getByLabel('Son nom').fill('La garde du matin');
+  await feuille.getByRole('button', { name: 'Me le fixer' }).click();
+
+  await va(page, '/priere/temps-fait');
+  await page.getByRole('button', { name: 'Plus', exact: true }).click();
+  await page.getByRole('button', { name: 'Ajouter 35 min' }).click();
+  await va(page, '/priere/projets');
+  await expect(page.getByRole('button', { name: /La garde du matin 35 min \/ 30 min ✓ Atteint aujourd’hui/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Prier 7 h par semaine 35 min \/ 7 h/ })).toBeVisible();
+
+  await va(page, '/priere');
+  await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 35 min sur 30 min/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^La garde du matin/ })).toBeVisible();
+
+  // Archiver retire l'objectif, pas le temps.
+  await va(page, '/priere/projets');
+  await page.getByRole('button', { name: /La garde du matin/ }).click();
+  const corriger = page.getByRole('dialog', { name: 'Modifier l’objectif' });
+  await corriger.getByRole('button', { name: /^Archiver/ }).click();
+  await corriger.getByRole('button', { name: 'Toucher encore pour archiver' }).click();
+  await expect(page.getByRole('button', { name: /La garde du matin/ })).toHaveCount(0);
+  await va(page, '/priere');
+  await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 35 min, cette semaine 35 min/ })).toBeVisible();
 });

@@ -4,12 +4,14 @@ Application de la suite (§20) à l'adresse `/priere`. Point du rapport **PA**, 
 Référence visuelle : maquette « Prier, seul devant Dieu » (Le Signet, nuit par défaut et jour). L'application démarre vide : aucun nom ni chiffre d'exemple.
 
 ## Navigation
-Onglets : **Aujourd'hui · Projets · Cahier · Parcours**. Le Cahier a quatre vues : Mercis, Sujets, Personnes, Psaumes.
+Onglets : **Aujourd'hui · Bulletins · Projets · Cahier · Parcours**. Le Cahier a quatre vues : Mercis, Sujets, Personnes, Psaumes.
 
 | Adresse | Écran |
 |---|---|
 | `/priere` | Aujourd'hui |
+| `/priere/chrono` | Le chrono libre, avec ses onglets de prière |
 | `/priere/seance` | La prière guidée |
+| `/priere/bulletins` · `/priere/bulletin/:id` | Les bulletins de prière |
 | `/priere/grace` · `/priere/difficile` · `/priere/eux/:id` | Une grâce · Je n'ai pas envie · Prier avec eux |
 | `/priere/cahier` · `/sujets` · `/personnes` · `/psaumes/:jour` · `/exauce/:id` | Le Cahier |
 | `/priere/projets` · `/priere/projet/:id` | Projets |
@@ -18,11 +20,31 @@ Onglets : **Aujourd'hui · Projets · Cahier · Parcours**. Le Cahier a quatre v
 Les anciennes adresses (`jusquici`, `psaume`, `p/…`, `temps`) mènent à leur remplaçant.
 
 ## Aujourd'hui
-- Le **ciel** : un point par grâce de l'année, le nombre au centre.
-- « Ta prière · N min » : les cinq moments et leur durée ; toucher un moment le prie **seul** ; « Régler ».
+Dans cet ordre :
+- **Mon temps**, d'un coup d'œil : aujourd'hui en grand, la semaine (depuis lundi), le mois, les sept derniers jours en barres ; le trait de l'**objectif du jour** s'il existe. Le chrono en cours compte. La carte mène au Parcours et dit que le temps est noté au compte-rendu (point PA).
+- Les **objectifs** en cours (deux au plus), avec leur barre ; mène à Projets.
+- Les **bulletins** et leur avancement du jour (ou l'invitation à coller le premier).
+- « Ta prière · N min » : les cinq moments et leur durée ; toucher un moment le prie **seul** ; « Régler » ; bouton **Prier · N min** (la prière guidée).
 - « À porter aujourd'hui » : les sujets et personnes qui attendent.
 - « Hier, tu as dit » : la décision (ou ce qui a été entendu) du dernier temps, à cocher quand c'est fait. Elle reste tant qu'elle n'est pas faite ; faite, elle disparaît le lendemain.
-- « + Une grâce », « Je n'ai pas envie », bouton **Prier · N min**.
+- Le **ciel** : un point par grâce de l'année, le nombre au centre.
+- « + Une grâce », « Je n'ai pas envie ».
+
+Le bouton noir du bas est **Lancer le chrono** : un seul geste. Si un temps court déjà, il y ramène (« Revenir au chrono », « Revenir à la prière ») ; un temps arrêté et jamais noté propose « Enregistrer mon temps ».
+
+## Le chrono libre et ses onglets
+- Le total en grand. Le chrono est **celui du point PA** (un seul à la fois, le même que dans l'onglet Jour de Luther Life) ; il survit au rechargement ; « Fermer » le laisse courir.
+- Des **onglets en tuiles** : Louange, Repentance, Merci, Demandes, Attente, puis un par bulletin. Toucher une tuile la rend active : elle **se remplit** (encre qui monte, repère rouge « en prière »), son temps s'affiche ; les autres gardent le leur. La jauge d'un moment suit sa durée réglée, celle d'un bulletin ses points priés.
+- Sous les tuiles, le contenu de l'onglet actif : un nom de Dieu (Louange) ; « Dis-Lui » (Repentance, rien n'est écrit) ; « Merci pour… » (Merci, va au psaume du jour) ; les sujets et personnes qui attendent, à cocher (Demandes) ; « J'entends… » (Attente) ; les points du bulletin à cocher.
+- **Pause** (le temps ne compte plus) puis « Reprendre » ; toucher une tuile reprend aussi.
+- **Amen** : bilan avec les minutes corrigeables, le détail par onglet, les sujets priés, « J'ai entendu », « Je vais obéir » ; « Enregistrer N min », « Reprendre », « Ne pas enregistrer » (deux appuis ; les coches des bulletins restent).
+- Un onglet effleuré moins de 30 secondes n'est pas compté dans les moments (il ne fait pas avancer un projet en jours).
+
+## Les bulletins de prière
+- **Nouveau bulletin** : un titre et un texte collé, un sujet par ligne. Les numéros et les puces (« 1. », « 1) », « - », « • ») sont reconnus ; les lignes de suite restent avec leur sujet ; ce qui précède le premier numéro sert de titre si le titre est vide. L'aperçu dit combien de sujets sont lus.
+- Toucher la puce (ou la ligne) dit **« j'ai prié »** pour aujourd'hui ; compteur « 7/20 ». Chaque jour repart de zéro ; les jours passés sont gardés (« Hier : 12/20 »).
+- « Prier ce bulletin » lance le chrono sur son onglet (ou y passe s'il court déjà).
+- Modifier garde les coches des sujets inchangés. Supprimer : deux appuis.
 
 ## La prière guidée
 **Louange → Repentance → Merci → Demandes → Attente → Amen → Ton psaume.** Chaque moment peut aussi se prier seul (puis Amen).
@@ -51,12 +73,21 @@ Les anciennes adresses (`jusquici`, `psaume`, `p/…`, `temps`) mènent à leur 
 - **Il a répondu** : la chaîne des jours jusqu'à la réponse ; date et « comment » corrigeables ; retour « encore en attente » ; « Revenir remercier » ajoute une ligne au psaume.
 
 ## Projets
+### Objectifs de temps (comme dans Luther Life)
+- Un objectif **par jour, par semaine, par mois, ou un total avant une date** (la date est facultative).
+- C'est un **vrai sous-projet** du projet relié au point PA, avec une mesure « Temps » (secondes) : il se voit aussi dans Luther Life et se nourrit de la même saisie. Rien n'est saisi deux fois.
+- La carte montre le fait, la cible, la barre, ce qui reste et, pour la semaine, le mois ou le total daté, le rythme **par jour** nécessaire. Le chrono en cours compte.
+- Modifier le nom ou la cible ; **Archiver** (deux appuis) retire l'objectif sans effacer aucun temps.
+- Les sous-projets à temps déjà créés dans Luther Life sur ce projet apparaissent aussi.
+- Si le point PA n'est relié à aucun projet, l'écran le dit.
+
+### Défis en jours
 - Un nom, une durée (7, 21, 40, 90 jours), un mode (Merci, Louange, Demandes, Attente).
 - Le **jour** courant = jours priés + 1 : un jour manqué ne fait rien perdre. Un jour est prié dès qu'une séance enregistrée contient le moment du projet ; on peut aussi toucher un jour du chemin pour le cocher ou le décocher.
 - « Prier le jour N » ouvre le moment du projet.
 
 ## Parcours
-- L'année en rayons (un par jour, longueur = temps), le total « seul avec Lui », la part de chaque moment (séances guidées), cette semaine, grâces, réponses.
+- L'année en rayons (un par jour, longueur = temps), le total « seul avec Lui », la part de chaque moment (séances guidées et chrono libre), cette semaine, grâces, réponses.
 - **Une journée** : les temps sur un cadran de 24 h, ce que j'ai dit, entendu, décidé (les deux derniers corrigeables) ; « Retirer » (deux appuis) efface un temps noté par erreur, aussi au point PA.
 - **Un temps déjà fait** : minutes (± 5, ou saisie directe), aujourd'hui, hier ou une date passée, moment.
 - **Réglages** : durée de chaque moment (0 = on le saute), son doux, écran noir pendant l'attente.
@@ -70,11 +101,12 @@ Les passages affichés sont ceux de la maquette, en **Louis Segond 1910**, écri
 | `priere:sujet:<id>` | texte, date, jours portés, exaucement (date, comment), *qui*, *rythme* |
 | `priere:personne:<id>` | prénom, cercle, ce que je demande, jours portés |
 | `priere:psaume:<jour>` | les lignes (mercis) du jour, avec *l'heure* |
-| `priere:seance:<id>` | jour, heure, durée, secondes par moment, mercis, demandes, entendu, obéir, fait le |
+| `priere:seance:<id>` | jour, heure, durée, secondes par moment, mercis, demandes, entendu, obéir, fait le, *bulletins priés* |
+| `priere:bulletin:<id>` | titre, date, sujets (identifiant, texte), coches par jour |
 | `priere:projet:<id>` | nom, durée, mode, jours priés |
 | `priere:reglages` | durées, son, écran noir |
 
-Les champs en italique sont nouveaux et facultatifs : les fiches déjà écrites restent lisibles telles quelles. La séance en cours est gardée sur l'appareil.
+Les champs en italique sont nouveaux et facultatifs : les fiches déjà écrites restent lisibles telles quelles. La séance guidée et le chrono libre en cours sont gardés sur l'appareil. Les objectifs ne sont pas des fiches : ce sont des sous-projets de Luther Life (aucune table ni colonne de plus).
 
 ## Pas fait
 Rappels de prière (ils demandent un travail côté serveur), dictée intégrée (le clavier de l'iPhone la fait).

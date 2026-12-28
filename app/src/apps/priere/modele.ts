@@ -19,6 +19,13 @@ export interface Sujet { id: string; texte: string; cree: Jour; porte: Jour[]; e
 export interface Personne { id: string; nom: string; cercle: string; pour: string; porte: Jour[] }
 export const CERCLES = ['Famille', 'Frères et sœurs', 'Conducteurs', 'Disciples', 'Âmes', 'Amis', 'Autres'] as const;
 
+/** Un bulletin de prière : des sujets à cocher chaque jour. `faits` : les sujets priés, jour par jour. */
+export interface Point { id: string; texte: string }
+export interface Bulletin { id: string; titre: string; cree: Jour; sujets: Point[]; faits: Record<Jour, string[]> }
+
+/** Ce qu'un temps a donné à un bulletin. */
+export interface BulletinPrie { id: string; titre: string; secondes: number; pries: number }
+
 /** Un temps de prière terminé. */
 export interface Seance {
   id: string; jour: Jour; /** Minutes depuis minuit ; null si inconnue. */ debut: number | null; secondes: number;
@@ -27,6 +34,7 @@ export interface Seance {
   obei?: Jour;
   /** La saisie du temps au point PA. */
   saisie?: string;
+  bulletins?: BulletinPrie[];
 }
 
 export const DUREES_PROJET = [7, 21, 40, 90] as const;

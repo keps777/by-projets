@@ -17,9 +17,14 @@
   import Journee from './ecrans/Journee.svelte';
   import Temps from './ecrans/Temps.svelte';
   import Reglages from './ecrans/Reglages.svelte';
+  import Chrono from './ecrans/Chrono.svelte';
+  import Bulletins from './ecrans/Bulletins.svelte';
+  import Bulletin from './ecrans/Bulletin.svelte';
   import Enregistrer from './composants/Enregistrer.svelte';
+  import { etatChrono } from './magasin.svelte.ts';
+  import { ouvrirLibre } from './chrono.svelte.ts';
   import { routeur } from '../../routeur.svelte.ts';
-  import { ui } from './etat.svelte.ts';
+  import { garderLibre, ui } from './etat.svelte.ts';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
   const segments = $derived((params.reste ?? '').split('/'));
@@ -32,11 +37,20 @@
     if (ANCIENNES[vue]) routeur.aller(ANCIENNES[vue], true);
     // L'adresse réelle, pas la vue : après l'enregistrement, on est déjà parti vers « Ton psaume ».
     else if (!ui.priere && routeur.chemin === '/priere/seance') routeur.aller('/priere', true);
+    else if (!ui.libre && routeur.chemin === '/priere/chrono') {
+      // Un chrono lancé ailleurs (onglet Jour) s'ouvre avec ses onglets ; sans chrono, rien à montrer.
+      if (etatChrono() === 'cours' && !ui.priere) ouvrirLibre(); else routeur.aller('/priere', true);
+    }
   });
+  // Le temps a été noté ou effacé ailleurs : les onglets n'ont plus d'objet.
+  $effect(() => { if (ui.libre && etatChrono() === 'repos') garderLibre(null); });
 </script>
 
 <div class="priere">
   {#if vue === 'seance' && ui.priere}<Seance />
+  {:else if vue === 'chrono' && ui.libre}<Chrono />
+  {:else if vue === 'bulletins'}<Bulletins />
+  {:else if vue === 'bulletin' && id}{#key id}<Bulletin {id} />{/key}
   {:else if vue === 'grace'}<Grace />
   {:else if vue === 'difficile'}<Difficile />
   {:else if vue === 'eux'}<Eux {id} />

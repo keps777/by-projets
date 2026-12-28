@@ -10,7 +10,8 @@
   import { chemin, trace } from '../dessins.ts';
   import { ETAPES, VERSETS } from '../contenu.ts';
   import { NOMS_MOMENTS } from '../modele.ts';
-  import { jourCourt, prier } from '../etat.svelte.ts';
+  import { jourCourt, prier, ui } from '../etat.svelte.ts';
+  import { lancerChrono } from '../chrono.svelte.ts';
 
   let { id }: { id: string } = $props();
   const jour = $derived(aujourdhui());
@@ -21,7 +22,7 @@
   let feuille = $state<string | null>(null);
 
   const action = $derived(!p ? null : fini(p) ? { label: 'Nouveau projet', onclick: () => (feuille = 'nouveau') }
-    : { label: faitAujourdhui ? `Jour ${courant} prié. Prier encore` : `Prier le jour ${courant}`, onclick: () => prier(p.mode) });
+    : { label: faitAujourdhui ? `Jour ${courant} prié. Prier encore` : `Prier le jour ${courant}`, onclick: () => (ui.libre ? lancerChrono(p.mode) : prier(p.mode)) });
 </script>
 
 <Coque titre={p?.nom ?? 'Projet'} retour="/priere/projets" {action}>

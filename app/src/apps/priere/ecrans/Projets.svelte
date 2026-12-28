@@ -2,6 +2,9 @@
   // Ce que je porte dans la durée : le premier projet en cadran, les autres en dessous.
   import Coque from '../../commun/Coque.svelte';
   import FeuilleProjet from '../composants/FeuilleProjet.svelte';
+  import FeuilleObjectif from '../composants/FeuilleObjectif.svelte';
+  import Objectifs from '../composants/Objectifs.svelte';
+  import { objectifs, projetRelie } from '../objectifs-ll.svelte.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { projets } from '../magasin.svelte.ts';
@@ -13,7 +16,9 @@
   // En cours d'abord (le plus récent en tête), les finis à la fin.
   const liste = $derived(projets().reverse().sort((a, b) => Number(fini(a)) - Number(fini(b))));
   const premier = $derived(liste[0]);
-  let feuille = $state<string | null>(null);
+  let feuille = $state<string | null>(null), objectif = $state<string | null>(null);
+  const suivis = $derived(objectifs());
+  const relie = $derived(!!projetRelie());
 
   const traits = $derived.by(() => {
     if (!premier) return [];
@@ -25,7 +30,17 @@
   });
 </script>
 
-<Coque titre="Ce que je porte." surtitre="Projets" action={{ label: 'Nouveau projet', onclick: () => (feuille = 'nouveau') }} onglets={onglets('projets')}>
+<Coque titre="Ce que je porte." surtitre="Objectifs et projets" action={{ label: 'Nouvel objectif', desactive: !relie, onclick: () => (objectif = 'nouveau') }} secondaire={{ label: 'Nouveau projet', onclick: () => (feuille = 'nouveau') }} onglets={onglets('projets')}>
+  <h2 class="rubrique titre">Objectifs de temps</h2>
+  {#if suivis.length}
+    <Objectifs liste={suivis} ouvrir={(id) => (objectif = id)} />
+  {:else if relie}
+    <button type="button" class="carte" onclick={() => (objectif = 'nouveau')}><span class="sf vide-titre">Aucun objectif</span><span class="petit">Par jour, par semaine, par mois, ou un total avant une date.</span></button>
+  {:else}
+    <p class="discret">Relie le point « PA » à un projet dans les Réglages de Luther Life pour te fixer un objectif.</p>
+  {/if}
+
+  <h2 class="rubrique titre suite">Défis en jours</h2>
   {#if premier}
     <a class="cadran" href="/priere/projet/{premier.id}" aria-label="{premier.nom} : jour {jourCourant(premier, jour)} sur {premier.jours}">
       <svg viewBox="0 0 330 330" aria-hidden="true">
@@ -42,18 +57,16 @@
       {/each}
     </div>
   {:else}
-    <div class="cadran vide">
-      <svg viewBox="0 0 330 330" aria-hidden="true">
-        {#each Array.from({ length: 21 }, (_, i) => [point(165, 124, -90 + (i * 360) / 21), point(165, 154, -90 + (i * 360) / 21)]) as [de, a], i (i)}<path d="M{de[0].toFixed(1)} {de[1].toFixed(1)}L{a[0].toFixed(1)} {a[1].toFixed(1)}" stroke="var(--trait)" stroke-width="13" stroke-linecap="round" />{/each}
-      </svg>
-      <div><span class="nom sf">Aucun projet</span></div>
-    </div>
-    <p class="discret centre">Quelques jours pour un merci, un fardeau, une attente.</p>
+    <button type="button" class="carte" onclick={() => (feuille = 'nouveau')}><span class="sf vide-titre">Aucun projet</span><span class="petit">Quelques jours (7, 21, 40, 90) pour un merci, un fardeau, une attente.</span></button>
   {/if}
   <FeuilleProjet id={feuille} fermer={() => (feuille = null)} fait={(id) => routeur.aller(`/priere/projet/${id}`)} />
+  <FeuilleObjectif id={objectif} fermer={() => (objectif = null)} />
 </Coque>
 
 <style>
+  .titre { flex: none; margin: 0 0 10px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.09em; }
+  .vide-titre { display: block; font-size: 22px; }
+  .titre.suite { margin-top: 26px; }
   .cadran { display: block; position: relative; width: 100%; max-width: 310px; margin: 0 auto; flex: none; color: var(--encre); text-decoration: none; }
   svg { display: block; width: 100%; }
   .cadran div { position: absolute; inset: 18%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }

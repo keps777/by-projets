@@ -6,6 +6,7 @@ import { abandonnerChrono, arreterChrono, commencerChrono, ecrireProjet, ecrireS
 import { avances } from './projets.ts';
 import * as cours from './seance.ts';
 import type { Moment, Seance } from './modele.ts';
+import type { Onglets } from './libre.ts';
 import { preparerSon } from './son.ts';
 
 export interface Priere extends cours.Cours {
@@ -14,7 +15,24 @@ export interface Priere extends cours.Cours {
   mercis: string[]; portes: string[]; pardonne: boolean;
 }
 
-const CLE = 'luther-life:priere:seance';
+/** Le chrono libre en cours : les onglets, et ce qui s'est dit. */
+export interface Libre extends Onglets {
+  debut: number; amen: boolean;
+  entendu: string; obeir: string;
+  /** Clés des grâces écrites et identifiants des sujets portés pendant ce temps. */
+  mercis: string[]; portes: string[];
+  /** Points de bulletins cochés pendant ce temps : « bulletin:sujet ». */
+  coches: string[];
+}
+
+const CLE = 'luther-life:priere:seance', CLE_LIBRE = 'luther-life:priere:libre';
+
+function lireLibre(): Libre | null {
+  try {
+    const l = JSON.parse(localStorage.getItem(CLE_LIBRE) ?? 'null') as Libre | null;
+    return l && typeof l.passe === 'object' && Array.isArray(l.coches) ? l : null;
+  } catch { return null; }
+}
 
 function lire(): Priere | null {
   try {
@@ -25,6 +43,7 @@ function lire(): Priere | null {
 
 class Ui {
   priere = $state<Priere | null>(lire());
+  libre = $state<Libre | null>(lireLibre());
   /** La feuille d'enregistrement d'un chrono arrêté hors de la prière guidée. */
   fin = $state(false);
 }
@@ -36,10 +55,16 @@ export function garder(p: Priere | null): void {
 }
 export const changer = (c: Partial<Priere>): void => { if (ui.priere) garder({ ...ui.priere, ...c }); };
 
+export function garderLibre(l: Libre | null): void {
+  ui.libre = l;
+  try { if (l) localStorage.setItem(CLE_LIBRE, JSON.stringify(l)); else localStorage.removeItem(CLE_LIBRE); } catch { /* stockage indisponible */ }
+}
+
 /** Commence à prier (tout, ou un seul moment). Un temps arrêté et jamais enregistré passe d'abord ; une prière en cours reprend. */
 export function prier(seul: Moment | null = null): void {
   preparerSon();
   if (ui.priere) { routeur.aller('/priere/seance'); return; }
+  if (ui.libre && etatChrono() !== 'repos') { routeur.aller('/priere/chrono'); return; }
   if (etatChrono() === 'arret') { ui.fin = true; return; }
   commencerChrono();
   garder({ ...cours.creerCours(reglages().durees, seul, Date.now()), debut: Math.floor(maintenantLocal().minutes), amen: false, seul: !!seul, entendu: '', obeir: '', mercis: [], portes: [], pardonne: false });
