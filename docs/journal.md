@@ -2,6 +2,10 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 28 déc. 2026 — Icône de Bâtir
+
+- Un seul cœur, contour noir, pour Bâtir et chaque « … et Moi » (spec §36) ; mise en production avec l’accord de Luther.
+
 ## 28 déc. 2026 — Bâtir : trois liens (dirigeant, codisciple, future compagne)
 
 - Chaque personne peut avoir un lien, choisi à l'ajout ou dans la feuille du prénom ; sans lien, rien ne change. Quatre onglets propres à chaque lien, fonctions communes (pont, dates, questions, promesses, moments, icône) au bas d'Aujourd'hui. Spec §36, aucune migration.
