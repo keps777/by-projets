@@ -39,7 +39,7 @@
   const texte = $derived(nathan ? messageNathan(liste.filter((r) => r.jours !== null)) : derniere ? texteVeille(a, derniere, dateCourte(derniere.jour, true)) : '');
   const base = (appId: string) => APPLIS.find((x) => x.id === appId)?.base ?? '/';
   const lie = $derived(a.lie ? APPLIS.find((x) => x.id === a.lie) ?? null : null);
-  // Winston : le rythme de la semaine de Winning - Luther IA (vidéos, LinkedIn), que ses idées viennent remplir.
+  // MentorIA : le rythme de la semaine de Winning - Luther IA (vidéos, LinkedIn), que ses idées viennent remplir.
   const aPublier = $derived(a.lie === 'winning-luther-ia' ? rythme(semaine(lundi(jour)), reglages(), vagueDans(rendezVous().map((r) => r.v), lundi(jour))).filter((l) => l.geste === 'video' || l.geste === 'linkedin') : []);
 
   // Ouvrir la zone, c'est lire la dernière veille.
@@ -129,7 +129,7 @@
   {/if}
 
   {#if nathan}
-    <h2 class="rubrique g-etiq">{liste.filter((r) => r.jours !== null).length ? 'Ce que Appius te dit' : 'Rien à te reprocher aujourd’hui'}</h2>
+    <h2 class="rubrique g-etiq">{liste.filter((r) => r.jours !== null).length ? 'Ce qu’Appius te dit' : 'Rien à te reprocher aujourd’hui'}</h2>
     <ul class="g-liste">
       {#each liste as r (r.app.id)}
         <li>

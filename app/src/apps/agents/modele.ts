@@ -55,16 +55,16 @@ export const AGENTS: Agent[] = [
     mission: 'Les nouvelles vidéos de GodLogic Apologetics : les arguments, les réponses aux objections, comment s’en servir pour témoigner.',
     sources: ['https://www.youtube.com/@godlogicapologetics/videos'],
     consigne: '', notebook: '' },
-  { id: 'ztf', nom: 'Zacharie', theme: 'Les enseignements du Fr TA', sigle: 'Z', genre: 'veille', rythme: 7,
-    mission: 'Les enseignements du Fr TA sur la chaîne ZTF Ministry : le message, les versets, ce que je dois mettre en pratique.',
-    sources: [],
+  { id: 'ztf', nom: 'Théo', theme: 'Les enseignements du Fr TA', sigle: 'Th', genre: 'veille', rythme: 7,
+    mission: 'Les enseignements de Frère Théodore Andoseh (Fr TA) sur ZTF Ministry : le message, les versets, ce que je dois mettre en pratique.',
+    sources: ['https://soundcloud.com/rvcast', 'https://podcasts.apple.com/podcast/id1178781292', 'https://articles4revival.com/category/video/yt-channel-ztfministry/'],
     consigne: '', notebook: '' },
-  { id: 'wli', nom: 'Winston', theme: 'Luther AI : contenus et buzz', sigle: 'W', genre: 'veille', rythme: 3, lie: 'winning-luther-ia',
+  { id: 'wli', nom: 'MentorIA', theme: 'Luther AI : contenus et buzz', sigle: 'MI', genre: 'veille', rythme: 3, lie: 'winning-luther-ia',
     mission: 'Relié à Winning - Luther IA : des idées de contenu pour mes vidéos et LinkedIn, ce qui fait le buzz dans l’IA, et ce que les gens font de waouh avec l’IA sur les réseaux : ce qui captive beaucoup de monde, et aussi ce qui sert aux entrepreneurs et au monde du travail.',
     sources: ['https://www.producthunt.com/', 'https://theresanaiforthat.com/', 'https://news.ycombinator.com/'],
     consigne: '', notebook: '' }
 ];
-/** Les sections attendues dans la veille de Winston. */
+/** Les sections attendues dans la veille de MentorIA. */
 export const SECTIONS_ECHO = ['Propositions de contenu', 'En buzz dans l’IA', 'Waouh sur les réseaux'];
 export const IDS = AGENTS.map((a) => a.id);
 export const agentDeBase = (id: string): Agent | undefined => AGENTS.find((a) => a.id === id);
@@ -73,7 +73,7 @@ export const agentDeBase = (id: string): Agent | undefined => AGENTS.find((a) =>
 export interface Point { titre: string; clair: string; implique: string; source: string; /** La section (« # … ») où il est rangé. */ rubrique?: string }
 /** Une veille collée dans la zone de l'agent. */
 export type Publie = { geste: 'video' | 'linkedin'; jour: Jour };
-export interface Edition { id: string; agent: IdAgent; jour: Jour; points: Point[]; lue: boolean; /** Idées publiées, par rang du point (Winston, cochées aussi dans Winning - Luther IA). */ publies?: Record<number, Publie> }
+export interface Edition { id: string; agent: IdAgent; jour: Jour; points: Point[]; lue: boolean; /** Idées publiées, par rang du point (MentorIA, cochées aussi dans Winning - Luther IA). */ publies?: Record<number, Publie> }
 /** Un épisode vidéo fait avec NotebookLM, rangé dans la zone. */
 export interface Episode { id: string; agent: IdAgent; jour: Jour; titre: string; media: string | null; lien: string; vu: boolean }
 

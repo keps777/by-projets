@@ -1,4 +1,4 @@
-// Ce que Appius voit (spec §44) : le dernier jour où chaque application a servi, d'après ses fiches et le temps mis au rapport.
+// Ce qu’Appius voit (spec §44) : le dernier jour où chaque application a servi, d'après ses fiches et le temps mis au rapport.
 import { utcVersLocal } from '@core/dates.ts';
 import type { Jour } from '@core/types.ts';
 import { magasin } from '../../data/magasin.svelte.ts';

@@ -9,7 +9,7 @@
 
   let { agent, edition, texte, onfermer, onepisode }: {
     agent: Agent; edition: Edition | null;
-    /** Le texte à coller comme source (la veille, ou le message de Appius). */ texte: string;
+    /** Le texte à coller comme source (la veille, ou le message d’Appius). */ texte: string;
     onfermer: () => void; onepisode: () => void;
   } = $props();
   const NOTEBOOKLM = 'https://notebooklm.google.com/';

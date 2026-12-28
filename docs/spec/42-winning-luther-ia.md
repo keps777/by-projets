@@ -18,7 +18,7 @@ L'app démarre **vide** (aucune donnée d'exemple). Elle **n'envoie rien** : un 
 
 Onglets : Semaine · Personnes · Rendez-vous · Parcours.
 
-Winston (Agents IA, §44) : « Cette semaine » mène à ses idées de contenu ; une idée marquée publiée dans Winston coche le rond suivant (vidéo ou LinkedIn) de la semaine.
+MentorIA (Agents IA, §44) : « Cette semaine » mène à ses idées de contenu ; une idée marquée publiée dans MentorIA coche le rond suivant (vidéo ou LinkedIn) de la semaine.
 
 ## Règles
 - **Rythme** (semaine du lundi) : 2 vidéos (TikTok et Instagram), 1 publication LinkedIn, 1 tournoi IA en direct ; pendant une vague, 1 rencontre de mentorat. Toucher un rond coche, le toucher encore décoche. Une semaine est **tenue** quand toutes les cibles sont atteintes. Une coche rattrapée est datée du dimanche de sa semaine.

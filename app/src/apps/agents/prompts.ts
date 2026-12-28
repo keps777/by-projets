@@ -62,8 +62,8 @@ export const PROFILS: Record<IdAgent, Profil> = {
     video: 'Ton respectueux, jamais moqueur envers les musulmans. Rigueur sur les références (Bible et Coran). Termine par une phrase à reprendre.'
   },
   ztf: {
-    chasse: 'les enseignements du Fr TA sur la chaîne YouTube de ZTF Ministry',
-    ou: ['la chaîne YouTube de ZTF Ministry : enseignements parus depuis la dernière veille', 'leurs transcriptions'],
+    chasse: 'les enseignements de Frère Théodore Andoseh (Fr TA) diffusés par ZTF Ministry et la CMFI',
+    ou: ['le podcast officiel Radio Voice of the Cross (soundcloud.com/rvcast et Apple Podcasts) : les épisodes où T. Andoseh enseigne, parus depuis la dernière veille', 'la chaîne YouTube ZTF Ministry et sa liste sur articles4revival.com (site non officiel : dis-le quand un fait n’a que cette source)', 'la transcription, la description ou les notes de chaque enseignement ; si tu n’as pu ni écouter ni lire le message, ne l’invente pas : donne ce que tu as vérifié et dis-le'],
     filtre: 'le message central de chaque enseignement, fidèlement rendu',
     angle: 'les versets, ce que Dieu demande, et ce que Luther doit mettre en pratique cette semaine (un pas concret)',
     video: 'Ton recueilli et fidèle à l’enseignant. Cite les versets. Termine par une prière courte.'

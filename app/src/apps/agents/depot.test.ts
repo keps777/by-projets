@@ -22,7 +22,7 @@ afterEach(() => { vi.useRealTimers(); });
 
 describe('les agents', () => {
   it('démarrent avec les huit agents de départ, sans veille ni épisode', () => {
-    expect(agents().map((x) => x.nom)).toEqual(['Kanata', 'Amerigo', 'Kamer', 'IAlpha', 'Appius', 'Olympe', 'Apollos', 'Zacharie', 'Winston']);
+    expect(agents().map((x) => x.nom)).toEqual(['Kanata', 'Amerigo', 'Kamer', 'IAlpha', 'Appius', 'Olympe', 'Apollos', 'Théo', 'MentorIA']);
     expect(editions('ia')).toEqual([]);
     expect(episodes('ia')).toEqual([]);
   });
@@ -33,7 +33,7 @@ describe('les agents', () => {
     expect(agent('ztf')?.nom).toBe('Tite');
     expect(agent('ztf')?.rythme).toBe(14);
     remettre('ztf');
-    expect(agent('ztf')).toMatchObject({ nom: 'Zacharie', sources: [], rythme: 7, notebook: 'https://notebooklm.google.com/notebook/abc' });
+    expect(agent('ztf')).toMatchObject({ nom: 'Théo', sources: ['https://soundcloud.com/rvcast', 'https://podcasts.apple.com/podcast/id1178781292', 'https://articles4revival.com/category/video/yt-channel-ztfministry/'], rythme: 7, notebook: 'https://notebooklm.google.com/notebook/abc' });
     expect(agent('inconnu')).toBeNull();
   });
 });
@@ -60,7 +60,7 @@ describe('veilles et épisodes', () => {
   });
 });
 
-describe('Winston et Winning - Luther IA', () => {
+describe('MentorIA et Winning - Luther IA', () => {
   it('publier une idée coche le rythme de la semaine, annuler la retire', () => {
     const id = collerVeille('wli', '# Propositions de contenu\n## 3 outils pour réviser\nEn clair : une vidéo courte.\n# En buzz dans l’IA\n## Un nouveau modèle')!;
     const e = editions('wli')[0];

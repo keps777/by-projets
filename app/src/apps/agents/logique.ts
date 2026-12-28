@@ -1,4 +1,4 @@
-// Logique pure d'« Agents IA » (spec §44) : lire une veille collée, préparer NotebookLM, l'état de chaque agent, les reprises de Appius.
+// Logique pure d'« Agents IA » (spec §44) : lire une veille collée, préparer NotebookLM, l'état de chaque agent, les reprises d’Appius.
 import { ajouterJours, ecartJours } from '@core/dates.ts';
 import type { Jour } from '@core/types.ts';
 import type { Suivie } from './applis.ts';
@@ -103,7 +103,7 @@ export type Niveau = 'rappel' | 'reprise' | 'severe';
 export interface Reprise { app: Suivie; nom: string; jours: number | null; niveau: Niveau; texte: string }
 
 const joursMots = (n: number) => (n === 1 ? 'un jour' : `${n} jours`);
-/** Ce que Appius dit pour une application laissée de côté ; null si elle est à jour. */
+/** Ce qu’Appius dit pour une application laissée de côté ; null si elle est à jour. */
 export function reprise(app: Suivie, nom: string, derniere: Jour | null, jour: Jour): Reprise | null {
   if (!derniere) return { app, nom, jours: null, niveau: 'rappel', texte: `${nom} n’a encore rien vu de toi. Tu l’as voulue : ouvre-la aujourd’hui. ${app.motif}` };
   const jours = ecartJours(derniere, jour);
@@ -124,7 +124,7 @@ export function reprises(apps: { app: Suivie; nom: string; derniere: Jour | null
     .sort((a, b) => (a.jours === null ? 1 : 0) - (b.jours === null ? 1 : 0) || POIDS[b.niveau] - POIDS[a.niveau] || (b.jours ?? 0) / b.app.seuil - (a.jours ?? 0) / a.app.seuil);
 }
 
-/** Le message de Appius, à copier dans NotebookLM ou à garder. */
+/** Le message d’Appius, à copier dans NotebookLM ou à garder. */
 export function messageNathan(liste: Reprise[]): string {
   if (!liste.length) return 'Appius : rien à te reprocher aujourd’hui. Continue, et reste humble.';
   return ['Appius, à Luther :', '', ...liste.map((r) => `• ${r.texte} « ${r.app.verset} » (${r.app.ref})`)].join('\n');
