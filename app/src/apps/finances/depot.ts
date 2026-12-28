@@ -2,6 +2,7 @@
 import type { Jour } from '@core/types.ts';
 import { nouvelId } from '@core/ids.ts';
 import { ecrireFiche, fiches, supprimerFiche, PREFIXES } from '../commun/donnees.ts';
+import { refleter } from '../donner-a-dieu/rapport.ts';
 import { clePayee } from './logique/factures.ts';
 import { idVersement } from './logique/repartition.ts';
 import type { Depense, Don, Enveloppe, Facture, Objectif, Paie, Reglages, Revenu, Solde, TypeDon, Versement, Virement } from './logique/types.ts';
@@ -94,8 +95,15 @@ export function validerPaie(p: Paie): void {
 
 /** La dîme et l'offrande d'une paie ont un identifiant stable : on ne les compte pas deux fois. */
 export const idDon = (type: TypeDon, paie: Jour): string => `${type}-${paie}`;
-export const ecrireDon = (d: Don) => ecrire(`don:${d.id}`, d);
-export const supprimerDon = (id: string) => effacer(`don:${id}`);
+// Chaque don, noté ici ou dans « Donner à Dieu », compte une fois au point DON-DIEU du rapport (spec §41).
+export function ecrireDon(d: Don): void {
+  ecrire(`don:${d.id}`, d);
+  refleter(d.id, d);
+}
+export function supprimerDon(id: string): void {
+  effacer(`don:${id}`);
+  refleter(id, null);
+}
 export const ecrireSolde = (s: Solde) => ecrire(`solde:${s.jour}`, s);
 export const supprimerSolde = (jour: Jour) => effacer(`solde:${jour}`);
 

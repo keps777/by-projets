@@ -1,0 +1,24 @@
+/* Ce que « Donner à Dieu » ajoute au Signet (spec §41). */
+.donner-a-dieu .total { margin: 4px 0 0; font: 500 38px/1.15 var(--serif); font-variant-numeric: tabular-nums; }
+.donner-a-dieu section.epaisse .rubrique, .donner-a-dieu section.epaisse .discret { margin: 0; }
+.donner-a-dieu .barre { display: block; height: 10px; margin-bottom: 8px; border-radius: 5px; background: var(--cadre); overflow: hidden; }
+.donner-a-dieu .barre i { display: block; height: 100%; background: var(--encre); }
+.donner-a-dieu p.rubrique { margin: 14px 0 8px; }
+.donner-a-dieu p.ecriture { margin: 0 0 16px; }
+.donner-a-dieu .bloc-titre { margin: 26px 0 12px; font-size: 24px; }
+.donner-a-dieu .bloc { display: block; margin: 0 0 18px; }
+.donner-a-dieu .bloc > .rubrique { display: block; margin-bottom: 8px; }
+.donner-a-dieu .champ { min-height: 50px; }
+.donner-a-dieu .champ.montant { min-height: 72px; font: 500 34px var(--serif); text-align: center; }
+.donner-a-dieu .choix { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.donner-a-dieu .choix .puce { min-height: 44px; max-width: 100%; border-radius: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.donner-a-dieu .case { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 18px; font-size: 15px; }
+.donner-a-dieu .case input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--encre); }
+.donner-a-dieu .case small { display: block; margin-top: 2px; color: var(--gris); font-size: 13px; }
+.donner-a-dieu details summary { min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 8px; }
+.donner-a-dieu details summary::-webkit-details-marker { display: none; }
+.donner-a-dieu .alerte { color: var(--rouge); margin: -8px 0 16px; }
+.donner-a-dieu .ligne-carte .somme { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.donner-a-dieu .lien { display: inline-block; min-height: 44px; }
+.donner-a-dieu input, .donner-a-dieu textarea { font-family: var(--sans); }
+.donner-a-dieu input.montant { font-family: var(--serif); }
