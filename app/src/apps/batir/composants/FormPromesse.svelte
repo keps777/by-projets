@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { a } from '../logique.ts';
   import { untrack } from 'svelte';
   import Volet from '../../../ui/Volet.svelte';
   import type { Promesse } from '../modele.ts';
@@ -29,7 +30,7 @@
 <Volet ouvert={!!promesse} {onfermer} label="Une promesse">
   <form class="form" onsubmit={garder}>
     <h2>{existant ? 'Cette promesse' : 'Une promesse'}</h2>
-    <label>Ce que j’ai promis à {nom}<input class="champ" bind:value={texte} maxlength="140" autocomplete="off" /></label>
+    <label>Ce que j’ai promis {a(nom)}<input class="champ" bind:value={texte} maxlength="140" autocomplete="off" /></label>
     <label>Pour quel jour (facultatif)<input class="champ" type="date" bind:value={jour} /></label>
     <button type="submit" class="valider" disabled={!texte.trim()}>{existant ? 'Enregistrer' : 'Ajouter'}</button>
     {#if existant?.tenue}<button type="button" class="lien" onclick={remettre}>Remettre à tenir</button>{/if}

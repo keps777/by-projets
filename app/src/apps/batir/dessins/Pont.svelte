@@ -1,6 +1,6 @@
 <script lang="ts">
   // Le pont de pierre : chaque geste du mois pose une pierre, depuis les deux rives.
-  import { PIERRES_DU_PONT as TOTAL, rangDeArche, pluriel } from '../logique.ts';
+  import { PIERRES_DU_PONT as TOTAL, rangDeArche, pluriel, dans } from '../logique.ts';
   import { couper } from '../chemin.ts';
   import { CLAIR, DOUX, ROUGE, VIDE, trace, type Point } from './formes.ts';
 
@@ -21,7 +21,7 @@
   const rives = $derived([{ x: 2, jeton: 26, mot: 'Toi', lettre: 'T' }, { x: 300, jeton: 356, mot: couper(nom, 9), lettre: nom.slice(0, 1).toUpperCase() }]);
 </script>
 
-<svg class="scene" viewBox="0 0 392 262" role="img" aria-label={`Le pont entre toi et ${nom} : ${pluriel(faits, 'pierre')} posée${faits > 1 ? 's' : ''} ce mois`}>
+<svg class="scene" viewBox="0 0 392 262" role="img" aria-label={`Le pont entre toi et ${dans(nom)} : ${pluriel(faits, 'pierre')} posée${faits > 1 ? 's' : ''} ce mois`}>
   <path d="M0 232H392V262H0Z" style="fill: var(--ombre); opacity: 0.55" />
   {#each [[230, 92, 70], [244, 180, 100], [256, 110, 56], [238, 250, 40]] as [y, x, l] (y)}<path d={`M${x} ${y}h${l}`} style="stroke: var(--arete); stroke-width: 3; stroke-linecap: round" />{/each}
   {#each arche as p, i (i)}

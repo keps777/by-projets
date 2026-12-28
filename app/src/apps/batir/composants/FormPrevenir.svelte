@@ -1,5 +1,6 @@
 <script lang="ts">
   // Un message que je relis, puis que je partage moi-même : l'application n'envoie rien.
+  import { dans } from '../logique.ts';
   import { untrack } from 'svelte';
   import Volet from '../../../ui/Volet.svelte';
   import { dire } from '../../../ui/toast.svelte.ts';
@@ -22,9 +23,9 @@
   }
 </script>
 
-<Volet ouvert={!!promesse} {onfermer} label={`Prévenir ${nom}`}>
+<Volet ouvert={!!promesse} {onfermer} label={`Prévenir ${dans(nom)}`}>
   <form class="form" onsubmit={(e) => { e.preventDefault(); partager(); }}>
-    <h2>Prévenir {nom}</h2>
+    <h2>Prévenir {dans(nom)}</h2>
     <label>Mon message<textarea class="champ" rows="4" bind:value={texte} maxlength="500"></textarea></label>
     <button type="submit" class="valider" disabled={!texte.trim()}>Partager</button>
   </form>

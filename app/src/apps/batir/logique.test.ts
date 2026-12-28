@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chemin, couper, dernierVecu, messageDe, motDeBrique, pasMontres, sousTitre, aTenir } from './chemin.ts';
-import { badge, dansCombien, de, echeances, moisAvant, nomDe, pierres, pierresDuMois, prochaine, que, rangDeArche, suggestion } from './logique.ts';
+import { badge, dansCombien, de, echeances, moisAvant, nomDe, nomsDe, titreDe, a, dans, pierres, pierresDuMois, prochaine, que, rangDeArche, suggestion } from './logique.ts';
 import type { Date_, Moment, Promesse } from './modele.ts';
 import { QUESTIONS } from './questions.ts';
 import { SUGGESTIONS } from './suggestions.ts';
@@ -93,5 +93,23 @@ describe('les promesses et les moments', () => {
     const pas = chemin([1, 2, 3, 4, 5].map((i) => moment(`v${i}`, { vecu: true, jour: `2026-12-0${i}` })), AUJ);
     expect(pasMontres(pas, false).map((p) => p.rang)).toEqual([3, 4, 5]);
     expect(pasMontres(pas, true)).toHaveLength(5);
+  });
+});
+
+describe('les noms des relations', () => {
+  it('s’écrivent « X et Moi », comme il les donne', () => {
+    expect(titreDe(' Le Fr Théodore ')).toBe('Le Fr Théodore et Moi');
+    expect(titreDe('')).toBe('X et Moi');
+  });
+  it('se collent à plusieurs, sans vides, sans « et Moi » ni doublons', () => {
+    expect(nomsDe('Le Fr Théodore et Moi\n\nLuc et moi\nluc\nElle et Moi', ['Elle'])).toEqual(['Le Fr Théodore', 'Luc']);
+  });
+});
+
+describe('un nom avec « Le » au milieu d’une phrase', () => {
+  it('se contracte : au, du, que le', () => {
+    const nom = 'Le Fr Théodore';
+    expect([dans(nom), a(nom), de(nom), que(nom)]).toEqual(['le Fr Théodore', 'au Fr Théodore', 'du Fr Théodore', 'que le Fr Théodore']);
+    expect([a('Luc'), de('Aline'), a('Elle')]).toEqual(['à Luc', 'd’Aline', 'à Elle']);
   });
 });
