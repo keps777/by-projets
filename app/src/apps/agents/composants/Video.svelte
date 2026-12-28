@@ -17,10 +17,10 @@
   {#if url}
     <!-- svelte-ignore a11y_media_has_caption -->
     <video class="video" src={url} controls playsinline preload="metadata" onplay={onvu}></video>
-  {:else if introuvable}<p class="discret">Vidéo introuvable sur cet appareil.</p>
-  {:else}<p class="discret">Chargement de la vidéo…</p>{/if}
+  {:else if introuvable}<p class="discret">Podcast introuvable sur cet appareil.</p>
+  {:else}<p class="discret">Chargement du podcast…</p>{/if}
 {/if}
-{#if episode.lien}<a class="lien" href={episode.lien} target="_blank" rel="noopener" onclick={onvu}>Regarder en ligne</a>{/if}
+{#if episode.lien}<a class="lien" href={episode.lien} target="_blank" rel="noopener" onclick={onvu}>Écouter dans NotebookLM</a>{/if}
 
 <style>
   .video { display: block; width: 100%; max-height: 60vh; border-radius: 16px; background: #000; margin: 8px 0; }

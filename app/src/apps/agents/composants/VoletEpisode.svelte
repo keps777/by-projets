@@ -29,7 +29,7 @@
       dire('Épisode rangé');
       onfermer();
     } catch (err) {
-      dire(err instanceof Error ? err.message : 'Impossible de garder la vidéo');
+      dire(err instanceof Error ? err.message : 'Impossible de garder le podcast');
     } finally { occupe = false; }
   }
 </script>
@@ -38,10 +38,10 @@
   <form class="forme" onsubmit={ranger}>
     <h2>Ajouter l’épisode</h2>
     <label>Titre<input class="champ" bind:value={titre} maxlength="80" /></label>
-    <label>La vidéo téléchargée<input class="champ" type="file" accept="video/*" onchange={choisir} /></label>
-    {#if tropLourd}<p class="rappel">Cette vidéo dépasse 50 Mo. Choisis le format « Court » dans NotebookLM, ou colle plutôt son lien de partage.</p>{/if}
+    <label>Le podcast téléchargé (audio ou vidéo)<input class="champ" type="file" accept="audio/*,video/*" onchange={choisir} /></label>
+    {#if tropLourd}<p class="rappel">Ce fichier dépasse 50 Mo. Choisis un format plus court dans NotebookLM, ou colle plutôt son lien de partage.</p>{/if}
     <label>Ou son lien de partage<input class="champ" type="url" inputmode="url" bind:value={lien} placeholder="https://…" autocomplete="off" /></label>
     <button type="submit" class="valider" disabled={!pret}>{occupe ? 'Rangement…' : 'Ranger l’épisode'}</button>
-    <p class="rappel">La vidéo reste sur ton téléphone et se synchronise avec ton compte.</p>
+    <p class="rappel">Le podcast reste sur ton téléphone et se synchronise avec ton compte.</p>
   </form>
 </Volet>

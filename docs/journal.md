@@ -290,3 +290,5 @@ Restent : essai sur iPhone réel ; adresse de la chaîne du Fr TA ; tâches prog
 Nouveau design en relief le même jour (salle de veille, médailles, podcast en tête, résumé en points), après une note de 5/100 sur le premier. **Mis en production le 28 déc., à la demande de Luther.** Ajout le même jour, à la demande de Luther : neuvième agent **Écho**, relié à Winning - Luther IA (propositions de contenu, buzz de l'IA, usages waouh sur les réseaux) ; publier une idée coche le rythme de la semaine de Winning - Luther IA, qui mène à Écho (spec §42, §44).
 
 - 28 déc. : Agents IA, les agents portent un nom tiré de leur thème : Kanata (Canada), Amerigo (États-Unis), Kamer (Cameroun), IAlpha (IA), Appius (mes applications), Olympe (JO 2028), Apollos (GodLogic), Théo (enseignements de Frère Théodore Andoseh, Fr TA), MentorIA (Winning - Luther IA). Les codes et les liens /agents/a/… ne changent pas.
+
+- 28 déc. : Agents IA, les podcasts deviennent des résumés audio NotebookLM à deux voix (demande de Luther) ; l'app accepte un fichier audio ou vidéo par épisode. Les quatre premiers épisodes (IAlpha, Kanata, MentorIA, Kamer) restent des vidéos.

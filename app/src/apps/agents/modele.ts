@@ -18,7 +18,7 @@ export interface Agent {
   sources: string[];
   /** Tous les combien de jours une veille est attendue. */
   rythme: number;
-  /** La consigne de la vidéo, collée dans NotebookLM ; vide : celle de prompts.ts. */
+  /** La consigne du podcast audio, collée dans NotebookLM ; vide : celle de prompts.ts. */
   consigne: string;
   /** Le notebook de l'agent, une fois créé (on le garde d'une fois sur l'autre). */
   notebook: string;

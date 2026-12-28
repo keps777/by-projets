@@ -39,7 +39,7 @@
       <label>Sources (une adresse par ligne)<textarea class="champ" rows="4" bind:value={sources} placeholder="https://www.youtube.com/@…"></textarea></label>
       {#if fausses.length}<p class="rappel">Pas une adresse : {fausses.join(', ')}. Elle ne sera pas gardée.</p>{/if}
     {/if}
-    <label>Consigne de la vidéo<textarea class="champ" rows="5" bind:value={consigne}></textarea></label>
+    <label>Consigne du podcast<textarea class="champ" rows="5" bind:value={consigne}></textarea></label>
     <label>Adresse de son notebook<input class="champ" type="url" inputmode="url" bind:value={notebook} placeholder="https://notebooklm.google.com/notebook/…" autocomplete="off" /></label>
     <button type="submit" class="valider" disabled={!nom.trim()}>Enregistrer</button>
     <Supprimer texte="Revenir au réglage de départ" confirmer="Toucher encore : nom, sources et consigne de départ" onconfirme={() => { remettre(agent.id); onfermer(); }} />

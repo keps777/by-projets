@@ -13,7 +13,7 @@
   let ouvert = $state<string | null>(null);
 </script>
 
-<Coque titre="Regarder." surtitre="Agents IA" relief onglets={onglets('episodes')}>
+<Coque titre="Écouter." surtitre="Agents IA" relief onglets={onglets('episodes')}>
   {#if !liste.length}
     <p class="discret">Aucun épisode pour l’instant. Dans la zone d’un agent, « Préparer le podcast » te guide pas à pas dans NotebookLM.</p>
   {:else}
@@ -22,7 +22,7 @@
         <li class="carte-ep">
           {#if ouvert === e.id && e.media}<Video episode={e} onvu={() => { if (!e.vu) modifierEpisode(e.id, { vu: true }); }} />
           {:else}
-            <button type="button" class="poster" aria-label="Regarder {e.titre}" onclick={() => { if (e.media) ouvert = e.id; else if (e.lien) { if (!e.vu) modifierEpisode(e.id, { vu: true }); window.open(e.lien, '_blank', 'noopener'); } }}><Affiche agent={a} episode={e} /></button>
+            <button type="button" class="poster" aria-label="Écouter {e.titre}" onclick={() => { if (e.media) ouvert = e.id; else if (e.lien) { if (!e.vu) modifierEpisode(e.id, { vu: true }); window.open(e.lien, '_blank', 'noopener'); } }}><Affiche agent={a} episode={e} /></button>
           {/if}
           <div class="sous"><span class="discret">{a.nom} · {dateCourte(e.jour, true)}{!e.vu ? ' · nouveau' : ''}</span>{#if !e.media}<AjouterVideo episode={e} />{/if}</div>
         </li>
