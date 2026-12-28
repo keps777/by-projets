@@ -273,3 +273,5 @@ Restent : essai sur iPhone réel ; rappels (travail serveur). Luther Life affich
 Restent : essai sur iPhone réel ; rappels et sonnerie de fin de bloc (travail serveur) ; en défilant, le ruban rouge de la coque passe sur le bord droit du contenu ; mode jour de Donner à Dieu non vérifié.
 
 **Icône Donner à Dieu (28 déc.)** : personne à genoux, mains levées, à la demande de Luther ; mise en production avec son accord.
+
+**Winning - Luther IA, Assemblée de maison, noms « … et Moi » (28 déc.)** (spec §36, §42, §43) : deux applications ajoutées (`/winning-luther-ia`, `/assemblee`) ; les applications du groupe « Making God Known to Others » portent les noms exacts donnés par Luther ; Bâtir nomme chaque icône « X et Moi » et accepte plusieurs noms d'un coup. Mise en production avec son accord. Restent : essai sur iPhone réel ; rappels (travail serveur).
