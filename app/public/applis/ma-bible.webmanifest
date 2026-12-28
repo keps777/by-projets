@@ -1,0 +1,25 @@
+{
+  "id": "/ma-bible",
+  "name": "Bible",
+  "short_name": "Bible",
+  "description": "Lire la Bible et compter ma lecture",
+  "lang": "fr-CA",
+  "start_url": "/ma-bible",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/ma-bible-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/ma-bible-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

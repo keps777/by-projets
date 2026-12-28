@@ -46,6 +46,7 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 35 | [Persévérer](spec/35-perseverer.md) | En développement | — |
 | 36 | [Bâtir](spec/36-batir.md) | En développement | — |
 | 37 | [Les portails](spec/37-portails.md) | En développement | — |
+| 38 | [Bible](spec/38-bible.md) | Lire, compteur de lecture, surlignage, lien avec RDQD | 80 |
 
 ## Quelle section lire selon la tâche
 

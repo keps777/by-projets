@@ -9,6 +9,7 @@
   import { estFait } from '../../screens/fil/obeissances.ts';
   import Coque from '../commun/Coque.svelte';
   import BibleOuverte from './BibleOuverte.svelte';
+  import { etats, marqueDe, surveiller } from '../ma-bible/surlignages.ts';
   import VoletPassage from './VoletPassage.svelte';
   import VoletProjet from './VoletProjet.svelte';
   import { onglets } from './onglets.ts';
@@ -48,6 +49,7 @@
     }
   });
 
+  const surlignes = $derived((surveiller(), etats()));
   function commencer(dixMinutes = false) {
     // Un passage choisi dans un autre livre ne compte pas pour le projet « livre ».
     const projet = proposition.projet && (proposition.projet.genre === 'theme' || proposition.projet.livre === lieu.l) ? proposition.projet.id : null;
@@ -100,7 +102,7 @@
         {#if duJour.length}<div class="liens"><button type="button" class="lien" onclick={() => commencer()}>Une autre rencontre</button></div>{/if}
       </section>
     {/if}
-    <BibleOuverte livre={nomLivre(lieu.l, version)} chapitre={lieu.c} verset={lieu.v} versets={textes[`${version}.${lieu.l}.${lieu.c}`] ?? []} onclick={ouvrirLivre} />
+    <BibleOuverte livre={nomLivre(lieu.l, version)} chapitre={lieu.c} verset={lieu.v} versets={textes[`${version}.${lieu.l}.${lieu.c}`] ?? []} marque={(n) => marqueDe(surlignes, lieu.l, version, lieu.c, n)} onclick={ouvrirLivre} />
     <p class="changer">
       {#if proposition.projet && !fait}<span class="discret">Projet : {proposition.projet.nom}</span>{/if}
       <button type="button" onclick={() => (voletPassage = true)}>Changer de passage ›</button>

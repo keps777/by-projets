@@ -4,6 +4,9 @@
   import { nouvelId } from '@core/ids.ts';
   import { VERSIONS, chargerLivre, nomLivre } from '../../data/actions/bible.ts';
   import VoletPassage from './VoletPassage.svelte';
+  import TexteMarque from '../ma-bible/composants/TexteMarque.svelte';
+  import { COULEURS, decolorer, etats, marqueDe, nomCouleur, nomsCouleurs, surlignerRefs, surveiller } from '../ma-bible/surlignages.ts';
+  import { versDarby, type Ref } from '../ma-bible/noyau/numerotation.ts';
   import { enCours, retenirVersion } from './etat.svelte.ts';
   import { blocDuVerset, citer, refBloc, trier, type Bloc, type Brouillon, type Lieu } from './modele.ts';
 
@@ -42,6 +45,16 @@
   });
   const ailleurs = $derived(trier(b.blocs).filter((x) => x.l !== l || x.c !== c));
   const estChoisi = (x: Ligne) => choisi != null && x.n <= choisi && choisi <= x.fin;
+
+  // Les surlignages, les mêmes que dans l'app Bible (spec §38).
+  const lus = $derived((surveiller(), etats()));
+  const noms = $derived((surveiller(), nomsCouleurs()));
+  const marque = (n: number) => marqueDe(lus, l, version, c, n);
+  const couleurDe = (x: Ligne) => (Array.from({ length: x.fin - x.n + 1 }, (_, i) => marque(x.n + i).k).every((k, _, t) => k === t[0]) ? marque(x.n).k : null);
+  function surligner(x: Ligne, k: string) {
+    const refs: Ref[] = Array.from({ length: x.fin - x.n + 1 }, (_, i) => versDarby(version, l, c, x.n + i)).flat();
+    if (couleurDe(x) === k) decolorer(l, refs); else surlignerRefs(l, refs, k);
+  }
 
   // Au retour des points, on revient au verset qu'on méditait.
   $effect(() => {
@@ -98,10 +111,15 @@
     <button type="button" class="verset" class:pris class:apres={choisi != null && x.n > choisi} class:note={!!x.bloc} id={`rdqd-v${x.n}`}
       aria-pressed={pris} aria-label={x.bloc ? `${refBloc(x.bloc)}, ${n} point${n > 1 ? 's' : ''}` : `Verset ${x.n}`} onclick={() => toucher(x)}>
       <span class="boite">
-        {#each versets.slice(x.n - 1, x.fin) as t, i (i)}<sup>{x.n + i}</sup>{t}{' '}{/each}
+        {#each versets.slice(x.n - 1, x.fin) as t, i (i)}{@const m = marque(x.n + i)}<sup>{x.n + i}</sup><TexteMarque texte={t} k={m.k} mots={m.mots} ailleurs={m.ailleurs} />{' '}{/each}
         {#if n}<span class="badge">{n}</span>{/if}
       </span>
     </button>
+    {#if pris}
+      <div class="teintes" role="group" aria-label="Surligner">
+        {#each COULEURS as t (t.id)}<button type="button" class="teinte" style:--s={t.hex} aria-label={`Surligner en ${nomCouleur(t.id, noms).toLowerCase()}`} aria-pressed={couleurDe(x) === t.id} onclick={() => surligner(x, t.id)}></button>{/each}
+      </div>
+    {/if}
   {/each}
   <div class="suite">
     {#if c > 1}<button type="button" class="lien gris" onclick={() => aller({ l, c: c - 1, v: 1 })}>← Chapitre {c - 1}</button>{:else}<span></span>{/if}
@@ -130,5 +148,8 @@
   .pris sup { color: var(--page-doux); }
   .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 11px; border: 1px solid var(--moyen); font-family: var(--sans); font-size: 12px; font-weight: 700; margin-left: 4px; vertical-align: 3px; }
   .suite { display: flex; justify-content: space-between; margin-top: 16px; }
+  .teintes { display: flex; justify-content: center; gap: 14px; margin: -2px 0 12px; }
+  .teinte { width: 44px; height: 44px; padding: 0; border-radius: 22px; border: 6px solid var(--papier); outline: 1px solid var(--trait); outline-offset: -5px; background: var(--s); }
+  .teinte[aria-pressed='true'] { border-color: var(--encre); }
   .suite .lien, .lien.gris { min-height: 44px; }
 </style>

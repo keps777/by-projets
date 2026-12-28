@@ -65,6 +65,12 @@ Actes 3:12 « … »
 - Les 66 livres sur quatre étagères, chaque dos rempli selon les chapitres médités (avant cette année / cette année), le signet rouge sur le livre en cours, le pourcentage des 1 189 chapitres, et le cumul des trois dernières années au plus.
 - Un livre : ses chapitres en tuiles ; le chapitre choisi montre les versets sur lesquels on a écrit, ses rencontres, et « Méditer le chapitre ».
 
+## Avec l'app Bible (§38)
+- **Un seul rangement des surlignages** : ce qui est surligné dans Bible se voit dans RDQD (page de la Bible ouverte, texte à méditer, texte au-dessus des points, citation au cahier) et inversement.
+- En méditant, sous le verset choisi : les pastilles de couleur. Toucher la couleur en place la retire ; les mots surlignés et les notes restent.
+- « Méditer » depuis Bible ouvre l'écriture sur le passage choisi (`passage.ts`) : nouvelle rencontre à « Méditer », ou passage ajouté à la rencontre en cours, converti dans sa version. Un passage déjà noté s'ouvre tel quel.
+- La citation au cahier ne porte les surlignages que si sa version est retrouvée (texte identique) ; sinon elle s'affiche comme avant.
+
 ## Fiches
 Formats inchangés (`rdqd:r:<id>`, `rdqd:p:<id>`, rencontre en cours sur l'appareil) : tout ce qui a été écrit avant la version 3 reste lisible, sans conversion.
 

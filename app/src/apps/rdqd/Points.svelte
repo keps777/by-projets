@@ -2,6 +2,8 @@
   // Les points d'un passage : numérotés tout seuls, ancrés au verset ; la plage s'agrandit verset par verset (spec §21).
   import { chargerLivre } from '../../data/actions/bible.ts';
   import { ajuste } from './ajuste.ts';
+  import TexteMarque from '../ma-bible/composants/TexteMarque.svelte';
+  import { etats, marqueDe, surveiller } from '../ma-bible/surlignages.ts';
   import { enCours } from './etat.svelte.ts';
   import { GENRES, changerPoint, fixerPlage, nomGenre, peutEtendre, refBloc, type Bloc, type Brouillon, type Genre } from './modele.ts';
 
@@ -13,6 +15,8 @@
     void chargerLivre(v, l).then((t) => { versets = t[c - 1] ?? []; }).catch(() => {});
   });
 
+  const lus = $derived((surveiller(), etats()));
+  const marque = (n: number) => marqueDe(lus, bloc.l, b.version, bloc.c, n);
   const plage = $derived(peutEtendre(b.blocs, bloc));
   const saisie = $derived(b.saisie.bloc === bloc.id ? b.saisie : { bloc: bloc.id, texte: '', genre: 'point' as Genre, cle: false });
   const invite = $derived(GENRES.find((g) => g.id === saisie.genre)!.invite);
@@ -45,7 +49,7 @@
   </div>
 </div>
 <div class="cite">
-  {#if versets.length}{#each versets.slice(bloc.de - 1, bloc.a) as t, i (i)}{#if bloc.a > bloc.de}<sup>{bloc.de + i}</sup>{/if}{t}{' '}{/each}{:else}{bloc.cite}{/if}
+  {#if versets.length}{#each versets.slice(bloc.de - 1, bloc.a) as t, i (i)}{@const m = marque(bloc.de + i)}{#if bloc.a > bloc.de}<sup>{bloc.de + i}</sup>{/if}<TexteMarque texte={t} k={m.k} mots={m.mots} ailleurs={m.ailleurs} />{' '}{/each}{:else}{bloc.cite}{/if}
 </div>
 
 <ol>

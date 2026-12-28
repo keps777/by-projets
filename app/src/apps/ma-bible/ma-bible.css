@@ -1,0 +1,19 @@
+/* Bible (spec §38) : réglages propres, sous .mabible (les autres applications n'en héritent pas). */
+.mabible .signet h2 { font-size: 23px; }
+.mabible .titre-bloc { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 0 10px; }
+.mabible .titre-bloc span { font-size: 13px; color: var(--gris); text-align: right; }
+.mabible .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.mabible .puces .puce { min-height: 44px; }
+.mabible .choix { flex: none; width: 100%; min-height: 54px; padding: 8px 14px; border-radius: 16px; border: 1px solid var(--r-bord); background: var(--r-touche); box-shadow: 0 4px 0 var(--r-tranche); color: var(--encre); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.mabible .choix.fort { background: var(--encre); border-color: var(--encre); color: var(--papier); box-shadow: 0 4px 0 var(--r-tranche-inv); }
+.mabible .choix.danger { color: var(--rouge); }
+.mabible .choix:disabled { opacity: 0.4; }
+.mabible .rond { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 22px; border: 1px solid var(--r-bord); background: var(--r-touche); box-shadow: 0 4px 0 var(--r-tranche); color: var(--encre); font-size: 17px; font-weight: 600; }
+.mabible .rond:disabled { opacity: 0.3; }
+.mabible .rond[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); box-shadow: 0 4px 0 var(--r-tranche-inv); }
+/* Pastille de couleur. */
+.mabible .couleur { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 22px; border: 3px solid var(--r-touche); outline: 1px solid var(--r-bord); background: var(--s); }
+.mabible .couleur[aria-pressed='true'] { border-color: var(--encre); }
+/* Bandeau « fait · Annuler », au-dessus du pied. */
+.mabible .annulable { position: fixed; left: 16px; right: 16px; bottom: calc(var(--bas-sûr) + 146px); max-width: 448px; margin: 0 auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 18px; background: var(--encre); color: var(--papier); font-size: 14px; font-weight: 600; box-shadow: 0 5px 0 var(--r-tranche-inv); }
+.mabible .annulable button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--papier); color: var(--encre); font-weight: 700; }
