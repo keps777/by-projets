@@ -1,6 +1,6 @@
 // Les applications de la suite : une seule base de code, une seule mise en production, une icône chacune (spec §20).
 // Sans dépendance : lu aussi par vite.config.ts et le service worker.
-export interface Appli { id: 'rdqd' | 'priere' | 'lire' | 'compte-rendu' | 'finances' | 'jeuner' | 'donner' | 'papiers' | 'winning' | 'winning-muslim' | 'winning-famille' | 'disciple' | 'actions' | 'servir' | 'perseverer' | 'batir' | 'demander' | 'parler' | 'publier' | 'travailler' | 'creer' | 'ma-bible'; base: string; nom: string; code: string; description: string }
+export interface Appli { id: 'rdqd' | 'priere' | 'lire' | 'compte-rendu' | 'finances' | 'jeuner' | 'donner' | 'papiers' | 'winning' | 'winning-muslim' | 'winning-famille' | 'disciple' | 'actions' | 'servir' | 'perseverer' | 'batir' | 'demander' | 'parler' | 'publier' | 'travailler' | 'creer' | 'ma-bible' | 'retraites' | 'ensemble' | 'donner-a-dieu'; base: string; nom: string; code: string; description: string }
 
 export const APPLIS: Appli[] = [
   { id: 'rdqd', base: '/rdqd', nom: 'RDQD', code: 'DDEWG', description: 'Ma rencontre dynamique quotidienne avec Dieu' },
@@ -24,7 +24,10 @@ export const APPLIS: Appli[] = [
   { id: 'publier', base: '/publier', nom: 'Publier', code: '', description: 'Mes réseaux, avec une intention' },
   { id: 'travailler', base: '/travailler', nom: 'Travailler', code: '', description: 'Mes outils de travail' },
   { id: 'creer', base: '/creer', nom: 'Créer', code: '', description: 'Mes ateliers' },
-  { id: 'ma-bible', base: '/ma-bible', nom: 'Bible', code: '', description: 'Lire la Bible et compter ma lecture' }
+  { id: 'ma-bible', base: '/ma-bible', nom: 'Bible', code: '', description: 'Lire la Bible et compter ma lecture' },
+  { id: 'retraites', base: '/retraites', nom: 'Retraites', code: '', description: 'Mes retraites avec Dieu' },
+  { id: 'ensemble', base: '/ensemble', nom: 'Ensemble', code: 'PWO', description: 'Prier avec d’autres' },
+  { id: 'donner-a-dieu', base: '/donner-a-dieu', nom: 'Donner à Dieu', code: 'DON-DIEU', description: 'Ma dîme et mes offrandes' }
 ];
 
 export const appliDuChemin = (chemin: string): Appli | null => APPLIS.find((a) => chemin === a.base || chemin.startsWith(a.base + '/')) ?? null;

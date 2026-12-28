@@ -47,6 +47,9 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 36 | [Bâtir](spec/36-batir.md) | En développement | — |
 | 37 | [Les portails](spec/37-portails.md) | En développement | — |
 | 38 | [Bible](spec/38-bible.md) | Lire, compteur de lecture, surlignage, lien avec RDQD | 80 |
+| 39 | [Retraites](spec/39-retraites.md) | Préparer et vivre ses retraites avec Dieu | 0 |
+| 40 | [Ensemble](spec/40-ensemble.md) | Prier avec d’autres | 0 |
+| 41 | [Donner à Dieu](spec/41-donner-a-dieu.md) | Dîme et offrandes, reliées à Finances | 0 |
 
 ## Quelle section lire selon la tâche
 

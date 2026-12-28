@@ -1,0 +1,25 @@
+{
+  "id": "/ensemble",
+  "name": "Ensemble",
+  "short_name": "Ensemble",
+  "description": "Prier avec d’autres",
+  "lang": "fr-CA",
+  "start_url": "/ensemble",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/ensemble-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/ensemble-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

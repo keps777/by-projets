@@ -1,0 +1,25 @@
+{
+  "id": "/retraites",
+  "name": "Retraites",
+  "short_name": "Retraites",
+  "description": "Mes retraites avec Dieu",
+  "lang": "fr-CA",
+  "start_url": "/retraites",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/retraites-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/retraites-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
