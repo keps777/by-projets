@@ -1,0 +1,12 @@
+/* Briques propres à Winning - Luther IA (spec §42), sur le Signet en relief. Préfixe « wl- ». */
+.signet .wl-etiq { margin: 26px 0 10px; font-family: var(--sans); font-weight: 600; letter-spacing: 0.09em; }
+.signet .wl-etiq:first-child { margin-top: 0; }
+.signet .wl-note { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--gris); }
+.signet .wl-vide { margin: 8px 0 20px; font-size: 16px; line-height: 1.5; color: var(--gris); }
+.signet .wl-champ { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 600; }
+.signet .wl-champ .champ { min-height: 50px; min-width: 0; font-weight: 400; font-family: var(--sans); -webkit-appearance: none; appearance: none; text-align: left; }
+.signet .wl-deux { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; }
+.signet .wl-puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.signet .wl-puces .puce { min-height: 44px; border-radius: 22px; }
+.signet .wl-rang { text-decoration: none; }
+.signet .wl-fin { margin-top: 30px; border-top: 1px solid var(--trait); padding-top: 8px; text-align: center; }
