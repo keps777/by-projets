@@ -21,13 +21,16 @@ export function nomsDe(saisie: string, deja: string[] = []): string[] {
   });
 }
 const elide = (nom: string): boolean => /^[aeiouàâäéèêëîïôöùûüh]|^yv/i.test(nom);
-export const que = (nom: string): string => (elide(nom) ? `qu’${nom}` : `que ${nom}`);
-export const de = (nom: string): string => (elide(nom) ? `d’${nom}` : `de ${nom}`);
+/** Le nom au milieu d'une phrase : « Le Fr Théodore » → « le Fr Théodore ». */
+export const dans = (nom: string): string => nom.replace(/^(Le|La) /, (article) => article.toLowerCase());
+export const a = (nom: string): string => (/^le /i.test(nom) ? `au ${nom.slice(3)}` : `à ${dans(nom)}`);
+export const que = (nom: string): string => (elide(nom) ? `qu’${nom}` : `que ${dans(nom)}`);
+export const de = (nom: string): string => (/^le /i.test(nom) ? `du ${nom.slice(3)}` : elide(nom) ? `d’${nom}` : `de ${dans(nom)}`);
 
 /** Le geste proposé ce jour-là ; `saut` : combien de fois on a demandé une autre idée. */
 export function suggestion(jour: Jour, saut: number, nom: string): string {
   const rang = Math.round(versUtc(jour) / 86_400_000) + saut;
-  return SUGGESTIONS[rang % SUGGESTIONS.length].replaceAll('{p}', nom).replaceAll('{que}', que(nom));
+  return SUGGESTIONS[rang % SUGGESTIONS.length].replaceAll('à {p}', a(nom)).replaceAll('{que}', que(nom)).replaceAll('{p}', dans(nom));
 }
 
 export const PIERRES_DU_PONT = 13;

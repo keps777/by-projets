@@ -8,7 +8,7 @@
   import FormReport from '../composants/FormReport.svelte';
   import FormPrevenir from '../composants/FormPrevenir.svelte';
   import { aTenir, tenues } from '../chemin.ts';
-  import { badge, jourEnMots, nomDe, pluriel } from '../logique.ts';
+  import { badge, jourEnMots, nomDe, pluriel, dans } from '../logique.ts';
   import { prenom, promesses, rouvrir, tenir } from '../magasin.ts';
   import type { Promesse } from '../modele.ts';
   import { onglets } from '../onglets.ts';
@@ -62,7 +62,7 @@
     <div class="clavier" style="--col: 3">
       <button type="button" class="touche active" onclick={tenue}><Signe nom="oui" />Tenue</button>
       <button type="button" class="touche" onclick={() => agir('reporter')}><Signe nom="pause" />Reporter</button>
-      <button type="button" class="touche" onclick={() => agir('prevenir')}><Signe nom="bulle" />Prévenir {nom}</button>
+      <button type="button" class="touche" onclick={() => agir('prevenir')}><Signe nom="bulle" />Prévenir {dans(nom)}</button>
     </div>
     <div class="liens"><button type="button" class="lien" onclick={() => (forme = choisie ?? null)}>Modifier la promesse choisie</button></div>
   {:else if liste.length}

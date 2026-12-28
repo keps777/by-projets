@@ -12,7 +12,7 @@ Application `batir` (`/batir`) : bâtir ma relation avec les personnes que je ch
 
 ## Prénom et élisions
 
-Le prénom se donne, se change ou se retire avec le lien sous le titre « … et Moi » (« Donner son prénom », puis « Modifier son prénom »). Devant une voyelle ou un h, « de » et « que » s'élident (« d’Aline », « qu’Hélène »). Les textes proposés ne supposent pas le genre de la personne.
+Le prénom se donne, se change ou se retire avec le lien sous le titre « … et Moi » (« Donner son prénom », puis « Modifier son prénom »). Devant une voyelle ou un h, « de » et « que » s'élident (« d’Aline », « qu’Hélène »). Un nom qui commence par « Le » se contracte au milieu d’une phrase (« au Fr Théodore », « du Fr Théodore »). Les textes proposés ne supposent pas le genre de la personne.
 
 ## Onglets
 
