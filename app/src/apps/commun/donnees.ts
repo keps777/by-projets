@@ -11,7 +11,8 @@ export const PREFIXES = { rdqd: 'rdqd:', priere: 'priere:', lire: 'lire:', rendu
   finances: 'finances:', jeuner: 'jeuner:', donner: 'donner:', papiers: 'papiers:', winning: 'winning:', muslim: 'muslim:', famille: 'famille:', disciple: 'disciple:', actions: 'actions:',
   servir: 'servir:', perseverer: 'perseverer:', batir: 'batir:', portails: 'portails:',
   mabible: 'mabible:',
-  retraites: 'retraites:', ensemble: 'ensemble:', offrir: 'offrir:' } as const;
+  retraites: 'retraites:', ensemble: 'ensemble:', offrir: 'offrir:',
+  winningia: 'winningia:', assemblee: 'assemblee:' } as const;
 
 export const pointParCode = (code: string): PointRapportLigne | undefined => magasin.lignes.points_rapport.find((p) => p.code === code && p.actif) ?? magasin.lignes.points_rapport.find((p) => p.code === code);
 

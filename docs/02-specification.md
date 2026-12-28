@@ -50,6 +50,8 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 39 | [Retraites](spec/39-retraites.md) | Préparer et vivre ses retraites avec Dieu | 56 |
 | 40 | [Ensemble](spec/40-ensemble.md) | Prier avec d’autres | 66 |
 | 41 | [Donner à Dieu](spec/41-donner-a-dieu.md) | Dîme et offrandes, reliées à Finances | 43 |
+| 42 | [Winning - Luther IA](spec/42-winning-luther-ia.md) | Gagner des étudiants avec Luther AI | 0 |
+| 43 | [Assemblée de maison](spec/43-assemblee.md) | Rencontres, personnes, suivi | 0 |
 
 ## Quelle section lire selon la tâche
 

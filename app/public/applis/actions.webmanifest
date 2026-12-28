@@ -1,7 +1,7 @@
 {
   "id": "/actions",
-  "name": "Actions",
-  "short_name": "Actions",
+  "name": "Actions évangéliques",
+  "short_name": "Actions évangéliques",
   "description": "Mes actions évangéliques",
   "lang": "fr-CA",
   "start_url": "/actions",

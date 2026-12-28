@@ -30,6 +30,8 @@ Chaque application s'ajoute à part sur l'écran d'accueil de l'iPhone (ouvrir s
 | Retraites | `/retraites` | — | §39 |
 | Ensemble | `/ensemble` | PWO | §40 |
 | Donner à Dieu | `/donner-a-dieu` | DON-DIEU | §41 |
+| Winning - Luther IA | `/winning-luther-ia` | — | §42 |
+| Assemblée de maison | `/assemblee` | — | §43 |
 
 ## Règles communes
 - **Thème « Le Signet »** : papier et encre, un seul rouge (« tu es ici »), un verbe en grand titre, un seul bouton noir en bas, des filets plutôt que des cadres, aucun halo ni dégradé. Jour / nuit suivent le réglage Apparence (nuit par défaut). Titres et Écriture en Newsreader, interface en Geist.

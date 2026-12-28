@@ -1,7 +1,7 @@
 {
   "id": "/winning",
-  "name": "Winning",
-  "short_name": "Winning",
+  "name": "Winning - General",
+  "short_name": "Winning - General",
   "description": "Gagner des âmes",
   "lang": "fr-CA",
   "start_url": "/winning",
