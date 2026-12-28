@@ -3,6 +3,7 @@
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { APPLIS } from '../apps/registre.ts';
+import { ICONES_JESUS } from '../screens/jesus/icones.ts';
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -23,8 +24,10 @@ self.addEventListener('activate', (e) => e.waitUntil(caches.delete('bible-v1')))
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/applis/batir-personne.html'), { allowlist: [/^\/batir\/p\//] }));
 // Chaque application de la suite a sa page d'entrée (nom, icône, manifeste).
 for (const a of APPLIS) registerRoute(new NavigationRoute(createHandlerBoundToURL(`/applis/${a.id}.html`), { allowlist: [new RegExp(`^${a.base}(/|$)`)] }));
+// Les 4 icônes « JESUS » (§45) : chaque page d'installation garde son icône et son manifeste.
+for (const i of ICONES_JESUS) registerRoute(new NavigationRoute(createHandlerBoundToURL(`/jesus/${i.id}.html`), { allowlist: [new RegExp(`^/jesus/${i.id}/?$`)] }));
 // Toute navigation (SPA) retombe sur index.html, y compris hors ligne.
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, ...APPLIS.map((a) => new RegExp(`^${a.base}(/|$)`))] }));
+registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, /^\/jesus\/(je|s1|u|s2)\/?$/, ...APPLIS.map((a) => new RegExp(`^${a.base}(/|$)`))] }));
 
 // Une nouvelle version prend la main dès son installation : sinon un téléphone peut rester sur l'ancienne (« Page introuvable » sur /rdqd).
 self.addEventListener('install', () => void self.skipWaiting());

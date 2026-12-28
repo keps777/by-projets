@@ -43,8 +43,8 @@ class Routeur {
 }
 export const routeur = new Routeur();
 
-/** Où revenir après la connexion (une application ouverte depuis son icône). */
-export const retourApresConnexion = { cible: '/' };
+/** Où revenir après la connexion (une application ouverte depuis son icône). `icone` : l'écran d'une icône « JESUS » (§45). */
+export const retourApresConnexion = { cible: '/', icone: '' };
 
 /** Intercepte les clics sur les liens internes pour naviguer sans recharger. */
 export function interceptionLiens(e: MouseEvent): void {

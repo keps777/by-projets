@@ -47,7 +47,7 @@
   // Garde : sans session, seul l'écran de connexion est accessible ; connecté, on le quitte.
   $effect(() => {
     if (session.etat === 'demarrage') return;
-    if (session.etat === 'deconnecte' && routeur.chemin !== '/connexion') { retourApresConnexion.cible = appliDuChemin(routeur.chemin) ? routeur.chemin : '/'; routeur.aller('/connexion', true); }
+    if (session.etat === 'deconnecte' && routeur.chemin !== '/connexion') { retourApresConnexion.cible = appliDuChemin(routeur.chemin) || routeur.chemin === retourApresConnexion.icone ? routeur.chemin : '/'; routeur.aller('/connexion', true); }
     else if (session.etat === 'connecte' && routeur.chemin === '/connexion') routeur.aller(retourApresConnexion.cible, true);
   });
 

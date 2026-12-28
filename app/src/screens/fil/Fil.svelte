@@ -177,6 +177,7 @@
     <div class="ligne">
       <span class="titre appli">{prenom} Life</span>
       <div class="actions">
+        <a class="rond" href="/apps" aria-label="Mes apps"><Icone nom="apps" taille={19} /></a>
         <a class="rond" href="/carnet" aria-label="Bibliothèque et Carnet"><Icone nom="livre" taille={19} /></a>
         <a class="rond" href="/recherche" aria-label="Rechercher"><Icone nom="recherche" taille={19} /></a>
         <a class="rond cloche" href={notifsOk ? '/reglages' : '/autoriser-notifications'} aria-label="Notifications">

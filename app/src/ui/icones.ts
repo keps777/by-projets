@@ -1,5 +1,6 @@
 // Tracés d'icônes (viewBox 24, trait arrondi). Un seul chemin par icône.
 export const ICONES = {
+  apps: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   fil: 'M4 6h3M4 12h3M4 18h3M10 6h10M10 12h7M10 18h10',
   projets: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5',
   rapports: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',

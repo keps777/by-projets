@@ -2,6 +2,12 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 28 déc. 2026 — « Mes apps » et les 4 icônes « JESUS » (spec §45, §49)
+
+- `/apps` : les applications du téléphone et de la suite par thèmes, ouverte aussi depuis le Fil ; certaines tuiles lancent un raccourci iOS à créer une fois.
+- `/jesus` : 4 icônes pour le dock, lettres seules (les noms sont sur le fond d'écran) ; une connexion par icône.
+- Mises en production avec l'accord de Luther. Reste : essai sur iPhone réel.
+
 ## 28 déc. 2026 — Icône de Bâtir
 
 - Un seul cœur, contour noir, pour Bâtir et chaque « … et Moi » (spec §36) ; mise en production avec l’accord de Luther.
