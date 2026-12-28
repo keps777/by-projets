@@ -6,6 +6,7 @@
 
 - « Cahier de miracles personnels » et « Cahier d'actions de grâce » : deux livres du Carnet (identifiants fixes, créés à la première page), une page par miracle ou par grâce, éditeur riche, lieu et date, lecture et PDF.
 - Affichés dans le thème « Merci », renommé « Actions de grâce » (le nom employé par Luther), et dans l'onglet Cahier. Essai sur iPhone réel à faire.
+- Mis en production avec l’accord de Luther.
 
 ## 28 déc. 2026 — « Mes apps » : recherche et icônes (spec §49)
 
