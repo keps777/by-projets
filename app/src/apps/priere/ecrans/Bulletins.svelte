@@ -2,6 +2,7 @@
   // Mes thèmes de prière et leurs bulletins (spec §22) : en ajouter, en retirer, y ranger des listes.
   import Coque from '../../commun/Coque.svelte';
   import CartesBulletins from '../composants/CartesBulletins.svelte';
+  import DeuxCahiers from '../composants/DeuxCahiers.svelte';
   import FeuilleBulletin from '../composants/FeuilleBulletin.svelte';
   import FeuilleTheme from '../composants/FeuilleTheme.svelte';
   import SupprimerTheme from '../composants/SupprimerTheme.svelte';
@@ -27,6 +28,7 @@
         <button type="button" class="puce" aria-label="Prier {t.nom}" onclick={() => lancerChrono(t.cle)}>Prier</button>
       </div>
       {#if ses.length}<CartesBulletins liste={ses} />{/if}
+      {#if t.cle === 'merci'}<DeuxCahiers />{/if}
       <div class="gestes">
         <button type="button" class="lien fort" aria-label="Ajouter un bulletin dans {t.nom}" onclick={() => ajouterDans(t.cle)}>+ Bulletin</button>
         <SupprimerTheme cle={t.cle} nom={t.nom} court />

@@ -2,6 +2,11 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 28 déc. 2026 — Prier : deux cahiers (spec §22)
+
+- « Cahier de miracles personnels » et « Cahier d'actions de grâce » : deux livres du Carnet (identifiants fixes, créés à la première page), une page par miracle ou par grâce, éditeur riche, lieu et date, lecture et PDF.
+- Affichés dans le thème « Merci », renommé « Actions de grâce » (le nom employé par Luther), et dans l'onglet Cahier. Essai sur iPhone réel à faire.
+
 ## 28 déc. 2026 — « Mes apps » : recherche et icônes (spec §49)
 
 - Barre de recherche (sans accents, sur le nom de l'application ou du thème) et une icône par tuile : les nôtres pour la suite, les vraies pour les autres (lues chez Apple, aucun fichier copié dans le dépôt), un signe pour Réglages, banque, nouveau mail et Higgsfield.

@@ -68,7 +68,9 @@ function lireCouverture(n: Note): { titre: string; couleur: string; theme: strin
 
 export function livres(): Livre[] {
   const toutes = toutesLesNotes();
-  return toutes.filter((n) => n.source_label?.startsWith(COUV)).map((note) => {
+  // Un livre à identifiant fixe (cahiers de prière, §22) peut recevoir deux couvertures de deux appareils : la première compte.
+  const couvertures = toutes.filter((n, i, t) => n.source_label?.startsWith(COUV) && t.findIndex((m) => m.source_label === n.source_label) === i);
+  return couvertures.map((note) => {
     const id = note.source_label!.slice(COUV.length);
     const chapitres = toutes.filter((n) => n.source_label === CHAP + id || n.source_label?.startsWith(CHAP + id + '|'));
     const ab = arbre(chapitres);
@@ -82,6 +84,10 @@ export function creerLivre(titre: string, couleur: string, theme = '', auteur = 
   const id = nouvelId();
   ajouterNote({ texte: JSON.stringify({ titre: t, couleur, theme: theme.trim(), auteur: auteur.trim() }), origine: 'libre', sourceLabel: COUV + id });
   return id;
+}
+/** Crée le livre à identifiant fixe s'il n'existe pas encore (les cahiers de prière, §22). */
+export function assurerLivre(id: string, titre: string, couleur: string, theme: string): void {
+  if (!toutesLesNotes().some((n) => n.source_label === COUV + id)) ajouterNote({ texte: JSON.stringify({ titre, couleur, theme, auteur: '' }), origine: 'libre', sourceLabel: COUV + id });
 }
 export function modifierLivre(l: Livre, titre: string, couleur: string, theme = l.theme, auteur = l.auteur): void { if (titre.trim()) modifierNote(l.note.id, JSON.stringify({ titre: titre.trim(), couleur, theme: theme.trim(), auteur: auteur.trim() })); }
 

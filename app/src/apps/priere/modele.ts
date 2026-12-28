@@ -3,7 +3,7 @@ import type { Jour } from '@core/types.ts';
 
 export const MOMENTS = ['louange', 'repentance', 'merci', 'demandes', 'attente'] as const;
 export type Moment = (typeof MOMENTS)[number];
-export const NOMS_MOMENTS: Record<Moment, string> = { louange: 'Louange', repentance: 'Repentance', merci: 'Merci', demandes: 'Demandes', attente: 'Attente' };
+export const NOMS_MOMENTS: Record<Moment, string> = { louange: 'Louange', repentance: 'Repentance', merci: 'Actions de grâce', demandes: 'Demandes', attente: 'Attente' };
 export type Durees = Record<Moment, number>;
 
 export interface Reglages { durees: Durees; son: boolean; noir: boolean }

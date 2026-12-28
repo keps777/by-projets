@@ -3,6 +3,7 @@
   import Coque from '../../commun/Coque.svelte';
   import OngletsCahier from '../composants/OngletsCahier.svelte';
   import FeuilleLigne from '../composants/FeuilleLigne.svelte';
+  import DeuxCahiers from '../composants/DeuxCahiers.svelte';
   import { routeur } from '../../../routeur.svelte.ts';
   import { psaumes, sujets } from '../magasin.svelte.ts';
   import { exauces, joursJusqua, pluriel } from '../logique.ts';
@@ -17,6 +18,7 @@
 
 <Coque titre="Tes mercis." surtitre="Cahier" action={{ label: 'Écrire une grâce', onclick: () => routeur.aller('/priere/grace') }} onglets={onglets('cahier')}>
   <OngletsCahier actif="cahier" />
+  <DeuxCahiers />
   <div class="pile">
     <span class="feuillet un" aria-hidden="true"></span><span class="feuillet deux" aria-hidden="true"></span>
     <section class="carte">

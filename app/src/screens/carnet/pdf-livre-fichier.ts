@@ -193,7 +193,7 @@ async function dessiner(doc: DocumentLivre, images: Map<string, ImagePdf>, numer
   g.police(9.5, 'normal', [255, 255, 255]);
   if (doc.theme) d.text(versWinAnsi(doc.theme.toUpperCase()), CX, H * 0.72 - 16, { align: 'center', charSpace: 1.4 });
   g.police(9.5, 'normal', [235, 235, 235]);
-  d.text(`${doc.chapitres} chapitre${doc.chapitres > 1 ? 's' : ''} · ${doc.pages} page${doc.pages > 1 ? 's' : ''}`, CX, H * 0.72 + 18, { align: 'center' });
+  d.text(versWinAnsi(doc.mot ? `${doc.chapitres} ${doc.mot[doc.chapitres > 1 ? 1 : 0]}` : `${doc.chapitres} chapitre${doc.chapitres > 1 ? 's' : ''} · ${doc.pages} page${doc.pages > 1 ? 's' : ''}`), CX, H * 0.72 + 18, { align: 'center' });
   if (doc.auteur) { g.police(14, 'normal', [255, 255, 255]); d.text(versWinAnsi(doc.auteur), CX, H - 24, { align: 'center', charSpace: 0.8 }); }
 
   // Sommaire (pages réservées : leur nombre ne dépend que du nombre d'entrées)
@@ -219,7 +219,7 @@ async function dessiner(doc: DocumentLivre, images: Map<string, ImagePdf>, numer
   const ecrire = (e: EntreeLivre) => {
     g.nouvelle();
     pages.set(e.id, d.getCurrentPageInfo().pageNumber);
-    const etiquette = `${e.conteneur ? (e.niveau ? 'PARTIE' : 'CHAPITRE') : e.niveau ? 'PAGE' : 'CHAPITRE'} ${e.numero}`;
+    const etiquette = `${doc.mot && !e.conteneur && !e.niveau ? doc.mot[0].toUpperCase() : e.conteneur ? (e.niveau ? 'PARTIE' : 'CHAPITRE') : e.niveau ? 'PAGE' : 'CHAPITRE'} ${e.numero}`;
     if (e.conteneur) {
       g.police(9, 'normal', ACCENT); d.text(etiquette, W / 2, H / 2 - 18, { align: 'center', charSpace: 1.8 });
       g.police(22, 'bold');

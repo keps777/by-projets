@@ -12,6 +12,7 @@ Onglets : **Aujourd'hui · Bulletins · Projets · Cahier · Parcours**. Le Cahi
 | `/priere/chrono` | Le chrono libre, avec ses onglets de prière |
 | `/priere/seance` | La prière guidée |
 | `/priere/bulletins` · `/priere/bulletin/:id` | Les thèmes et leurs bulletins (onglet « Thèmes ») |
+| `/priere/livre/:cahier` · `/priere/lecture` | Un des deux cahiers (`miracles`, `grace`) et sa lecture |
 | `/priere/grace` · `/priere/difficile` · `/priere/eux/:id` | Une grâce · Je n'ai pas envie · Prier avec eux |
 | `/priere/cahier` · `/sujets` · `/personnes` · `/psaumes/:jour` · `/exauce/:id` | Le Cahier |
 | `/priere/projets` · `/priere/projet/:id` | Projets |
@@ -34,14 +35,14 @@ Le bouton noir du bas est **Lancer le chrono** : un seul geste. Si un temps cour
 
 ## Le chrono libre et ses onglets
 - Le total en grand. Le chrono est **celui du point PA** (un seul à la fois, le même que dans l'onglet Jour de Luther Life) ; il survit au rechargement ; « Fermer » le laisse courir.
-- Des **onglets en tuiles** : Louange, Repentance, Merci, Demandes, Attente, puis un par bulletin. Toucher une tuile la rend active : elle **se remplit** (encre qui monte, repère rouge « en prière »), son temps s'affiche ; les autres gardent le leur. La jauge d'un moment suit sa durée réglée, celle d'un bulletin ses points priés.
-- Sous les tuiles, le contenu de l'onglet actif : un nom de Dieu (Louange) ; « Dis-Lui » (Repentance, rien n'est écrit) ; « Merci pour… » (Merci, va au psaume du jour) ; les sujets et personnes qui attendent, à cocher (Demandes) ; « J'entends… » (Attente) ; les points du bulletin à cocher.
+- Des **onglets en tuiles** : Louange, Repentance, Actions de grâce, Demandes, Attente, puis un par bulletin. Toucher une tuile la rend active : elle **se remplit** (encre qui monte, repère rouge « en prière »), son temps s'affiche ; les autres gardent le leur. La jauge d'un moment suit sa durée réglée, celle d'un bulletin ses points priés.
+- Sous les tuiles, le contenu de l'onglet actif : un nom de Dieu (Louange) ; « Dis-Lui » (Repentance, rien n'est écrit) ; « Merci pour… » (Actions de grâce, va au psaume du jour) et les deux cahiers ; les sujets et personnes qui attendent, à cocher (Demandes) ; « J'entends… » (Attente) ; les points du bulletin à cocher.
 - **Pause** (le temps ne compte plus) puis « Reprendre » ; toucher une tuile reprend aussi.
 - **Amen** : bilan avec les minutes corrigeables, le détail par onglet, les sujets priés, « J'ai entendu », « Je vais obéir » ; « Enregistrer N min », « Reprendre », « Ne pas enregistrer » (deux appuis ; les coches des bulletins restent).
 - Un onglet effleuré moins de 30 secondes n'est pas compté dans les moments (il ne fait pas avancer un projet en jours).
 
 ## Les thèmes de prière
-- Un **thème** est un onglet de prière. Au départ : Louange, Repentance, Merci, Demandes, Attente. On en **ajoute** (un nom suffit, 40 lettres au plus) depuis l'écran Thèmes ou la tuile « + Thème » du chrono, et on **supprime** n'importe lequel (deux appuis).
+- Un **thème** est un onglet de prière. Au départ : Louange, Repentance, Actions de grâce, Demandes, Attente. On en **ajoute** (un nom suffit, 40 lettres au plus) depuis l'écran Thèmes ou la tuile « + Thème » du chrono, et on **supprime** n'importe lequel (deux appuis).
 - Chaque thème, d'origine ou ajouté, reçoit des **bulletins** : ils s'affichent sous son contenu quand il est actif, et le temps compte pour le thème. La tuile montre les sujets priés (« 3/20 »).
 - Supprimer un thème ne supprime rien d'autre : ses bulletins restent « sans thème » (leur propre onglet) et le temps déjà prié reste. Un thème d'origine se **remet** d'un toucher (écran Thèmes) ; la prière guidée le saute tant qu'il est retiré, sa durée réglée est gardée.
 
@@ -51,8 +52,15 @@ Le bouton noir du bas est **Lancer le chrono** : un seul geste. Si un temps cour
 - « Prier ce bulletin » lance le chrono sur son onglet (ou y passe s'il court déjà).
 - Modifier garde les coches des sujets inchangés. Supprimer : deux appuis.
 
+## Les deux cahiers
+- **Cahier de miracles personnels** (chaque page, un miracle) et **Cahier d'actions de grâce** (chaque page, une action de grâce).
+- Ils se montrent côte à côte, en couvertures en relief : avec les bulletins du thème **Actions de grâce** (écran Thèmes et chrono) et dans l'onglet Cahier. Les retirer du thème supprimé n'efface rien : ils restent dans le Cahier.
+- Un cahier ouvert : sa couverture, le nombre de pages, la table des matières (titre, lieu et date). « Nouveau miracle » / « Nouvelle action de grâce » ouvre l'éditeur du Carnet de Luther Life (§18 : titre, texte, photos, vidéos), puis demande le lieu et la date (au moins l'année). Toucher une page la corrige ou la supprime.
+- « Lire le cahier » : la lecture page par page du Carnet ; « Exporter en PDF ».
+- Ce sont deux **livres du Carnet** : on les retrouve aussi dans la bibliothèque de Luther Life, sous le thème « Prière ». Un cahier n'est créé qu'à sa première page.
+
 ## La prière guidée
-**Louange → Repentance → Merci → Demandes → Attente → Amen → Ton psaume.** Chaque moment peut aussi se prier seul (puis Amen).
+**Louange → Repentance → Actions de grâce → Demandes → Attente → Amen → Ton psaume.** Chaque moment peut aussi se prier seul (puis Amen).
 - **Le chrono est celui du point PA** de Luther Life (même session que dans l'onglet Jour) : il survit au rechargement et à la fermeture.
 - Chaque moment a son **décompte** ; à la fin, on passe au suivant (pas pendant qu'on écrit ; le dernier moment attend). La barre en haut permet de **passer** d'un moment à l'autre. « Son doux » à chaque passage (réglable).
 - Quand le bouton principal fait un geste (pardon, « J'ai prié »), « Passer ce moment » reste proposé.
@@ -110,6 +118,7 @@ Les passages affichés sont ceux de la maquette, en **Louis Segond 1910**, écri
 | `priere:bulletin:<id>` | titre, date, sujets (identifiant, texte), coches par jour, *thème* |
 | `priere:themes` | thèmes ajoutés (identifiant, nom), moments retirés |
 | `priere:projet:<id>` | nom, durée, mode, jours priés |
+| `livre-couv:priere-miracles` · `livre-couv:priere-grace` | les deux cahiers : des livres du Carnet (§18), leurs pages en `livre:<id>` |
 | `priere:reglages` | durées, son, écran noir |
 
 Les champs en italique sont nouveaux et facultatifs : les fiches déjà écrites restent lisibles telles quelles. La séance guidée et le chrono libre en cours sont gardés sur l'appareil. Les objectifs ne sont pas des fiches : ce sont des sous-projets de Luther Life (aucune table ni colonne de plus).

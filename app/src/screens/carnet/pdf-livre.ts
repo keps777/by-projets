@@ -16,7 +16,7 @@ export interface EntreeLivre {
   blocs: BlocNote[];
   signature: string;
 }
-export interface DocumentLivre { /** Nom sur la couverture. */ auteur: string; titre: string; theme: string; couleur: string; pages: number; chapitres: number; genereLe: string; entrees: EntreeLivre[] }
+export interface DocumentLivre { /** Nom sur la couverture. */ auteur: string; titre: string; theme: string; couleur: string; pages: number; chapitres: number; genereLe: string; entrees: EntreeLivre[]; /** Ce qu'est une page d'un cahier (« miracle », « miracles »), à la place de « chapitre ». */ mot?: [string, string] }
 
 export function documentLivre(l: Livre, genereLe: string, auteurParDefaut = ''): DocumentLivre {
   const entrees = l.arbre.map((x): EntreeLivre => {

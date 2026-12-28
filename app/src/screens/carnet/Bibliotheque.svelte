@@ -17,6 +17,9 @@
   import { documentLivre, imagesDuLivre, nomFichierLivre } from './pdf-livre.ts';
   import './riche.css';
 
+  /** Lecture ouverte depuis une autre application (un cahier de prière) : fermer y ramène. */
+  /** `mot` : ce qu'est une page d'un cahier (« miracle », « miracles »), à la place de « chapitre ». */
+  let { fermerLecture, mot }: { fermerLecture?: () => void; mot?: [string, string] } = $props();
   const tous = $derived(livres());
   const idOuvert = $derived(routeur.params.get('livre'));
   const livre = $derived(tous.find((l) => l.id === idOuvert) ?? null);
@@ -142,7 +145,7 @@
     const corps = nettoyer(c.contenu ?? texteVersHtml(c.texte));
     if (conteneur) return `<section class="chap ouverture"><p class="num">${niveau ? 'Partie' : 'Chapitre'} ${numero}</p>${corps}</section>`;
     const g = signatureDe(c);
-    return `<section class="chap"><p class="num">${niveau ? 'Page' : 'Chapitre'} ${numero}</p>${corps}${g && texteSignature(g) ? `<p class="sig">${echapperTxt(texteSignature(g))}</p>` : ''}</section>`;
+    return `<section class="chap"><p class="num">${mot && !niveau ? mot[0] : niveau ? 'Page' : 'Chapitre'} ${numero}</p>${corps}${g && texteSignature(g) ? `<p class="sig">${echapperTxt(texteSignature(g))}</p>` : ''}</section>`;
   }).join('') : '');
   function mesurer() {
     if (!vue || !cols) return;
@@ -178,12 +181,12 @@
   <Journal />
 {:else if livre && lecture}
   <div class="liseuse" class:papier style:--c={livre.couleur}>
-    <header><button type="button" class="rond" aria-label="Fermer la lecture" onclick={() => routeur.definir('lire', null)}><Icone nom="fermer" taille={18} trait={2.2} /></button><span class="lt">{livre.titre}</span><button type="button" class="rond" aria-label="Fond : {papier ? 'noir' : 'papier'}" onclick={basculerFond}>{papier ? '☾' : '☀'}</button></header>
+    <header><button type="button" class="rond" aria-label="Fermer la lecture" onclick={() => (fermerLecture ? fermerLecture() : routeur.definir('lire', null))}><Icone nom="fermer" taille={18} trait={2.2} /></button><span class="lt">{livre.titre}</span><button type="button" class="rond" aria-label="Fond : {papier ? 'noir' : 'papier'}" onclick={basculerFond}>{papier ? '☾' : '☀'}</button></header>
     <span class="num-page mono" aria-live="polite">{page}</span>
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="lecteur riche" bind:this={vue} onclick={toucheLecteur} ontouchstart={glisseDebut} ontouchend={glisseFin}>
      <div class="cols" bind:this={cols} use:hydraterAction={contenuLivre} style:transform="translateX(-{decalage}px)">
-      <section class="titre-page"><div class="mini" style:background={couv(livre.couleur)}></div><h1 class="serif">{livre.titre}</h1><p>{livre.nbChapitres} chapitre{livre.nbChapitres > 1 ? 's' : ''} · {livre.pages} page{livre.pages > 1 ? 's' : ''}</p></section>
+      <section class="titre-page"><div class="mini" style:background={couv(livre.couleur)}></div><h1 class="serif">{livre.titre}</h1><p>{#if mot}{livre.nbChapitres} {mot[livre.nbChapitres > 1 ? 1 : 0]}{:else}{livre.nbChapitres} chapitre{livre.nbChapitres > 1 ? 's' : ''} · {livre.pages} page{livre.pages > 1 ? 's' : ''}{/if}</p></section>
       {@html contenuLivre}
      </div>
     </div>

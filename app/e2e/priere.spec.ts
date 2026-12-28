@@ -178,11 +178,11 @@ test('le cahier : personnes, sujets, réponse, grâces ; jour difficile et temps
   await expect(page.getByRole('link', { name: /^35 min seul avec Lui/ })).toBeVisible();
 
   await va(page, '/priere/reglages');
-  await page.getByRole('button', { name: 'Plus : Merci' }).click();
+  await page.getByRole('button', { name: 'Plus : Actions de grâce' }).click();
   await page.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(page.getByRole('button', { name: 'Prier · 21 min' })).toBeVisible();
-  await page.getByRole('button', { name: 'Merci seul' }).click();
-  await expect(page.getByRole('heading', { name: 'Merci' })).toBeAttached();
+  await page.getByRole('button', { name: 'Actions de grâce seul' }).click();
+  await expect(page.getByRole('heading', { name: 'Actions de grâce' })).toBeAttached();
   await expect(page.getByRole('button', { name: 'Amen', exact: true })).toBeVisible();
 });
 
@@ -208,9 +208,9 @@ test('un geste pour le chrono, des onglets qui se remplissent, un bulletin de vi
   await onglet(page, 'Aujourd’hui');
   await page.getByRole('button', { name: 'Lancer le chrono' }).click();
   await expect(page.getByRole('heading', { name: 'Chrono de prière' })).toBeAttached();
-  await page.getByRole('button', { name: /^Merci, / }).click();
-  await expect(page.getByRole('button', { name: /^Merci, .*en prière/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText('En prière · Merci')).toBeVisible();
+  await page.getByRole('button', { name: /^Actions de grâce, / }).click();
+  await expect(page.getByRole('button', { name: /^Actions de grâce, .*en prière/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('En prière · Actions de grâce')).toBeVisible();
   await page.getByLabel('Merci pour').fill('La santé');
   await page.keyboard.press('Enter');
   await expect(page.getByText('Merci pour la santé')).toBeVisible();
@@ -218,9 +218,9 @@ test('un geste pour le chrono, des onglets qui se remplissent, un bulletin de vi
   await vieillirOnglet(page, 300);
 
   // Tout est là après un rechargement ; on passe au bulletin, le merci garde son temps.
-  await expect(page.getByRole('button', { name: /^Merci, 05:0\d, en prière/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Actions de grâce, 05:0\d, en prière/ })).toBeVisible();
   await page.getByRole('button', { name: /^Sujets de la semaine, 00:0\d, 2\/20/ }).click();
-  await expect(page.getByRole('button', { name: /^Merci, 05:0\d$/ })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: /^Actions de grâce, 05:0\d$/ })).toHaveAttribute('aria-pressed', 'false');
   await page.getByRole('button', { name: /Sujet numéro 3$/ }).click();
   await expect(page.getByRole('main').getByRole('status')).toHaveText('3/20');
   await page.waitForTimeout(500);
@@ -237,7 +237,7 @@ test('un geste pour le chrono, des onglets qui se remplissent, un bulletin de vi
 
   await page.getByRole('button', { name: 'Amen', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Amen.' })).toBeVisible();
-  await expect(page.getByRole('listitem').filter({ hasText: 'Merci' })).toContainText('5 min');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Actions de grâce' })).toContainText('5 min');
   await expect(page.getByText('1 point de bulletin prié · 1 merci')).toBeVisible();
   await page.getByRole('button', { name: 'Enregistrer 15 min' }).click();
   await expect(page.getByRole('heading', { name: 'Ton psaume.' })).toBeVisible();
@@ -357,4 +357,42 @@ test('ajouter et supprimer des thèmes, ranger un bulletin dans chacun', async (
   await page.getByRole('button', { name: 'Supprimer le thème Ma nation' }).click();
   await page.getByRole('button', { name: 'Confirmer : supprimer le thème Ma nation' }).click();
   await expect(page.getByRole('region', { name: 'Ma nation' })).toHaveCount(0);
+});
+
+test('les deux cahiers : ouverts depuis « Actions de grâce », une page par miracle, lue comme un livre', async ({ page }) => {
+  await page.goto('/priere/bulletins');
+  const cahiers = page.getByRole('navigation', { name: 'Mes deux cahiers' });
+  await expect(cahiers.getByRole('link', { name: 'Cahier d’actions de grâce : Pas encore de page' })).toBeVisible();
+  await cahiers.getByRole('link', { name: 'Cahier de miracles personnels : Pas encore de page' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Cahier de miracles personnels' })).toBeVisible();
+  await page.getByRole('button', { name: 'Nouveau miracle' }).click();
+  const editeur = page.getByRole('dialog', { name: 'Nouveau miracle' });
+  await expect(editeur.getByRole('textbox', { name: 'Contenu de la note' })).toBeFocused();
+  await page.waitForTimeout(400);
+  await page.keyboard.type('La porte ouverte');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Le loyer est arrivé le matin même.');
+  await editeur.getByRole('button', { name: 'Enregistrer' }).click();
+  const signature = page.getByRole('dialog', { name: 'Lieu et date' });
+  await signature.getByLabel('Lieu').fill('Douala');
+  await signature.getByRole('button', { name: 'Enregistrer la page' }).click();
+  await expect(page.getByRole('list', { name: 'Table des matières' })).toContainText('La porte ouverte');
+  await expect(page.getByText('1 miracle', { exact: true })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Table des matières' })).toContainText('Douala');
+
+  await page.getByRole('button', { name: 'Lire le cahier' }).click();
+  await expect(page.getByRole('button', { name: 'Fermer la lecture' })).toBeVisible();
+  await expect(page.getByText('Le loyer est arrivé le matin même.')).toBeAttached();
+  await expect(page.getByText('miracle 1', { exact: true })).toBeAttached();
+  await page.getByRole('button', { name: 'Fermer la lecture' }).click();
+  await expect(page.getByRole('button', { name: 'Nouveau miracle' })).toBeVisible();
+
+  // Le même livre est dans la bibliothèque de Luther Life ; le chrono montre aussi les deux cahiers.
+  await va(page, '/carnet');
+  await expect(page.getByRole('button', { name: 'Cahier de miracles personnels, 1 chapitres' })).toBeVisible();
+  await va(page, '/priere');
+  await page.getByRole('button', { name: 'Lancer le chrono' }).click();
+  await page.getByRole('button', { name: /^Actions de grâce, / }).click();
+  await expect(page.getByRole('link', { name: 'Cahier de miracles personnels : 1 miracle' })).toBeVisible();
 });

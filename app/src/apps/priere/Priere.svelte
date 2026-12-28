@@ -20,7 +20,10 @@
   import Chrono from './ecrans/Chrono.svelte';
   import Bulletins from './ecrans/Bulletins.svelte';
   import Bulletin from './ecrans/Bulletin.svelte';
+  import CahierLivre from './ecrans/CahierLivre.svelte';
+  import Lecture from '../../screens/carnet/Bibliotheque.svelte';
   import Enregistrer from './composants/Enregistrer.svelte';
+  import { CAHIERS, cahierDe } from './cahiers.ts';
   import { etatChrono } from './magasin.svelte.ts';
   import { ouvrirLibre } from './chrono.svelte.ts';
   import { routeur } from '../../routeur.svelte.ts';
@@ -30,6 +33,7 @@
   const segments = $derived((params.reste ?? '').split('/'));
   const vue = $derived(segments[0]);
   const id = $derived(segments[1]);
+  const cahierLu = $derived(CAHIERS.find((c) => c.id === routeur.params.get('livre')));
 
   // Les anciennes adresses mènent à leur remplaçant.
   const ANCIENNES: Record<string, string> = { jusquici: '/priere/parcours', psaume: '/priere/psaumes', voix: '/priere/psaumes', p: '/priere', temps: '/priere' };
@@ -55,6 +59,8 @@
   {:else if vue === 'difficile'}<Difficile />
   {:else if vue === 'eux'}<Eux {id} />
   {:else if vue === 'cahier'}<Mercis />
+  {:else if vue === 'livre' && cahierDe(id)}{#key id}<CahierLivre cahier={cahierDe(id)!} />{/key}
+  {:else if vue === 'lecture'}<Lecture fermerLecture={() => routeur.retour('/priere/cahier')} mot={cahierLu ? [cahierLu.mot, cahierLu.mots] : undefined} />
   {:else if vue === 'sujets'}{#key id}<Sujets segment={id} />{/key}
   {:else if vue === 'personnes'}<Personnes />
   {:else if vue === 'psaumes'}<Psaumes jour={id} />

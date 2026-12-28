@@ -3,6 +3,7 @@
   import Points from './Points.svelte';
   import Verset from './Verset.svelte';
   import FeuilleBulletin from './FeuilleBulletin.svelte';
+  import DeuxCahiers from './DeuxCahiers.svelte';
   import SupprimerTheme from './SupprimerTheme.svelte';
   import { NOMS_DE_DIEU, VERSETS } from '../contenu.ts';
   import { ajouterSujet, bulletins, ecrirePersonne, ecrireSujet, jourPriere, lignesDu, personnes, sujets, themes } from '../magasin.svelte.ts';
@@ -62,6 +63,8 @@
   <div class="tete"><h2>{b.titre}</h2><b role="status">{faits.length}/{b.sujets.length}</b></div>
   <Points points={b.sujets.map((x) => ({ ...x, fait: faits.includes(x.id) }))} basculer={(id) => cocherPendant(b.id, id)} />
 {/each}
+
+{#if l.actif === 'merci'}<DeuxCahiers />{/if}
 
 {#if theme}
   <button type="button" class="second ajout" onclick={() => (feuille = true)}>+ Bulletin dans « {theme.nom} »</button>

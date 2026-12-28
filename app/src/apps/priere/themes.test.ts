@@ -6,7 +6,7 @@ const VIDE: Themes = { ajoutes: [], retires: [] };
 
 describe('les thèmes de prière', () => {
   it('commence avec les cinq moments', () => {
-    expect(listeThemes(VIDE).map((t) => t.nom)).toEqual(['Louange', 'Repentance', 'Merci', 'Demandes', 'Attente']);
+    expect(listeThemes(VIDE).map((t) => t.nom)).toEqual(['Louange', 'Repentance', 'Actions de grâce', 'Demandes', 'Attente']);
   });
 
   it('ajoute un thème sans le doubler', () => {

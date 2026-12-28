@@ -51,7 +51,7 @@ export const VOIX: Voix[] = [
   voix('jesus', 'Jésus', 'Matthieu 11:25', 'Je te loue, Père, Seigneur du ciel et de la terre', 'Père, je te loue de…')
 ];
 
-export const NOMS_MODES: Record<Mode, string> = { merci: 'Merci', louange: 'Louange', demandes: 'Demandes', attente: 'Attente' };
+export const NOMS_MODES: Record<Mode, string> = { merci: 'Actions de grâce', louange: 'Louange', demandes: 'Demandes', attente: 'Attente' };
 
 /** Les étapes du chemin d'un projet : une par semaine, puis on recommence. */
 export const ETAPES: Record<Mode, string[]> = {
