@@ -1,0 +1,31 @@
+/* Briques propres à « Agents IA » (spec §44). Portées par .signet. */
+.signet .g-etiq { margin: 28px 0 8px; font-family: var(--sans); font-weight: 600; letter-spacing: 0.09em; }
+.signet .g-liste { list-style: none; margin: 0; padding: 0; }
+.signet .g-bas { margin-top: 34px; border-top: 1px solid var(--trait); padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; }
+.signet .g-bas .lien { min-height: 44px; }
+.signet .g-point { padding: 16px 0; }
+.signet .g-point h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+.signet .g-point p { margin: 0 0 8px; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
+.signet .g-point .qui { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gris); }
+.signet .g-point a { color: var(--encre); font-size: 14px; overflow-wrap: anywhere; }
+.signet .g-etat { font-size: 13px; color: var(--gris); }
+.signet .g-etat.alerte { color: var(--rouge); font-weight: 600; }
+.signet .g-pt { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--rouge); }
+
+/* Les feuilles de saisie (même forme que les autres applications). */
+.signet .forme { display: flex; flex-direction: column; gap: 14px; }
+.signet .forme h2 { margin: 0; font-size: 26px; }
+.signet .forme h3 { margin: 6px 0 0; font-size: 15px; font-weight: 600; font-family: var(--sans); }
+.signet .forme label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--gris); min-width: 0; }
+.signet .forme .champ { min-height: 48px; color: var(--encre); font-family: var(--sans); }
+.signet .forme .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.signet .forme .puce { min-height: 44px; border-radius: 22px; }
+.signet .forme .valider { flex: none; min-height: 54px; border-radius: 16px; border: 1px solid var(--encre); background: var(--encre); color: var(--papier); font-size: 16px; font-weight: 600; }
+.signet .forme .valider:disabled { opacity: 0.35; }
+.signet .forme .contour { flex: none; min-height: 50px; border-radius: 16px; border: 1px solid var(--encre); background: none; color: var(--encre); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 12px; text-align: center; }
+.signet .forme .contour:disabled { opacity: 0.35; }
+.signet .forme .rappel { margin: 0; font-size: 13px; color: var(--gris); line-height: 1.45; }
+.signet .forme .etape { display: flex; gap: 12px; align-items: flex-start; }
+.signet .forme .etape > b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--encre); color: var(--papier); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.signet .forme .etape > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.signet .forme .etape p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--encre); }

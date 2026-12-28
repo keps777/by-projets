@@ -52,6 +52,7 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 41 | [Donner à Dieu](spec/41-donner-a-dieu.md) | Dîme et offrandes, reliées à Finances | 43 |
 | 42 | [Winning - Luther IA](spec/42-winning-luther-ia.md) | Gagner des étudiants avec Luther AI | 45 |
 | 43 | [Assemblée de maison](spec/43-assemblee.md) | Rencontres, personnes, suivi | 55 |
+| 44 | [Agents IA](spec/44-agents.md) | Veilles par thème, podcasts NotebookLM, reprises de Nathan | 60 |
 
 ## Quelle section lire selon la tâche
 

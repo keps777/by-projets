@@ -1,0 +1,59 @@
+# §44 — Agents IA
+
+> Application de la suite (§20), adresse `/agents`. Un agent par thème : il fait sa veille (ou ses rappels), Claude prépare le texte, Luther en fait un podcast vidéo avec NotebookLM et le range dans la zone de l'agent.
+
+## Principes
+- **Huit agents de départ**, écrits dans `modele.ts` ; Luther change le nom, le rythme, les sources, la consigne de la vidéo et l'adresse du notebook (« Régler »). « Revenir au réglage de départ » garde le notebook.
+- **La veille vient de Claude** (tâche programmée dans Claude Duet) : Luther la colle dans la zone. Rien ne part de l'application, rien n'y arrive tout seul.
+- **NotebookLM reste à Luther** : le compte gratuit, le notebook, la génération et le téléchargement se font dans NotebookLM (pas d'accès automatique pour un compte gratuit). L'application prépare tout à copier.
+- **En mots simples** : chaque point de veille porte « En clair » et « Ce que ça implique ».
+- **Aucun point du rapport, aucune table** : fiches `agents:` (`a:<agent>` réglage, `e:<id>` veille, `v:<id>` épisode), exclues du Carnet.
+
+## Les agents
+
+| Agent | Thème | Rythme | Sources de départ |
+|---|---|---|---|
+| Ti-Jean | Le Canada | 7 j | canada.ca (IRCC), quebec.ca/nouvelles, ici.radio-canada.ca |
+| Sam | Les États-Unis | 7 j | whitehouse.gov/news, reuters.com/world/us, travel.state.gov |
+| Essomba | Le Cameroun | 7 j | cameroon-tribune.cm, prc.cm, journalducameroun.com |
+| Turing | L'intelligence artificielle | 3 j | anthropic.com/news, openai.com/news, blog.google/technology/ai, huggingface.co/papers |
+| Nathan | Mes applications (rappels) | 1 j | l'application elle-même |
+| Olympe | Les JO 2028 (Los Angeles, 14 au 30 juillet 2028) | 14 j | la28.org, olympics.com |
+| Logos | GodLogic sur YouTube | 7 j | youtube.com/@godlogicapologetics |
+| Timothée | Les enseignements du Fr TA (ZTF Ministry) | 7 j | à compléter : adresse de la chaîne |
+
+## Écrans
+
+| Adresse | Écran | Contenu |
+|---|---|---|
+| `/agents` | « Veiller. » | Nathan en tête (sa reprise la plus grave) ; chaque agent : état (à jour, veille attendue, en retard), point rouge si veille non lue ou épisode non vu. Bouton : « Coller une veille » (l'agent est deviné d'après l'en-tête `[Nom · date]`, ou choisi). |
+| `/agents/a/<id>` | Zone de l'agent | Mission, état et rythme ; la dernière veille point par point ; épisodes (lecture sur place) ; veilles d'avant ; ajouter un épisode ; supprimer ; régler. Boutons : « Préparer le podcast », « Coller la veille ». Ouvrir la zone marque la dernière veille lue. |
+| `/agents/episodes` | « Regarder. » | Tous les épisodes, du plus récent au plus ancien. |
+
+## Format de la veille collée
+```
+[Turing · 31 déc. 2026]
+## Titre du point
+En clair : …
+Ce que ça implique : …
+Source : https://…
+```
+Titres acceptés : `## …`, `1. …`, `**…**`. Champs reconnus sans tenir compte des accents ni du gras (« En clair », « Ce que ça veut dire » ; « Ce que ça implique », « Implication », « Pour moi » ; « Source », « Lien »). Une adresse seule sur sa ligne devient la source. Un texte sans titre devient un seul point « La veille ».
+
+## Préparer le podcast (feuille)
+1. Ouvrir le notebook de l'agent (ou NotebookLM la première fois, puis coller l'adresse du notebook pour le garder).
+2. Copier les liens (sources de l'agent puis sources de la dernière veille, sans doublon) : « Site web » / « YouTube ».
+3. Copier la veille (ou, pour Nathan, ses reprises) : « Texte copié ».
+4. Copier la consigne : Studio, Résumé vidéo, personnaliser (format Explication, français (Canada)), Générer.
+5. Télécharger la vidéo et « Ajouter l'épisode ».
+
+## Épisodes
+Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis bucket privé), ou lien de partage. Au-delà de 50 Mo : format « Court » de NotebookLM ou lien. Retirer un épisode efface la vidéo de l'appareil.
+
+## Nathan
+- Pour chaque application suivie (`applis.ts`, les portails non compris) : le dernier jour d'activité = la fiche la plus récemment écrite de son préfixe (heure locale) ou le dernier jour avec du temps au point du rapport (DDEWG, PA, BR, CL, PWO, DON-DIEU).
+- Au-delà du seuil (1 jour pour RDQD, Prier, Bible, Compte-rendu ; 3 pour Dévorer ; 7, 14 ou 30 pour les autres) : **rappel** ; au-delà de 2 seuils : **reprise** ; au-delà de 4 : **sévère** (carte d'encre). Jamais ouverte : un rappel, en fin de liste.
+- Chaque reprise : un texte ferme, la raison de s'y remettre, un verset (Louis Segond 1910, **à relire**) et le lien vers l'application.
+
+## Tâches programmées proposées (Claude Duet, sur accord de Luther)
+Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : Turing tous les 3 jours ; Ti-Jean, Sam, Essomba, Logos, Timothée chaque semaine ; Olympe toutes les 2 semaines ; Nathan chaque matin (à partir des données de l'application).
