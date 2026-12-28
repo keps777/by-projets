@@ -16,6 +16,9 @@
   import { avancee, etatCourt } from '../vue.ts';
   import Medaille from '../composants/Medaille.svelte';
   import Copier from '../composants/Copier.svelte';
+  import Affiche from '../composants/Affiche.svelte';
+  import AjouterVideo from '../composants/AjouterVideo.svelte';
+  import { onglets } from '../onglets.ts';
   import { consigneVeille } from '../prompts.ts';
   import Supprimer from '../composants/Supprimer.svelte';
   import Video from '../composants/Video.svelte';
@@ -83,7 +86,7 @@
 
 <Coque titre={a.nom} surtitre={a.theme} retour="/agents" relief
   action={{ label: 'Préparer le podcast', onclick: () => (volet = 'notebook') }}
-  secondaire={nathan ? null : { label: 'Coller la veille', onclick: () => (volet = 'coller') }}>
+  secondaire={nathan ? null : { label: 'Coller la veille', onclick: () => (volet = 'coller') }} onglets={onglets('agents')}>
   <div class="epaisse carte-agent">
     <svg class="medaille" viewBox="0 0 96 96" aria-hidden="true"><Medaille id={a.id} x={48} y={42} r={34} ton={nathan ? (liste.some((r) => r.jours !== null) ? 'rouge' : 'fort') : etat.etat === 'a-jour' ? 'fort' : 'doux'} /></svg>
     <div class="infos">
@@ -97,11 +100,18 @@
 
   {#if eps.length}
     {@const e0 = eps[0]}
-    <div class="epaisse inverse podcast">
-      <p class="rubrique">Podcast · {dateCourte(e0.jour, true)}</p>
-      <p class="titre-ep">{e0.titre}</p>
-      {#if video === e0.id}<Video episode={e0} onvu={() => vu(e0)} />
-      {:else}<button type="button" class="lire" onclick={() => (video = e0.id)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>Regarder</button>{/if}
+    <div class="podcast">
+      {#if video === e0.id && (e0.media || e0.lien)}
+        <Video episode={e0} onvu={() => vu(e0)} />
+      {:else}
+        <button type="button" class="poster" aria-label="Regarder {e0.titre}" onclick={() => { if (e0.media) video = e0.id; else if (e0.lien) { vu(e0); window.open(e0.lien, '_blank', 'noopener'); } }}>
+          <Affiche agent={a} episode={e0} />
+        </button>
+      {/if}
+      <div class="sous-poster">
+        <span class="discret">{e0.media ? 'Dans l’app' : 'Sur NotebookLM'}{!e0.vu ? ' · nouveau' : ''}</span>
+        {#if !e0.media}<AjouterVideo episode={e0} />{/if}
+      </div>
     </div>
   {:else if !nathan}
     <button type="button" class="vide-podcast" onclick={() => (volet = 'notebook')}>
@@ -134,8 +144,10 @@
     </ul>
     {#if !liste.length}<p class="discret">Toutes tes applications ont servi à temps. « Celui qui est fidèle dans les moindres choses l’est aussi dans les grandes » (Luc 16:10).</p>{/if}
   {:else if derniere}
-    <h2 class="rubrique g-etiq">L’essentiel · {dateCourte(derniere.jour, true)}</h2>
-    {@render points(derniere)}
+    <details class="essentiel" open>
+      <summary><span class="rubrique">L’essentiel · {dateCourte(derniere.jour, true)}</span><span class="discret">{derniere.points.length} points</span></summary>
+      {@render points(derniere)}
+    </details>
   {:else}
     <p class="discret vide">Pas encore de veille. Quand Claude t’envoie celle de {a.nom}, touche « Coller la veille ».</p>
   {/if}
@@ -202,8 +214,12 @@
   .jauge { height: 8px; border-radius: 4px; background: var(--r-creux); box-shadow: inset 0 2px 0 var(--r-ombre-creux); overflow: hidden; margin-bottom: 6px; }
   .jauge span { display: block; height: 100%; background: var(--encre); border-radius: 4px; }
   .jauge span.plein { background: var(--rouge); }
-  .podcast .titre-ep { margin: 6px 0 12px; font-family: var(--serif); font-size: 24px; line-height: 1.2; }
-  .podcast .lire { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 24px; border: 0; background: var(--papier); color: var(--encre); font-size: 16px; font-weight: 600; }
+  .podcast { margin: 0 0 16px; }
+  .poster { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 16px; box-shadow: 0 6px 0 var(--r-tranche-inv); }
+  .sous-poster { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .essentiel > summary { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 10px; list-style: none; cursor: pointer; min-height: 44px; }
+  .essentiel > summary::after { content: '▾'; color: var(--gris); margin-left: 8px; }
+  .essentiel:not([open]) > summary::after { content: '▸'; }
   .vide-podcast { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px; margin: 0 0 16px; border: 1.5px dashed var(--r-bord); border-radius: 20px; background: none; color: var(--encre); text-align: left; font: inherit; }
   .vide-podcast span { display: flex; flex-direction: column; gap: 2px; }
   .vide-podcast small { font-size: 13px; color: var(--gris); }

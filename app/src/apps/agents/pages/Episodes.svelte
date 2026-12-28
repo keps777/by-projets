@@ -5,6 +5,8 @@
   import { dateCourte } from '../textes.ts';
   import { onglets } from '../onglets.ts';
   import Video from '../composants/Video.svelte';
+  import Affiche from '../composants/Affiche.svelte';
+  import AjouterVideo from '../composants/AjouterVideo.svelte';
 
   const tous = $derived(agents());
   const liste = $derived(tous.flatMap((a) => episodes(a.id).map((e) => ({ e, a }))).sort((x, y) => y.e.jour.localeCompare(x.e.jour)));
@@ -17,12 +19,12 @@
   {:else}
     <ul class="g-liste">
       {#each liste as { e, a } (e.id)}
-        <li class="epaisse">
-          <button type="button" class="rang" onclick={() => (ouvert = ouvert === e.id ? null : e.id)} aria-expanded={ouvert === e.id}>
-            <span><span class="qui">{a.nom} · {dateCourte(e.jour, true)}</span><b>{e.titre}</b></span>
-            {#if !e.vu}<span class="g-pt" aria-label="Pas encore vu"></span>{/if}
-          </button>
-          {#if ouvert === e.id}<Video episode={e} onvu={() => { if (!e.vu) modifierEpisode(e.id, { vu: true }); }} />{/if}
+        <li class="carte-ep">
+          {#if ouvert === e.id && e.media}<Video episode={e} onvu={() => { if (!e.vu) modifierEpisode(e.id, { vu: true }); }} />
+          {:else}
+            <button type="button" class="poster" aria-label="Regarder {e.titre}" onclick={() => { if (e.media) ouvert = e.id; else if (e.lien) { if (!e.vu) modifierEpisode(e.id, { vu: true }); window.open(e.lien, '_blank', 'noopener'); } }}><Affiche agent={a} episode={e} /></button>
+          {/if}
+          <div class="sous"><span class="discret">{a.nom} · {dateCourte(e.jour, true)}{!e.vu ? ' · nouveau' : ''}</span>{#if !e.media}<AjouterVideo episode={e} />{/if}</div>
         </li>
       {/each}
     </ul>
@@ -30,6 +32,7 @@
 </Coque>
 
 <style>
-  .rang b { font-weight: 600; font-size: 16px; }
-  .qui { display: block; }
+  .carte-ep { margin: 0 0 24px; }
+  .poster { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 16px; box-shadow: 0 6px 0 var(--r-tranche-inv); }
+  .sous { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 </style>

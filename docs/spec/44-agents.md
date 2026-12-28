@@ -54,6 +54,9 @@ Une ligne `# Section` (un seul dièse) range les points qui suivent dans cette s
 5. Télécharger la vidéo et « Ajouter l'épisode ».
 
 ## Épisodes
+- Chaque épisode a son **affiche**, dessinée par l'application (emblème de l'agent, titre, date, motif tiré de l'épisode). La toucher lit la vidéo dans l'app, ou ouvre NotebookLM si la vidéo n'y est pas encore.
+- « Mettre la vidéo dans l'app » : le fichier téléchargé de NotebookLM (50 Mo au plus) est rangé dans l'épisode.
+- « L'essentiel » (le résumé en points) est un volet qui s'ouvre et se referme. La barre du bas reste sur toutes les pages.
 Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis bucket privé), ou lien de partage. Au-delà de 50 Mo : format « Court » de NotebookLM ou lien. Retirer un épisode efface la vidéo de l'appareil.
 
 ## Écho, relié à Winning - Luther IA
