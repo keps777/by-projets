@@ -5,8 +5,11 @@
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import Coque from '../../commun/Coque.svelte';
   import { activite } from '../activite.ts';
-  import { agent as lireAgent, editions, episodes, marquerLue, modifierEpisode, supprimerEdition, supprimerEpisode } from '../depot.ts';
-  import { adresseCourte, etatAgent, messageNathan, prochaineVeille, reprises, texteVeille } from '../logique.ts';
+  import { agent as lireAgent, depublier, editions, episodes, marquerLue, modifierEpisode, publier, supprimerEdition, supprimerEpisode } from '../depot.ts';
+  import { lundi, rythme } from '../../winning-luther-ia/logique.ts';
+  import { reglages, rendezVous, semaine } from '../../winning-luther-ia/depot.ts';
+  import { vagueDans } from '../../winning-luther-ia/rendezvous.ts';
+  import { adresseCourte, estIdee, etatAgent, parSection, messageNathan, prochaineVeille, reprises, texteVeille } from '../logique.ts';
   import { APPLIS } from '../../registre.ts';
   import type { Edition, Episode } from '../modele.ts';
   import { dateCourte, etatMots, ilYa, rythmeMots } from '../textes.ts';
@@ -28,6 +31,9 @@
   const liste = $derived(nathan ? reprises(activite(), jour) : []);
   const texte = $derived(nathan ? messageNathan(liste.filter((r) => r.jours !== null)) : derniere ? texteVeille(a, derniere, dateCourte(derniere.jour, true)) : '');
   const base = (appId: string) => APPLIS.find((x) => x.id === appId)?.base ?? '/';
+  const lie = $derived(a.lie ? APPLIS.find((x) => x.id === a.lie) ?? null : null);
+  // Écho : le rythme de la semaine de Winning - Luther IA (vidéos, LinkedIn), que ses idées viennent remplir.
+  const aPublier = $derived(a.lie === 'winning-luther-ia' ? rythme(semaine(lundi(jour)), reglages(), vagueDans(rendezVous().map((r) => r.v), lundi(jour))).filter((l) => l.geste === 'video' || l.geste === 'linkedin') : []);
 
   // Ouvrir la zone, c'est lire la dernière veille.
   $effect(() => { if (derniere && !derniere.lue) marquerLue(derniere.id); });
@@ -43,16 +49,30 @@
 </script>
 
 {#snippet points(e: Edition)}
+  {#each parSection(e.points) as s (s.rubrique)}
+  {#if s.rubrique}<h3 class="rubrique section">{s.rubrique}</h3>{/if}
   <ul class="g-liste filets">
-    {#each e.points as p, i (i)}
+    {#each s.points as { p, rang } (rang)}
       <li class="g-point">
         <h3>{p.titre}</h3>
         {#if p.clair}<span class="qui">En clair</span><p>{p.clair}</p>{/if}
         {#if p.implique}<span class="qui">Ce que ça implique</span><p>{p.implique}</p>{/if}
         {#if p.source}{#if /^https?:\/\//.test(p.source)}<a href={p.source} target="_blank" rel="noopener">{adresseCourte(p.source)}</a>{:else}<p class="discret">{p.source}</p>{/if}{/if}
+        {#if lie && estIdee(p)}
+          {@const pub = e.publies?.[rang]}
+          {#if pub}
+            <p class="publie">Publiée {pub.geste === 'video' ? 'en vidéo' : 'sur LinkedIn'} · <button type="button" class="lien gris" onclick={() => depublier(e.id, rang)}>Annuler</button></p>
+          {:else}
+            <div class="publier">
+              <button type="button" class="puce" onclick={() => publier(e.id, rang, 'video')}>Publiée en vidéo</button>
+              <button type="button" class="puce" onclick={() => publier(e.id, rang, 'linkedin')}>Publiée sur LinkedIn</button>
+            </div>
+          {/if}
+        {/if}
       </li>
     {/each}
   </ul>
+  {/each}
 {/snippet}
 
 <Coque titre={a.nom} surtitre={a.theme} retour="/agents" relief
@@ -60,6 +80,14 @@
   secondaire={nathan ? null : { label: 'Coller la veille', onclick: () => (volet = 'coller') }}>
   <p class="discret mission">{a.mission}</p>
   {#if !nathan}<p class="g-etat" class:alerte={etat.etat === 'en-retard'}>{etatMots(etat.etat, derniere?.jour ?? null, jour)} · {rythmeMots(a.rythme)}{derniere && etat.etat === 'a-jour' ? ` · prochaine le ${dateCourte(prochaineVeille(a.rythme, derniere.jour, jour))}` : ''}</p>{/if}
+
+  {#if lie}
+    <a class="epaisse ligne-carte rythme" href={lie.base}>
+      <span class="corps"><strong>{lie.nom}</strong>
+        <small>{aPublier.length ? aPublier.map((l) => `${l.nom} ${Math.min(l.fait, l.cible)}/${l.cible}`).join(' · ') : 'Ton rythme de la semaine'}</small></span>
+      <span aria-hidden="true">›</span>
+    </a>
+  {/if}
 
   {#if nathan}
     <h2 class="rubrique g-etiq">{liste.filter((r) => r.jours !== null).length ? 'Ce que Nathan te dit' : 'Rien à te reprocher aujourd’hui'}</h2>
@@ -136,4 +164,10 @@
   .reprise.inverse .lien { color: var(--papier); }
   .rang b { font-weight: 600; font-size: 16px; }
   .qui { display: block; }
+  .section { margin: 18px 0 0; }
+  .publier { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .publier .puce { min-height: 44px; }
+  .publie { font-size: 14px; color: var(--gris); }
+  .publie .lien { padding: 0; font-size: 14px; }
+  .rythme { margin-top: 12px; }
 </style>

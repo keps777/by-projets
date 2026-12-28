@@ -6,7 +6,8 @@ import type { Agent, Edition, Point } from './modele.ts';
 
 const sansAccents = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 /** « En clair : … » → ['clair', '…'] ; rend null pour une ligne ordinaire. */
-function champ(ligne: string): [keyof Point, string] | null {
+type Champ = 'clair' | 'implique' | 'source';
+function champ(ligne: string): [Champ, string] | null {
   const m = /^[\s>*-]*\**\s*([^:]{2,40}?)\s*\**\s*:\s*(.*)$/.exec(ligne);
   if (!m) return null;
   const cle = sansAccents(m[1]).replace(/\*/g, '').trim();
@@ -34,21 +35,37 @@ export function lireVeille(texte: string): Point[] {
   const lignes = texte.replace(/\r/g, '').split('\n');
   if (enTete(texte)) lignes.shift();
   const points: Point[] = [];
-  let cur: Point | null = null, dernier: keyof Point = 'clair';
+  let cur: Point | null = null, dernier: Champ = 'clair', rubrique = '';
+  const neuf = (titre: string): Point => ({ titre, clair: '', implique: '', source: '', ...(rubrique ? { rubrique } : {}) });
   for (const brute of lignes) {
     const ligne = brute.trim();
     if (!ligne) continue;
+    const sec = /^#\s+(.+)$/.exec(ligne);
+    if (sec) { rubrique = sec[1].replace(/\*\*/g, '').trim(); cur = null; continue; }
     const t = titreDe(ligne);
-    if (t && !champ(ligne)) { cur = { titre: t, clair: '', implique: '', source: '' }; points.push(cur); dernier = 'clair'; continue; }
-    if (!cur) { cur = { titre: '', clair: '', implique: '', source: '' }; points.push(cur); }
+    if (t && !champ(ligne)) { cur = neuf(t); points.push(cur); dernier = 'clair'; continue; }
+    if (!cur) { cur = neuf(''); points.push(cur); }
     const c = champ(ligne);
     if (c) { dernier = c[0]; cur[c[0]] = ajouter(cur[c[0]], c[1]); continue; }
     const url = /^(https?:\/\/\S+)$/.exec(ligne);
     if (url && !cur.source) { cur.source = url[1]; continue; }
-    cur[dernier === 'titre' ? 'clair' : dernier] = ajouter(cur[dernier === 'titre' ? 'clair' : dernier], ligne.replace(/^[-*•]\s+/, ''));
+    cur[dernier] = ajouter(cur[dernier], ligne.replace(/^[-*•]\s+/, ''));
   }
   return points.filter((p) => p.titre || p.clair || p.implique).map((p, i) => ({ ...p, titre: p.titre || (i === 0 && points.length === 1 ? 'La veille' : `Point ${i + 1}`) }));
 }
+
+/** Les points rangés par section, dans l'ordre de la veille (une seule section sans nom s'il n'y en a pas). */
+export function parSection(points: Point[]): { rubrique: string; points: { p: Point; rang: number }[] }[] {
+  const res: { rubrique: string; points: { p: Point; rang: number }[] }[] = [];
+  points.forEach((p, rang) => {
+    const r = p.rubrique ?? '';
+    const g = res.find((x) => x.rubrique === r) ?? (res.push({ rubrique: r, points: [] }), res[res.length - 1]);
+    g.points.push({ p, rang });
+  });
+  return res;
+}
+/** Une idée de contenu se publie (vidéo ou LinkedIn) ; les autres points se lisent. */
+export const estIdee = (p: Point): boolean => !!p.rubrique && /propos|id[ée]e|contenu/i.test(p.rubrique);
 
 /** Une adresse web lisible (sans « https:// »). */
 export const adresseCourte = (u: string): string => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -63,6 +80,7 @@ export function sourcesNotebook(agent: Pick<Agent, 'sources'>, edition: Edition 
 /** La veille en texte, à coller comme source « Texte copié ». */
 export function texteVeille(agent: Pick<Agent, 'nom' | 'theme'>, edition: Edition, date: string): string {
   const corps = edition.points.map((p, i) => [
+    p.rubrique && p.rubrique !== edition.points[i - 1]?.rubrique ? `— ${p.rubrique} —\n` : '',
     `${i + 1}. ${p.titre}`,
     p.clair && `En clair : ${p.clair}`,
     p.implique && `Ce que ça implique : ${p.implique}`,

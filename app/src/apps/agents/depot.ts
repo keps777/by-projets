@@ -2,8 +2,10 @@
 import { nouvelId } from '@core/ids.ts';
 import { aujourdhui } from '../../data/temps.svelte.ts';
 import { PREFIXES, ecrireFiche, fiches, lireFiche, supprimerFiche } from '../commun/donnees.ts';
+import { lundi } from '../winning-luther-ia/logique.ts';
+import { semaine, toucher } from '../winning-luther-ia/depot.ts';
 import { lireVeille } from './logique.ts';
-import { AGENTS, agentDeBase, type Agent, type Edition, type Episode, type IdAgent, type Reglage } from './modele.ts';
+import { AGENTS, agentDeBase, type Agent, type Edition, type Episode, type IdAgent, type Publie, type Reglage } from './modele.ts';
 
 const P = PREFIXES.agents;
 const A = `${P}a:`, E = `${P}e:`, V = `${P}v:`;
@@ -46,6 +48,25 @@ export function marquerLue(id: string, lue = true): void {
   if (e && e.lue !== lue) ecrireFiche<Edition>(E + id, { ...e, lue });
 }
 export const supprimerEdition = (id: string): void => supprimerFiche(E + id);
+
+/** Une idée d'Écho publiée : notée dans la veille et cochée dans le rythme de la semaine de Winning - Luther IA (spec §42, §44). */
+export function publier(editionId: string, rang: number, geste: Publie['geste']): void {
+  const e = edition(editionId);
+  if (!e || e.publies?.[rang]) return;
+  const jour = aujourdhui(), lun = lundi(jour);
+  toucher(lun, geste, (semaine(lun)[geste] ?? []).length);
+  ecrireFiche<Edition>(E + editionId, { ...e, publies: { ...e.publies, [rang]: { geste, jour } } });
+}
+/** Annuler : la coche de Winning - Luther IA est retirée si elle est de la même semaine. */
+export function depublier(editionId: string, rang: number): void {
+  const e = edition(editionId), pub = e?.publies?.[rang];
+  if (!e || !pub) return;
+  const lun = lundi(pub.jour), coches = semaine(lun)[pub.geste] ?? [];
+  if (lun === lundi(aujourdhui()) && coches.length) toucher(lun, pub.geste, coches.length - 1);
+  const reste = { ...e.publies };
+  delete reste[rang];
+  ecrireFiche<Edition>(E + editionId, { ...e, publies: reste });
+}
 
 export const episodes = (id: string): Episode[] =>
   fiches<Episode>(V).map((f) => f.valeur).filter((e) => e.agent === id).sort((a, b) => b.jour.localeCompare(a.jour) || b.id.localeCompare(a.id));

@@ -7,6 +7,8 @@
   import { resume, titreDe, trier, vagueDans } from '../rendezvous.ts';
   import { basculerPriere, personnes, reglages, rendezVous, semaine, toucher } from '../depot.ts';
   import { BASE, onglets } from '../onglets.ts';
+  import { agent as agentEcho, editions as veillesEcho } from '../../agents/depot.ts';
+  import { estIdee } from '../../agents/logique.ts';
 
   const auj = $derived(aujourdhui());
   let recul = $state(0);
@@ -16,6 +18,12 @@
   const dus = $derived(aVoir(gens, auj).slice(0, 4));
   const prier = $derived(aPrier(gens, auj));
   const prochain = $derived(trier(rendezVous(), auj).avenir[0]);
+  // L'agent Écho (Agents IA, spec §44) : ses idées de contenu remplissent ce rythme.
+  const echo = $derived(agentEcho('wli'));
+  const idees = $derived.by(() => {
+    const e = veillesEcho('wli')[0];
+    return e ? e.points.filter((p, i) => estIdee(p) && !e.publies?.[i]).length : 0;
+  });
 </script>
 
 <Coque relief titre={recul ? 'Cette semaine-là' : 'Cette semaine'} surtitre="Du {dateCourte(lun)} au {dateCourte(plusJours(lun, 6))}"
@@ -42,6 +50,12 @@
   </p>
 
   {#if !recul}
+    {#if echo}
+      <a class="epaisse ligne-carte" href="/agents/a/wli">
+        <span class="corps"><strong>Idées de contenu · {echo.nom}</strong><small>{idees ? `${idees} idée${idees > 1 ? 's' : ''} à tourner` : 'Le buzz de l’IA et des idées pour tes vidéos'}</small></span>
+        <span aria-hidden="true">›</span>
+      </a>
+    {/if}
     {#if dus.length}
       <h2 class="rubrique wl-etiq">À voir cette semaine</h2>
       {#each dus as p (p.id)}

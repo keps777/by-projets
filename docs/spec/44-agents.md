@@ -3,7 +3,7 @@
 > Application de la suite (§20), adresse `/agents`. Un agent par thème : il fait sa veille (ou ses rappels), Claude prépare le texte, Luther en fait un podcast vidéo avec NotebookLM et le range dans la zone de l'agent.
 
 ## Principes
-- **Huit agents de départ**, écrits dans `modele.ts` ; Luther change le nom, le rythme, les sources, la consigne de la vidéo et l'adresse du notebook (« Régler »). « Revenir au réglage de départ » garde le notebook.
+- **Neuf agents de départ**, écrits dans `modele.ts` ; Luther change le nom, le rythme, les sources, la consigne de la vidéo et l'adresse du notebook (« Régler »). « Revenir au réglage de départ » garde le notebook.
 - **La veille vient de Claude** (tâche programmée dans Claude Duet) : Luther la colle dans la zone. Rien ne part de l'application, rien n'y arrive tout seul.
 - **NotebookLM reste à Luther** : le compte gratuit, le notebook, la génération et le téléchargement se font dans NotebookLM (pas d'accès automatique pour un compte gratuit). L'application prépare tout à copier.
 - **En mots simples** : chaque point de veille porte « En clair » et « Ce que ça implique ».
@@ -21,6 +21,7 @@
 | Olympe | Les JO 2028 (Los Angeles, 14 au 30 juillet 2028) | 14 j | la28.org, olympics.com |
 | Logos | GodLogic sur YouTube | 7 j | youtube.com/@godlogicapologetics |
 | Timothée | Les enseignements du Fr TA (ZTF Ministry) | 7 j | à compléter : adresse de la chaîne |
+| Écho | Luther AI : contenus et buzz (relié à Winning - Luther IA) | 3 j | producthunt.com, theresanaiforthat.com, news.ycombinator.com |
 
 ## Écrans
 
@@ -38,7 +39,7 @@ En clair : …
 Ce que ça implique : …
 Source : https://…
 ```
-Titres acceptés : `## …`, `1. …`, `**…**`. Champs reconnus sans tenir compte des accents ni du gras (« En clair », « Ce que ça veut dire » ; « Ce que ça implique », « Implication », « Pour moi » ; « Source », « Lien »). Une adresse seule sur sa ligne devient la source. Un texte sans titre devient un seul point « La veille ».
+Une ligne `# Section` (un seul dièse) range les points qui suivent dans cette section. Titres acceptés : `## …`, `1. …`, `**…**`. Champs reconnus sans tenir compte des accents ni du gras (« En clair », « Ce que ça veut dire » ; « Ce que ça implique », « Implication », « Pour moi » ; « Source », « Lien »). Une adresse seule sur sa ligne devient la source. Un texte sans titre devient un seul point « La veille ».
 
 ## Préparer le podcast (feuille)
 1. Ouvrir le notebook de l'agent (ou NotebookLM la première fois, puis coller l'adresse du notebook pour le garder).
@@ -50,10 +51,16 @@ Titres acceptés : `## …`, `1. …`, `**…**`. Champs reconnus sans tenir com
 ## Épisodes
 Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis bucket privé), ou lien de partage. Au-delà de 50 Mo : format « Court » de NotebookLM ou lien. Retirer un épisode efface la vidéo de l'appareil.
 
+## Écho, relié à Winning - Luther IA
+- Sa veille a trois sections : `# Propositions de contenu`, `# En buzz dans l’IA`, `# Waouh sur les réseaux` (ce que les gens font de marquant avec l'IA et qui captive, surtout pour les entrepreneurs et le monde du travail).
+- Sa zone montre le rythme de la semaine de Winning - Luther IA (vidéos, LinkedIn : faits / cible) et y mène.
+- Chaque idée d'une section de propositions porte « Publiée en vidéo » et « Publiée sur LinkedIn » : le point est marqué publié et le rond suivant de la semaine est coché dans Winning - Luther IA. « Annuler » retire la marque, et la coche si elle est de la semaine en cours.
+- L'écran « Cette semaine » de Winning - Luther IA mène à Écho, avec le nombre d'idées pas encore publiées de sa dernière veille.
+
 ## Nathan
 - Pour chaque application suivie (`applis.ts`, les portails non compris) : le dernier jour d'activité = la fiche la plus récemment écrite de son préfixe (heure locale) ou le dernier jour avec du temps au point du rapport (DDEWG, PA, BR, CL, PWO, DON-DIEU).
 - Au-delà du seuil (1 jour pour RDQD, Prier, Bible, Compte-rendu ; 3 pour Dévorer ; 7, 14 ou 30 pour les autres) : **rappel** ; au-delà de 2 seuils : **reprise** ; au-delà de 4 : **sévère** (carte d'encre). Jamais ouverte : un rappel, en fin de liste.
 - Chaque reprise : un texte ferme, la raison de s'y remettre, un verset (Louis Segond 1910, **à relire**) et le lien vers l'application.
 
 ## Tâches programmées proposées (Claude Duet, sur accord de Luther)
-Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : Turing tous les 3 jours ; Ti-Jean, Sam, Essomba, Logos, Timothée chaque semaine ; Olympe toutes les 2 semaines ; Nathan chaque matin (à partir des données de l'application).
+Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : Turing et Écho tous les 3 jours ; Ti-Jean, Sam, Essomba, Logos, Timothée chaque semaine ; Olympe toutes les 2 semaines ; Nathan chaque matin (à partir des données de l'application).

@@ -1,7 +1,7 @@
 // La logique pure d'« Agents IA » : lire une veille collée, préparer NotebookLM, l'état d'un agent, les reprises de Nathan.
 import { describe, expect, it } from 'vitest';
 import { SUIVIES } from './applis.ts';
-import { enTete, etatAgent, lireVeille, messageNathan, reprise, reprises, sourcesNotebook, texteVeille } from './logique.ts';
+import { enTete, estIdee, etatAgent, parSection, lireVeille, messageNathan, reprise, reprises, sourcesNotebook, texteVeille } from './logique.ts';
 import type { Edition } from './modele.ts';
 
 const VEILLE = `[Turing · 31 déc. 2026]
@@ -28,6 +28,15 @@ describe('lire une veille collée', () => {
     expect(lireVeille('Rien de neuf cette semaine, sauf une hausse des loyers.')).toEqual([{ titre: 'La veille', clair: 'Rien de neuf cette semaine, sauf une hausse des loyers.', implique: '', source: '' }]);
     expect(lireVeille('  \n ')).toEqual([]);
     expect(enTete('Agent : Ti-Jean · 2 janv.\n## A')).toBe('Ti-Jean');
+  });
+});
+
+describe('les sections de la veille', () => {
+  it('range les points sous leur « # section »', () => {
+    const p = lireVeille('# Propositions de contenu\n## Idée A\nEn clair : a\n## Idée B\n# **Waouh sur les réseaux**\n1. Un usage\nEn clair : c');
+    expect(p.map((x) => [x.rubrique, x.titre])).toEqual([['Propositions de contenu', 'Idée A'], ['Propositions de contenu', 'Idée B'], ['Waouh sur les réseaux', 'Un usage']]);
+    expect(parSection(p).map((s) => [s.rubrique, s.points.map((x) => x.rang)])).toEqual([['Propositions de contenu', [0, 1]], ['Waouh sur les réseaux', [2]]]);
+    expect([estIdee(p[0]), estIdee(p[2])]).toEqual([true, false]);
   });
 });
 

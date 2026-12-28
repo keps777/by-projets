@@ -6,7 +6,9 @@ import { magasin } from '../../data/magasin.svelte.ts';
 import { horloge } from '../../data/temps.svelte.ts';
 import { ecrireFiche } from '../commun/donnees.ts';
 import { activite } from './activite.ts';
-import { agent, agents, ajouterEpisode, collerVeille, editions, episodes, marquerLue, modifierEpisode, regler, remettre, supprimerEdition, supprimerEpisode } from './depot.ts';
+import { agent, agents, ajouterEpisode, collerVeille, depublier, editions, episodes, marquerLue, modifierEpisode, publier, regler, remettre, supprimerEdition, supprimerEpisode } from './depot.ts';
+import { semaine } from '../winning-luther-ia/depot.ts';
+import { lundi } from '../winning-luther-ia/logique.ts';
 
 const a = (iso: string) => { vi.setSystemTime(new Date(iso)); horloge.maintenant = Date.now(); };
 
@@ -20,7 +22,7 @@ afterEach(() => { vi.useRealTimers(); });
 
 describe('les agents', () => {
   it('démarrent avec les huit agents de départ, sans veille ni épisode', () => {
-    expect(agents().map((x) => x.nom)).toEqual(['Ti-Jean', 'Sam', 'Essomba', 'Turing', 'Nathan', 'Olympe', 'Logos', 'Timothée']);
+    expect(agents().map((x) => x.nom)).toEqual(['Ti-Jean', 'Sam', 'Essomba', 'Turing', 'Nathan', 'Olympe', 'Logos', 'Timothée', 'Écho']);
     expect(editions('ia')).toEqual([]);
     expect(episodes('ia')).toEqual([]);
   });
@@ -55,6 +57,21 @@ describe('veilles et épisodes', () => {
     expect(episodes('canada')[0].vu).toBe(true);
     supprimerEpisode(id);
     expect(episodes('canada')).toEqual([]);
+  });
+});
+
+describe('Écho et Winning - Luther IA', () => {
+  it('publier une idée coche le rythme de la semaine, annuler la retire', () => {
+    const id = collerVeille('wli', '# Propositions de contenu\n## 3 outils pour réviser\nEn clair : une vidéo courte.\n# En buzz dans l’IA\n## Un nouveau modèle')!;
+    const e = editions('wli')[0];
+    expect(e.points.map((p) => p.rubrique)).toEqual(['Propositions de contenu', 'En buzz dans l’IA']);
+    publier(id, 0, 'video');
+    publier(id, 0, 'video');
+    expect(semaine(lundi('2027-01-10')).video).toHaveLength(1);
+    expect(editions('wli')[0].publies).toEqual({ 0: { geste: 'video', jour: '2027-01-10' } });
+    depublier(id, 0);
+    expect(semaine(lundi('2027-01-10')).video ?? []).toHaveLength(0);
+    expect(editions('wli')[0].publies).toEqual({});
   });
 });
 

@@ -2,7 +2,7 @@
 // Les huit agents de départ sont écrits ici ; Luther peut changer leur nom, leurs sources et leur consigne (fiche « agents:a:<id> »).
 import type { Jour } from '@core/types.ts';
 
-export type IdAgent = 'canada' | 'usa' | 'cameroun' | 'ia' | 'applis' | 'jo2028' | 'godlogic' | 'ztf';
+export type IdAgent = 'canada' | 'usa' | 'cameroun' | 'ia' | 'applis' | 'jo2028' | 'godlogic' | 'ztf' | 'wli';
 /** Veille : il lit des sources. Rappels : il regarde mes applications et me reprend. */
 export type Genre = 'veille' | 'rappels';
 
@@ -22,6 +22,8 @@ export interface Agent {
   consigne: string;
   /** Le notebook de l'agent, une fois créé (on le garde d'une fois sur l'autre). */
   notebook: string;
+  /** L'application de la suite à laquelle l'agent est relié. */
+  lie?: string;
 }
 
 const SIMPLE = 'Explique chaque point en mots simples : ce que ça veut dire, puis ce que ça implique concrètement pour moi. Pas de jargon sans explication.';
@@ -58,15 +60,22 @@ export const AGENTS: Agent[] = [
   { id: 'ztf', nom: 'Timothée', theme: 'Les enseignements du Fr TA', sigle: 'Ti', genre: 'veille', rythme: 7,
     mission: 'Les enseignements du Fr TA sur la chaîne ZTF Ministry : le message, les versets, ce que je dois mettre en pratique.',
     sources: [],
-    consigne: `Fais une vidéo explicative en français à partir des enseignements du Fr TA. Pour chaque enseignement : le message central, les versets, et ce que je dois mettre en pratique cette semaine.`, notebook: '' }
+    consigne: `Fais une vidéo explicative en français à partir des enseignements du Fr TA. Pour chaque enseignement : le message central, les versets, et ce que je dois mettre en pratique cette semaine.`, notebook: '' },
+  { id: 'wli', nom: 'Écho', theme: 'Luther AI : contenus et buzz', sigle: 'É', genre: 'veille', rythme: 3, lie: 'winning-luther-ia',
+    mission: 'Relié à Winning - Luther IA : des idées de contenu pour mes vidéos et LinkedIn, ce qui fait le buzz dans l’IA, et ce que les gens font de waouh avec l’IA sur les réseaux, surtout ce qui sert aux entrepreneurs et au monde du travail.',
+    sources: ['https://www.producthunt.com/', 'https://theresanaiforthat.com/', 'https://news.ycombinator.com/'],
+    consigne: `Fais une vidéo explicative en français (Canada) pour un créateur de contenu sur l'IA qui parle aux étudiants et aux entrepreneurs. Trois parties : ce qui fait le buzz dans l'IA, les usages waouh vus sur les réseaux (et pourquoi ils captivent), puis des idées de vidéos à tourner cette semaine. ${SIMPLE}`, notebook: '' }
 ];
+/** Les sections attendues dans la veille d'Écho. */
+export const SECTIONS_ECHO = ['Propositions de contenu', 'En buzz dans l’IA', 'Waouh sur les réseaux'];
 export const IDS = AGENTS.map((a) => a.id);
 export const agentDeBase = (id: string): Agent | undefined => AGENTS.find((a) => a.id === id);
 
 /** Un point de la veille. */
-export interface Point { titre: string; clair: string; implique: string; source: string }
+export interface Point { titre: string; clair: string; implique: string; source: string; /** La section (« # … ») où il est rangé. */ rubrique?: string }
 /** Une veille collée dans la zone de l'agent. */
-export interface Edition { id: string; agent: IdAgent; jour: Jour; points: Point[]; lue: boolean }
+export type Publie = { geste: 'video' | 'linkedin'; jour: Jour };
+export interface Edition { id: string; agent: IdAgent; jour: Jour; points: Point[]; lue: boolean; /** Idées publiées, par rang du point (Écho, cochées aussi dans Winning - Luther IA). */ publies?: Record<number, Publie> }
 /** Un épisode vidéo fait avec NotebookLM, rangé dans la zone. */
 export interface Episode { id: string; agent: IdAgent; jour: Jour; titre: string; media: string | null; lien: string; vu: boolean }
 
