@@ -1,5 +1,6 @@
 <script lang="ts">
   // Mes apps (spec §49) : toutes les applications du téléphone et de la suite, rangées par thème. Une touche ouvre.
+  import Signe from '../../apps/commun/Signe.svelte';
   import EcranPage from '../../ui/EcranPage.svelte';
   import EnTete from '../../ui/EnTete.svelte';
   import Tuiles from './Tuiles.svelte';
@@ -7,18 +8,20 @@
   import VoletTheme from './VoletTheme.svelte';
   import VoletRaccourcis from './VoletRaccourcis.svelte';
   import { contenu, remettre, supprimes } from './depot.ts';
-  import { visibles, type Lien } from './logique.ts';
+  import { chercher, visibles, type Lien } from './logique.ts';
   import './volets.css';
 
   let { params: _ = {} }: { params?: Record<string, string> } = $props();
 
   let edition = $state(false);
+  let recherche = $state('');
   let voletLien = $state<{ id: string | null; theme: string } | null>(null);
   let voletTheme = $state<{ id: string | null } | null>(null);
   let aide = $state(false);
 
   const tous = $derived(contenu());
-  const groupes = $derived(edition ? tous : visibles(tous));
+  const cherche = $derived(recherche.trim() !== '');
+  const groupes = $derived(chercher(edition ? tous : visibles(tous), recherche));
   const themes = $derived(tous.map((g) => g.theme));
   const liens = $derived(tous.flatMap((g) => g.liens));
   const retires = $derived(edition ? supprimes() : []);
@@ -38,7 +41,12 @@
       {#snippet droite()}<button type="button" class="second" aria-pressed={edition} onclick={() => (edition = !edition)}>{edition ? 'Terminé' : 'Modifier'}</button>{/snippet}
     </EnTete>
 
-    {#if groupes.length > 1}
+    <form class="recherche" role="search" onsubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }}>
+      <Signe nom="loupe" taille={20} />
+      <input type="search" bind:value={recherche} placeholder="Chercher une application" aria-label="Chercher une application" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" />
+    </form>
+
+    {#if !cherche && groupes.length > 1}
       <nav class="themes" aria-label="Aller à un thème">
         {#each groupes as g (g.theme.id)}<button type="button" onclick={() => aller(g.theme.id)}>{g.theme.nom}</button>{/each}
       </nav>
@@ -53,10 +61,12 @@
         <Tuiles liens={g.liens} {edition} onchoisir={choisir} onajouter={() => (voletLien = { id: null, theme: g.theme.id })} />
       </section>
     {:else}
-      <p class="muted">Rien à montrer. Touche « Modifier » pour ajouter un thème.</p>
+      <p class="muted">{cherche ? 'Aucune application à ce nom.' : 'Rien à montrer. Touche « Modifier » pour ajouter un thème.'}</p>
     {/each}
 
-    {#if edition}
+    {#if cherche}
+      <!-- Pendant une recherche, seuls les résultats restent. -->
+    {:else if edition}
       <button type="button" class="second" onclick={() => (voletTheme = { id: null })}>Nouveau thème</button>
       {#if retires.length}
         <button type="button" class="second" onclick={remettre}>Remettre ce qui a été supprimé ({retires.length})</button>
@@ -79,6 +89,9 @@
 </div>
 
 <style>
+  .recherche { position: relative; flex: none; display: flex; flex-direction: row; align-items: center; color: var(--muted); }
+  .recherche :global(svg) { position: absolute; left: 14px; pointer-events: none; }
+  .recherche input { appearance: none; -webkit-appearance: none; min-height: 48px; padding-left: 44px; color: var(--texte); border-radius: 16px; }
   .themes { flex: none; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
   .themes button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--ligne); background: var(--surface); font-size: 13px; font-weight: 500; white-space: nowrap; }
   section { flex: none; scroll-margin-top: calc(12px + var(--haut-sûr)); }

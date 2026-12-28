@@ -4,8 +4,17 @@ Un écran de Luther Life, à l'adresse `/apps`, qui regroupe **par thèmes** des
 
 ## L'écran
 - Accès : le bouton « Mes apps » en tête du Fil, et les icônes du dock qui mènent à `/apps`. Coque de Luther Life (barre du bas, nuit par défaut).
-- En haut, une bande de thèmes : toucher un nom fait défiler jusqu'à lui.
-- Chaque thème : une grille de 4 tuiles de front. Une tuile = deux initiales et le nom. **Aucun logo de marque.** La mention « raccourci » signale une tuile qui passe par un raccourci iOS.
+- En haut, la **barre de recherche** : sans tenir compte des accents ni des majuscules, sur le nom de l'application ou de son thème, mot par mot. Pendant une recherche, seuls les résultats restent. Une tuile masquée ne sort qu'en mode « Modifier ».
+- Dessous, une bande de thèmes : toucher un nom fait défiler jusqu'à lui.
+- Chaque thème : une grille de 4 tuiles de front. Une tuile = une **icône** et le nom. La mention « raccourci » signale une tuile qui passe par un raccourci iOS.
+
+## Les icônes
+- Applications de la suite : la leur (`/applis/<id>-180.png`).
+- Autres applications : la vraie icône, lue à l'affichage sur les serveurs d'Apple (adresses rendues par `itunes.apple.com/lookup`). **Aucun fichier de marque dans le dépôt.** Apple reçoit donc une demande d'image depuis le téléphone, sans adresse d'origine (`no-referrer`).
+- Sans icône chez Apple (Réglages, banque, nouveau mail) ou sans application officielle sûre (Higgsfield) : un signe au trait.
+- Une tuile ajoutée par toi prend l'icône d'une application connue (même adresse, même nom ou même site) ; sinon ses initiales.
+- Hors ligne, ou si une image ne vient pas : les initiales.
+- Si une application change d'icône, Apple peut retirer l'ancienne adresse : mettre à jour `icones.ts`.
 - Thèmes de départ : IA, Discussion, Mail, Photo et caméra, Réseaux, Travail, Créer, Organisation, Argent, Musique et vidéo, Pratique, puis **Ma suite** (toutes les applications du registre ; une nouvelle y arrive seule).
 - Aucun temps n'est compté, rien n'est envoyé.
 
@@ -37,4 +46,4 @@ Une application web ne peut ouvrir une autre application que par une adresse. Tr
 Fiches `portails:apps:` (`theme:<id>`, `lien:<id>`, `ordre:themes`, `ordre:liens:<thème>`), séparées de celles des portails. Seul ce que tu changes est écrit ; le reste vient de l'application. Aucune table. Hors ligne comme le reste.
 
 ## Code
-`app/src/screens/apps/` ; logique pure dans `logique.ts` et `adresses.ts`. Parcours : `app/e2e/mes-apps.spec.ts`.
+`app/src/screens/apps/` ; logique pure dans `logique.ts`, `adresses.ts` et `icones.ts`. Parcours : `app/e2e/mes-apps.spec.ts`.

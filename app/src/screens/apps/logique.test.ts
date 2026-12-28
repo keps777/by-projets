@@ -3,7 +3,8 @@ import { APPLIS } from '../../apps/registre.ts';
 import { trouverRoute } from '../../routes.ts';
 import { adresseOuvrable, lienRaccourci, nomRaccourci } from './adresses.ts';
 import { LIENS, SUITE, THEMES } from './defauts.ts';
-import { assembler, deplacer, fusion, initiales, ordonner, visibles, type Lien, type Theme } from './logique.ts';
+import { iconeDe } from './icones.ts';
+import { assembler, chercher, deplacer, fusion, initiales, ordonner, visibles, type Lien, type Theme } from './logique.ts';
 
 describe('adresses', () => {
   it('accepte le web, les applications, la suite et les raccourcis', () => {
@@ -66,5 +67,39 @@ describe('assembler', () => {
   });
   it('donne deux lettres à la place d’un logo', () => {
     expect(['Claude', 'Appareil photo', 'Winning - Muslim', 'Donner à Dieu', 'X', ' '].map(initiales)).toEqual(['Cl', 'AP', 'WM', 'DD', 'X', '?']);
+  });
+});
+
+describe('recherche', () => {
+  const g = [
+    { theme: { id: 'r', nom: 'Réseaux' }, liens: [{ id: '1', theme: 'r', nom: 'YouTube', url: '' }, { id: '2', theme: 'r', nom: 'X', url: '' }] },
+    { theme: { id: 'p', nom: 'Pratique' }, liens: [{ id: '3', theme: 'p', nom: 'Réglages', url: '' }, { id: '4', theme: 'p', nom: 'Santé', url: '' }] }
+  ];
+  const noms = (t: string) => chercher(g, t).flatMap((x) => x.liens.map((l) => l.nom));
+  it('ignore les accents et les majuscules', () => {
+    expect(noms(' SANTE ')).toEqual(['Santé']);
+    expect(noms('tube')).toEqual(['YouTube']);
+  });
+  it('cherche aussi dans le nom du thème, mot par mot', () => {
+    expect(noms('reseaux')).toEqual(['YouTube', 'X']);
+    expect(noms('prat regl')).toEqual(['Réglages']);
+  });
+  it('rend tout sans texte, rien sans résultat', () => {
+    expect(chercher(g, '  ')).toBe(g);
+    expect(chercher(g, 'zzz')).toEqual([]);
+  });
+});
+
+describe('icônes', () => {
+  it('donne une icône à chaque application présente dès le départ', () => {
+    for (const x of LIENS) expect(iconeDe(x), x.nom).not.toBeNull();
+  });
+  it('garde l’icône d’une tuile renommée, et la retrouve par le nom ou le site', () => {
+    const claude = iconeDe({ nom: 'Claude', url: 'https://claude.ai/new' });
+    expect(iconeDe({ nom: 'Mon assistant', url: 'https://claude.ai/new' })).toEqual(claude);
+    expect(iconeDe({ nom: 'claude', url: 'claude://' })).toEqual(claude);
+    expect(iconeDe({ nom: 'Mon projet', url: 'https://claude.ai/project/1' })).toEqual(claude);
+    expect(iconeDe({ nom: 'RDQD', url: '/rdqd' })).toEqual({ image: '/applis/rdqd-180.png' });
+    expect(iconeDe({ nom: 'Impôts', url: 'https://exemple.ca/' })).toBeNull();
   });
 });

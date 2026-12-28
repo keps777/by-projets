@@ -37,6 +37,18 @@ export function assembler(themes: Theme[], liens: Lien[], ordres: Ordres): Group
 export const visibles = (groupes: Groupe[]): Groupe[] =>
   groupes.filter((g) => !g.theme.masque).map((g) => ({ theme: g.theme, liens: g.liens.filter((l) => !l.masque) })).filter((g) => g.liens.length);
 
+/** Pour comparer sans tenir compte des accents ni des majuscules. */
+export const sansAccents = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+/** La barre de recherche : chaque mot tapé doit être dans le nom de l'application ou de son thème. */
+export function chercher(groupes: Groupe[], texte: string): Groupe[] {
+  const mots = sansAccents(texte).split(/\s+/).filter(Boolean);
+  if (!mots.length) return groupes;
+  return groupes
+    .map((g) => ({ theme: g.theme, liens: g.liens.filter((l) => mots.every((m) => sansAccents(`${l.nom} ${g.theme.nom}`).includes(m))) }))
+    .filter((g) => g.liens.length);
+}
+
 const PETITS = new Set(['à', 'de', 'des', 'du', 'la', 'le', 'les', 'et', 'mes', 'ma', 'mon']);
 /** Deux lettres au plus, à la place d'un logo : « Appareil photo » → « AP », « Claude » → « Cl ». */
 export function initiales(nom: string): string {

@@ -38,6 +38,22 @@ test('Mes apps : ouvrir, ajouter, renommer, masquer, déplacer, supprimer, racco
   expect(await autre.evaluate(() => window.opener === null)).toBe(true);
   await autre.close();
 
+  // Les icônes : la nôtre pour la suite ; sans réseau vers Apple, la tuile garde ses initiales.
+  await expect(tuile('Claude').locator('img')).toHaveAttribute('src', /^https:\/\/is1-ssl\.mzstatic\.com\//);
+  await expect(tuile('Claude').locator('img')).toBeHidden();
+  await expect(theme('Ma suite').getByRole('link', { name: /Dévorer$/ }).locator('img')).toHaveAttribute('src', '/applis/lire-180.png');
+
+  // La barre de recherche
+  const champ = page.getByRole('searchbox', { name: 'Chercher une application' });
+  await champ.fill('telephone');
+  await expect(tuile(/Téléphone raccourci$/)).toBeVisible();
+  await expect(page.getByRole('region')).toHaveCount(1);
+  await expect(page.getByRole('navigation', { name: 'Aller à un thème' })).toHaveCount(0);
+  await capture(page, '6-recherche');
+  await champ.fill('zzz');
+  await expect(page.getByText('Aucune application à ce nom.')).toBeVisible();
+  await champ.fill('');
+
   // Les raccourcis expliqués
   await bouton('Créer les raccourcis').click();
   await expect(volet.getByRole('link', { name: 'Nouveau raccourci' })).toHaveAttribute('href', 'shortcuts://create-shortcut');
