@@ -22,7 +22,7 @@ afterEach(() => { vi.useRealTimers(); });
 
 describe('les agents', () => {
   it('démarrent avec les huit agents de départ, sans veille ni épisode', () => {
-    expect(agents().map((x) => x.nom)).toEqual(['Kanata', 'Amerigo', 'Kamer', 'IAlpha', 'Appius', 'Olympe', 'Apollos', 'Zacharie', 'Winston']);
+    expect(agents().map((x) => x.nom)).toEqual(['Kanata', 'Amerigo', 'Kamer', 'IAlpha', 'Appius', 'Olympe', 'Apollos', 'Zacharie', 'MentorIA']);
     expect(editions('ia')).toEqual([]);
     expect(episodes('ia')).toEqual([]);
   });
@@ -60,7 +60,7 @@ describe('veilles et épisodes', () => {
   });
 });
 
-describe('Winston et Winning - Luther IA', () => {
+describe('MentorIA et Winning - Luther IA', () => {
   it('publier une idée coche le rythme de la semaine, annuler la retire', () => {
     const id = collerVeille('wli', '# Propositions de contenu\n## 3 outils pour réviser\nEn clair : une vidéo courte.\n# En buzz dans l’IA\n## Un nouveau modèle')!;
     const e = editions('wli')[0];

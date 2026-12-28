@@ -21,7 +21,7 @@
 | Olympe | Les JO 2028 (Los Angeles, 14 au 30 juillet 2028) | 14 j | la28.org, olympics.com |
 | Apollos | GodLogic sur YouTube | 7 j | youtube.com/@godlogicapologetics |
 | Zacharie | Les enseignements du Fr TA (ZTF Ministry) | 7 j | à compléter : adresse de la chaîne |
-| Winston | Luther AI : contenus et buzz (relié à Winning - Luther IA) | 3 j | producthunt.com, theresanaiforthat.com, news.ycombinator.com |
+| MentorIA | Luther AI : contenus et buzz (relié à Winning - Luther IA) | 3 j | producthunt.com, theresanaiforthat.com, news.ycombinator.com |
 
 ## Consignes (`prompts.ts`)
 - **Veille** (donnée à Claude à chaque passage) : un tronc commun (mission, où chercher dans l'ordre, 5 à 7 points, vérification non négociable, explication « En clair » / « Ce que ça implique », format exact lu par l'application) et, par agent, ce qu'il chasse, ses sources prioritaires (sites officiels, médias de référence, chaînes YouTube, réseaux), son filtre et son angle.
@@ -59,11 +59,11 @@ Une ligne `# Section` (un seul dièse) range les points qui suivent dans cette s
 - « L'essentiel » (le résumé en points) est un volet qui s'ouvre et se referme. La barre du bas reste sur toutes les pages.
 Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis bucket privé), ou lien de partage. Au-delà de 50 Mo : format « Court » de NotebookLM ou lien. Retirer un épisode efface la vidéo de l'appareil.
 
-## Winston, relié à Winning - Luther IA
+## MentorIA, relié à Winning - Luther IA
 - Sa veille a trois sections : `# Propositions de contenu`, `# En buzz dans l’IA`, `# Waouh sur les réseaux` (ce que les gens font de marquant avec l'IA : ce qui captive beaucoup de monde, et aussi ce qui sert aux entrepreneurs et au monde du travail).
 - Sa zone montre le rythme de la semaine de Winning - Luther IA (vidéos, LinkedIn : faits / cible) et y mène.
 - Chaque idée d'une section de propositions porte « Publiée en vidéo » et « Publiée sur LinkedIn » : le point est marqué publié et le rond suivant de la semaine est coché dans Winning - Luther IA. « Annuler » retire la marque, et la coche si elle est de la semaine en cours.
-- L'écran « Cette semaine » de Winning - Luther IA mène à Winston, avec le nombre d'idées pas encore publiées de sa dernière veille.
+- L'écran « Cette semaine » de Winning - Luther IA mène à MentorIA, avec le nombre d'idées pas encore publiées de sa dernière veille.
 
 ## Appius
 - Pour chaque application suivie (`applis.ts`, les portails non compris) : le dernier jour d'activité = la fiche la plus récemment écrite de son préfixe (heure locale) ou le dernier jour avec du temps au point du rapport (DDEWG, PA, BR, CL, PWO, DON-DIEU).
@@ -71,4 +71,4 @@ Fichier vidéo de 50 Mo au plus (médias du Carnet, §18 : sur l'appareil puis b
 - Chaque reprise : un texte ferme, la raison de s'y remettre, un verset (Louis Segond 1910, **à relire**) et le lien vers l'application.
 
 ## Tâches programmées proposées (Claude Duet, sur accord de Luther)
-Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : IAlpha et Winston tous les 3 jours ; Kanata, Amerigo, Kamer, Apollos, Zacharie chaque semaine ; Olympe toutes les 2 semaines ; Appius chaque matin (à partir des données de l'application).
+Chaque tâche lit les sources de l'agent et envoie la veille dans le format ci-dessus, prête à coller : IAlpha et MentorIA tous les 3 jours ; Kanata, Amerigo, Kamer, Apollos, Zacharie chaque semaine ; Olympe toutes les 2 semaines ; Appius chaque matin (à partir des données de l'application).

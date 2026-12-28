@@ -18,7 +18,7 @@
   const dus = $derived(aVoir(gens, auj).slice(0, 4));
   const prier = $derived(aPrier(gens, auj));
   const prochain = $derived(trier(rendezVous(), auj).avenir[0]);
-  // L'agent Winston (Agents IA, spec §44) : ses idées de contenu remplissent ce rythme.
+  // L'agent MentorIA (Agents IA, spec §44) : ses idées de contenu remplissent ce rythme.
   const echo = $derived(agentEcho('wli'));
   const idees = $derived.by(() => {
     const e = veillesEcho('wli')[0];
