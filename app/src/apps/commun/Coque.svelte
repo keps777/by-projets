@@ -11,8 +11,8 @@
   interface Action { label: string; onclick: () => void; desactive?: boolean }
   interface Onglet { href: string; label: string; actif: boolean }
 
-  let { titre, surtitre = '', retour = null, action = null, secondaire = null, onglets = [], ruban = true, relief = false, children }: {
-    titre: string; surtitre?: string;
+  let { titre, titreCache = false, surtitre = '', retour = null, action = null, secondaire = null, onglets = [], ruban = true, relief = false, children }: {
+    titre: string; /** Titre gardé pour les lecteurs d'écran, sans l'afficher. */ titreCache?: boolean; surtitre?: string;
     /** Chemin de repli du bouton retour (absent sur l'accueil d'une application). */
     retour?: string | null;
     action?: Action | null; secondaire?: Action | null; onglets?: Onglet[]; ruban?: boolean; /** Cartes et boutons épais (relief.css). */ relief?: boolean; children: Snippet;
@@ -36,7 +36,7 @@
     <header>
       {#if retour}<button type="button" class="retour" onclick={() => routeur.retour(retour ?? '/')} aria-label="Retour">←</button>{/if}
       {#if surtitre}<p class="rubrique">{surtitre}</p>{/if}
-      <h1>{titre}</h1>
+      <h1 class:cache={titreCache}>{titre}</h1>
     </header>
     <main>{@render children()}</main>
   </div>
@@ -61,6 +61,8 @@
   .retour { display: block; min-width: 44px; min-height: 44px; margin: -6px 0 4px -12px; background: none; border: 0; font-size: 24px; color: var(--encre); }
   h1 { font-size: 40px; line-height: 1.04; overflow-wrap: anywhere; }
   header .rubrique { margin-bottom: 6px; }
+  header:has(> h1.cache) { min-height: 58px; margin-bottom: 8px; }
+  h1.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   footer { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 20px calc(var(--bas-sûr) + 10px); }
   .noir, .second { width: 100%; min-height: 54px; border-radius: 16px; font-size: 16px; font-weight: 600; border: 1px solid var(--encre); }
   .noir { background: var(--encre); color: var(--papier); }

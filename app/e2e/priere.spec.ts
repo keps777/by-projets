@@ -37,13 +37,16 @@ test('de la louange à l’Amen, puis tout se retrouve dans les autres écrans',
   await projet.getByRole('button', { name: 'Commencer 7 jours' }).click();
   await expect(page.getByRole('button', { name: 'Prier le jour 1' })).toBeVisible();
   await page.getByRole('button', { name: 'Retour' }).click();
-  await onglet(page, 'Aujourd’hui');
 
-  await expect(page.getByRole('heading', { name: 'Rends grâce.' })).toBeVisible();
-  await page.getByRole('button', { name: 'Prier · 20 min' }).click();
-  await expect(page.getByRole('heading', { name: 'Louange' })).toBeAttached();
-  await page.getByRole('button', { name: 'Père', exact: true }).click();
-  await expect(page.getByText('Matthieu 6:9')).toBeVisible();
+  // La prière guidée se lance depuis un projet en jours (ici : les actions de grâce).
+  await va(page, '/priere/projets');
+  await page.getByRole('link', { name: /Sept jours de merci/ }).first().click();
+  await page.getByRole('button', { name: 'Prier le jour 1' }).click();
+  await expect(page.getByRole('heading', { name: 'Actions de grâce' })).toBeAttached();
+  await page.getByRole('button', { name: /^Tu es bon/ }).click();
+  await page.getByLabel('Merci pour').fill('La santé');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('✓ Merci pour la santé')).toBeVisible();
 
   // Pause, fermeture et reprise : la prière est gardée.
   await page.getByRole('button', { name: 'Pause' }).click();
@@ -54,49 +57,20 @@ test('de la louange à l’Amen, puis tout se retrouve dans les autres écrans',
   await page.getByRole('button', { name: /^Reprendre la prière/ }).click();
   await page.getByRole('button', { name: 'Reprendre' }).click();
 
-  await page.getByRole('button', { name: 'Passer à la repentance' }).click();
-  await page.getByLabel('Ce que je confesse').fill('un secret bien lourd');
-  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('secret bien lourd');
-  await page.getByRole('button', { name: 'Recevoir le pardon' }).click();
-  await expect(page.getByRole('heading', { name: 'Pardonné.' })).toBeVisible();
-
-  await page.getByRole('button', { name: 'Passer au merci' }).click();
-  await page.getByRole('button', { name: /^Tu es bon/ }).click();
-  await page.getByLabel('Merci pour').fill('La santé');
-  await page.keyboard.press('Enter');
-  await expect(page.getByText('✓ Merci pour la santé')).toBeVisible();
-
-  await page.getByRole('button', { name: 'Passer aux demandes' }).click();
-  await expect(page.getByRole('heading', { name: 'Rien à porter.' })).toBeVisible();
-  await page.getByLabel('Un autre sujet').fill('Un emploi en juin');
-  await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'J’ai prié' }).click();
-  await expect(page.getByText('✓ Porté', { exact: true })).toBeVisible();
-
-  await page.getByRole('button', { name: 'Passer à l’attente' }).click();
-  await page.getByRole('button', { name: 'Éteindre l’écran' }).click();
-  await page.getByRole('button', { name: 'Rallumer l’écran' }).click();
-  await page.getByLabel('J’entends').fill('Demande pardon à Paul');
   await vieillir(page, 7500);
   await page.getByRole('button', { name: 'Amen', exact: true }).last().click();
 
   await expect(page.getByRole('heading', { name: 'Amen.' })).toBeVisible();
-  await expect(page.getByText('2 mercis · 1 demande portée')).toBeVisible();
-  await expect(page.getByPlaceholder('Ce qu’Il m’a montré')).toHaveValue('Demande pardon à Paul');
+  await page.getByPlaceholder('Ce qu’Il m’a montré').fill('Demande pardon à Paul');
   await page.getByPlaceholder('Une seule chose').fill('Appeler Paul ce soir');
   await page.getByRole('button', { name: 'Enregistrer 125 min' }).click();
 
   await expect(page.getByRole('heading', { name: 'Ton psaume.' })).toBeVisible();
-  await expect(page.getByText('Tu es bon, et tu ne changes pas,')).toBeVisible();
   await expect(page.getByText('Merci pour la santé,')).toBeVisible();
-  await page.getByRole('button', { name: 'À voix haute' }).click();
-  await expect(page.getByText('1 sur 3')).toBeVisible();
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /Touche pour continuer/ }).click();
   await page.getByRole('button', { name: 'Terminer' }).click();
 
-  // L'accueil : le ciel, la décision à tenir.
-  await expect(page.getByRole('link', { name: /^2 grâces en/ })).toBeVisible();
-  await expect(page.getByText('Tu as tout porté.')).toBeVisible();
+  // L'accueil : la décision à tenir.
+  await va(page, '/priere');
   await page.getByRole('button', { name: /Aujourd’hui, tu as dit Appeler Paul ce soir/ }).click();
   await expect(page.getByRole('button', { name: /Appeler Paul ce soir/ })).toHaveAttribute('aria-pressed', 'true');
 
@@ -180,10 +154,8 @@ test('le cahier : personnes, sujets, réponse, grâces ; jour difficile et temps
   await va(page, '/priere/reglages');
   await page.getByRole('button', { name: 'Plus : Actions de grâce' }).click();
   await page.getByRole('button', { name: 'Enregistrer' }).click();
-  await expect(page.getByRole('button', { name: 'Prier · 21 min' })).toBeVisible();
-  await page.getByRole('button', { name: 'Actions de grâce seul' }).click();
-  await expect(page.getByRole('heading', { name: 'Actions de grâce' })).toBeAttached();
-  await expect(page.getByRole('button', { name: 'Amen', exact: true })).toBeVisible();
+  await va(page, '/priere/reglages');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Actions de grâce' })).toContainText('7 min');
 });
 
 const VINGT = ['Sujets de la semaine', ...Array.from({ length: 20 }, (_, i) => `${i + 1}. Sujet numéro ${i + 1}`)].join('\n');
@@ -344,10 +316,9 @@ test('ajouter et supprimer des thèmes, ranger un bulletin dans chacun', async (
   await page.getByRole('button', { name: 'Ne pas enregistrer' }).click();
   await page.getByRole('button', { name: 'Toucher encore pour effacer ce temps' }).click();
 
-  // La prière guidée le saute ; on peut le remettre.
+  // Le thème retiré laisse son bulletin « sans thème » ; on peut le remettre.
   await va(page, '/priere');
-  await expect(page.getByRole('button', { name: 'Repentance seul' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Prier · 17 min' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Prier · / })).toHaveCount(0);
   await va(page, '/priere/bulletins');
   await expect(page.getByRole('region', { name: 'Sans thème' }).getByText('Liste Repentance')).toBeVisible();
   await page.getByRole('button', { name: '+ Repentance' }).click();

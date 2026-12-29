@@ -21,17 +21,15 @@ Onglets : **Aujourd'hui · Bulletins · Projets · Cahier · Parcours**. Le Cahi
 Les anciennes adresses (`jusquici`, `psaume`, `p/…`, `temps`) mènent à leur remplaçant.
 
 ## Aujourd'hui
-Dans cet ordre :
+Sans grand titre : la date suffit. Dans cet ordre :
 - **Mon temps**, d'un coup d'œil : aujourd'hui en grand, la semaine (depuis lundi), le mois, les sept derniers jours en barres ; le trait de l'**objectif du jour** s'il existe. Le chrono en cours compte. La carte mène au Parcours et dit que le temps est noté au compte-rendu (point PA).
 - Les **objectifs** en cours (deux au plus), avec leur barre ; mène à Projets.
 - Les **bulletins** et leur avancement du jour (ou l'invitation à coller le premier).
-- « Ta prière · N min » : les cinq moments et leur durée ; toucher un moment le prie **seul** ; « Régler » ; bouton **Prier · N min** (la prière guidée).
-- « À porter aujourd'hui » : les sujets et personnes qui attendent.
 - « Hier, tu as dit » : la décision (ou ce qui a été entendu) du dernier temps, à cocher quand c'est fait. Elle reste tant qu'elle n'est pas faite ; faite, elle disparaît le lendemain.
-- Le **ciel** : un point par grâce de l'année, le nombre au centre.
-- « + Une grâce », « Je n'ai pas envie ».
 
 Le bouton noir du bas est **Lancer le chrono** : un seul geste. Si un temps court déjà, il y ramène (« Revenir au chrono », « Revenir à la prière ») ; un temps arrêté et jamais noté propose « Enregistrer mon temps ».
+
+N'y sont plus (retirés à la demande de Luther, 29 déc. 2026) : la carte « Ta prière » (prière guidée et moments seuls), « À porter aujourd'hui », le ciel de grâces, « + Une grâce » et « Je n'ai pas envie ». La prière guidée des cinq moments à la suite n'a plus d'entrée ; un seul moment se prie encore depuis un projet en jours (§ Projets) ; les sujets et les grâces restent dans le Cahier.
 
 ## Le chrono libre et ses onglets
 - Le total en grand. Le chrono est **celui du point PA** (un seul à la fois, le même que dans l'onglet Jour de Luther Life) ; il survit au rechargement ; « Fermer » le laisse courir.
