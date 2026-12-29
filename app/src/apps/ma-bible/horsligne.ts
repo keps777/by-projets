@@ -1,5 +1,5 @@
 // Les deux traductions gardées sur l'appareil, en arrière-plan (cache `bible-v2`, celui du service worker).
-export const FICHIERS = ['lsg', 'darby'].flatMap((v) => Array.from({ length: 66 }, (_, l) => `/bible/${v}/${l}.json`));
+export const FICHIERS = ['lsg', 'darby'].flatMap((v) => [...Array.from({ length: 66 }, (_, l) => `/bible/${v}/${l}.json`), `/bible/${v}/paragraphes.json`]);
 let enCours: Promise<number> | null = null;
 
 /** Nombre de fichiers déjà sur l'appareil. */

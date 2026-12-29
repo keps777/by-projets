@@ -242,7 +242,7 @@ test('Bible : lisible hors ligne une fois les textes gardés', async ({ page, co
   await page.goto('/ma-bible/lire?l=1&c=1');
   await expect(page.getByRole('button', { name: 'Verset 1', exact: true })).toContainText('Au commencement');
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await expect.poll(() => page.evaluate(async () => (await (await caches.open('bible-v2')).keys()).length), { timeout: 40_000 }).toBe(132);
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open('bible-v2')).keys()).length), { timeout: 40_000 }).toBe(134);
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: 'Choisir un livre et un chapitre' }).click();

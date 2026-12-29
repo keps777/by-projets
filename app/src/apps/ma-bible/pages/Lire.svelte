@@ -350,7 +350,7 @@
                 <span class="vl" class:pris={choisies.includes(x.cle)} class:visee={visee === x.cle} data-cle={x.cle}><Verset enLigne ligne={x} marque={marque(x)} pris={choisies.includes(x.cle)} ontoucher={() => toucher(x)} /></span>{' '}
               {/each}
             </p>
-            {#each bloc.filter((x) => marque(x).notes.length) as x (x.cle)}<p class="note-para"><b>{x.numero}</b> {marque(x).notes.join(' ')}</p>{/each}
+            {#each bloc.filter((x) => marque(x).notes.length) as x (x.cle)}<p class="note-para"><b>{x.numero}</b> <span class="texte-note">{marque(x).notes.join(' ')}</span></p>{/each}
           {:else}
             {#each bloc as x (x.cle)}
               <div class="ligne" class:pris={choisies.includes(x.cle)} class:trait={idsDe(x).length > 0} class:double={reglages.version === 'deux'} class:visee={visee === x.cle} data-cle={x.cle}>

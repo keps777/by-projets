@@ -5,7 +5,7 @@
 ## 29 déc. 2026 — Bible : chrono visible et paragraphes (spec §38)
 
 - Demande de Luther : juste un chrono sur la page Lire, et le texte en paragraphes. Chrono ajouté (séance, chapitre, jour, pause).
-- Paragraphes : affichage prêt et testé ; **les fichiers de découpage manquent** (aucun paragraphe dans `midvash/bible-data`). Source repérée : originaux USFM d'eBible, en attente de l'accord de Luther.
+- Paragraphes : découpage tiré de `icfmp/Bible-Resources` (accord de Luther) par `scripts/paragraphes.py` ; Louis Segond retrouvé par le texte (99 % des coupures), Darby par les numéros.
 
 ## 29 déc. 2026 — Prier : accueil épuré (spec §22)
 
