@@ -49,6 +49,12 @@ Trois étagères : chaque dos se remplit avec les chapitres lus, le rouge pour l
 - « Méditer » sur un verset ou un passage choisi ouvre l'écriture de RDQD sur ce passage, dans la version lue. S'il y a une rencontre en cours, le passage s'y ajoute.
 - Les versets déjà médités portent un trait et la mention « Médité le… », qui ouvre la page du cahier RDQD.
 
+## Chrono de lecture
+Toujours sous les yeux sur la page Lire (il reste en haut quand le texte défile) : la **séance** en grand, le **chapitre** ouvert, les minutes du **jour**, et « Pause » / « Reprendre ». Il part tout seul à l'ouverture ; une pause arrête aussi le temps noté au rapport. Sans toucher l'écran pendant 4 minutes, il passe en veille. Une séance continue si l'on revient dans les 15 minutes. Forme propre à la suite.
+
+## Paragraphes
+En Louis Segond ou en Darby, les versets se suivent dans le fil de leur **paragraphe**, numéros en petit ; un verset se touche et se surligne comme avant. « Les deux » reste verset par verset, pour comparer. Le découpage vient d'un fichier `/bible/<lsg|darby>/paragraphes.json` (livre → chapitre → versets qui ouvrent un paragraphe) ; sans lui, on lit verset par verset. **Fichiers pas encore fournis** : la source actuelle des textes n'a aucun paragraphe.
+
 ## Temps de lecture (BR)
 Compté quand la page Lire est au premier plan et que l'on a touché l'écran depuis moins de 4 minutes ; écrit au point **BR** (une saisie « minuteur » prolongée tant que la lecture continue, à partir de 20 s). **Pas compté** si le chrono BR des rapports ou un bloc de lecture tourne, ou si une rencontre RDQD est ouverte (son temps va à DDEWG). Les chapitres ne sont pas envoyés au rapport.
 

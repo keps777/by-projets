@@ -251,3 +251,32 @@ test('Bible : lisible hors ligne une fois les textes gardés', async ({ page, co
   await page.getByRole('button', { name: /^Apocalypse 22,/ }).click();
   await expect(page.getByRole('button', { name: 'Verset 21', exact: true })).toContainText('Que la grâce');
 });
+
+test('Bible : le chrono reste sous les yeux, se met en pause et reprend', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/ma-bible/lire?l=44&c=6');
+  const chrono = page.getByRole('timer', { name: 'Chrono de lecture' });
+  await expect(chrono).toHaveText('00:00');
+  await page.clock.runFor(65_000);
+  await expect(chrono).toHaveText(/^01:0\d$/);
+  await page.getByRole('button', { name: 'Mettre le chrono en pause' }).click();
+  const arret = await chrono.textContent();
+  await page.clock.runFor(60_000);
+  await expect(chrono).toHaveText(arret!);
+  await page.getByRole('button', { name: 'Reprendre le chrono' }).click();
+  await page.clock.runFor(10_000);
+  await expect(chrono).not.toHaveText(arret!);
+});
+
+test('Bible : avec un découpage, les versets se suivent dans leur paragraphe', async ({ page }) => {
+  const debuts = Array.from({ length: 66 }, (_, l) => (l === 43 ? [[1], [1], [1], [1], [1], [1, 8]] : []));
+  await page.route('**/bible/lsg/paragraphes.json', (r) => r.fulfill({ json: debuts }));
+  await page.goto('/ma-bible/lire?l=44&c=6');
+  const paragraphes = page.locator('.texte p.para');
+  await expect(paragraphes).toHaveCount(2);
+  await expect(paragraphes.first().getByRole('button', { name: /^Verset/ })).toHaveCount(7);
+  await page.getByRole('button', { name: 'Verset 3', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Verset 3', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Les deux', exact: true }).click();
+  await expect(paragraphes).toHaveCount(0);
+});

@@ -2,6 +2,17 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 29 déc. 2026 — Bible : chrono visible et paragraphes (spec §38)
+
+- Demande de Luther : juste un chrono sur la page Lire, et le texte en paragraphes. Chrono ajouté (séance, chapitre, jour, pause).
+- Paragraphes : affichage prêt et testé ; **les fichiers de découpage manquent** (aucun paragraphe dans `midvash/bible-data`). Source repérée : originaux USFM d'eBible, en attente de l'accord de Luther.
+
+## 29 déc. 2026 — Prier : accueil épuré (spec §22)
+
+- Retirés de l'accueil, sur capture de Luther : la carte « Ta prière », « À porter aujourd'hui », le ciel de grâces, « + Une grâce », « Je n'ai pas envie » et le titre « Rends grâce. ».
+- Restent : la date, Mon temps, l'objectif, les bulletins, « Hier, tu as dit » quand il y a une décision, et « Lancer le chrono ».
+- « Je n'ai pas envie » (`/priere/difficile`) n'a plus d'entrée ; la prière guidée à la suite (les cinq moments) n'en a plus non plus, seul un moment se lance depuis un projet en jours.
+
 ## 28 déc. 2026 — Prier : deux cahiers (spec §22)
 
 - « Cahier de miracles personnels » et « Cahier d'actions de grâce » : deux livres du Carnet (identifiants fixes, créés à la première page), une page par miracle ou par grâce, éditeur riche, lieu et date, lecture et PDF.

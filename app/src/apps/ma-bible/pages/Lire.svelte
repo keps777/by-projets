@@ -11,6 +11,7 @@
   import { rencontres } from '../../rdqd/etat.svelte.ts';
   import { mediterPassage } from '../../rdqd/passage.ts';
   import Verset from '../composants/Verset.svelte';
+  import BarreChrono from '../composants/BarreChrono.svelte';
   import Selection from '../composants/Selection.svelte';
   import Mots from '../composants/Mots.svelte';
   import NoteVolet from '../composants/NoteVolet.svelte';
@@ -21,6 +22,8 @@
   import { onglets } from '../onglets.ts';
   import { adresse, ecrireReglages, lireReglages, placeRetenue, retenirPlace, type Reglages } from '../reglages.ts';
   import { vueChapitre, type Choix, type Ligne } from '../noyau/vue-chapitre.ts';
+  import { paragraphes, type DebutsLivre } from '../noyau/paragraphes.ts';
+  import { chargerParagraphes } from '../paragraphes.ts';
   import { versDarby, type Ref } from '../noyau/numerotation.ts';
   import { bornes } from '../noyau/marquage.ts';
   import { medites } from '../noyau/medites.ts';
@@ -60,6 +63,13 @@
   });
   const pret = $derived(textes.l === l && (reglages.version === 'darby' ? !!textes.darby : reglages.version === 'lsg' ? !!textes.lsg : !!textes.lsg && !!textes.darby));
   const lignes = $derived(pret ? vueChapitre(reglages.version, l, c, textes) : []);
+  // En une traduction, le texte suit ses paragraphes ; « Les deux » reste verset par verset, pour comparer.
+  let decoupes = $state.raw<{ lsg?: DebutsLivre[] | null; darby?: DebutsLivre[] | null }>({});
+  $effect(() => {
+    for (const v of ['lsg', 'darby'] as const) void chargerParagraphes(v).then((d) => { decoupes = { ...untrack(() => decoupes), [v]: d }; });
+  });
+  const debuts = $derived((reglages.version !== 'deux' && decoupes[reglages.version]?.[l]?.length) ? decoupes[reglages.version]![l] : null);
+  const blocs = $derived(paragraphes(lignes, debuts));
 
   // ---- surlignages, notes, méditations
   const tousEtats = $derived((surveiller(), etats()));
@@ -272,7 +282,7 @@
     const noterPlace = () => {
       minuterie = null;
       const haut = defile.getBoundingClientRect().top;
-      const vue = defile.scrollTop < 60 ? null : [...defile.querySelectorAll<HTMLElement>('[data-cle]')].find((e) => e.getBoundingClientRect().bottom > haut + 60);
+      const vue = defile.scrollTop < 60 ? null : [...defile.querySelectorAll<HTMLElement>('[data-cle]')].find((e) => e.getBoundingClientRect().bottom > haut + 96);
       retenirPlace(l, c, vue?.dataset.cle ?? '');
     };
     const bouge = () => { minuterie ??= setTimeout(noterPlace, 400); };
@@ -291,7 +301,8 @@
     doigt = null;
   }
 
-  $effect(() => lecteur.ouvrir());
+  $effect(() => untrack(() => lecteur.ouvrir()));
+  $effect(() => { const k = `${l}.${c}`; untrack(() => lecteur.ouvrirChapitre(k)); });
   const ailleurs = $derived((surveiller(), compteAilleurs()));
   $effect(() => { const t = setTimeout(() => void garderHorsLigne(), 2500); return () => clearTimeout(t); });
 
@@ -314,6 +325,7 @@
       {#each VERSIONS_LUES as v (v.id)}<button type="button" class="version" aria-pressed={reglages.version === v.id} onclick={() => { vider(); regler({ version: v.id }); }}>{v.nom}</button>{/each}
       <button type="button" class="version aa" aria-label="Réglages de lecture" onclick={() => (reglageOuvert = true)}>Aa</button>
     </div>
+    <BarreChrono />
     {#if reglages.surligneur}
       <button type="button" class="surligneur" onclick={() => regler({ surligneur: false })}>Surligneur allumé : touche un verset · Éteindre</button>
     {/if}
@@ -325,15 +337,28 @@
     {:else}
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div class="texte" style:font-size={`${reglages.taille}px`} ontouchstart={poser} ontouchend={lever}>
-        {#each lignes as x (x.cle)}
-          {#if mentions.has(x.cle)}
-            {@const ids = mentions.get(x.cle)!}
-            <button type="button" class="medite" onclick={() => ouvrirMeditation(ids)}>{ids.length > 1 ? `Médité ${ids.length} fois, le ${jourDe(ids[0])}` : `Médité le ${jourDe(ids[0])}`} ›</button>
+        {#each blocs as bloc (bloc[0].cle)}
+          {#each bloc as x (x.cle)}
+            {#if mentions.has(x.cle)}
+              {@const ids = mentions.get(x.cle)!}
+              <button type="button" class="medite" onclick={() => ouvrirMeditation(ids)}>{ids.length > 1 ? `Médité ${ids.length} fois, le ${jourDe(ids[0])}` : `Médité le ${jourDe(ids[0])}`} ›</button>
+            {/if}
+          {/each}
+          {#if debuts}
+            <p class="para" class:trait={bloc.some((x) => idsDe(x).length > 0)}>
+              {#each bloc as x (x.cle)}
+                <span class="vl" class:pris={choisies.includes(x.cle)} class:visee={visee === x.cle} data-cle={x.cle}><Verset enLigne ligne={x} marque={marque(x)} pris={choisies.includes(x.cle)} ontoucher={() => toucher(x)} /></span>{' '}
+              {/each}
+            </p>
+            {#each bloc.filter((x) => marque(x).notes.length) as x (x.cle)}<p class="note-para"><b>{x.numero}</b> {marque(x).notes.join(' ')}</p>{/each}
+          {:else}
+            {#each bloc as x (x.cle)}
+              <div class="ligne" class:pris={choisies.includes(x.cle)} class:trait={idsDe(x).length > 0} class:double={reglages.version === 'deux'} class:visee={visee === x.cle} data-cle={x.cle}>
+                <Verset ligne={x} marque={marque(x)} pris={choisies.includes(x.cle)} etiquette={reglages.version === 'deux' ? 'Segond' : ''} ontoucher={() => toucher(x)} />
+                {#if x.autre}<Verset ligne={x.autre} marque={marque(x.autre)} pris={choisies.includes(x.cle)} etiquette="Darby" second ontoucher={() => toucher(x)} />{/if}
+              </div>
+            {/each}
           {/if}
-          <div class="ligne" class:pris={choisies.includes(x.cle)} class:trait={idsDe(x).length > 0} class:double={reglages.version === 'deux'} class:visee={visee === x.cle} data-cle={x.cle}>
-            <Verset ligne={x} marque={marque(x)} pris={choisies.includes(x.cle)} etiquette={reglages.version === 'deux' ? 'Segond' : ''} ontoucher={() => toucher(x)} />
-            {#if x.autre}<Verset ligne={x.autre} marque={marque(x.autre)} pris={choisies.includes(x.cle)} etiquette="Darby" second ontoucher={() => toucher(x)} />{/if}
-          </div>
         {/each}
       </div>
 
@@ -382,7 +407,14 @@
   .surligneur { width: 100%; min-height: 44px; margin-bottom: 12px; border-radius: 12px; border: 1px dashed var(--encre); background: none; color: var(--encre); font-size: 13px; font-weight: 600; }
   .info { padding: 40px 0; text-align: center; }
   .texte { font-family: var(--serif); line-height: 1.65; }
-  .ligne { padding: 0.3em 0; scroll-margin-top: 12px; }
+  .ligne { padding: 0.3em 0; scroll-margin-top: 96px; }
+  .para { margin: 0 0 0.85em; }
+  .para.trait { border-left: 2px solid var(--gris); margin-left: -12px; padding-left: 10px; }
+  .vl { scroll-margin-top: 96px; }
+  .vl.pris { background: var(--r-touche); box-shadow: 0 0 0 1px var(--r-bord); border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .vl.visee { outline: 2px solid var(--rouge); outline-offset: 2px; border-radius: 4px; }
+  .note-para { margin: -0.4em 0 0.85em; padding-left: 10px; border-left: 2px solid var(--trait); font-family: var(--sans); font-size: 14px; line-height: 1.45; color: var(--gris); white-space: pre-wrap; }
+  .note-para b { color: var(--encre); margin-right: 4px; }
   .ligne.trait { border-left: 2px solid var(--gris); margin-left: -12px; padding-left: 10px; }
   .ligne.double { margin-bottom: 12px; padding: 12px 14px; border-radius: 18px; border: 1px solid var(--r-bord); background: var(--r-carte); box-shadow: 0 5px 0 var(--r-tranche); }
   .ligne.pris { margin-left: -12px; margin-right: -12px; padding: 0.4em 12px; border-radius: 16px; background: var(--r-touche); box-shadow: 0 5px 0 var(--r-tranche); }
