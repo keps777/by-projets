@@ -1,0 +1,25 @@
+{
+  "id": "/dormir",
+  "name": "Dormir",
+  "short_name": "Dormir",
+  "description": "Me coucher à l’heure et dormir assez",
+  "lang": "fr-CA",
+  "start_url": "/dormir",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/applis/dormir-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/applis/dormir-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

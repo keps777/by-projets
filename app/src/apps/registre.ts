@@ -1,6 +1,6 @@
 // Les applications de la suite : une seule base de code, une seule mise en production, une icône chacune (spec §20).
 // Sans dépendance : lu aussi par vite.config.ts et le service worker.
-export interface Appli { id: 'rdqd' | 'priere' | 'lire' | 'compte-rendu' | 'finances' | 'jeuner' | 'donner' | 'papiers' | 'winning' | 'winning-muslim' | 'winning-famille' | 'disciple' | 'actions' | 'servir' | 'perseverer' | 'batir' | 'demander' | 'parler' | 'publier' | 'travailler' | 'creer' | 'ma-bible' | 'retraites' | 'ensemble' | 'donner-a-dieu' | 'winning-luther-ia' | 'assemblee' | 'agents'; base: string; nom: string; code: string; description: string }
+export interface Appli { id: 'rdqd' | 'priere' | 'lire' | 'compte-rendu' | 'finances' | 'jeuner' | 'donner' | 'papiers' | 'winning' | 'winning-muslim' | 'winning-famille' | 'disciple' | 'actions' | 'servir' | 'perseverer' | 'batir' | 'demander' | 'parler' | 'publier' | 'travailler' | 'creer' | 'ma-bible' | 'retraites' | 'ensemble' | 'donner-a-dieu' | 'winning-luther-ia' | 'assemblee' | 'agents' | 'dormir'; base: string; nom: string; code: string; description: string }
 
 export const APPLIS: Appli[] = [
   { id: 'rdqd', base: '/rdqd', nom: 'RDQD', code: 'DDEWG', description: 'Ma rencontre dynamique quotidienne avec Dieu' },
@@ -30,7 +30,8 @@ export const APPLIS: Appli[] = [
   { id: 'donner-a-dieu', base: '/donner-a-dieu', nom: 'Donner à Dieu', code: 'DON-DIEU', description: 'Ma dîme et mes offrandes' },
   { id: 'winning-luther-ia', base: '/winning-luther-ia', nom: 'Winning - Luther IA', code: '', description: 'Gagner des étudiants avec Luther AI' },
   { id: 'assemblee', base: '/assemblee', nom: 'Assemblée de maison', code: '', description: 'Mon assemblée de maison' },
-  { id: 'agents', base: '/agents', nom: 'Agents IA', code: '', description: 'Mes agents de veille et de rappel' }
+  { id: 'agents', base: '/agents', nom: 'Agents IA', code: '', description: 'Mes agents de veille et de rappel' },
+  { id: 'dormir', base: '/dormir', nom: 'Dormir', code: '', description: 'Me coucher à l’heure et dormir assez' }
 ];
 
 export const appliDuChemin = (chemin: string): Appli | null => APPLIS.find((a) => chemin === a.base || chemin.startsWith(a.base + '/')) ?? null;

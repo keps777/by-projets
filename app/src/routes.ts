@@ -25,6 +25,7 @@ export const ROUTES: Route[] = [
   { motif: '/compte-rendu', prefixe: true, charger: () => import('./apps/compte-rendu/CompteRendu.svelte') },
   { motif: '/finances', prefixe: true, charger: () => import('./apps/finances/Finances.svelte') },
   { motif: '/jeuner', prefixe: true, charger: () => import('./apps/jeuner/Jeuner.svelte') },
+  { motif: '/dormir', prefixe: true, charger: () => import('./apps/dormir/Dormir.svelte') },
   { motif: '/donner', prefixe: true, charger: () => import('./apps/donner/Donner.svelte') },
   { motif: '/papiers', prefixe: true, charger: () => import('./apps/papiers/Papiers.svelte') },
   { motif: '/winning', prefixe: true, charger: () => import('./apps/winning/Winning.svelte') },

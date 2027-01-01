@@ -2,6 +2,12 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 1er janv. 2027 — Dormir (spec §50)
+
+- Nouvelle application `/dormir` : heure du coucher, gestes du soir, « Je vais dormir » / « Je suis levé », nuits et moyennes, réglages.
+- Lever 05:00 et 7 h par défaut. Les nuits alimentent le sous-projet « Dormir… » de Luther Life (temps), s'il est seul à suivre le temps dans son projet.
+- Pas d'alarme ni de rappel de coucher pour l'instant.
+
 ## 29 déc. 2026 — Bible : chrono visible et paragraphes (spec §38)
 
 - Demande de Luther : juste un chrono sur la page Lire, et le texte en paragraphes. Chrono ajouté (séance, chapitre, jour, pause).

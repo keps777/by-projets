@@ -55,6 +55,7 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 44 | [Agents IA](spec/44-agents.md) | Veilles par thème, podcasts NotebookLM, reprises de Nathan | 60 |
 | 45 | [Icônes JESUS](spec/45-icones-jesus.md) | Les 4 icônes du dock, lettres seules | 29 |
 | 49 | [Mes apps](spec/49-mes-apps.md) | Les applications du téléphone et de la suite, par thèmes | 40 |
+| 50 | [Dormir](spec/50-dormir.md) | Heure du coucher, nuits, gestes du soir | 40 |
 
 ## Quelle section lire selon la tâche
 
