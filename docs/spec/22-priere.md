@@ -21,15 +21,30 @@ Onglets : **Aujourd'hui · Bulletins · Projets · Cahier · Parcours**. Le Cahi
 Les anciennes adresses (`jusquici`, `psaume`, `p/…`, `temps`) mènent à leur remplaçant.
 
 ## Aujourd'hui
-Sans grand titre : la date suffit. Dans cet ordre :
-- **Mon temps**, d'un coup d'œil : aujourd'hui en grand, la semaine (depuis lundi), le mois, les sept derniers jours en barres ; le trait de l'**objectif du jour** s'il existe. Le chrono en cours compte. La carte mène au Parcours et dit que le temps est noté au compte-rendu (point PA).
-- Les **objectifs** en cours (deux au plus), avec leur barre ; mène à Projets.
-- Les **bulletins** et leur avancement du jour (ou l'invitation à coller le premier).
-- « Hier, tu as dit » : la décision (ou ce qui a été entendu) du dernier temps, à cocher quand c'est fait. Elle reste tant qu'elle n'est pas faite ; faite, elle disparaît le lendemain.
+Sans grand titre : la date suffit. Peu de mots, gros chiffres. Dans cet ordre (demande de Luther, 1er janv. 2027) :
+
+**1. La journée.** Le temps prié aujourd'hui, en très grand (le chrono en cours compte). S'il y a un **objectif du jour** : « sur 30 min », sa barre, puis « Reste N min » ou « ✓ Objectif atteint » ; s'il y en a plusieurs, le plus grand. Sinon « Pas d'objectif du jour ». Dessous : les heures des temps d'aujourd'hui (ou « Pas encore prié ») et le total de la semaine (depuis lundi). La carte mène à la journée d'aujourd'hui (§ Parcours).
+
+**2. « Fait aujourd'hui »**, une ligne par projet de prière en cours, objectifs de temps puis défis :
+- objectif de temps : ce qui est prié **aujourd'hui** ; dessous, la période (jour : la cible, « ✓ atteint » ou le reste ; semaine, mois, total : le cumul sur la cible). Un objectif pas encore commencé ou fini n'y est pas ;
+- défi en jours : « ✓ » ou « — », et « jour 3 sur 21 · prié » ou « · pas encore ». Un défi accompli avant aujourd'hui n'y est plus.
+Aucun projet : on le dit, avec le chemin vers Projets.
+
+**3. Le mois**, avec « ‹ › » pour revoir les mois passés (jamais au-delà du mois en cours) :
+- le total du mois et « N jours priés sur M » (les jours écoulés) ;
+- un calendrier, lundi en tête : le temps de chaque jour. Case **pleine** : objectif du jour atteint (sans objectif ce jour-là : prié). Case **cerclée** avec un trait au pied : prié, objectif pas atteint. Aujourd'hui est cerné de rouge. Toucher un jour ouvre sa journée ;
+- **la complétude de chaque projet sur le mois** : le pourcentage, la barre, « fait / cible ».
+  - Objectif de temps : la cible du mois est celle de Luther Life (§5, règle de trois : par jour × jours de l'objectif dans le mois ; par semaine × jours / 7 ; par mois au prorata ; total avec date au prorata). Le fait est le temps de ces jours-là. Un total sans date n'a pas de cible mensuelle : on montre le temps du mois, sans pourcentage.
+  - Défi : jours priés ce mois / jours possibles ce mois (les jours du mois depuis son début, sans dépasser ce qui restait à faire au 1er).
+  - Pourcentage arrondi vers le bas, plafonné à 100 : « 100 % » veut dire atteint. Les objectifs archivés ou terminés dans Luther Life n'y sont pas.
+
+Ensuite, plus bas : les **bulletins** et leur avancement du jour (ou l'invitation à coller le premier), puis « Hier, tu as dit » : la décision (ou ce qui a été entendu) du dernier temps, à cocher quand c'est fait. Elle reste tant qu'elle n'est pas faite ; faite, elle disparaît le lendemain.
 
 Le bouton noir du bas est **Lancer le chrono** : un seul geste. Si un temps court déjà, il y ramène (« Revenir au chrono », « Revenir à la prière ») ; un temps arrêté et jamais noté propose « Enregistrer mon temps ».
 
-N'y sont plus (retirés à la demande de Luther, 29 déc. 2026) : la carte « Ta prière » (prière guidée et moments seuls), « À porter aujourd'hui », le ciel de grâces, « + Une grâce » et « Je n'ai pas envie ». La prière guidée des cinq moments à la suite n'a plus d'entrée ; un seul moment se prie encore depuis un projet en jours (§ Projets) ; les sujets et les grâces restent dans le Cahier.
+N'y sont plus : la carte « Ta prière » (prière guidée et moments seuls), « À porter aujourd'hui », le ciel de grâces, « + Une grâce » et « Je n'ai pas envie » (retirés à la demande de Luther, 29 déc. 2026) ; les sept derniers jours en barres, le total du mois dans la carte du jour et les cartes d'objectifs (remplacés par le calendrier et les lignes par projet, 1er janv. 2027). La prière guidée des cinq moments à la suite n'a plus d'entrée ; un seul moment se prie encore depuis un projet en jours (§ Projets) ; les sujets et les grâces restent dans le Cahier.
+
+Calculs : `apps/priere/mois.ts` (fonctions pures, testées).
 
 ## Le chrono libre et ses onglets
 - Le total en grand. Le chrono est **celui du point PA** (un seul à la fois, le même que dans l'onglet Jour de Luther Life) ; il survit au rechargement ; « Fermer » le laisse courir.

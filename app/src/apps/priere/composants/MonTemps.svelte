@@ -1,48 +1,41 @@
 <script lang="ts">
-  // Mon temps d'un coup d'œil : aujourd'hui, la semaine, le mois, sept jours (et le trait de l'objectif du jour).
+  // La journée d'un coup d'œil : le temps d'aujourd'hui en très grand, l'objectif du jour s'il existe, les heures, la semaine.
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { parJourVif } from '../magasin.svelte.ts';
+  import { parJourVif, seances } from '../magasin.svelte.ts';
   import { objectifs } from '../objectifs-ll.svelte.ts';
   import { coupDOeil } from '../objectifs.ts';
-  import { jourSemaine } from '@core/dates.ts';
+  import { butDuJour } from '../mois.ts';
   import { duree } from '../logique.ts';
+  import { heure } from '../etat.svelte.ts';
 
   const jour = $derived(aujourdhui());
   const t = $derived(coupDOeil(parJourVif(), jour));
-  const but = $derived(objectifs().find((o) => o.periode === 'jour' && o.cible)?.cible ?? null);
-  const haut = $derived(Math.max(but ?? 0, ...t.sept.map((j) => j.secondes), 1800));
-  const LETTRES = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+  const but = $derived(butDuJour(objectifs(), jour));
+  const fait = $derived(but?.parJour.get(jour) ?? 0);
+  const atteint = $derived(!!but && fait >= but.cible);
+  const debuts = $derived(seances().filter((s) => s.jour === jour && s.secondes > 0 && s.debut !== null).map((s) => s.debut!).sort((a, b) => a - b));
+  const quand = $derived(!t.jour ? 'Pas encore prié' : debuts.length > 4 ? `${debuts.length} temps` : debuts.length ? `À ${debuts.map(heure).join(', ')}` : '');
+  const reste = $derived(!but ? 'Pas d’objectif du jour' : atteint ? '✓ Objectif atteint' : `Reste ${duree(but.cible - fait)}`);
 </script>
 
-<a class="carte temps" href="/priere/parcours" aria-label="Mon temps : aujourd’hui {duree(t.jour)}{but ? ` sur ${duree(but)}` : ''}, cette semaine {duree(t.semaine)}, ce mois {duree(t.mois)}. Ouvrir le parcours">
-  <span class="tete">
-    <span class="auj"><span class="rubrique">Aujourd’hui</span><b class="sf">{duree(t.jour)}</b>{#if but}<small>{t.jour >= but ? '✓ objectif atteint' : `sur ${duree(but)}`}</small>{/if}</span>
-    <span class="autres"><span><small>Semaine</small><b>{duree(t.semaine)}</b></span><span><small>Mois</small><b>{duree(t.mois)}</b></span></span>
-  </span>
-  <span class="barres" aria-hidden="true">
-    {#if but}<span class="but" style:bottom="{18 + (48 * but) / haut}px"></span>{/if}
-    {#each t.sept as j (j.jour)}
-      <span class="col" class:ici={j.jour === jour}><i class:vide={!j.secondes} style:height="{j.secondes ? Math.max(5, (48 * j.secondes) / haut) : 3}px"></i><small>{LETTRES[jourSemaine(j.jour)]}</small></span>
-    {/each}
-  </span>
-  <span class="petit pied"><span>Noté au compte-rendu · point PA</span><span aria-hidden="true">›</span></span>
+<a class="carte temps" href="/priere/journee/{jour}" aria-label="Mon temps : aujourd’hui {duree(t.jour)}{but ? ` sur ${duree(but.cible)}` : ''}, cette semaine {duree(t.semaine)}. {reste}. Voir la journée">
+  <span class="rubrique">Aujourd’hui</span>
+  <span class="grand"><b class="sf">{duree(t.jour)}</b>{#if but}<span class="cible">sur {duree(but.cible)}</span>{/if}</span>
+  {#if but}<span class="barre" aria-hidden="true"><i style:width="{Math.min(100, (100 * fait) / but.cible)}%"></i></span>{/if}
+  <span class="reste" class:gris={!but}>{reste}</span>
+  <span class="pied"><span>{quand}</span><span>Semaine {duree(t.semaine)}</span></span>
 </a>
 
 <style>
-  .temps { display: flex !important; flex-direction: column; gap: 10px; padding-top: 12px; }
-  .tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .auj, .autres, .autres span { display: flex; flex-direction: column; }
-  .rubrique { display: block; }
-  .auj b { font-weight: 500; font-size: 46px; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  small { font-size: 12px; color: var(--gris); }
-  .autres { gap: 6px; text-align: right; }
-  .autres b { font-size: 17px; font-variant-numeric: tabular-nums; }
-  .barres { position: relative; display: flex; gap: 8px; align-items: flex-end; height: 70px; }
-  .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
-  .col i { display: block; width: 100%; border-radius: 4px; background: var(--encre); }
-  .col i.vide { background: var(--trait); }
-  .col small { line-height: 14px; }
-  .ici small { color: var(--rouge); font-weight: 700; }
-  .but { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--gris); z-index: 1; }
-  .pied { display: flex; justify-content: space-between; border-top: 1px solid var(--trait); padding-top: 8px; }
+  .temps { display: flex !important; flex-direction: column; padding-top: 14px; }
+  .rubrique { display: block; margin-bottom: 6px; }
+  .grand { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+  b { font-weight: 500; font-size: 72px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cible { font-size: 18px; color: var(--gris); white-space: nowrap; }
+  .barre { display: block; height: 10px; margin-top: 8px; border-radius: 5px; background: var(--trait); overflow: hidden; }
+  .barre i { display: block; height: 100%; border-radius: 5px; background: var(--encre); }
+  .reste { margin-top: 8px; font-size: 17px; font-weight: 600; }
+  .reste.gris { font-weight: 400; font-size: 14px; color: var(--gris); }
+  .pied { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; border-top: 1px solid var(--trait); padding-top: 10px; font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
+  .pied span:last-child { margin-left: auto; white-space: nowrap; }
 </style>

@@ -11,11 +11,11 @@
   interface Action { label: string; onclick: () => void; desactive?: boolean }
   interface Onglet { href: string; label: string; actif: boolean }
 
-  let { titre, titreCache = false, surtitre = '', retour = null, action = null, secondaire = null, onglets = [], ruban = true, relief = false, children }: {
+  let { titre, titreCache = false, surtitre = '', retour = null, action = null, secondaire = null, onglets = [], ruban = true, rubanDefile = false, relief = false, children }: {
     titre: string; /** Titre gardé pour les lecteurs d'écran, sans l'afficher. */ titreCache?: boolean; surtitre?: string;
     /** Chemin de repli du bouton retour (absent sur l'accueil d'une application). */
     retour?: string | null;
-    action?: Action | null; secondaire?: Action | null; onglets?: Onglet[]; ruban?: boolean; /** Cartes et boutons épais (relief.css). */ relief?: boolean; children: Snippet;
+    action?: Action | null; secondaire?: Action | null; onglets?: Onglet[]; ruban?: boolean; /** Le signet part avec la page (écran long : il ne couvre pas les chiffres). */ rubanDefile?: boolean; /** Cartes et boutons épais (relief.css). */ relief?: boolean; children: Snippet;
   } = $props();
 
   let racine = $state<HTMLElement>();
@@ -31,8 +31,9 @@
 </script>
 
 <div class="signet coque" class:relief bind:this={racine}>
-  {#if ruban}<span class="ruban" aria-hidden="true"></span>{/if}
-  <div class="defile">
+  {#if ruban && !rubanDefile}<span class="ruban" aria-hidden="true"></span>{/if}
+  <div class="defile" class:porte={rubanDefile}>
+    {#if ruban && rubanDefile}<span class="ruban" aria-hidden="true"></span>{/if}
     <header>
       {#if retour}<button type="button" class="retour" onclick={() => routeur.retour(retour ?? '/')} aria-label="Retour">←</button>{/if}
       {#if surtitre}<p class="rubrique">{surtitre}</p>{/if}
@@ -57,6 +58,7 @@
   .coque { height: 100dvh; display: flex; flex-direction: column; position: relative; }
   .ruban { position: absolute; top: 0; right: 30px; width: 22px; height: calc(var(--haut-sûr) + 64px); background: var(--rouge); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 13px), 0 100%); z-index: 3; pointer-events: none; }
   .defile { flex: 1; min-height: 0; overflow-y: auto; padding: calc(var(--haut-sûr) + 14px) 24px 24px; }
+  .porte { position: relative; }
   header { padding-right: 46px; margin-bottom: 20px; }
   .retour { display: block; min-width: 44px; min-height: 44px; margin: -6px 0 4px -12px; background: none; border: 0; font-size: 24px; color: var(--encre); }
   h1 { font-size: 40px; line-height: 1.04; overflow-wrap: anywhere; }

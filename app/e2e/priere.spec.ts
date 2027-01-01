@@ -89,6 +89,8 @@ test('de la louange à l’Amen, puis tout se retrouve dans les autres écrans',
 });
 
 test('le cahier : personnes, sujets, réponse, grâces ; jour difficile et temps déjà fait', async ({ page }) => {
+  // Une date fixe (l'horloge avance) : le 1er janvier, « Hier » tomberait dans l'année d'avant, hors du total du Parcours.
+  await page.clock.install({ time: new Date('2027-01-15T14:00:00-05:00') });
   await page.goto('/priere/personnes');
   await page.getByRole('button', { name: 'Ajouter quelqu’un' }).click();
   const gens = page.getByRole('dialog', { name: 'Ajouter quelqu’un' });
@@ -156,6 +158,59 @@ test('le cahier : personnes, sujets, réponse, grâces ; jour difficile et temps
   await page.getByRole('button', { name: 'Enregistrer' }).click();
   await va(page, '/priere/reglages');
   await expect(page.getByRole('listitem').filter({ hasText: 'Actions de grâce' })).toContainText('7 min');
+});
+
+test('l’accueil : la journée, ce qui est fait par projet, puis le mois et sa complétude', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-15T14:00:00-05:00'));
+  await page.goto('/priere');
+  // Rien de fixé ni de fait : on le dit.
+  await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 0 min/ })).toContainText('Pas encore prié');
+  await expect(page.getByRole('link', { name: /^Aucun projet de prière en cours/ })).toBeVisible();
+  await expect(page.getByText('0 jour prié sur 15')).toBeVisible();
+  await expect(page.getByText('Aucun projet de prière en janvier.')).toBeVisible();
+
+  await va(page, '/priere/projets');
+  await page.getByRole('button', { name: 'Nouvel objectif' }).click();
+  const feuille = page.getByRole('dialog', { name: 'Nouvel objectif' });
+  await feuille.getByLabel('Minutes').fill('30');
+  await feuille.getByLabel('Son nom').fill('La garde du matin');
+  await feuille.getByRole('button', { name: 'Me le fixer' }).click();
+  await page.getByRole('button', { name: 'Nouveau projet' }).click();
+  const defi = page.getByRole('dialog', { name: 'Nouveau projet' });
+  await defi.getByLabel('Son nom').fill('Sept jours de merci');
+  await defi.getByRole('button', { name: '7 j' }).click();
+  await defi.getByRole('button', { name: 'Commencer 7 jours' }).click();
+  await page.getByRole('button', { name: 'Jour 1', exact: true }).click();
+  await va(page, '/priere/temps-fait');
+  await page.getByRole('button', { name: 'Plus', exact: true }).click();
+  await page.getByRole('button', { name: 'Ajouter 35 min' }).click();
+  await va(page, '/priere');
+
+  // 1. la journée, 2. chaque projet aujourd'hui, 3. le mois : dans cet ordre.
+  await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 35 min sur 30 min/ })).toContainText('✓ Objectif atteint');
+  const fait = page.getByRole('region', { name: 'Fait aujourd’hui' });
+  await expect(fait.getByRole('link', { name: 'La garde du matin : 35 min aujourd’hui. ✓ 30 min atteint' })).toBeVisible();
+  await expect(fait.getByRole('link', { name: 'Sept jours de merci : jour 1 sur 7, prié aujourd’hui' })).toBeVisible();
+  const mois = page.getByRole('region', { name: 'Le mois' });
+  await expect(mois.getByRole('heading', { name: 'Janvier 2027' })).toBeVisible();
+  await expect(mois.getByText('1 jour prié sur 15')).toBeVisible();
+  await expect(mois.getByRole('link', { name: '15 janvier : 35 min, objectif atteint' })).toBeVisible();
+  // L'objectif commencé le 15 : 17 jours à 30 min ; le défi : 1 jour sur 7.
+  await expect(mois.getByRole('link', { name: 'La garde du matin, janvier : 6 %, 35 min sur 8 h 30' })).toBeVisible();
+  await expect(mois.getByRole('link', { name: 'Sept jours de merci, janvier : 14 %, 1 jour prié sur 7' })).toBeVisible();
+  const hauts = await page.locator('.priere a.temps, section[aria-label="Fait aujourd’hui"], section[aria-label="Le mois"]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+  expect(hauts).toEqual([...hauts].sort((a, b) => a - b));
+  await expect(page.getByRole('button', { name: 'Lancer le chrono' })).toBeVisible();
+
+  // Le mois passé se revoit ; on ne va pas au-delà du mois en cours.
+  await expect(mois.getByRole('button', { name: 'Mois suivant' })).toBeDisabled();
+  await mois.getByRole('button', { name: 'Mois précédent' }).click();
+  await expect(mois.getByRole('heading', { name: 'Décembre 2026' })).toBeVisible();
+  await expect(mois.getByText('0 jour prié sur 31')).toBeVisible();
+  await expect(mois.getByText('Aucun projet de prière en décembre.')).toBeVisible();
+  await mois.getByRole('button', { name: 'Mois suivant' }).click();
+  await mois.getByRole('link', { name: /^15 janvier/ }).click();
+  await expect(page.getByRole('img', { name: '35 min de prière' })).toBeVisible();
 });
 
 const VINGT = ['Sujets de la semaine', ...Array.from({ length: 20 }, (_, i) => `${i + 1}. Sujet numéro ${i + 1}`)].join('\n');
@@ -263,7 +318,7 @@ test('des objectifs comme dans Luther Life, nourris par la même saisie', async 
 
   await va(page, '/priere');
   await expect(page.getByRole('link', { name: /^Mon temps : aujourd’hui 35 min sur 30 min/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /^La garde du matin/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^La garde du matin : 35 min aujourd’hui. ✓ 30 min atteint/ })).toBeVisible();
 
   // Archiver retire l'objectif, pas le temps.
   await va(page, '/priere/projets');

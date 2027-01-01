@@ -1,13 +1,13 @@
 <script lang="ts">
   import Coque from '../../commun/Coque.svelte';
   import MonTemps from '../composants/MonTemps.svelte';
-  import Objectifs from '../composants/Objectifs.svelte';
+  import ProjetsDuJour from '../composants/ProjetsDuJour.svelte';
+  import Mois from '../composants/Mois.svelte';
   import CartesBulletins from '../composants/CartesBulletins.svelte';
   import FeuilleBulletin from '../composants/FeuilleBulletin.svelte';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { amenLibre, lancerChrono } from '../chrono.svelte.ts';
-  import { objectifs } from '../objectifs-ll.svelte.ts';
   import { arreterChrono, bulletins, ecrireSeance, etatChrono, seances, secondesChrono } from '../magasin.svelte.ts';
   import { aObeir, duree, dureeChrono } from '../logique.ts';
   import { amen, jourCourt, jourEnLettres, ui } from '../etat.svelte.ts';
@@ -33,15 +33,14 @@
       : libre ? { label: `Amen, arrêter · ${dureeChrono(secondesChrono())}`, onclick: () => { amenLibre(); routeur.aller('/priere/chrono'); } }
         : etat === 'cours' ? { label: `Amen, arrêter · ${dureeChrono(secondesChrono())}`, onclick: () => { arreterChrono(); ui.fin = true; } }
           : null);
-  const suivis = $derived(objectifs().filter((o) => o.cible).slice(0, 2));
   let bulletin = $state<string | null>(null);
 </script>
 
-<Coque titre="Aujourd’hui" titreCache surtitre={jourEnLettres(jour)} {action} {secondaire} onglets={onglets('aujourdhui')}>
+<Coque titre="Aujourd’hui" titreCache surtitre={jourEnLettres(jour)} rubanDefile {action} {secondaire} onglets={onglets('aujourdhui')}>
+  <!-- L'ordre demandé : la journée, ce qui est fait aujourd'hui par projet, le mois (spec §22). -->
   <MonTemps />
-
-  {#if suivis.length}<div class="bloc"><Objectifs liste={suivis} /></div>
-  {:else}<a class="carte rangee bloc" href="/priere/projets"><span class="corps"><span class="petit">Objectif</span><strong>Fixe-toi un temps de prière</strong></span><span aria-hidden="true">›</span></a>{/if}
+  <ProjetsDuJour />
+  <Mois />
 
   <div class="section"><h2 class="rubrique">Mes bulletins</h2>{#if bulletins().length}<a class="lien" href="/priere/bulletins">Tous</a>{/if}</div>
   {#if bulletins().length}<CartesBulletins />
@@ -67,7 +66,7 @@
 </Coque>
 
 <style>
-  .section { display: flex; justify-content: space-between; align-items: center; flex: none; min-height: 44px; margin-top: 6px; }
+  .section { display: flex; justify-content: space-between; align-items: center; flex: none; min-height: 44px; margin-top: 14px; }
   .section h2 { margin: 0; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.09em; }
   .section .lien { color: var(--gris); font-size: 14px; text-decoration: none; }
   .plus { width: 38px; height: 38px; flex: none; border-radius: 19px; border: 1px solid var(--encre); display: flex; align-items: center; justify-content: center; font-size: 22px; }
