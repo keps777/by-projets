@@ -8,14 +8,14 @@
 - Fait : deux onglets (Mes lectures, Mes notes) ; projets, livres en cours, chrono, ma page ; notes avec texte et photos. Calendrier, bibliothèque, fiche page par page, synthèse, « enseigne-le », relecture, parcours et règle sont retirés. Les données restent.
 - Le ménage des médias garde désormais les photos citées par les fiches d'application.
 - Vérifié : svelte-check 0, vitest (seul « retire les séries » dépasse son délai), parcours 136/137 au premier passage ; « Winning » a échoué une fois puis réussi seul. Photos non essayées sur un vrai iPhone.
-- **Pas en production** : attend son accord.
+- Mis en production le 2 janv. à sa demande.
 
 ## 2 janv. 2027 — « Aujourd'hui » et retraite de prière à la main
 
 - **Aujourd'hui** (`/aujourdhui`, spec §51) : les blocs du jour numérotés, classés par points (priorité, difficulté, fréquence, heure), temps fait sur 24 h et par activité (repris des applications ou saisi à la main), ajout d'une tâche (elle entre dans Luther Life).
 - **Prière** : « + Ajouter une retraite déjà faite », sans heure ; les temps du chrono d'au moins 15 min notés sans retraite sont rattrapés (spec §22).
 - Vérifié : svelte-check 0, vitest (seul « retire les séries » dépasse son délai), parcours 139/139.
-- **Pas en production** : attend son accord.
+- Mis en production le 2 janv. à sa demande.
 
 ## 2 janv. 2027 — Dévorer : objectif libre d'un projet (spec §23)
 
