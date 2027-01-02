@@ -3,17 +3,21 @@
   import { nouvelId } from '@core/ids.ts';
   import Volet from '../../../ui/Volet.svelte';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import type { Moment } from '../modele.ts';
+  import type { Moment, Qui } from '../modele.ts';
   import { ecrireMoment, retirerMoment } from '../magasin.ts';
 
-  let { moment, onfermer }: { moment: Moment | 'nouveau' | null; onfermer: () => void } = $props();
+  let { moment, onfermer, avec = [] }: {
+    moment: Moment | 'nouveau' | null; onfermer: () => void;
+    /** « Mes parents et Moi » : avec qui, quand je suis les deux. */ avec?: { v: Qui; nom: string }[];
+  } = $props();
+  let qui = $state<Qui | undefined>();
   let titre = $state(''), jour = $state(''), detail = $state(''), vecu = $state(false), appris = $state(''), sur = $state(false);
   const existant = $derived(moment && moment !== 'nouveau' ? moment : null);
   $effect(() => {
     if (!moment) return;
     untrack(() => {
       titre = existant?.titre ?? ''; jour = existant?.jour ?? ''; detail = existant?.detail ?? '';
-      vecu = existant?.vecu ?? false; appris = existant?.appris ?? ''; sur = false;
+      vecu = existant?.vecu ?? false; appris = existant?.appris ?? ''; qui = existant?.qui; sur = false;
     });
   });
   const futur = $derived(!!jour && jour > aujourdhui());
@@ -25,7 +29,7 @@
     const fait = vecu && !futur;
     ecrireMoment({
       id: existant?.id ?? nouvelId(), titre: titre.trim(), jour: jour || (fait ? aujourdhui() : undefined),
-      detail: detail.trim(), vecu: fait, appris: appris.trim(), cree: existant?.cree ?? aujourdhui()
+      detail: detail.trim(), vecu: fait, appris: appris.trim(), cree: existant?.cree ?? aujourdhui(), qui
     });
     onfermer();
   }
@@ -39,6 +43,12 @@
 <Volet ouvert={!!moment} {onfermer} label="Un moment">
   <form class="form" onsubmit={garder}>
     <h2>{existant ? 'Ce moment' : 'Un moment ensemble'}</h2>
+    {#if avec.length > 1}
+      <div class="puces" role="group" aria-label="Avec qui">
+        {#each avec as a (a.v)}<button type="button" class="puce" aria-pressed={qui === a.v} onclick={() => (qui = a.v)}>{a.nom}</button>{/each}
+        <button type="button" class="puce" aria-pressed={!qui} onclick={() => (qui = undefined)}>Les deux</button>
+      </div>
+    {/if}
     <label>Ce qu’on fait<input class="champ" bind:value={titre} maxlength="60" autocomplete="off" /></label>
     <label>Quel jour (facultatif)<input class="champ" type="date" bind:value={jour} onchange={choisir} /></label>
     <label>Précision (facultatif)<input class="champ" bind:value={detail} maxlength="80" autocomplete="off" /></label>

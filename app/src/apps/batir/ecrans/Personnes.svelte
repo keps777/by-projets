@@ -6,7 +6,9 @@
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { nomsDe, pierresDuMois, pluriel, titreDe } from '../logique.ts';
-  import { ajouterPersonne, personnes, pierresDe } from '../magasin.ts';
+  import { ajouterPersonne, PARENTS, personnes, pierresDe, TITRE_PARENTS } from '../magasin.ts';
+  import { resume } from '../parents.ts';
+  import { familleDesParents } from '../parents-depot.ts';
   import { GENRES, genreDit } from '../liens.ts';
   import type { Genre } from '../modele.ts';
 
@@ -26,6 +28,10 @@
 </script>
 
 <Coque relief surtitre="Bâtir" titre="Moi et qui ?" action={{ label: 'Ajouter une personne', onclick: () => (ajout = true) }}>
+  <a class="epaisse ligne-carte" href={`/batir/p/${PARENTS}`}>
+    <span class="corps"><strong>{TITRE_PARENTS}</strong><small>{resume(familleDesParents())}</small></span>
+    <span class="droite">→</span>
+  </a>
   {#each liste as p (p.id)}
     <a class="epaisse ligne-carte" href={`/batir/p/${p.id}`}>
       <span class="corps"><strong>{titreDe(p.prenom)}</strong><small>{p.genre ? `${genreDit(p.genre)} · ` : ''}{pluriel(pierresDuMois(pierresDe(p.id), mois).length, 'pierre')} ce mois</small></span>

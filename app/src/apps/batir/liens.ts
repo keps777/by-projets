@@ -10,12 +10,14 @@ export const GENRES: { id: Genre; nom: string; surtitre: string }[] = [
   { id: 'compagne', nom: 'Future compagne', surtitre: 'Ma future compagne' }
 ];
 export const genreDit = (g: Genre | undefined): string => GENRES.find((x) => x.id === g)?.nom ?? '';
-export const surtitreDe = (g: Genre): string => `Bâtir · ${GENRES.find((x) => x.id === g)!.surtitre}`;
+/** « Mes parents et Moi » n'est pas un lien qu'on choisit pour une personne : c'est une entrée à part, unique. */
+export const surtitreDe = (g: Genre): string => `Bâtir · ${g === 'parents' ? 'Mes parents' : GENRES.find((x) => x.id === g)!.surtitre}`;
 
 /** Les quatre onglets d'un lien : [chemin, nom]. `cible` : le mois visé, pour nommer le dernier. */
 export function ongletsDuLien(g: Genre, cible = ''): [string, string][] {
   if (g === 'dirigeant') return [['', 'Aujourd’hui'], ['consignes', 'Consignes'], ['rencontres', 'Rencontres'], ['honorer', 'Honorer']];
   if (g === 'codisciple') return [['', 'Aujourd’hui'], ['defis', 'Défis'], ['franchise', 'Franchise'], ['priere', 'Prière']];
+  if (g === 'parents') return [['', 'Aujourd’hui'], ['priere', 'Prière'], ['honorer', 'Honorer'], ['souvenirs', 'Souvenirs']];
   return [['', 'Aujourd’hui'], ['preparer', 'Me préparer'], ['questions', 'Questions'], ['etapes', cible || 'Les étapes']];
 }
 

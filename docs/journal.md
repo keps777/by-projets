@@ -2,6 +2,15 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Bâtir : « Mes parents et Moi » (spec §36)
+
+- Demande de Luther : « Cree avec un autre agent : Mes parents et Moi ».
+- Entrée à part dans Bâtir, à adresse fixe `/batir/p/parents` (carte en tête de « Moi et qui ? ») ; onglets Aujourd'hui · Prière · Honorer · Souvenirs. Père et mère suivis chacun (un seul suffit).
+- Accueil : jours sans nouvelles en grand, Écrire / Appeler / « On s'est parlé », prière du jour, prochaine date.
+- Calculs dans `apps/batir/parents.ts` (testés), parcours `e2e/parents.spec.ts`. Aucune table ; rien au rapport.
+- Choisi sans le demander : le seuil rouge à 7 jours.
+- Pas en production : à faire sur son accord. Essai sur iPhone réel à faire.
+
 ## 2 janv. 2027 — RDQD : la liste en cinq étapes et le cahier « RDQD » (spec §21)
 
 - Demande de Luther : le cahier de RDQD est celui de Luther Life, visible page par page à la place de l'onglet Projets ; une nouvelle RDQD est une liste de haut en bas (attente, lecture collée, méditation en points, prières par point, titre).
