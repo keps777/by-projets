@@ -25,7 +25,7 @@
   .liste { padding-top: 0 !important; padding-bottom: 0 !important; }
   a { display: block; padding: 12px 0; color: var(--encre); text-decoration: none; }
   .tete { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-  .nom { min-width: 0; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+  .nom { font-family: var(--serif); min-width: 0; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
   b { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .barre { display: block; height: 10px; margin: 8px 0 6px; border-radius: 5px; background: var(--trait); overflow: hidden; }
   .barre i { display: block; height: 100%; border-radius: 5px; background: var(--encre); }

@@ -20,7 +20,7 @@
   .grand-jour { display: flex !important; flex-direction: column; flex: none; padding-top: 14px; color: var(--encre); text-decoration: none; }
   .rubrique { display: block; margin-bottom: 6px; }
   .grand { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
-  b { font-weight: 500; font-size: 72px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  b { font-family: var(--serif); font-weight: 500; font-size: 72px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cible { font-size: 18px; color: var(--gris); white-space: nowrap; }
   .barre { display: block; height: 10px; margin-top: 8px; border-radius: 5px; background: var(--trait); overflow: hidden; }
   .barre i { display: block; height: 100%; border-radius: 5px; background: var(--encre); }

@@ -27,7 +27,7 @@
   .liste { padding-top: 0 !important; padding-bottom: 0 !important; }
   .liste a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 66px; padding: 8px 0; color: var(--encre); text-decoration: none; }
   .corps { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .nom { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+  .nom { font-family: var(--serif); font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
   .corps .petit { font-size: 13px; font-variant-numeric: tabular-nums; }
   b { font-family: var(--serif); font-weight: 500; font-size: 30px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   b.rien { color: var(--gris); }

@@ -59,7 +59,7 @@
   .rond:disabled { opacity: 0.35; }
   .carte { padding: 12px 10px !important; }
   .total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 6px 10px; }
-  .total b { font-weight: 500; font-size: 40px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .total b { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .total span { font-size: 15px; }
   .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .lettre { text-align: center; font-size: 11px; font-weight: 600; color: var(--gris); padding-bottom: 2px; }
