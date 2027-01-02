@@ -6,7 +6,9 @@
   import Anneau from '../composants/Anneau.svelte';
   import { lecture } from '../depot.ts';
   import { creneauActuel, creneaux, duree, jourDit, joursLus, serie, type Creneau } from '../logique.ts';
-  import { defiEnVedette, semaineDuProjet } from '../vues.ts';
+  import { defiEnVedette, periodeDuProjet } from '../vues.ts';
+  import { avancementObjectif, periodeDite } from '../avancement.ts';
+  import { nomPeriode, nomUnite, objectifDe, objectifDit } from '../memoire.ts';
   import { onglets } from '../onglets.ts';
 
   const auj = $derived(aujourdhui());
@@ -15,15 +17,25 @@
     const finis = new Set(l.livres.filter((b) => b.statut === 'fini').map((b) => b.id));
     return l.projets.map((p) => {
       const c = creneaux(p, (r) => finis.has(r), auj);
-      return { p, c, faits: c.filter((x) => x.etat === 'fait').length, retard: c.filter((x) => x.etat === 'retard').length, fin: c.at(-1)?.fin ?? p.debut };
+      return { p, c, periode: avancementObjectif(p, l.seances, auj), faits: c.filter((x) => x.etat === 'fait').length, retard: c.filter((x) => x.etat === 'retard').length, fin: c.at(-1)?.fin ?? p.debut };
     });
   });
   const defi = $derived(defiEnVedette(projets));
   const autres = $derived(projets.filter((x) => x !== defi));
   const actuel = $derived(defi ? creneauActuel(defi.c) : null);
-  const semaine = $derived(defi ? semaineDuProjet(defi.p, auj) : null);
-  const surtitre = $derived(!defi || !semaine ? 'Projets de lecture'
-    : !semaine.n ? `Défi · commence le ${jourDit(defi.p.debut, auj)}` : `Défi · semaine ${semaine.n} sur ${semaine.sur}`);
+  const surtitre = $derived.by(() => {
+    if (!defi) return 'Projets de lecture';
+    if (defi.p.debut > auj) return `Défi · commence le ${jourDit(defi.p.debut, auj)}`;
+    if (defi.periode) return `Défi · ${objectifDit(defi.p)}`;
+    const { n, sur } = periodeDuProjet(defi.p, auj);
+    return `Défi · ${nomPeriode(objectifDe(defi.p).periode)} ${n} sur ${sur}`;
+  });
+  /** Sous un projet : la période en cours en pages ou en minutes, sinon l'échéance. */
+  function sous(x: (typeof projets)[number]): string {
+    const livres = `${x.p.livres.length} ${x.p.livres.length > 1 ? 'livres' : 'livre'}`;
+    if (x.periode) return `${livres} · ${x.periode.fait} / ${x.periode.cible} ${nomUnite(objectifDe(x.p).unite, x.periode.cible)} ${periodeDite(x.p)}`;
+    return `${livres} · ${x.retard ? `${x.retard} en retard` : `avant le ${jourDit(x.fin, auj)}`}`;
+  }
   const rangees = $derived.by(() => {
     const c: Creneau[] = defi?.c ?? [];
     return Array.from({ length: Math.ceil(c.length / 12) }, (_, i) => c.slice(i * 12, i * 12 + 12));
@@ -51,15 +63,15 @@
 
   <div class="l-pile">
     {#each autres as x (x.p.id)}
-      <Anneau href="/lire/projet/{x.p.id}" titre={x.p.titre} pct={Math.round((x.faits / Math.max(1, x.p.livres.length)) * 100)}
-        sous="{x.p.livres.length} {x.p.livres.length > 1 ? 'livres' : 'livre'} · {x.retard ? `${x.retard} en retard` : `avant le ${jourDit(x.fin, auj)}`}" />
+      <Anneau href="/lire/projet/{x.p.id}" titre={x.p.titre} pct={Math.round((x.periode ? x.periode.fait / x.periode.cible : x.faits / Math.max(1, x.p.livres.length)) * 100)}
+        sous={sous(x)} />
     {/each}
     {#if l.regle.minutes}
       <Anneau href="/lire/regle" titre="{l.regle.minutes} minutes par jour" pct={Math.round((luAuj / (l.regle.minutes * 60)) * 100)}
         sous="{luAuj ? duree(luAuj) : '0 min'} aujourd’hui · série de {suite} j" />
     {/if}
   </div>
-  {#if !projets.length}<p class="discret vide">Un projet, c’est une série de livres autour d’un sujet, avec un rythme : tant de livres, un toutes les tant de semaines. L’application te dit lequel lire et si tu es à l’heure.</p>{/if}
+  {#if !projets.length}<p class="discret vide">Un projet, c’est une série de livres autour d’un sujet, avec un objectif : tant de livres, de pages ou de minutes par jour, semaine, mois ou année. L’application te dit lequel lire et où tu en es.</p>{/if}
 </Coque>
 
 <style>

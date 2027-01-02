@@ -5,7 +5,9 @@
   import type { LigneJour } from '../../commun/accueil/mois.ts';
   import { actifLe } from '../../priere/mois.ts';
   import { avancement } from '../../priere/objectifs.ts';
+  import { avancementObjectif, periodeDite, quantiteLue } from '../avancement.ts';
   import { titreDe, type Lecture } from '../depot.ts';
+  import { nomUnite, objectifDe } from '../memoire.ts';
   import { creneauActuel, creneaux, joursLus, serie } from '../logique.ts';
   import { pagesDites, quantite, RIEN, tempsDit, type Lu } from '../mois.ts';
   import type { ObjectifLecture } from '../objectifs-ll.ts';
@@ -47,8 +49,17 @@
     const liste = creneaux(p, (r) => finis.has(r), auj);
     const lu = p.livres.reduce((t, ref) => t + (ref ? (pages.get(ref) ?? 0) : 0), 0);
     const actuel = creneauActuel(liste);
-    if (!lu && (p.debut > auj || !actuel)) return [];
+    const periode = avancementObjectif(p, l.seances, auj);
     const livre = !actuel ? 'Projet accompli' : actuel.ref ? ou(actuel.ref) : `Livre ${actuel.i + 1} à choisir`;
+    if (periode) {
+      const { unite } = objectifDe(p);
+      const secondes = unite === 'minutes' ? (parJour.get(auj) ?? RIEN).temps : 0;
+      const duJour = unite === 'minutes' ? secondes : quantiteLue(p, l.seances, auj, auj);
+      if (p.debut > auj || (!duJour && !actuel)) return [];
+      const sous = `${livre} · ${periode.fait} / ${periode.cible} ${nomUnite(unite, periode.cible)} ${periodeDite(p)}${periode.fait >= periode.cible ? ' ✓' : ''}`;
+      return [ligne(p.id, `/lire/projet/${p.id}`, p.titre, sous, unite === 'minutes' ? tempsDit(duJour) : `${duJour} p`, !duJour, unite === 'minutes' ? tempsDit(duJour) : pagesDites(duJour))];
+    }
+    if (!lu && (p.debut > auj || !actuel)) return [];
     const sous = `${livre}${liste.some((c) => c.etat === 'retard') ? ' · en retard' : ''}`;
     return [ligne(p.id, `/lire/projet/${p.id}`, p.titre, sous, `${lu} p`, !lu, pagesDites(lu))];
   }));

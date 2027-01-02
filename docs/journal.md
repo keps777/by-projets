@@ -2,6 +2,13 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Dévorer : objectif libre d'un projet (spec §23)
+
+- Demande de Luther (capture du nouveau projet) : « choisir 5 livres par semaine ».
+- Puis : « mettre n'importe quel objectif ».
+- Fait : objectif libre (nombre · livres, pages ou minutes · par jour, semaine, mois ou an · sur n périodes) ; total jusqu'à 520 livres ; champ « Début » qui débordait sur iPhone (toutes les applications), à vérifier sur son téléphone.
+- Pas en production : à faire sur son accord.
+
 ## 2 janv. 2027 — RDQD : le lieu, et ses propres numéros dans les prières (spec §21)
 
 - Demande de Luther : préciser le lieu, et préciser « 1., 2. » dans les prières (la page écrivait « 1. 1. »).

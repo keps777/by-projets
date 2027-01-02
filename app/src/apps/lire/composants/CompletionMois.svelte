@@ -6,6 +6,7 @@
   import Completude from '../../commun/accueil/Completude.svelte';
   import { pourcent, type LigneMois } from '../../commun/accueil/mois.ts';
   import type { Lecture } from '../depot.ts';
+  import { nomUnite } from '../memoire.ts';
   import { jourCourt } from '../logique.ts';
   import { quantite, tempsDit, totalLu, type Lu } from '../mois.ts';
   import { completionProjet, type CompletionProjet, type LivreAuMois } from '../mois-projets.ts';
@@ -18,6 +19,7 @@
     return b && { id: b.id, depart: b.depart, total: b.total, fini: b.statut === 'fini', finiLe: b.finiLe };
   };
   function detailSerie(c: CompletionProjet): string {
+    if (c.quantite) return `${c.quantite.fait} sur ${c.quantite.cible} ${nomUnite(c.quantite.unite, c.quantite.cible)}`;
     if (!c.sur) return `Rien d’attendu ce mois · prochain livre le ${jourCourt(c.prochain!)}`;
     return `${c.finis} sur ${c.sur} ${c.sur > 1 ? 'livres finis' : 'livre fini'}${c.page ? ` · p. ${c.page.page} / ${c.page.total}` : ''}`;
   }

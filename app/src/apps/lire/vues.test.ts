@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { nouvelleNote, relue } from './memoire.ts';
-import { ageDit, casesDuLivre, defiEnVedette, filsDe, ordinal, pagesParJour, semaineDuProjet, semainesLues } from './vues.ts';
+import { ageDit, casesDuLivre, defiEnVedette, filsDe, ordinal, pagesParJour, periodeDuProjet, semainesLues } from './vues.ts';
 import { arc, dosDe, lignesDeTitre, tirets } from './formes.ts';
 
 describe('le livre page par page', () => {
@@ -58,8 +58,8 @@ describe('projets', () => {
     expect(defiEnVedette([f])).toBeNull();
   });
   it('semaine en cours', () => {
-    expect(semaineDuProjet(p(1, 24), '2026-12-29')).toEqual({ n: 5, sur: 24 });
-    expect(semaineDuProjet(p(1, 24), '2026-11-01').n).toBe(0);
+    expect(periodeDuProjet(p(1, 24), '2026-12-29')).toEqual({ n: 5, sur: 24 });
+    expect(periodeDuProjet(p(1, 24), '2026-11-01').n).toBe(0);
   });
 });
 

@@ -1,5 +1,5 @@
 // Ce que le lecteur garde (spec §23) : notes et relecture espacée, projets de lecture, synthèse et exposé.
-import { ajouterJours } from '@core/dates.ts';
+import { ajouterJours, ecartJours, joursDuMois } from '@core/dates.ts';
 import type { Jour } from '@core/types.ts';
 
 // ------------------------------------------------------------------ notes et relecture espacée
@@ -41,25 +41,80 @@ export const aRelire = <T extends { prochain: Jour }>(notes: T[], auj: Jour): T[
 
 // ------------------------------------------------------------------ projets de lecture
 
+export type UniteObjectif = 'livres' | 'pages' | 'minutes';
+export type PeriodeObjectif = 'jour' | 'semaine' | 'mois' | 'an';
+/** « 5 livres par semaine », « 30 minutes par jour », « 100 pages toutes les 2 semaines ». */
+export interface ObjectifProjet { nombre: number; unite: UniteObjectif; periode: PeriodeObjectif; /** Toutes les `tous` périodes (1 : chaque). */ tous: number }
+
 export interface ProjetLecture {
   titre: string; but: string;
-  /** Un livre toutes les `semaines` semaines, à partir de `debut`. */
+  /** Anciens projets : un livre toutes les `semaines` semaines. `objectif` passe avant quand il est là. */
   semaines: number; debut: Jour;
+  objectif?: ObjectifProjet;
   /** Un créneau par livre : identifiant d'un livre suivi ou à lire, null tant qu'il n'est pas choisi. */
   livres: (string | null)[];
+}
+
+export const objectifDe = (p: Pick<ProjetLecture, 'semaines' | 'objectif'>): ObjectifProjet =>
+  p.objectif ?? { nombre: 1, unite: 'livres', periode: 'semaine', tous: Math.max(1, p.semaines) };
+
+const NOMS: Record<PeriodeObjectif, [un: string, plusieurs: string]> = { jour: ['jour', 'jours'], semaine: ['semaine', 'semaines'], mois: ['mois', 'mois'], an: ['an', 'ans'] };
+export const nomPeriode = (periode: PeriodeObjectif, n = 1): string => NOMS[periode][n > 1 ? 1 : 0];
+export const nomUnite = (unite: UniteObjectif, n: number): string => (n > 1 ? unite : unite.slice(0, -1));
+
+export function objectifDit(p: Pick<ProjetLecture, 'semaines' | 'objectif'>): string {
+  const { nombre, unite, periode, tous } = objectifDe(p);
+  const rythme = tous === 1 ? `par ${nomPeriode(periode)}` : `${periode === 'semaine' ? 'toutes' : 'tous'} les ${tous} ${nomPeriode(periode, tous)}`;
+  return `${nombre} ${nomUnite(unite, nombre)} ${rythme}`;
+}
+
+/** `n` mois après `j`, ramené au dernier jour du mois quand le quantième n'existe pas. */
+function ajouterMois(j: Jour, n: number): Jour {
+  const [a, m, q] = j.split('-').map(Number);
+  const rang = a * 12 + m - 1 + n;
+  const mois = `${Math.floor(rang / 12)}-${String((rang % 12) + 1).padStart(2, '0')}`;
+  return `${mois}-${String(Math.min(q, joursDuMois(mois))).padStart(2, '0')}`;
+}
+
+/** Premier jour de la période de rang `k` (0 : celle qui commence à `debut`). */
+export function debutPeriode(debut: Jour, periode: PeriodeObjectif, k: number): Jour {
+  if (periode === 'jour') return ajouterJours(debut, k);
+  if (periode === 'semaine') return ajouterJours(debut, k * 7);
+  return ajouterMois(debut, periode === 'mois' ? k : k * 12);
+}
+
+/** Rang de la période (de `tous` périodes) où tombe le jour ; -1 avant le début. */
+export function rangPeriode(debut: Jour, periode: PeriodeObjectif, tous: number, jour: Jour): number {
+  if (jour < debut) return -1;
+  const jours = ecartJours(debut, jour);
+  let k = Math.floor(jours / ({ jour: 1, semaine: 7, mois: 31, an: 366 }[periode] * tous));
+  while (debutPeriode(debut, periode, (k + 1) * tous) <= jour) k++;
+  return k;
 }
 
 export type EtatCreneau = 'fait' | 'courant' | 'retard' | 'avenir';
 export interface Creneau { i: number; debut: Jour; fin: Jour; ref: string | null; etat: EtatCreneau }
 
+/** Les places des livres. Objectif en livres : chacune a sa période. En pages ou en minutes : aucune échéance. */
 export function creneaux(p: ProjetLecture, fini: (ref: string) => boolean, auj: Jour): Creneau[] {
-  const duree = Math.max(1, p.semaines) * 7;
+  const { nombre, unite, periode, tous } = objectifDe(p);
+  if (unite !== 'livres') {
+    let suivant = true;
+    return p.livres.map((ref, i) => {
+      let etat: EtatCreneau = ref && fini(ref) ? 'fait' : 'avenir';
+      if (etat !== 'fait' && suivant) { suivant = false; if (auj >= p.debut) etat = 'courant'; }
+      return { i, debut: p.debut, fin: SANS_FIN, ref, etat };
+    });
+  }
   return p.livres.map((ref, i) => {
-    const debut = ajouterJours(p.debut, i * duree), fin = ajouterJours(debut, duree - 1);
+    const k = Math.floor(i / Math.max(1, nombre));
+    const debut = debutPeriode(p.debut, periode, k * tous), fin = ajouterJours(debutPeriode(p.debut, periode, (k + 1) * tous), -1);
     const etat: EtatCreneau = ref && fini(ref) ? 'fait' : auj > fin ? 'retard' : auj >= debut ? 'courant' : 'avenir';
     return { i, debut, fin, ref, etat };
   });
 }
+
+export const SANS_FIN: Jour = '9999-12-31';
 
 /** Le créneau à lire maintenant : le plus ancien non fini parmi ceux déjà ouverts, sinon le premier à venir. */
 export const creneauActuel = (c: Creneau[]): Creneau | null => c.find((x) => x.etat === 'retard') ?? c.find((x) => x.etat === 'courant') ?? c.find((x) => x.etat === 'avenir') ?? null;

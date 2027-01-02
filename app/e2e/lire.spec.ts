@@ -84,6 +84,7 @@ test('Dévorer : ajouter un livre, lire une séance, le retrouver dans le rappor
 
   await page.goto('/lire/projet/nouveau');
   await page.getByLabel('Nom du projet').fill('La prière');
+  await page.getByLabel('Sur combien de semaines').fill('2');
   await page.getByRole('button', { name: 'Créer le projet' }).click();
   await page.getByRole('button', { name: 'Choisir le livre 1' }).click();
   await page.getByLabel('Un nouveau titre').fill('La pratique de l’intercession');
@@ -125,6 +126,7 @@ test('l’accueil : la journée, ce qui est fait par projet, puis le mois et sa 
   await va(page, '/lire/projet/nouveau');
   await page.getByLabel('Nom du projet').fill('La prière');
   await page.getByLabel('Début').fill('2027-01-01');
+  await page.getByLabel('Sur combien de semaines').fill('2');
   await page.getByRole('button', { name: 'Créer le projet' }).click();
   await page.getByRole('button', { name: 'Choisir le livre 1' }).click();
   await page.getByRole('dialog').getByRole('button', { name: /La prière efficace/ }).click();
@@ -172,4 +174,27 @@ test('l’accueil montre aussi un sous-projet de Luther Life rangé sous « LLC 
   await expect(page.getByRole('link', { name: /^Ma lecture : aujourd’hui 0 min sur / })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Fait aujourd’hui' }).getByRole('link', { name: /^Lire chaque soir : rien aujourd’hui/ })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Le mois' }).getByRole('link', { name: /^Lire chaque soir, janvier : 0 %/ })).toBeVisible();
+});
+
+test('un objectif libre : 5 livres par semaine, puis 50 pages par jour', async ({ page }) => {
+  await page.goto('/lire/projet/nouveau');
+  await page.getByLabel('Nom du projet').fill('Cinq par semaine');
+  await page.getByLabel('Mon objectif').fill('5');
+  await expect(page.getByText('5 livres par semaine · 6 livres')).toBeVisible();
+  await page.getByRole('button', { name: 'Créer le projet' }).click();
+  await expect(page.getByText('livres / semaine')).toBeVisible();
+
+  await va(page, '/lire/projet/nouveau');
+  await page.getByLabel('Nom du projet').fill('Cinquante pages');
+  await page.getByRole('button', { name: 'Pages', exact: true }).click();
+  await page.getByLabel('Mon objectif').fill('50');
+  await page.getByRole('button', { name: 'Par jour' }).click();
+  await page.getByRole('button', { name: 'Créer le projet' }).click();
+  await expect(page.getByText('page aujourd’hui')).toBeVisible();
+  await expect(page.getByText('50 pages par jour')).toBeVisible();
+  await va(page, '/lire/projets');
+  await expect(page.getByRole('link', { name: /Cinquante pages/ })).toContainText('0 / 50 pages aujourd’hui');
+  await va(page, '/lire');
+  await expect(page.getByRole('region', { name: 'Fait aujourd’hui' }).getByRole('link', { name: /Cinquante pages/ })).toContainText('0 / 50 pages');
+  await expect(page.getByRole('region', { name: 'Le mois' }).getByRole('link', { name: /Cinquante pages/ })).toBeVisible();
 });

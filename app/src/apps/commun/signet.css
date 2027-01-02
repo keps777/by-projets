@@ -24,6 +24,9 @@
 .signet .discret { color: var(--gris); font-size: 14px; }
 .signet .champ { width: 100%; box-sizing: border-box; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 12px; padding: 12px 14px; font-size: 16px; color: var(--encre); }
 .signet textarea.champ { resize: vertical; line-height: 1.5; }
+/* iOS donne aux champs de date une largeur à eux, qui débordait de l'écran. */
+.signet input.champ[type='date'], .signet input.champ[type='time'] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 48px; }
+.signet input.champ::-webkit-date-and-time-value { text-align: left; }
 .signet .puce { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--trait); background: none; font-size: 14px; color: var(--encre); }
 .signet .puce[aria-pressed='true'] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
 .signet .lien { background: none; border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; color: var(--encre); font-size: 15px; }

@@ -2,7 +2,7 @@
 import { ajouterJours, ecartJours, lundiDe } from '@core/dates.ts';
 import type { Jour } from '@core/types.ts';
 import type { Seance } from './logique.ts';
-import type { Creneau, NoteLecture, ProjetLecture } from './memoire.ts';
+import { objectifDe, rangPeriode, type Creneau, type NoteLecture, type ProjetLecture } from './memoire.ts';
 
 export interface Case { de: number; a: number; etat: 'lue' | 'ici' | 'avenir'; notees: number }
 
@@ -61,15 +61,21 @@ export function filsDe(notes: Pick<NoteLecture, 'fil' | 'livre'>[]): Fil[] {
   return [...par].map(([nom, f]) => ({ nom, notes: f.notes, livres: f.livres.size })).sort((a, b) => b.notes - a.notes || a.nom.localeCompare(b.nom));
 }
 
+/** Jours par livre : plus c'est court, plus le rythme est serré (sans objet en pages ou en minutes). */
+function joursParLivre(p: ProjetLecture): number {
+  const { nombre, unite, periode, tous } = objectifDe(p);
+  return unite === 'livres' ? ({ jour: 1, semaine: 7, mois: 30, an: 365 }[periode] * tous) / nombre : Number.MAX_SAFE_INTEGER;
+}
+
 /** Le projet mis en vedette : parmi les inachevés, celui au rythme le plus serré, puis le plus long. */
 export function defiEnVedette<T extends { p: ProjetLecture; c: Creneau[] }>(projets: T[]): T | null {
   return projets.filter((x) => x.c.some((k) => k.etat !== 'fait'))
-    .sort((a, b) => a.p.semaines - b.p.semaines || b.p.livres.length - a.p.livres.length)[0] ?? null;
+    .sort((a, b) => joursParLivre(a.p) - joursParLivre(b.p) || b.p.livres.length - a.p.livres.length)[0] ?? null;
 }
 
-/** Semaine en cours d'un projet, sur sa durée totale (0 : pas encore commencé). */
-export function semaineDuProjet(p: ProjetLecture, auj: Jour): { n: number; sur: number } {
-  const sur = p.livres.length * Math.max(1, p.semaines);
-  const n = auj < p.debut ? 0 : Math.min(sur, Math.floor(ecartJours(p.debut, auj) / 7) + 1);
-  return { n, sur };
+/** Période en cours d'un projet en livres, sur sa durée totale (0 : pas encore commencé). */
+export function periodeDuProjet(p: ProjetLecture, auj: Jour): { n: number; sur: number } {
+  const { nombre, periode, tous } = objectifDe(p);
+  const sur = Math.ceil(p.livres.length / Math.max(1, nombre)) * tous;
+  return { n: Math.min(sur, rangPeriode(p.debut, periode, 1, auj) + 1), sur };
 }

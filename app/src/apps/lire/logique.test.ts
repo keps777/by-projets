@@ -1,3 +1,6 @@
+import { periodeDuProjet } from './vues.ts';
+import { avancementObjectif } from './avancement.ts';
+import { debutPeriode, objectifDit, rangPeriode, type ObjectifProjet } from './memoire.ts';
 import { describe, expect, it } from 'vitest';
 import {
   chiffresDeLAnnee, chronoTexte, creneauActuel, creneaux, duree, ecartObjectif, finiLe, finPrevue, pageDe, planCinqMinutes, relue, nouvelleNote,
@@ -100,5 +103,35 @@ describe('enseigner en cinq minutes', () => {
     expect(duree(7500)).toBe('2 h 05');
     expect(chronoTexte(65)).toBe('01:05');
     expect(chronoTexte(3725)).toBe('1:02:05');
+  });
+});
+
+describe('objectif libre', () => {
+  const p = (objectif: ObjectifProjet, n = 12) => ({ titre: 'T', but: '', semaines: 1, objectif, debut: '2027-01-02', livres: Array<string | null>(n).fill(null) });
+  const cinq = p({ nombre: 5, unite: 'livres', periode: 'semaine', tous: 1 });
+
+  it('5 livres par semaine : la même semaine pour cinq livres, puis la suivante', () => {
+    const c = creneaux(cinq, () => false, '2027-01-02');
+    expect(c.slice(0, 5).every((x) => x.debut === '2027-01-02' && x.fin === '2027-01-08' && x.etat === 'courant')).toBe(true);
+    expect(c[5].debut).toBe('2027-01-09');
+    expect(c.at(-1)!.fin).toBe('2027-01-22');
+    expect(periodeDuProjet(cinq, '2027-01-09')).toEqual({ n: 2, sur: 3 });
+    expect(objectifDit(cinq)).toBe('5 livres par semaine');
+  });
+  it('par mois et par an suivent le calendrier', () => {
+    expect(debutPeriode('2027-01-31', 'mois', 1)).toBe('2027-02-28');
+    expect(creneaux(p({ nombre: 1, unite: 'livres', periode: 'mois', tous: 1 }, 2), () => false, '2027-01-02')[1]).toMatchObject({ debut: '2027-02-02', fin: '2027-03-01' });
+    expect(creneaux(p({ nombre: 12, unite: 'livres', periode: 'an', tous: 1 }), () => false, '2027-01-02').at(-1)!.fin).toBe('2028-01-01');
+    expect(rangPeriode('2027-01-31', 'mois', 1, '2027-02-28')).toBe(1);
+  });
+  it('en pages : la période en cours, sans échéance sur les livres', () => {
+    const q = p({ nombre: 50, unite: 'pages', periode: 'jour', tous: 1 }, 2);
+    const s = [{ id: '1', jour: '2027-01-03', cree: '', temps: 1800, livres: { a: 20 }, pages: 0 }, { id: '2', jour: '2027-01-02', cree: '', temps: 600, livres: { a: 9 }, pages: 0 }];
+    expect(avancementObjectif(q, s, '2027-01-03')).toEqual({ fait: 20, cible: 50, de: '2027-01-03', a: '2027-01-03' });
+    expect(creneaux(q, () => false, '2027-03-01').map((x) => x.etat)).toEqual(['courant', 'avenir']);
+    expect(objectifDit(p({ nombre: 30, unite: 'minutes', periode: 'jour', tous: 2 }))).toBe('30 minutes tous les 2 jours');
+  });
+  it('un ancien projet garde son rythme', () => {
+    expect(objectifDit({ semaines: 2 })).toBe('1 livre toutes les 2 semaines');
   });
 });

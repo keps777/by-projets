@@ -8,6 +8,8 @@
   import { dire } from '../../../ui/toast.svelte.ts';
   import { ajouterSouhait, commencerSouhait, lecture, majProjet, reprendreLivre, retirerProjet, titreDe } from '../depot.ts';
   import { creneauActuel, creneaux, jourDit, type Creneau } from '../logique.ts';
+  import { avancementObjectif, periodeDite } from '../avancement.ts';
+  import { nomPeriode, nomUnite, objectifDe, objectifDit } from '../memoire.ts';
   import { seance } from '../seance.svelte.ts';
   import { choisirLivre } from '../choix.ts';
   import { onglets } from '../onglets.ts';
@@ -22,12 +24,15 @@
   const faits = $derived(liste.filter((c) => c.etat === 'fait').length);
   const retard = $derived(liste.filter((c) => c.etat === 'retard').length);
   const fin = $derived(liste.at(-1)?.fin ?? auj);
+  const objectif = $derived(projet ? objectifDe(projet) : null);
+  /** Objectif en pages ou en minutes : la période en cours remplace l'échéance. */
+  const periode = $derived(projet ? avancementObjectif(projet, l.seances, auj) : null);
 
   const mois = (j: string) => new Intl.DateTimeFormat('fr-CA', { month: 'long', timeZone: 'UTC' }).format(new Date(`${j}T12:00:00Z`)).replace(/^./, (x) => x.toUpperCase());
   function detail(c: Creneau): string {
     const b = l.livres.find((x) => x.id === c.ref);
     if (c.etat === 'fait') return b?.finiLe ? `Lu le ${jourDit(b.finiLe, auj)}` : 'Lu';
-    const ou = b && b.page ? `Page ${b.page}${b.total ? ` sur ${b.total}` : ''}` : mois(c.debut);
+    const ou = b && b.page ? `Page ${b.page}${b.total ? ` sur ${b.total}` : ''}` : periode ? 'À lire' : mois(c.debut);
     return c.etat === 'retard' ? `${ou} · en retard` : ou;
   }
 
@@ -69,22 +74,29 @@
 <Coque titre={projet?.titre ?? 'Introuvable.'} retour="/lire/projets" {action} onglets={onglets('projets')} ruban={false}>
   {#if (projet?.titre.length ?? 0) > 16}<span class="titre-long" hidden></span>{/if}
   {#if projet}
-    <p class="discret sous">{faits} sur {projet.livres.length} · {auj > fin && actuel ? 'terme le' : 'avant le'} {jourDit(fin, auj)}{projet.but ? ` · ${projet.but}` : ''}</p>
+    <p class="discret sous">{faits} sur {projet.livres.length} · {periode ? objectifDit(projet) : `${auj > fin && actuel ? 'terme le' : 'avant le'} ${jourDit(fin, auj)}`}{projet.but ? ` · ${projet.but}` : ''}</p>
     <ol class="chemin">
       {#each liste as c (c.i)}
         <li class={c.etat} class:ici={c.i === actuel?.i} class:decale={c.i % 2 === 1}>
           <span class="noeud" aria-hidden="true">{c.etat === 'fait' ? '✓' : ''}</span>
           <button type="button" class="livre" class:vide={!c.ref} onclick={() => (choix = c.i)} aria-label="Livre {c.i + 1} : {c.ref ? titreDe(l, c.ref) : 'à choisir'}">
             <span class="nom">{c.ref ? titreDe(l, c.ref) : 'Choisir un livre'}</span>
-            <span class="quand">{c.ref ? detail(c) : mois(c.debut)}</span>
+            <span class="quand">{c.ref ? detail(c) : periode ? 'À choisir' : mois(c.debut)}</span>
           </button>
         </li>
       {/each}
     </ol>
     <div class="l-trio">
-      <div><b>{Math.max(0, ecartJours(auj, fin) + 1)}</b><small>jours</small></div>
-      <div><b>{projet.semaines * 7}</b><small>jours / livre</small></div>
-      <div><b class:tu-es-ici={retard > 0}>{retard || '✓'}</b><small>{retard ? 'en retard' : 'à l’heure'}</small></div>
+      {#if periode && objectif}
+        <div><b>{periode.fait}</b><small>{nomUnite(objectif.unite, periode.fait)} {periodeDite(projet)}</small></div>
+        <div><b>{periode.cible}</b><small>objectif</small></div>
+        <div><b>{periode.fait >= periode.cible ? '✓' : periode.cible - periode.fait}</b><small>{periode.fait >= periode.cible ? 'atteint' : 'restent'}</small></div>
+      {:else if objectif}
+        <div><b>{Math.max(0, ecartJours(auj, fin) + 1)}</b><small>jours</small></div>
+        {#if objectif.nombre === 1 && objectif.periode === 'semaine'}<div><b>{objectif.tous * 7}</b><small>jours / livre</small></div>
+        {:else}<div><b>{objectif.nombre}</b><small>{nomUnite('livres', objectif.nombre)} / {objectif.tous > 1 ? `${objectif.tous} ` : ''}{nomPeriode(objectif.periode, objectif.tous)}</small></div>{/if}
+        <div><b class:tu-es-ici={retard > 0}>{retard || '✓'}</b><small>{retard ? 'en retard' : 'à l’heure'}</small></div>
+      {/if}
     </div>
     <button type="button" class="lien gris" onclick={retirer}>{sur ? 'Toucher encore pour supprimer le projet' : 'Supprimer le projet'}</button>
   {/if}

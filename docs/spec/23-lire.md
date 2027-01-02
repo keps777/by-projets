@@ -20,7 +20,7 @@ Référence visuelle : maquette « Lire » (11 écrans). Objets dessinés au tra
 6. **Bibliothèque** (`/lire/livres`) : « N livres chez toi » ; Tous (étagères « En cours et à lire » et « Finis en <année> », finis avant, prêts avec *Rendu ?*, à relire), À lire, Finis, À relire, Prêtés ; recherche au-delà de 8. **Ajouter** (catalogue proposé, sans doublon) : je le lis, à lire plus tard, déjà lu.
 7. **Enseigne-le** (`/lire/enseigner/<id>`) : la roue des cinq minutes (question, idée, 3 points, parole, ton pas), la phrase, trois idées, l'acte, à qui, relecture ; *Répéter* (la partie en cours passe au rouge) et *Partager* ; le plan minuté. **Synthèse** (`/lire/synthese/<id>`) : une phrase, trois idées, un acte (devient un pas à vivre), à qui l'enseigner, relecture dans 30 jours.
 8. **Cahier** (`/lire/cahier`) : « N à relire » : la note à revoir sur une pile de cartes, les marches 1, 3, 7, 14, 30, 90, 180 jours, *Je m'en souviens* / *Demain* (repart du début) ; synthèses à relire dans la même pile. Filtres par type, livre, fil et mots ; liste des fils.
-9. **Projets** (`/lire/projets`) : le défi en vedette (semaine k sur n, une étagère numérotée : lu, en cours, à venir), les autres projets avec leur anneau, la règle « minutes par jour ». **Projet** : chemin des livres, jours restants, jours par livre, à l'heure ou en retard, *Lire ce livre*. **Nouveau** : nom, but, nombre de livres, un livre toutes les 1, 2 ou 4 semaines, date de début.
+9. **Projets** (`/lire/projets`) : le défi en vedette (semaine k sur n, une étagère numérotée : lu, en cours, à venir), les autres projets avec leur anneau, la règle « minutes par jour ». **Projet** : chemin des livres, jours restants, jours par livre, à l'heure ou en retard, *Lire ce livre*. **Nouveau** : nom, but, nombre de livres, **objectif libre**, date de début (voir « L'objectif d'un projet »).
 10. **Parcours** (`/lire/parcours`) : « N livres lus » : la pile des livres finis dans l'année, pages, temps, pages à l'heure, série, pas vécus, 52 semaines (blanc : 4 jours lus ou plus ; gris : 1 à 3 ; rouge : cette semaine), jours lus, notes, pages des 12 dernières semaines, **règle du lecteur** (minutes par jour, livres par an avec avance ou retard, moment, principes) ; en décembre, *Choisir mon cap* de l'année suivante sans toucher à l'objectif en cours.
 
 Anciennes adresses : `/lire/carnet` et `/lire/relire` mènent au cahier, `/lire/moi` au parcours.
@@ -55,3 +55,12 @@ Cercle de lecture, lecteur de PDF, lecture du code-barres, dictée et photo de p
 ## Code
 
 `app/src/apps/lire/` : `logique.ts`, `memoire.ts`, `vues.ts`, `formes.ts`, `mois.ts`, `mois-projets.ts` (calculs purs), `objectifs-ll.ts` (sous-projets Luther Life du point CL), `depot.ts` (lecture / écriture), `seance.svelte.ts`, `pages/`, `composants/`. Tests : `logique.test.ts`, `depot.test.ts`, `app/e2e/lire.spec.ts`.
+
+## L'objectif d'un projet (demandes de Luther, 2 janv. 2027)
+
+« Un nombre · de **livres**, **pages** ou **minutes** · par **jour**, **semaine**, **mois** ou **an** · sur 1 période ou plus » : 5 livres par semaine, 30 minutes par jour, 1 livre toutes les 2 semaines. Les périodes partent de la date de début. Jusqu'à 520 livres par projet.
+
+- **En livres** : chaque place a la période où la finir (5 par semaine : cinq livres partagent la même). Fin du projet, retard et complétude du mois comme avant.
+- **En pages ou en minutes** : aucune échéance sur les livres ; la page du projet, la liste et « Fait aujourd'hui » disent la période en cours (fait / objectif). Pages : celles des livres du projet (toutes tant qu'aucun n'est choisi). Minutes : tout le temps lu. Complétude du mois : lu dans le mois sur la part de l'objectif qui revient à ce mois.
+- Les anciens projets gardent leur rythme (un livre toutes les `semaines` semaines).
+
