@@ -6,7 +6,7 @@
 
 - Demande de Luther : l'app Aujourd'hui doit prendre la place de l'icône « JE » du dock.
 - Fait : `/jesus/je` mène à `/aujourdhui` (lettres inchangées, rien à réinstaller).
-- **Pas en production** : attend son accord.
+- Mis en production le 2 janv. à sa demande.
 
 ## 2 janv. 2027 — Dévorer allégé (spec §23)
 
