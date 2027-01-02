@@ -2,6 +2,14 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Winning - General reprend « Le Chemin » (spec §29)
+
+- Demande de Luther : « que Winning - General reprenne le contenu de l'app Le Chemin, avec le nouveau thème de couleur ».
+- Fait : l'application d'origine dans un cadre (`app/public/chemin/`), thème « Le Signet », Bible de l'app ; contenu chiffré (dépôt public), contacts et sorties en fiches ; sorties et décisions au rapport. L'ancien Winning est retiré (aucune donnée saisie dedans).
+- **À la mise en ligne** : écrire la clé (`winning:cle`) dans le compte et y copier les contacts et sorties depuis claude.ai. Sans la clé, l'application reste fermée.
+- Vérifié : svelte-check, vitest, parcours et captures. Non essayé sur un vrai iPhone.
+- Pas en production : attend son accord.
+
 ## 2 janv. 2027 — L'icône « JE » ouvre Aujourd'hui (spec §45)
 
 - Demande de Luther : l'app Aujourd'hui doit prendre la place de l'icône « JE » du dock.

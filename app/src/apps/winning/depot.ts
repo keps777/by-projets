@@ -1,95 +1,84 @@
-// Données de Winning : des fiches « winning: » et deux points du rapport, EVANG et ÂMES (spec §29).
-import { nouvelId } from '@core/ids.ts';
+// Données de Winning - General (spec §29) : le contenu de départ de « Le Chemin » (chiffré, dans l'app), et par-dessus
+// tout ce qui est écrit ensuite, en fiches « winning:ch: » du compte. Les contacts et les sorties ne sont que des fiches.
 import { magasin } from '../../data/magasin.svelte.ts';
 import { aujourdhui } from '../../data/temps.svelte.ts';
 import { PREFIXES, ecrireFiche, enregistrerTemps, fiches, lireFiche, supprimerFiche } from '../commun/donnees.ts';
-import type { Avec, Etape, Personne, Projet, Semence, Suite } from './logique.ts';
 
-const P = PREFIXES.winning;
-const liste = <T>(type: string): Avec<T>[] => fiches<T>(`${P}${type}:`).map((f) => ({ id: f.etiquette.slice(P.length + type.length + 1), v: f.valeur }));
-const ecrire = <T>(type: string, id: string, v: T) => ecrireFiche(`${P}${type}:${id}`, v);
-const oter = (type: string, id: string) => supprimerFiche(`${P}${type}:${id}`);
+export type Doc = Record<string, unknown>;
+export type Base = Record<string, { id: string; data: Doc }[]>;
+interface Ecrit { v?: Doc; efface?: boolean }
 
-export const personnes = () => liste<Personne>('personne');
-export const personne = (id: string) => lireFiche<Personne>(`${P}personne:${id}`);
-export const semences = () => liste<Semence>('semence');
-export const projets = () => liste<Projet>('projet');
+const P = `${PREFIXES.winning}ch:`;
+const RAPPORT = `${PREFIXES.winning}ch-rapport:`;
+const CONTACTS = 'crm/contacts';
+const SORTIES = 'crm/sorties';
 
-export function garderPersonne(id: string | null, v: Personne): string {
-  const cle = id ?? nouvelId();
-  ecrire('personne', cle, { prenom: v.prenom.trim(), suite: v.suite, faites: v.faites });
-  return cle;
-}
-export const retirerPersonne = (id: string) => oter('personne', id);
+/** La clé qui ouvre le contenu : gardée dans le compte, jamais dans le code. */
+export const cleContenu = (): string | null => lireFiche<{ k: string }>(`${PREFIXES.winning}cle`)?.k ?? null;
 
-/** La prochaine étape est faite : elle rejoint le chemin, avec la date du jour. */
-export function marquerFaite(id: string): void {
-  const p = personne(id);
-  if (p?.suite) garderPersonne(id, { ...p, suite: null, faites: [...p.faites, { texte: p.suite.texte, jour: aujourdhui() }] });
-}
+/** `data/users/<id>/crm/...` devient `crm/...` : il n'y a qu'un compte. */
+export const normaliser = (chemin: string): string => chemin.replace(/^data\/users\/[^/]+\//, '');
+const couper = (chemin: string) => { const i = chemin.lastIndexOf('/'); return { col: chemin.slice(0, i), id: chemin.slice(i + 1) }; };
 
-/** Écrit la conversation au rapport : une personne (et le temps) au point EVANG, une âme au point ÂMES si elle a cru. */
-function auRapport(s: Pick<Semence, 'jour' | 'etape' | 'minutes'>): string[] {
-  const ids = [
-    enregistrerTemps('EVANG', s.jour, s.minutes * 60, [{ cle: 'nombre:personnes', type: 'nombre', num: 1 }]),
-    s.etape === 'cru' ? enregistrerTemps('ÂMES', s.jour, 0, [{ cle: 'nombre:ames', type: 'nombre', num: 1 }]) : null
-  ];
-  return ids.filter((x): x is string => !!x);
-}
-const effacerSaisies = (ids: string[]) => { for (const id of ids) magasin.supprimer('saisies', id); };
+/** Les fiches d'une collection (un seul niveau), ou la fiche d'un document. */
+const ecrits = (chemin: string) => fiches<Ecrit>(`${P}${chemin}`).filter((f) => {
+  const reste = f.etiquette.slice(P.length + chemin.length);
+  return reste === '' || (reste.startsWith('/') && !reste.slice(1).includes('/'));
+});
 
-export function ajouterSemence(o: { etape: Etape; projet: string | null; minutes: number; don: string | null }): string {
-  const id = nouvelId(), jour = aujourdhui();
-  ecrire<Semence>('semence', id, { jour, ...o, saisies: auRapport({ jour, ...o }) });
-  return id;
-}
-export function changerEtape(id: string, etape: Etape): void {
-  const s = lireFiche<Semence>(`${P}semence:${id}`);
-  if (!s || s.etape === etape) return;
-  effacerSaisies(s.saisies);
-  ecrire<Semence>('semence', id, { ...s, etape, saisies: auRapport({ ...s, etape }) });
-}
-export function retirerSemence(id: string): void {
-  effacerSaisies(lireFiche<Semence>(`${P}semence:${id}`)?.saisies ?? []);
-  oter('semence', id);
+export function lireCollection(base: Base, chemin: string): { id: string; data: Doc }[] {
+  const col = normaliser(chemin);
+  const tous = new Map((base[col] ?? []).map((d) => [d.id, d.data]));
+  for (const f of ecrits(col)) {
+    const id = f.etiquette.slice(P.length + col.length + 1);
+    if (!id) continue;
+    if (f.valeur.efface) tous.delete(id);
+    else if (f.valeur.v) tous.set(id, f.valeur.v);
+  }
+  return [...tous].map(([id, data]) => ({ id, data }));
 }
 
-/** Garde une conversation notée sur le terrain ; rend la personne suivie s'il y a un prénom. */
-export function noterConversation(o: { personne: string | null; prenom: string; suite: Suite | null; etape: Etape; projet: string | null; minutes: number; don: string | null }): string | null {
-  ajouterSemence({ etape: o.etape, projet: o.projet, minutes: o.minutes, don: o.don });
-  const deja = o.personne ? personne(o.personne) : null;
-  const prenom = o.prenom.trim() || deja?.prenom || '';
-  if (!prenom) return null;
-  const jour = aujourdhui();
-  const faites = [...(deja?.faites ?? [])];
-  if (!deja) faites.push({ texte: 'Première conversation', jour });
-  // Un rendez-vous arrivé à échéance est tenu : il rejoint le chemin.
-  else if (deja.suite?.jour && deja.suite.jour <= jour) faites.push({ texte: deja.suite.texte, jour });
-  if (o.don) faites.push({ texte: `${o.don} : donné`, jour });
-  const reste = deja?.suite && !(deja.suite.jour && deja.suite.jour <= jour) ? deja.suite : null;
-  return garderPersonne(deja ? o.personne : null, { prenom, suite: o.suite ?? reste, faites });
+export function lireDoc(base: Base, chemin: string): Doc | null {
+  const c = normaliser(chemin), ecrit = lireFiche<Ecrit>(P + c);
+  if (ecrit) return ecrit.efface ? null : ecrit.v ?? null;
+  const { col, id } = couper(c);
+  return base[col]?.find((d) => d.id === id)?.data ?? null;
 }
 
-export function garderProjet(id: string | null, v: Projet): void { ecrire('projet', id ?? nouvelId(), { ...v, nom: v.nom.trim() }); }
-export const retirerProjet = (id: string) => oter('projet', id);
+/** Change dès qu'une fiche de ce chemin change : le cadre ne relit que ce qui a bougé. */
+export const signature = (chemin: string): string =>
+  ecrits(normaliser(chemin)).map((f) => `${f.etiquette}@${f.note.updated_at}:${f.note.texte.length}`).join('|');
 
-export interface Offre { titre: string; detail: string; lien: string }
-/** Trois emplacements prêts ; seul l'Évangile de Jean a un lien d'origine. */
-export const OFFRES_DE_BASE: (Offre & { id: string; recu: string })[] = [
-  { id: 'jean', titre: 'Évangile de Jean', detail: 'À lire sur son téléphone', lien: 'https://www.biblegateway.com/passage/?search=Jean+1&version=LSG', recu: 'Évangile de Jean' },
-  { id: 'video', titre: 'Une vidéo', detail: 'Courte, sur le salut', lien: '', recu: 'Vidéo' },
-  { id: 'eglise', titre: 'Une église près d’ici', detail: 'Adresse et heures', lien: '', recu: 'Adresse d’église' }
-];
-export function offres(): (Offre & { id: string; recu: string; deBase: boolean })[] {
-  const mes = liste<Offre>('offre');
-  return [
-    ...OFFRES_DE_BASE.map((b) => ({ ...b, ...mes.find((m) => m.id === b.id)?.v, deBase: true })),
-    ...mes.filter((m) => !OFFRES_DE_BASE.some((b) => b.id === m.id)).map((m) => ({ id: m.id, ...m.v, recu: m.v.titre, deBase: false }))
-  ];
+export function ecrire(base: Base, chemin: string, doc: Doc | null): void {
+  const c = normaliser(chemin), { col, id } = couper(c), avant = lireDoc(base, c);
+  if (doc) ecrireFiche<Ecrit>(P + c, { v: doc });
+  else if (base[col]?.some((d) => d.id === id)) ecrireFiche<Ecrit>(P + c, { efface: true });
+  else supprimerFiche(P + c);
+  if (col === SORTIES) sortieAuRapport(base, id, avant, doc);
+  if (col === CONTACTS) contactAuRapport(c, avant, doc);
 }
-export function garderOffre(id: string | null, v: Offre): string { const cle = id ?? nouvelId(); ecrire('offre', cle, v); return cle; }
-/** Un lien ajouté disparaît ; un emplacement d'origine revient à son contenu de départ. */
-export const retirerOffre = (id: string) => oter('offre', id);
 
-export const objectifJour = () => lireFiche<{ objectifJour: number }>(`${P}reglages`)?.objectifJour ?? 1;
-export const reglerObjectif = (n: number) => ecrireFiche(`${P}reglages`, { objectifJour: Math.min(50, Math.max(1, Math.round(n) || 1)) });
+const personnes = (n: number) => (n ? [{ cle: 'nombre:personnes', type: 'nombre' as const, num: n }] : []);
+
+/** Une sortie terminée : son temps et les personnes rencontrées vont au point EVANG, au jour où elle a commencé. */
+function sortieAuRapport(base: Base, id: string, avant: Doc | null, doc: Doc | null): void {
+  if (!doc?.fin || avant?.fin) return;
+  const debut = new Date(String(doc.debut)), secondes = (Date.parse(String(doc.fin)) - debut.getTime()) / 1000;
+  const n = lireCollection(base, CONTACTS).filter((d) => d.data.sortieId === id).length;
+  enregistrerTemps('EVANG', debut.toLocaleDateString('sv-SE'), secondes, personnes(n));
+}
+
+/** Une personne notée hors sortie compte au point EVANG ; une décision compte au point ÂMES. Retirer annule. */
+function contactAuRapport(chemin: string, avant: Doc | null, doc: Doc | null): void {
+  const etiquette = RAPPORT + chemin;
+  const deja = lireFiche<{ pers?: string | null; ame?: string | null }>(etiquette) ?? {};
+  const oter = (sid?: string | null) => { if (sid) magasin.supprimer('saisies', sid); return null; };
+  let { pers = null, ame = null } = deja;
+  if (!doc) { pers = oter(pers); ame = oter(ame); }
+  else {
+    if (!avant && !doc.sortieId) pers = enregistrerTemps('EVANG', aujourdhui(), 0, personnes(1));
+    if (doc.decision && !avant?.decision) ame = enregistrerTemps('ÂMES', aujourdhui(), 0, [{ cle: 'nombre:ames', type: 'nombre', num: 1 }]);
+    if (!doc.decision) ame = oter(ame);
+  }
+  if (pers !== (deja.pers ?? null) || ame !== (deja.ame ?? null)) ecrireFiche(etiquette, { pers, ame });
+}

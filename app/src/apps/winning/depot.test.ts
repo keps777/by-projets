@@ -1,68 +1,79 @@
+// Winning - General : le contenu de départ et ce qui est écrit par-dessus ; les sorties et les décisions vont au rapport.
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { nouvelId } from '@core/ids.ts';
-import { donneesDeDepart } from '../../data/seed.ts';
 import { magasin } from '../../data/magasin.svelte.ts';
-import { PREFIXES, fiches, pointParCode } from '../commun/donnees.ts';
-import { changerEtape, garderOffre, noterConversation, objectifJour, offres, personne, personnes, reglerObjectif, retirerOffre, retirerSemence, semences } from './depot.ts';
+import { valeursDuProjet } from '../../data/requetes.ts';
+import { pointParCode } from '../commun/donnees.ts';
+import { dechiffrer } from './contenu.ts';
+import { ecrire, lireCollection, lireDoc, normaliser, signature, type Base } from './depot.ts';
+
+const base: Base = { objections: [{ id: 'o1', data: { titre: 'Une' } }, { id: 'o2', data: { titre: 'Deux' } }] };
+const crm = 'data/users/moi/crm';
+const total = (code: string, cle: string) => valeursDuProjet(pointParCode(code)!.projet_id!).filter((v) => v.cle === cle).reduce((n, v) => n + Number(v.valeur), 0);
 
 beforeEach(async () => {
   await magasin.fermer();
-  const uid = nouvelId();
-  await magasin.ouvrir(uid);
-  const d = donneesDeDepart(uid, 'Test');
-  for (const p of d.points) magasin.ecrire('points_rapport', p);
+  await magasin.ouvrir(nouvelId());
+  for (const [ordre, code] of ['EVANG', 'ÂMES'].entries()) {
+    magasin.ecrire('points_rapport', { id: nouvelId(), code, libelle: code, projet_id: nouvelId(), mesures: [{ cle: 'nombre:personnes', sous_projet_id: null }, { cle: 'temps', sous_projet_id: null }], ordre, actif: true });
+  }
 });
 
-const total = (code: string, cle: string) => {
-  const projet = pointParCode(code)!.projet_id;
-  const saisies = new Set(magasin.lignes.saisies.filter((s) => s.projet_id === projet).map((s) => s.id));
-  return magasin.lignes.saisie_valeurs.filter((v) => v.cle === cle && saisies.has(v.saisie_id)).reduce((n, v) => n + Number(v.valeur_num), 0);
-};
-const note = { personne: null, prenom: 'Test', suite: { texte: 'Revoir', jour: '2000-01-01', heure: null }, etape: 'reflechit' as const, projet: null, minutes: 15, don: null };
+describe('contenu et fiches', () => {
+  it('corrige, ajoute et retire sans toucher au contenu de départ', () => {
+    ecrire(base, 'objections/o1', { titre: 'Une, corrigée' });
+    ecrire(base, 'objections/o2', null);
+    ecrire(base, 'objections/o3', { titre: 'Trois' });
+    expect(lireCollection(base, 'objections')).toEqual([{ id: 'o1', data: { titre: 'Une, corrigée' } }, { id: 'o3', data: { titre: 'Trois' } }]);
+    expect(lireDoc(base, 'objections/o2')).toBeNull();
+    ecrire(base, 'objections/o3', null);
+    expect(lireCollection(base, 'objections').map((d) => d.id)).toEqual(['o1']);
+    expect(base.objections).toHaveLength(2);
+  });
 
-describe('conversations et rapport', () => {
-  it('compte la personne et le temps au point EVANG, l’âme au point ÂMES, et corrige', () => {
-    noterConversation(note);
-    expect([total('EVANG', 'nombre:personnes'), total('EVANG', 'temps'), total('ÂMES', 'nombre:ames')]).toEqual([1, 900, 0]);
-    const s = semences()[0].id;
-    changerEtape(s, 'cru');
+  it('range les contacts hors du nom de l’utilisateur, et la signature suit les changements', () => {
+    expect(normaliser(`${crm}/contacts/a`)).toBe('crm/contacts/a');
+    const avant = signature(`${crm}/contacts`);
+    ecrire(base, crm, { motifs: ['Prier ensemble'] });
+    expect(signature(`${crm}/contacts`)).toBe(avant);
+    ecrire(base, `${crm}/contacts/a`, { nom: 'A', sortieId: 's1' });
+    expect(signature(`${crm}/contacts`)).not.toBe(avant);
+    expect(lireCollection(base, `${crm}/contacts`)).toHaveLength(1);
+    expect(lireDoc(base, crm)).toEqual({ motifs: ['Prier ensemble'] });
+  });
+});
+
+describe('rapport', () => {
+  it('une sortie terminée donne son temps et ses personnes à EVANG, une seule fois', () => {
+    const debut = '2027-01-02T15:00:00.000Z';
+    ecrire(base, `${crm}/sorties/s1`, { debut });
+    ecrire(base, `${crm}/contacts/a`, { nom: 'A', sortieId: 's1' });
+    ecrire(base, `${crm}/contacts/b`, { nom: 'B', sortieId: 's1' });
+    expect(total('EVANG', 'nombre:personnes')).toBe(0);
+    const fin = { debut, fin: '2027-01-02T16:00:00.000Z' };
+    ecrire(base, `${crm}/sorties/s1`, fin);
+    ecrire(base, `${crm}/sorties/s1`, { ...fin, lieu: 'Campus' });
+    expect([total('EVANG', 'temps'), total('EVANG', 'nombre:personnes')]).toEqual([3600, 2]);
+  });
+
+  it('une personne hors sortie compte, une décision compte une âme, et retirer annule', () => {
+    ecrire(base, `${crm}/contacts/c`, { nom: 'C', sortieId: null });
+    ecrire(base, `${crm}/contacts/c`, { nom: 'C', sortieId: null, decision: true });
     expect([total('EVANG', 'nombre:personnes'), total('ÂMES', 'nombre:ames')]).toEqual([1, 1]);
-    retirerSemence(s);
-    expect([total('EVANG', 'nombre:personnes'), total('EVANG', 'temps'), total('ÂMES', 'nombre:ames')]).toEqual([0, 0, 0]);
-    expect(semences()).toHaveLength(0);
-  });
-  it('ne garde d’une personne que le prénom et les étapes ; la conversation ne porte aucun nom', () => {
-    const id = noterConversation({ ...note, prenom: ' Alex ', don: 'Évangile de Jean' })!;
-    expect(Object.keys(personne(id)!).sort()).toEqual(['faites', 'prenom', 'suite']);
-    expect(personne(id)!.prenom).toBe('Alex');
-    expect(personne(id)!.faites.map((f) => f.texte)).toEqual(['Première conversation', 'Évangile de Jean : donné']);
-    expect(fiches(`${PREFIXES.winning}semence:`)[0].note.texte).not.toContain('Alex');
-  });
-  it('ajoute le rendez-vous échu au chemin quand on revoit la personne', () => {
-    const id = noterConversation(note)!;
-    noterConversation({ ...note, personne: id, prenom: '', suite: null });
-    expect(personnes()).toHaveLength(1);
-    expect(personne(id)!.faites.map((f) => f.texte)).toEqual(['Première conversation', 'Revoir']);
-    expect(personne(id)!.suite).toBeNull();
-  });
-  it('compte sans prénom, sans créer de personne', () => {
-    expect(noterConversation({ ...note, prenom: '' })).toBeNull();
-    expect([personnes().length, semences().length]).toEqual([0, 1]);
+    ecrire(base, `${crm}/contacts/c`, null);
+    expect([total('EVANG', 'nombre:personnes'), total('ÂMES', 'nombre:ames')]).toEqual([0, 0]);
   });
 });
 
-describe('réglages et liens', () => {
-  it('garde l’objectif et les liens ; retirer rend l’emplacement de départ', () => {
-    expect(objectifJour()).toBe(1);
-    reglerObjectif(3);
-    expect(objectifJour()).toBe(3);
-    expect(offres().map((o) => o.id)).toEqual(['jean', 'video', 'eglise']);
-    garderOffre('video', { titre: 'Ma vidéo', detail: '', lien: 'https://exemple.org' });
-    const autre = garderOffre(null, { titre: 'Site', detail: '', lien: 'https://exemple.net' });
-    expect(offres()).toHaveLength(4);
-    retirerOffre('video');
-    retirerOffre(autre);
-    expect(offres().map((o) => [o.titre, o.lien !== ''])).toEqual([['Évangile de Jean', true], ['Une vidéo', false], ['Une église près d’ici', false]]);
+describe('contenu chiffré', () => {
+  it('s’ouvre avec la bonne clé, et seulement avec elle', async () => {
+    const brut = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const gz = new Uint8Array(await new Response(new Blob([JSON.stringify(base)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    const k = await crypto.subtle.importKey('raw', brut, 'AES-GCM', false, ['encrypt']);
+    const code = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, gz));
+    const paquet = new Uint8Array([...iv, ...code]);
+    expect(await dechiffrer(paquet, btoa(String.fromCharCode(...brut)))).toEqual(base);
+    await expect(dechiffrer(paquet, btoa(String.fromCharCode(...new Uint8Array(32))))).rejects.toThrow();
   });
 });

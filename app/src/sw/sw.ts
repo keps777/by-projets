@@ -20,6 +20,15 @@ registerRoute(({ url }) => url.pathname.startsWith('/bible/') && url.pathname.en
 });
 // Les textes de la première édition (Darby incomplet) sont retirés de l'appareil.
 self.addEventListener('activate', (e) => e.waitUntil(caches.delete('bible-v1')));
+// Winning - General : le contenu chiffré (spec §29), gardé sur l'appareil pour l'ouvrir hors ligne (cache d'abord).
+registerRoute(({ url }) => url.pathname === '/chemin/contenu.bin', async ({ request }) => {
+  const cache = await caches.open('chemin-v1');
+  const connu = await cache.match(request);
+  if (connu) return connu;
+  const rep = await fetch(request);
+  if (rep.ok) void cache.put(request, rep.clone());
+  return rep;
+});
 // « Moi & X » (Bâtir) : une page sans manifeste, pour que chaque personne ait sa propre icône.
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/applis/batir-personne.html'), { allowlist: [/^\/batir\/p\//] }));
 // Chaque application de la suite a sa page d'entrée (nom, icône, manifeste).
@@ -27,7 +36,7 @@ for (const a of APPLIS) registerRoute(new NavigationRoute(createHandlerBoundToUR
 // Les 4 icônes « JESUS » (§45) : chaque page d'installation garde son icône et son manifeste.
 for (const i of ICONES_JESUS) registerRoute(new NavigationRoute(createHandlerBoundToURL(`/jesus/${i.id}.html`), { allowlist: [new RegExp(`^/jesus/${i.id}/?$`)] }));
 // Toute navigation (SPA) retombe sur index.html, y compris hors ligne.
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, /^\/jesus\/(je|s1|u|s2)\/?$/, ...APPLIS.map((a) => new RegExp(`^${a.base}(/|$)`))] }));
+registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, /^\/chemin\//, /^\/jesus\/(je|s1|u|s2)\/?$/, ...APPLIS.map((a) => new RegExp(`^${a.base}(/|$)`))] }));
 
 // Une nouvelle version prend la main dès son installation : sinon un téléphone peut rester sur l'ancienne (« Page introuvable » sur /rdqd).
 self.addEventListener('install', () => void self.skipWaiting());

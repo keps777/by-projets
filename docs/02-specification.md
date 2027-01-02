@@ -37,7 +37,7 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 26 | [Jeûner](spec/26-jeuner.md) | En développement | — |
 | 27 | [Donner](spec/27-donner.md) | En développement | — |
 | 28 | [Mes papiers](spec/28-papiers.md) | En développement | — |
-| 29 | [Winning](spec/29-winning.md) | En développement | — |
+| 29 | [Winning - General (« Le Chemin »)](spec/29-winning.md) | En développement | — |
 | 30 | [Winning Muslim](spec/30-winning-muslim.md) | En développement | — |
 | 31 | [Winning Famille](spec/31-winning-famille.md) | En développement | — |
 | 32 | [Build disciple](spec/32-disciple.md) | En développement | — |
