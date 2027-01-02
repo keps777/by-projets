@@ -2,11 +2,11 @@
   // « Fait aujourd'hui » : une ligne par projet en cours.
   import type { LigneJour } from './mois.ts';
 
-  let { lignes, vide }: { lignes: LigneJour[]; vide: { href: string; titre: string; sous: string } } = $props();
+  let { titre = 'Fait aujourd’hui', lignes, vide }: { titre?: string; lignes: LigneJour[]; vide: { href: string; titre: string; sous: string } } = $props();
 </script>
 
-<section aria-label="Fait aujourd’hui">
-  <h2 class="rubrique">Fait aujourd’hui</h2>
+<section aria-label={titre}>
+  <h2 class="rubrique">{titre}</h2>
   {#if lignes.length}
     <div class="carte liste filets">
       {#each lignes as l (l.id)}

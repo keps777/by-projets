@@ -17,7 +17,7 @@ Thème « Le Signet » (§20). Un verbe par écran, gros boutons, peu de texte. 
 Onglets (accueil et passées) : « Ma retraite », « Passées ».
 
 ## 39.2 Préparer
-1. **Choisir** : durée (3 heures, Une journée, 24 heures), jour (prochain samedi proposé), heure de début.
+1. **Choisir** : durée (3 heures, Une journée, 24 heures, ou **Autre durée** écrite à la main en heures et minutes : le programme le plus proche s'étire à cette durée ; 45 min ou moins, un seul bloc de prière), jour (prochain samedi proposé), heure de début.
 2. **Dire pourquoi** : intention, lieu, sujets (liste). Tout est facultatif.
 3. **Composer** : le programme en blocs (Prière, Bible, Silence, Repos). Chaque bloc : sorte, titre, durée, ordre, retrait ; on peut en ajouter. L'heure de chaque bloc et la fin sont calculées. Au moins un bloc.
 
@@ -54,3 +54,12 @@ Aucune table ni migration. Une fiche par retraite, `retraites:r:<id>` (§20) : d
 
 ## 39.8 Limites de la première version
 Pas de notification ni de sonnerie à la fin d'un bloc. Pas de partage ni de retraite à plusieurs. Le programme ne se modifie pas pendant la retraite (on peut prolonger, sauter ou revenir).
+
+## 39.9 L'accueil à la semaine (demande de Luther, 2 janv. 2027)
+Le même affichage que Prière et les autres, mais pour la **semaine en cours** (lundi à dimanche). Sans grand titre : « Semaine du 28 déc. au 3 janv. ».
+1. **Cette semaine** : le temps en retraite en très grand, l'objectif de la semaine (« sur 3 h », barre, « Reste… » ou « ✓ Objectif atteint » ; sinon « Pas d'objectif de la semaine »), les retraites faites et le total du mois. Dessous, « Objectif par semaine » : Aucun, 1 h, 3 h, 8 h, 24 h, ou un nombre d'heures écrit à la main (fiche `retraites:objectif`). Puis la retraite en cours, sinon la prochaine.
+2. **Fait cette semaine** : une ligne par retraite de la semaine.
+3. **Le mois** : le calendrier, puis la complétude de l'objectif (les semaines dont le dimanche tombe dans le mois, depuis la semaine où il a été fixé).
+Les suivantes, les engagements et la retraite posée dans Luther Life passent dessous.
+
+**Temps compté** : celui du chrono (chaque bloc au plus à sa durée prévue) ; sans chrono, le programme d'une retraite clôturée. Une retraite est comptée au jour de son début. Ce temps n'est pas le temps prié noté au point PA.

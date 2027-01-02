@@ -9,7 +9,7 @@
   import { creer, modifier, retraite } from '../depot.ts';
   import { duree, dureeTexte, etatDe, heureTexte, jourLong } from '../logique.ts';
   import type { Bloc, Element } from '../modele.ts';
-  import { blocsDuModele, CLES_MODELES, MODELES, prochainSamedi, type CleModele } from '../modeles.ts';
+  import { blocsDuModele, blocsPourDuree, CLES_MODELES, MODELES, prochainSamedi, type CleModele } from '../modeles.ts';
 
   /** Vide : une nouvelle retraite. */
   let { id }: { id: string } = $props();
@@ -33,11 +33,20 @@
   let sujets = $state.raw<Element[]>(depart.r?.sujets ?? []);
   let blocs = $state.raw<Bloc[]>(depart.r?.blocs ?? blocsDuModele(depart.cle, nouvelId));
 
+  let autre = $state(false);
   const etape = $derived(Math.min(3, Math.max(1, Number(routeur.params.get('etape')) || 1)));
   const hhmm = $derived(`${String(Math.floor(heure / 60)).padStart(2, '0')}:${String(heure % 60).padStart(2, '0')}`);
-  const pret = $derived(!!jour && (etape < 3 || blocs.length > 0));
+  const pret = $derived(!!jour && (etape < 3 ? !autre || blocs.length > 0 : blocs.length > 0));
+
+  // La durée à la main : des heures et des minutes, le programme suit.
+  let h = $state<number | null>(1);
+  let m = $state<number | null>(0);
+  const demandee = $derived(Math.min(72 * 60, Math.max(0, Math.round((h ?? 0) * 60 + (m ?? 0)))));
+  function saisir() { blocs = blocsPourDuree(demandee, nouvelId); }
+  function aLaMain() { autre = true; saisir(); }
 
   function choisir(cle: CleModele) {
+    autre = false;
     modele = cle;
     heure = MODELES[cle].heure;
     blocs = blocsDuModele(cle, nouvelId);
@@ -71,9 +80,16 @@
 <Coque titre={TITRES[etape - 1]} surtitre={id ? 'Corriger ma retraite' : `Étape ${etape} sur 3`} retour={id ? `/retraites/fiche/${id}` : '/retraites'} {action}>
   {#if etape === 1}
     {#if !id}
-      <div class="r-choix" role="group" aria-label="Durée">
-        {#each CLES_MODELES as c (c)}<button type="button" aria-pressed={modele === c} onclick={() => choisir(c)}>{MODELES[c].nom}</button>{/each}
+      <div class="r-choix quatre" role="group" aria-label="Durée">
+        {#each CLES_MODELES as c (c)}<button type="button" aria-pressed={!autre && modele === c} onclick={() => choisir(c)}>{MODELES[c].nom}</button>{/each}
+        <button type="button" aria-pressed={autre} onclick={aLaMain}>Autre durée</button>
       </div>
+      {#if autre}
+        <div class="duree-main">
+          <label class="r-champ">Heures<input class="champ" type="number" inputmode="numeric" min="0" max="72" bind:value={h} oninput={saisir} /></label>
+          <label class="r-champ">Minutes<input class="champ" type="number" inputmode="numeric" min="0" max="59" step="5" bind:value={m} oninput={saisir} /></label>
+        </div>
+      {/if}
     {/if}
     <label class="r-champ">Jour<input type="date" class="champ" min={id ? undefined : aujourdhui()} bind:value={jour} /></label>
     <label class="r-champ">Heure de début<input type="time" class="champ" value={hhmm} onchange={(e) => regler(e.currentTarget.value)} /></label>
@@ -93,4 +109,7 @@
 <style>
   .premier { margin-top: 0; }
   .recap { margin-top: 20px; }
+  .quatre { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .duree-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .duree-main input { width: 100%; box-sizing: border-box; font-size: 22px; }
 </style>

@@ -33,6 +33,7 @@ export function chronoTexte(secondes: number): string {
 const midi = (j: Jour) => new Date(`${j}T12:00:00Z`);
 const format = (j: Jour, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-CA', { timeZone: 'UTC', ...o }).format(midi(j));
 export const jourLong = (j: Jour): string => { const t = format(j, { weekday: 'long', day: 'numeric', month: 'long' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+export const jourCourt = (j: Jour): string => format(j, { day: 'numeric', month: 'short' });
 export const jourAvecAnnee = (j: Jour): string => format(j, { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** « aujourd’hui », « demain », « dans 5 jours », « il y a 3 jours ». */

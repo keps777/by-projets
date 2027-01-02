@@ -125,3 +125,29 @@ test('Retraites : la retraite de 24 h posée dans Luther Life se prépare ici', 
   await bouton(page, 'Retour');
   await expect(page.getByRole('link', { name: /Posée dans Luther Life/ })).toHaveCount(0);
 });
+
+test('Retraites : la semaine sur l’accueil, et une durée écrite à la main', async ({ page }) => {
+  await a(page, '2027-01-02T09:00:00-05:00');
+  await page.goto('/retraites');
+  const carte = page.getByRole('link', { name: /^Cette semaine : / });
+  await expect(carte).toHaveAccessibleName('Cette semaine : 0 min en retraite. Pas d’objectif de la semaine. Pas encore de retraite');
+  await bouton(page, 'Objectif par semaine : aucun ▾');
+  await page.getByLabel('Autre objectif, en heures').fill('2');
+  await bouton(page, 'Garder');
+  await expect(carte).toHaveAccessibleName(/0 min en retraite sur 2 h\. Reste 2 h/);
+  await expect(page.getByRole('region', { name: 'Fait cette semaine' })).toContainText('Aucune retraite cette semaine');
+
+  await bouton(page, 'Préparer une retraite');
+  await bouton(page, 'Autre durée');
+  await page.getByLabel('Heures').fill('1');
+  await page.getByLabel('Minutes').fill('30');
+  await page.getByLabel('Jour').fill('2027-01-02');
+  await expect(page.getByText(/9 h – 10 h 30 · 1 h 30/)).toBeVisible();
+  await bouton(page, 'Continuer');
+  await page.getByLabel('Mon intention').fill('Une heure et demie');
+  await bouton(page, 'Continuer');
+  await bouton(page, 'Garder cette retraite');
+  await expect(page.getByText(/1 h 30/).first()).toBeVisible();
+  await page.goto('/retraites');
+  await expect(page.getByRole('region', { name: 'Fait cette semaine' })).toContainText('Une heure et demie');
+});

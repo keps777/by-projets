@@ -35,5 +35,20 @@ export const CLES_MODELES = Object.keys(MODELES) as CleModele[];
 export const blocsDuModele = (cle: CleModele, id: () => string): Bloc[] =>
   MODELES[cle].lignes.map(([genre, titre, minutes]) => ({ id: id(), genre, titre, minutes }));
 
+/**
+ * Un programme pour une durée choisie à la main (spec §39.2) : le modèle le plus proche, étiré à la durée,
+ * par tranches de 5 min ; 45 min ou moins, un seul bloc de prière.
+ */
+export function blocsPourDuree(minutes: number, id: () => string): Bloc[] {
+  if (minutes <= 45) return minutes > 0 ? [{ id: id(), genre: 'priere', titre: 'Prier', minutes }] : [];
+  const base = blocsDuModele(minutes < 360 ? '3h' : minutes < 960 ? 'jour' : '24h', id);
+  const total = base.reduce((s, b) => s + b.minutes, 0);
+  const blocs = base.map((b) => ({ ...b, minutes: Math.max(5, Math.round((b.minutes * minutes) / total / 5) * 5) }));
+  // L'écart d'arrondi va au plus long bloc : le total est exactement celui demandé.
+  const long = blocs.reduce((a, b) => (b.minutes > a.minutes ? b : a));
+  long.minutes += minutes - blocs.reduce((s, b) => s + b.minutes, 0);
+  return blocs;
+}
+
 /** Le jour proposé : le prochain samedi après aujourd'hui (comme Luther Life). */
 export const prochainSamedi = (jour: Jour): Jour => ajouterJours(jour, ((5 - jourSemaine(jour) + 7) % 7) || 7);

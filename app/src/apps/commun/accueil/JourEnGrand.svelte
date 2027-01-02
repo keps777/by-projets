@@ -1,6 +1,7 @@
 <script lang="ts">
   // La journée d'un coup d'œil : la mesure d'aujourd'hui en très grand, l'objectif du jour s'il existe.
-  let { href, aria, valeur, cible = '', pct = null, reste, discret = false, gauche = '', droite = '' }: {
+  let { titre = 'Aujourd’hui', href, aria, valeur, cible = '', pct = null, reste, discret = false, gauche = '', droite = '' }: {
+    /** « Cette semaine » pour une application qui se lit à la semaine. */ titre?: string;
     href: string; aria: string; valeur: string;
     /** « sur 45 min » */ cible?: string;
     /** La barre, de 0 à 100 ; null sans objectif. */ pct?: number | null;
@@ -9,7 +10,7 @@
 </script>
 
 <a class="carte grand-jour" {href} aria-label={aria}>
-  <span class="rubrique">Aujourd’hui</span>
+  <span class="rubrique">{titre}</span>
   <span class="grand"><b class="sf">{valeur}</b>{#if cible}<span class="cible">{cible}</span>{/if}</span>
   {#if pct !== null}<span class="barre" aria-hidden="true"><i style:width="{Math.min(100, pct)}%"></i></span>{/if}
   <span class="reste" class:gris={discret}>{reste}</span>

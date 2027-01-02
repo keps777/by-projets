@@ -4,12 +4,22 @@ import type { Jour } from '@core/types.ts';
 import { magasin } from '../../data/magasin.svelte.ts';
 import { maintenantLocal } from '../../data/temps.svelte.ts';
 import { toasts } from '../../ui/toast.svelte.ts';
-import { ecrireFiche, enregistrerTemps, fiches, PREFIXES, supprimerFiche } from '../commun/donnees.ts';
+import { ecrireFiche, enregistrerTemps, fiches, lireFiche, PREFIXES, supprimerFiche } from '../commun/donnees.ts';
+import type { Objectif } from './semaine.ts';
 import * as cours from './cours.ts';
 import { enCours } from './logique.ts';
 import { completer, type Bloc, type Cours, type Element, type Engagement, type Retraite } from './modele.ts';
 
 const P = `${PREFIXES.retraites}r:`;
+
+const OBJECTIF = `${PREFIXES.retraites}objectif`;
+/** Le temps de retraite visé par semaine (spec §39.9), ou null. */
+export function objectif(): Objectif | null {
+  const o = lireFiche<Objectif>(OBJECTIF);
+  return o && o.minutes > 0 ? o : null;
+}
+/** 0 : plus d'objectif. La date du premier choix est gardée. */
+export const fixerObjectif = (minutes: number): void => ecrireFiche(OBJECTIF, { minutes, depuis: objectif()?.depuis ?? maintenantLocal().jour });
 
 export const retraites = (): Retraite[] => fiches<Retraite>(P).map((f) => completer(f.valeur));
 export const retraite = (id: string): Retraite | null => retraites().find((r) => r.id === id) ?? null;

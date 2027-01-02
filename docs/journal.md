@@ -2,6 +2,13 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Retraites : l'accueil à la semaine, la durée à la main (spec §39)
+
+- Demandes de Luther : « même affichage que Prière et autres sauf que c'est semaine actuelle » ; « que le temps des retraites puisse être défini manuellement ».
+- Fait : `semaine.ts` (testé), trois composants, « Autre durée » à la préparation, objectif par semaine (propre à Retraites, pas dans Luther Life). `JourEnGrand` et `FaitDuJour` acceptent un titre.
+- Pas en production : à faire sur son accord.
+- En production le 2 janv. à sa demande : RDQD (liste et cahier) et retraites de 15 min de Prière (2507a42).
+
 ## 2 janv. 2027 — RDQD : la liste en cinq étapes et le cahier « RDQD » (spec §21)
 
 - Demande de Luther : le cahier de RDQD est celui de Luther Life, visible page par page à la place de l'onglet Projets ; une nouvelle RDQD est une liste de haut en bas (attente, lecture collée, méditation en points, prières par point, titre).
