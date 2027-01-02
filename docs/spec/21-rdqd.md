@@ -6,13 +6,33 @@ Référence visuelle : la maquette « RDQD, l'appli », version 3 (onze écrans,
 
 Onglets : **Aujourd'hui · Projets · Cahier · Parcours**.
 
-## Aujourd'hui (« Reprends ici »)
-- Surtitre : la date et l'heure. Titre : « Rencontre Dieu » tant que le cahier est vide, puis « Reprends ici » (« On reprend » après deux jours sans rencontre, « Reprends » si une est en cours, « C'est fait » ensuite).
-- Une **Bible ouverte** à l'endroit proposé (« là où tu en es » : la suite du projet « livre » suivi le plus récemment, sinon la suite de la dernière rencontre, sinon Jean 1) : livre, chapitre, verset, le texte sur la page de droite. La toucher commence. « Changer de passage » : livre et chapitre.
-- En bas : « Commencer » et « 10 min » (ouvre directement le texte, objectif de 10 minutes). En cours : « Reprendre la rencontre », avec « Terminer maintenant » et « Abandonner » (confirmation). Faite : « Relire ma page », « Une autre rencontre ».
-- La semaine (lundi à dimanche) : un jour est coché s'il a une rencontre au cahier ou du temps au point DDEWG.
-- « À obéir aujourd'hui » : les pas décidés dans une rencontre pour ce jour, à cocher (mêmes lignes que les obéissances de Luther Life).
-- Les projets en cours en petites cartes, et « + » pour en créer un.
+## Aujourd'hui
+Comme l'accueil de Prière (demande de Luther, 2 janv. 2027). Sans grand titre : la date suffit (le titre « Rencontre Dieu », « Reprends ici », « On reprend », « Reprends » ou « C'est fait » reste pour les lecteurs d'écran). Peu de mots, gros chiffres. Dans cet ordre :
+
+**1. La journée.** Le temps avec Dieu aujourd'hui, en très grand : le temps noté au point DDEWG, ou celui des pages du jour s'il est plus grand (page collée non comptée), plus la rencontre en cours. Dessous, ce qui a été médité (« Actes 3:6-12 »), sinon « Page libre », « Temps noté, rien au cahier », « Pas encore de rencontre » ou « On reprend » (rien depuis deux jours). S'il y a un **objectif du jour** (un objectif de temps « par jour » du projet DDEWG dans Luther Life ; le plus grand s'il y en a plusieurs) : « sur 30 min », sa barre, « Reste N min » ou « ✓ Objectif atteint » ; sinon « Pas d'objectif du jour ». Et le total de la semaine (depuis lundi). La carte mène à la rencontre en cours, à la page du jour, sinon au cahier.
+
+Juste dessous, la **Bible ouverte** (basse, pour laisser voir la suite) à l'endroit proposé (« là où tu en es » : la suite du projet « livre » suivi le plus récemment, sinon la suite de la dernière rencontre, sinon Jean 1) : livre, chapitre, verset, le texte sur la page de droite. La toucher commence. « Changer de passage » : livre et chapitre. Une fois la rencontre faite : « La prochaine fois : … » et « Une autre rencontre ». En cours, la Bible laisse la place à la rencontre (étape, chrono, « Terminer maintenant », « Abandonner » avec confirmation).
+
+**2. « Fait aujourd'hui »**, une ligne par projet en cours :
+- les projets de RDQD (livres, thèmes) : « ✓ » ou « — » ; dessous, le passage du jour et l'avancement (« Actes 3:6 · 2 sur 28 chapitres »), « pas encore » ou « en cours ». Un livre est fait aujourd'hui s'il a une rencontre du jour sur ce livre ou lancée pour ce projet ; un thème, une rencontre lancée pour lui. Un projet terminé avant aujourd'hui n'y est plus ; en pause, il n'y est que s'il a été médité ;
+- puis les objectifs Luther Life du projet DDEWG (sous-projets qui mesurent un temps ou des fois) : ce qui est fait aujourd'hui et où en est leur période.
+Aucun : on le dit, avec le chemin vers Projets.
+
+**3. Le mois**, avec « ‹ › » pour revoir les mois passés (jamais au-delà du mois en cours) :
+- le temps du mois et « N jours avec Dieu sur M » (les jours écoulés) ;
+- un calendrier : le temps de chaque jour (« ✓ » pour une rencontre sans durée). Case **pleine** : objectif du jour atteint (sans objectif : une rencontre ou du temps). Case **cerclée** : commencé, objectif pas atteint. Toucher un jour ouvre sa page, sinon le cahier ;
+- **la complétude de chaque projet sur le mois** : pourcentage, barre, « fait sur prévu ».
+  - Livre : chapitres finis de méditer dans le mois / chapitres prévus : le rythme × les jours de semaine (lundi à vendredi) du mois depuis la création, sans dépasser ce qui restait au 1er (à partir de la position, comme la date de fin).
+  - Thème : rencontres du mois / les jours de semaine du mois depuis sa création, sans dépasser ce qui restait.
+  - Projet en pause : seulement s'il a avancé ce mois, sans pourcentage (pour le mois en cours). Aucun jour de semaine restant dans le mois : pas de pourcentage. Terminé avant le mois, ou pas encore créé : absent.
+  - Objectif Luther Life : la cible du mois de Luther Life (§5), comme Prière (§22).
+  - Pourcentage arrondi vers le bas, plafonné à 100.
+
+Ensuite, plus bas : « À obéir aujourd'hui », les pas décidés dans une rencontre pour ce jour, à cocher (mêmes lignes que les obéissances de Luther Life).
+
+En bas, toujours là : « Commencer » et « 10 min » (ouvre directement le texte, objectif de 10 minutes). En cours : « Reprendre la rencontre ». Faite : « Relire ma page ».
+
+N'y sont plus (2 janv. 2027) : le grand titre et l'heure, la semaine cochée du lundi au dimanche (le calendrier la remplace), les petites cartes de projets et leur « + » (les lignes par projet les remplacent ; un projet se crée dans l'onglet Projets), la carte « C'est fait » (son contenu est dans la journée).
 
 ## La rencontre
 Quatre étapes en barres, librement parcourues : **Silence · Méditer · Prier · Obéir**, puis **Amen**.
@@ -78,4 +98,4 @@ Formats inchangés (`rdqd:r:<id>`, `rdqd:p:<id>`, rencontre en cours sur l'appar
 Rappels (ils demandent un travail côté serveur).
 
 ## Code
-`app/src/apps/rdqd/` : `modele.ts`, `texte.ts`, `suite.ts`, `vue.ts`, `chemin.ts` (fonctions pures, testées dans `rdqd.test.ts` et `vue.test.ts`), `etat.svelte.ts` (rencontre en cours, cahier, projets), un composant par écran, `rdqd.css` (sous `.rdqd`). Parcours `app/e2e/rdqd.spec.ts` (captures 440 × 956 avec `RDQD_CAPTURES=<dossier>`).
+`app/src/apps/rdqd/` : `modele.ts`, `texte.ts`, `suite.ts`, `vue.ts`, `chemin.ts`, `mois.ts` (fonctions pures, testées dans `rdqd.test.ts`, `vue.test.ts` et `mois.test.ts`), `accueil.svelte.ts` (temps des jours et objectifs Luther Life, en lecture), `etat.svelte.ts` (rencontre en cours, cahier, projets), un composant par écran, `rdqd.css` (sous `.rdqd`). Parcours `app/e2e/rdqd.spec.ts` (captures 440 × 956 avec `RDQD_CAPTURES=<dossier>`).

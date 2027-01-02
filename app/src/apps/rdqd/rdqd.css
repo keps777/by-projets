@@ -24,3 +24,10 @@
 .rdqd .signet .r-carte { background: var(--carte-papier); border: 1px solid var(--trait); border-bottom: 4px solid var(--ombre); border-radius: 16px; box-sizing: border-box; color: var(--encre); }
 .rdqd .signet .r-rayon { height: 6px; background: var(--moyen); border-radius: 1px; }
 .rdqd .signet .r-rayon + .r-ombre { height: 6px; margin: 0 6px; background: var(--ombre); border-radius: 0 0 4px 4px; }
+
+/* Accueil : les blocs communs (commun/accueil), habillés comme les cartes de RDQD. :where() laisse les composants l’emporter. */
+:where(.rdqd) .carte { display: block; width: 100%; box-sizing: border-box; flex: none; background: var(--carte-papier); border: 1px solid var(--trait); border-bottom: 4px solid var(--ombre); border-radius: 16px; padding: 12px 18px; color: var(--encre); text-align: left; text-decoration: none; }
+:where(.rdqd) .rangee { display: flex; align-items: center; gap: 14px; }
+:where(.rdqd) .petit { display: block; font-size: 12px; color: var(--gris); }
+:where(.rdqd) .sf { font-family: var(--serif); }
+:where(.rdqd) .rond { width: 44px; height: 44px; flex: none; border-radius: 22px; border: 1px solid var(--trait); background: none; color: var(--encre); font-size: 20px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
