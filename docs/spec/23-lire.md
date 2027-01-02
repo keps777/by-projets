@@ -12,7 +12,7 @@ But : être un modèle de lecteur. Reprendre son livre en un geste, lire, garder
 
 Référence visuelle : maquette « Lire » (11 écrans). Objets dessinés au trait (livre en volume, étagères de dos, cadran, pile), aucune couleur d'accent ; le rouge dit « tu es ici ». Aucun ruban en haut de page : le signet est sur les objets.
 
-1. **Aujourd'hui** (`/lire`) : la date, « Reprends page N. », le livre en volume (toucher : sa fiche), la réglette des pages, « 33 min et c'est ton 15ᵉ livre de 2026 » (temps restant à ta vitesse ; sinon pages restantes), fin prévue et minutes lues aujourd'hui. Cartes : le pas à vivre (✓ = vécu), le cahier (notes à relire), la synthèse à faire, la bibliothèque (« 3 ouverts · 14 finis »), les autres livres en cours. Boutons *Commencer à lire* (le chrono part aussitôt) et *Noter*.
+1. **Aujourd'hui** (`/lire`) : la journée, ce qui est fait aujourd'hui par projet, le mois (voir « L'accueil » plus bas), puis mon livre. Boutons *Reprendre page N* (le chrono part aussitôt ; *Commencer à lire* avant la première page ; avec plusieurs livres ouverts, le titre sur une seconde ligne) et *Noter*.
 2. **Séance** (`/lire/seance`) : cadran de 60 graduations (la durée de la règle ; sans règle, une graduation par minute), page en cours, livre ouvert, la dernière question notée sur ce livre, les 4 boutons de note, les notes de la séance. *J'ai fini* et *Pause* (non comptée). Annuler garde les notes. Un chrono CL lancé depuis Rapports demande seulement quel livre.
 3. **Noter** (`/lire/noter?type=&livre=`) : « Garde-la. » : type, texte sur une carte, livre et page, **fil** (un thème libre qui relie des notes entre livres, ajouté avec +), rappel « revient demain ».
 4. **Fin de séance** : « Jusqu'où ? » : page atteinte (− / + ; au moins la dernière page notée), bloc du livre avec le signet, pages lues, minutes corrigeables, pages restantes, un pas à vivre facultatif → *C'est ma page* (ouvre la fiche).
@@ -25,6 +25,25 @@ Référence visuelle : maquette « Lire » (11 écrans). Objets dessinés au tra
 
 Anciennes adresses : `/lire/carnet` et `/lire/relire` mènent au cahier, `/lire/moi` au parcours.
 
+## L'accueil
+
+Mêmes blocs que « Prier » (§22, `apps/commun/accueil/`). Titre « Aujourd'hui » gardé pour les lecteurs d'écran ; la date en tête. Dans cet ordre :
+
+1. **La journée** : en très grand, la mesure de l'objectif du jour (temps ou pages), « sur 30 min », la barre, « Reste… » ou « ✓ Objectif atteint » ; en pied, l'autre mesure et la semaine depuis lundi. **Objectif du jour** : les minutes par jour de la règle du lecteur ; sans elles, le plus grand sous-projet Luther Life « par jour » en temps, sinon en pages. Sans objectif : le temps lu, sinon les pages. Le temps du chrono en cours compte. Toucher : la règle (ou le sous-projet qui donne l'objectif).
+2. **Fait aujourd'hui**, une ligne par projet, la valeur du jour à droite :
+   - la règle « N minutes par jour » (temps lu, série de jours) ;
+   - chaque **projet de lecture** non accompli (ou lu aujourd'hui) : pages lues aujourd'hui dans ses livres, le livre du moment et sa page, « en retard » le cas échéant ;
+   - chaque **sous-projet Luther Life** en cours du projet relié au point CL (sa métrique pilote) ;
+   - chaque livre lu aujourd'hui hors de tout projet (« Hors projet »).
+3. **Le mois** : un calendrier (mois passés avec ‹) ; chaque case dit la mesure du jour (celle de l'objectif, sinon le temps, sinon les pages) ; case pleine : objectif atteint (ou jour lu, sans objectif). En tête, le total du mois, l'autre total et les jours lus. Toucher un jour : ce qui a été lu ce jour-là, sous le calendrier. Puis la **complétude de chaque projet** sur le mois :
+   - projet de lecture : les livres **attendus** à la fin de ce mois (créneaux qui se terminent dans le mois, retards des mois d'avant, livres finis en avance pendant le mois). Chaque livre compte pour la part de ses pages atteinte à la fin du mois (fini : 100 % ; total inconnu ou livre non choisi : 0). Un livre fini avant le mois n'est plus compté. Aucun attendu : « — » et la date du prochain ;
+   - règle : temps lu sur (minutes × jours du mois) ; un mois passé sans aucune lecture ne la montre pas (la règle n'a pas de date de début) ;
+   - sous-projet Luther Life : le même calcul que Luther Life (§5), arrondi vers le bas.
+
+Dessous : **mon livre** (« Reprends page N. », le volume, la réglette, « 33 min et c'est ton 15ᵉ livre », fin prévue), le pas à vivre (✓), la synthèse à faire, le cahier, la bibliothèque, les autres livres en cours.
+
+Rien n'est inventé : sans objectif, sans projet ou sans lecture, l'écran le dit. Calculs dans `apps/lire/mois.ts` et `apps/lire/mois-projets.ts` (testés).
+
 ## Compatibilité des fiches
 
 Les fiches existantes restent lisibles telles quelles. Deux champs seulement s'ajoutent, facultatifs : `fil` sur une note, `caps` (objectif de livres par année) sur la règle.
@@ -35,4 +54,4 @@ Cercle de lecture, lecteur de PDF, lecture du code-barres, dictée et photo de p
 
 ## Code
 
-`app/src/apps/lire/` : `logique.ts`, `memoire.ts`, `vues.ts`, `formes.ts` (calculs purs), `depot.ts` (lecture / écriture), `seance.svelte.ts`, `pages/`, `composants/`. Tests : `logique.test.ts`, `depot.test.ts`, `app/e2e/lire.spec.ts`.
+`app/src/apps/lire/` : `logique.ts`, `memoire.ts`, `vues.ts`, `formes.ts`, `mois.ts`, `mois-projets.ts` (calculs purs), `objectifs-ll.ts` (sous-projets Luther Life du point CL), `depot.ts` (lecture / écriture), `seance.svelte.ts`, `pages/`, `composants/`. Tests : `logique.test.ts`, `depot.test.ts`, `app/e2e/lire.spec.ts`.

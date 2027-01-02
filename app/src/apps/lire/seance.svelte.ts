@@ -38,6 +38,11 @@ class Seances {
   /** La séance ouverte ici ; oubliée si elle a été validée ou annulée depuis Rapports. */
   get etat(): EtatSeance | null { return this.#etat && this.#etat.debut === this.#debut ? this.#etat : null; }
   secondes(maintenant: number): number { return this.point ? chronos.secondes(this.point, maintenant) : 0; }
+  /** Le temps du chrono pas encore enregistré, au jour où il a commencé (l'accueil le compte déjà). */
+  enDirect(maintenant: number): { jour: string; secondes: number } | null {
+    const s = this.point ? chronos.sessions[this.point] : undefined;
+    return s ? { jour: s.jour, secondes: this.secondes(maintenant) } : null;
+  }
 
   /** Ouvre la séance sur ce livre. Si le chrono tourne déjà (lancé ici ou dans Rapports), on le garde. */
   demarrer(livre: string): void {

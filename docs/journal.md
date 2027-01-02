@@ -2,6 +2,14 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Dévorer : la journée, les projets du jour, le mois (spec §23)
+
+- Demande de Luther : « même chose que Prayer Alone » pour la littérature chrétienne (`/lire`).
+- Accueil, dans cet ordre : la journée en grand (objectif : minutes de la règle, sinon sous-projet « par jour ») ; « Fait aujourd'hui » (règle, projets de lecture, sous-projets Luther Life du point CL, livres hors projet) ; le calendrier du mois (toucher un jour : ce qui a été lu) et la complétude de chaque projet. Le livre à reprendre et les cartes passent dessous ; le bouton du bas dit « Reprendre page N ».
+- Complétude d'un projet de lecture : part des pages atteintes des livres attendus à la fin du mois (retards compris). Calculs dans `apps/lire/mois.ts` et `mois-projets.ts` (testés) ; blocs communs non modifiés ; aucun nouveau système de projets.
+- Partis de l'accueil : le grand titre « Reprends page N. » (devenu le titre de « Mon livre », plus bas) et la ligne « N min lues aujourd'hui sur N min » (dite par la carte du jour).
+- Essai sur iPhone réel à faire.
+
 ## 1er janv. 2027 — Dormir (spec §50)
 
 - Nouvelle application `/dormir` : heure du coucher, gestes du soir, « Je vais dormir » / « Je suis levé », nuits et moyennes, réglages.
