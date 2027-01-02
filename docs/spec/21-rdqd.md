@@ -37,10 +37,13 @@ N'y sont plus (2 janv. 2027) : le grand titre et l'heure, la semaine cochée du 
 ## La rencontre : une liste de haut en bas (demande de Luther, 2 janv. 2027)
 Cinq étapes l'une sous l'autre, une seule ouverte, chacune avec son temps :
 
+Au-dessus des étapes, **le lieu** (facultatif, écrit à la main) ; il s'écrit sur la page à côté des heures (demande de Luther, 2 janv. 2027).
+
 1. **Attente devant Dieu**, 5 min : texte libre.
 2. **Lecture du passage**, 5 min : on **colle** le passage. La référence est lue avant ou après le texte (« Actes 3:6-7 « … » », ou la copie d'une application de Bible) ; sans référence, on la demande, et un texte collé ne se perd jamais. Plusieurs passages possibles ; « × » en retire un.
 3. **Méditation du passage**, 15 min : on **choisit** un passage, on écrit un point (Entrée ou « OK »), il vient numéroté sous le passage. Les points se corrigent sur place ; un point vidé disparaît.
 4. **Prières sur chaque point**, 5 min : chaque point (numéros d'un bout à l'autre) avec son champ de prière.
+   - La personne numérote comme elle veut (demande du 2 janv. 2027) : **Entrée** pose « 1. », « 2. »… ; Entrée sur un numéro vide arrête la liste. Sans numéro écrit, la page ajoute celui du point ; avec ses numéros, elle ne les double pas et écrit « Point n » au-dessus quand il faut distinguer les points.
 5. **Titre de la RDQD**, 1 min : le titre (sinon « RDQD du … »), puis « + Un pas d'obéissance » facultatif, qui va aux obéissances du jour.
 
 - Le bouton du bas passe à l'étape suivante (« Fait · méditation ») et finit par « Enregistrer dans mon cahier ». Toucher une étape la rouvre ; une étape passée porte « ✓ ».
@@ -49,7 +52,7 @@ Cinq étapes l'une sous l'autre, une seule ouverte, chacune avec son temps :
 - **Gardée sur l'appareil à chaque frappe** (`luther-life:rdqd:encours`) : rechargement ou fermeture ne perdent rien. Après plus de 3 h sans action, le trou n'est pas compté.
 
 ### Enregistrer
-- Note au point DDEWG le temps et 1 fois, range la rencontre (`rdqd:r:<id>`) et **écrit une page au cahier** : titre, heures, attente, chaque passage et ses points, prières, pas.
+- Note au point DDEWG le temps et 1 fois, range la rencontre (`rdqd:r:<id>`) et **écrit une page au cahier** : titre, heures et lieu, attente, chaque passage et ses points, prières, pas.
 - Moins d'une minute et rien d'écrit : rien n'est enregistré.
 
 ## Le cahier (« Mon cahier »)

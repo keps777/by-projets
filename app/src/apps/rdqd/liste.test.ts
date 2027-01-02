@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compte, lirePassages, pageHtml, restant } from './liste.ts';
+import { compte, entreeNumerotee, lignesPriere, lirePassages, pageHtml, restant } from './liste.ts';
 
 describe('la RDQD en liste', () => {
   it('compte le temps de chaque étape', () => {
@@ -30,5 +30,28 @@ describe('la RDQD en liste', () => {
     expect(h).toContain('<p><strong>Actes 3:6</strong> « Texte &lt;ici&gt; »</p><ol><li>Un</li><li>Deux</li></ol>');
     expect(h).toContain('<p>3. Merci</p>');
     expect(h).not.toContain('Pas d’obéissance');
+  });
+});
+
+describe('le lieu et les prières numérotées', () => {
+  it('ajoute le numéro du point quand il n’en écrit pas', () => {
+    expect(lignesPriere('Merci', 2, false)).toEqual(['2. Merci']);
+    expect(lignesPriere('  ', 2, false)).toEqual([]);
+  });
+  it('garde ses numéros sans les doubler', () => {
+    expect(lignesPriere('1. Ô Père', 1, true)).toEqual(['1. Ô Père']);
+    expect(lignesPriere('1. Ô Père', 1, false)).toEqual(['1. Ô Père']);
+    expect(lignesPriere('1. Une\n2. Deux\n3. ', 2, false)).toEqual(['Point 2', '1. Une', '2. Deux']);
+    expect(lignesPriere('1.5 heure de plus', 1, true)).toEqual(['1. 1.5 heure de plus']);
+  });
+  it('numérote la ligne suivante à Entrée, et s’arrête sur un numéro vide', () => {
+    expect(entreeNumerotee('', 0)).toEqual({ texte: '1. ', position: 3 });
+    expect(entreeNumerotee('Une', 3)).toEqual({ texte: '1. Une\n2. ', position: 10 });
+    expect(entreeNumerotee('1. Une', 6)).toEqual({ texte: '1. Une\n2. ', position: 10 });
+    expect(entreeNumerotee('1. Une\n2. ', 10)).toEqual({ texte: '1. Une\n', position: 7 });
+  });
+  it('met le lieu à côté des heures', () => {
+    const h = pageHtml({ titre: 'T', heures: '8h00-8h40 (40 min)', endroit: ' Ma chambre ', attente: '', blocs: [], prieres: {}, pas: '' });
+    expect(h).toContain('<p>8h00-8h40 (40 min) · Ma chambre</p>');
   });
 });

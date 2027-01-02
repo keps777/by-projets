@@ -31,6 +31,9 @@ test('RDQD : la liste des cinq étapes, puis la page au cahier « RDQD »', asyn
   await expect(page.getByText('Ton cahier est vide.')).toBeVisible();
   await bouton('Nouvelle RDQD').click();
 
+  // Le lieu, au-dessus des étapes.
+  await page.getByRole('textbox', { name: 'Lieu' }).fill('Ma chambre');
+
   // 1. Attente devant Dieu : cinq minutes, texte libre.
   await expect(bouton('1. Attente devant Dieu, 5 min')).toHaveAttribute('aria-expanded', 'true');
   await page.getByRole('textbox', { name: 'Attente devant Dieu' }).fill('Me voici, Seigneur.');
@@ -66,7 +69,13 @@ test('RDQD : la liste des cinq étapes, puis la page au cahier « RDQD »', asyn
 
   // 4. Une prière par point, numérotées d'un bout à l'autre.
   await page.getByRole('textbox', { name: 'Prière sur le point 1' }).fill('Donne-moi de donner.');
-  await page.getByRole('textbox', { name: 'Prière sur le point 3' }).fill('Garde-moi humble.');
+  // Il numérote lui-même : Entrée pose le numéro suivant.
+  const priere3 = page.getByRole('textbox', { name: 'Prière sur le point 3' });
+  await priere3.pressSequentially('Garde-moi humble.');
+  await priere3.press('Enter');
+  await expect(priere3).toHaveValue('1. Garde-moi humble.\n2. ');
+  await priere3.pressSequentially('Et vrai.');
+  await expect(priere3).toHaveValue('1. Garde-moi humble.\n2. Et vrai.');
   await capture(page, '04-prieres');
   await bouton('Fait · titre').click();
 
@@ -79,7 +88,10 @@ test('RDQD : la liste des cinq étapes, puis la page au cahier « RDQD »', asyn
   await expect(feuille.getByRole('heading', { name: 'Ce que j’ai, je te le donne' })).toBeVisible();
   await expect(feuille).toContainText('Me voici, Seigneur.');
   await expect(feuille).toContainText('Actes 3:12 « Pierre, voyant cela, dit au peuple »');
-  await expect(feuille).toContainText('3. Garde-moi humble.');
+  await expect(feuille).toContainText('Ma chambre');
+  await expect(feuille).toContainText('1. Donne-moi de donner.');
+  await expect(feuille.getByText('Point 3', { exact: true })).toBeVisible();
+  await expect(feuille.getByText('2. Et vrai.', { exact: true })).toBeVisible();
   await capture(page, '06-page');
 
   // C'est le même cahier que dans Luther Life.

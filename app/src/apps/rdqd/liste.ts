@@ -68,9 +68,37 @@ export function lirePassages(texte: string): PassageColle[] {
   return sortie;
 }
 
+// ---- les prières numérotées
+
+const NUMERO = /^(\d{1,2})[.)](?:\s+|$)/;
+
+/**
+ * La prière d'un point telle qu'elle s'écrit au cahier : une ligne par paragraphe. Sans numéro écrit, celui du point
+ * est ajouté ; s'il a numéroté lui-même (1., 2.), ses numéros restent seuls, sous « Point n » s'il faut les distinguer.
+ */
+export function lignesPriere(texte: string, n: number, seulPoint: boolean): string[] {
+  const lignes = texte.split('\n').map((x) => x.trim()).filter((x) => x && !/^\d{1,2}[.)]$/.test(x));
+  if (!lignes.length) return [];
+  const m = lignes[0].match(NUMERO);
+  if (!m) return [`${n}. ${lignes[0]}`, ...lignes.slice(1)];
+  return seulPoint || (lignes.length === 1 && Number(m[1]) === n) ? lignes : [`Point ${n}`, ...lignes];
+}
+
+/** La touche Entrée dans une prière : la ligne suivante est numérotée (1., 2.) ; sur un numéro vide, la liste s'arrête. */
+export function entreeNumerotee(texte: string, position: number): { texte: string; position: number } {
+  const debut = texte.lastIndexOf('\n', position - 1) + 1;
+  const ligne = texte.slice(debut, position), avant = texte.slice(0, position), apres = texte.slice(position);
+  const m = ligne.match(NUMERO);
+  const pose = (t: string) => ({ texte: t + apres, position: t.length });
+  if (m && !ligne.slice(m[0].length).trim()) return pose(texte.slice(0, debut));
+  if (m) return pose(`${avant}\n${Number(m[1]) + 1}. `);
+  if (debut === 0) return ligne.trim() ? pose(`1. ${ligne.trimStart()}\n2. `) : pose('1. ');
+  return pose(`${avant}\n`);
+}
+
 // ---- la page du cahier
 
-export interface PageRdqd { titre: string; heures: string; attente: string; /** Le texte libre d'une méditation collée (sans titre de partie). */ libre?: string; blocs: Bloc[]; prieres: Record<string, string>; pas: string }
+export interface PageRdqd { titre: string; heures: string; /** Le lieu de la rencontre. */ endroit?: string; attente: string; /** Le texte libre d'une méditation collée (sans titre de partie). */ libre?: string; blocs: Bloc[]; prieres: Record<string, string>; pas: string }
 
 const html = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const paragraphes = (t: string) => t.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<p>${html(x)}</p>`).join('');
@@ -78,15 +106,21 @@ const paragraphes = (t: string) => t.split('\n').map((x) => x.trim()).filter(Boo
 /** Les points dans l'ordre, numérotés d'un bout à l'autre (les prières reprennent ces numéros). */
 export const pointsNumerotes = (blocs: Bloc[]) => blocs.flatMap((b) => b.points).filter((p) => p.t.trim()).map((p, i) => ({ ...p, n: i + 1 }));
 
+export function prieresEcrites(blocs: Bloc[], prieres: Record<string, string>): string[] {
+  const points = pointsNumerotes(blocs);
+  return points.flatMap((x) => lignesPriere(prieres[x.id] ?? '', x.n, points.length === 1));
+}
+
 export function pageHtml(p: PageRdqd): string {
   const passages = p.blocs.map((b) => {
     const points = b.points.filter((x) => x.t.trim()).map((x) => `<li>${html(x.t.trim()).replace(/\n/g, '<br>')}</li>`).join('');
     return `<p><strong>${html(refBloc(b))}</strong>${b.cite ? ` « ${html(b.cite)} »` : ''}</p>${points ? `<ol>${points}</ol>` : ''}`;
   }).join('');
-  const prieres = pointsNumerotes(p.blocs).filter((x) => p.prieres[x.id]?.trim()).map((x) => `<p>${x.n}. ${html(p.prieres[x.id].trim())}</p>`).join('');
+  const prieres = prieresEcrites(p.blocs, p.prieres).map((x) => `<p>${html(x)}</p>`).join('');
+  const entete = [p.heures, p.endroit?.trim()].filter(Boolean).join(' · ');
   return [
     `<h1>${html(p.titre)}</h1>`,
-    p.heures ? `<p>${html(p.heures)}</p>` : '',
+    entete ? `<p>${html(entete)}</p>` : '',
     p.attente.trim() ? `<h2>Attente devant Dieu</h2>${paragraphes(p.attente)}` : '',
     paragraphes(p.libre ?? ''),
     passages,

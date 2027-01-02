@@ -2,6 +2,12 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — RDQD : le lieu, et ses propres numéros dans les prières (spec §21)
+
+- Demande de Luther : préciser le lieu, et préciser « 1., 2. » dans les prières (la page écrivait « 1. 1. »).
+- Fait : champ « Lieu » ; Entrée numérote la ligne suivante ; plus de numéro en double. Sa page déjà écrite n'est pas touchée.
+- Pas en production : à faire sur son accord.
+
 ## 2 janv. 2027 — Mes apps : chaque tuile ouvre son application (spec §49)
 
 - Les tuiles visent l'application (son schéma) au lieu du site ; raccourcis iOS réduits de 16 à 6. Si rien ne s'ouvre : « Ouvrir le site » ou « Passer par un raccourci ».

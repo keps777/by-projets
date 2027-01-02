@@ -8,7 +8,7 @@
   import { preparerSon, sonner } from '../priere/son.ts';
   import { enCours, passeDe } from './etat.svelte.ts';
   import { ajouterPoint, changerPoint, refBloc, type Bloc, type Etape } from './modele.ts';
-  import { ETAPES_LISTE, compte, lirePassages, lireReference, pointsNumerotes, restant, type PassageColle } from './liste.ts';
+  import { ETAPES_LISTE, compte, entreeNumerotee, lirePassages, lireReference, pointsNumerotes, restant, type PassageColle } from './liste.ts';
   import { SILENCE_MAX_MS, chrono } from './suite.ts';
   import { jourLong } from './dates.ts';
   import { ajuste } from './ajuste.ts';
@@ -94,6 +94,18 @@
   }
   const corriger = (id: string, t: string) => enCours.changer({ blocs: changerPoint(enCours.b!.blocs, id, { t }) });
 
+  // ---- prières : Entrée numérote la ligne suivante
+  const prier = (id: string, t: string) => enCours.changer({ prieres: { ...enCours.b!.prieres, [id]: t } });
+  async function numeroter(e: KeyboardEvent & { currentTarget: HTMLTextAreaElement }, id: string) {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    e.preventDefault();
+    const champ = e.currentTarget;
+    const suite = entreeNumerotee(champ.value, champ.selectionStart);
+    prier(id, suite.texte);
+    await tick();
+    champ.setSelectionRange(suite.position, suite.position);
+  }
+
   // ---- fin
   let pasOuvert = $state(false);
   async function enregistrer() {
@@ -125,6 +137,7 @@
   <span class="rdqd-cote" hidden></span>
   {#if b}
     <p class="total"><span class="chrono">{chrono(secondes)}</span> avec Dieu</p>
+    <input class="champ endroit" aria-label="Lieu" placeholder="Lieu (ex. ma chambre)" autocomplete="off" value={b.endroit ?? ''} oninput={(ev) => enCours.changer({ endroit: ev.currentTarget.value })} />
     <ol class="etapes">
       {#each ETAPES_LISTE as e, i (e.nom)}
         <li id="etape-{i}" class:ouverte={b.etape === i} class:faite={fait(i)}>
@@ -174,7 +187,7 @@
                 {#each points as p (p.id)}
                   <div class="priere">
                     <p class="vu">{p.n}. {p.t}</p>
-                    <textarea class="champ" aria-label={`Prière sur le point ${p.n}`} rows="1" placeholder="Ta prière" value={b.prieres?.[p.id] ?? ''} use:ajuste={b.prieres?.[p.id] ?? ''} oninput={(ev) => enCours.changer({ prieres: { ...enCours.b!.prieres, [p.id]: ev.currentTarget.value } })}></textarea>
+                    <textarea class="champ" aria-label={`Prière sur le point ${p.n}`} rows="1" placeholder="Ta prière (Entrée : 1., 2.)" value={b.prieres?.[p.id] ?? ''} use:ajuste={b.prieres?.[p.id] ?? ''} oninput={(ev) => prier(p.id, ev.currentTarget.value)} onkeydown={(ev) => numeroter(ev, p.id)}></textarea>
                   </div>
                 {:else}
                   <p class="discret">Aucun point écrit pour le moment.</p>
@@ -198,6 +211,7 @@
 
 <style>
   .total { margin: -6px 0 14px; color: var(--gris); font-size: 14px; }
+  .endroit { min-height: 48px; margin: 0 0 10px; }
   .chrono { font-variant-numeric: tabular-nums; color: var(--encre); font-weight: 600; }
   .etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .etapes > li { border: 1px solid var(--trait); border-radius: 18px; background: var(--carte-papier); scroll-margin-top: 12px; }

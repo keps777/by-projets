@@ -29,6 +29,8 @@ export interface Brouillon {
   priere: string; pries: string[]; pas: string; quand: Quand; projet: string | null;
   /** La liste : le texte de l'attente, le passage pas encore ajouté, les prières par point, le titre. */
   attente?: string; colle?: string; prieres?: Record<string, string>; titre?: string;
+  /** Le lieu de la rencontre (« ma chambre »), écrit par la personne. */
+  endroit?: string;
   /** Millisecondes passées dans chaque étape, et depuis quand l'étape ouverte court. */
   passe?: number[]; depuis?: number;
   /** Clé du chrono partagé avec Luther Life, et s'il a été lancé par cette rencontre. */
@@ -41,7 +43,7 @@ export interface Rencontre {
   blocs: Bloc[]; libre: string; priere: string; pas: string; pasJour: Jour | null; obeissance: string | null;
   projet: string | null; saisie: string | null; reprise: Lieu | null; source: 'app' | 'colle';
   /** La page du cahier « RDQD » écrite pour cette rencontre. */
-  note?: string | null; titre?: string;
+  note?: string | null; titre?: string; endroit?: string;
 }
 
 export const nomLivreBloc = (b: Pick<Bloc, 'l' | 'nom'>): string => b.nom ?? LIVRES[b.l]?.nom ?? '?';

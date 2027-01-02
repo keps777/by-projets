@@ -14,7 +14,7 @@ import { SILENCE_MAX_MS, finRetenue, repriseDe, type Projet } from './suite.ts';
 import type { Lu } from './texte.ts';
 import { supprimerNote } from '../../data/actions/notes.ts';
 import { ajouterPageRdqd, modifierPageRdqd } from './cahier-ll.ts';
-import { pageHtml, pointsNumerotes } from './liste.ts';
+import { pageHtml, prieresEcrites } from './liste.ts';
 import { dateCourte, ligneHeures } from './texte.ts';
 import { titreRefs, type Etape } from './modele.ts';
 
@@ -118,14 +118,15 @@ class EnCours {
     }
     const blocs = b.blocs.map((x) => ({ ...x, points: x.points.filter((q) => q.t.trim()) }));
     const prieres = b.prieres ?? {};
-    const priere = pointsNumerotes(blocs).filter((q) => prieres[q.id]?.trim()).map((q) => `${q.n}. ${prieres[q.id].trim()}`).join('\n');
+    const priere = prieresEcrites(blocs, prieres).join('\n');
+    const endroit = b.endroit?.trim() ?? '';
     const heures = ligneHeures({ debut: utcVersLocal(b.debut, fuseau()).minutes, fin: utcVersLocal(fin, fuseau()).minutes, secondes });
     const titre = b.titre?.trim() || `RDQD du ${dateCourte(b.jour)}`;
     const attente = b.attente?.trim() ?? '';
-    const note = ajouterPageRdqd(pageHtml({ titre, heures, attente, blocs, prieres, pas }), b.jour);
+    const note = ajouterPageRdqd(pageHtml({ titre, heures, endroit, attente, blocs, prieres, pas }), b.jour);
     const rencontre: Rencontre = {
       id: b.id, jour: b.jour, debut: utcVersLocal(b.debut, fuseau()).minutes, fin: utcVersLocal(fin, fuseau()).minutes, secondes,
-      blocs, libre: attente, priere: priere || b.priere.trim(), pas, pasJour, obeissance, projet: b.projet, saisie, reprise: repriseDe(blocs, b.lecture), source: 'app', note, titre
+      blocs, libre: attente, priere: priere || b.priere.trim(), pas, pasJour, obeissance, projet: b.projet, saisie, reprise: repriseDe(blocs, b.lecture), source: 'app', note, titre, endroit
     };
     enregistrer(rencontre);
     if (b.chrono) chronos.oublier(b.chrono);
