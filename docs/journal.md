@@ -2,6 +2,16 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Bible : la journée, les projets du jour, le mois (spec §38)
+
+- Demande de Luther : « comme pour Prayer Alone », pour l'accueil de Bible. Blocs communs de « Prier » réutilisés.
+- Accueil, dans cet ordre : les chapitres (ou le temps) du jour en grand avec l'objectif du jour ; « Fait aujourd'hui », une ligne par projet et par mesure ; le calendrier du mois et la complétude de chaque projet. Dessous : la Bible ouverte, Les 66 livres, Comparer, le compteur. « Lire … » reste en bas.
+- Projets : les sous-projets de Luther Life du point BR (aucun système propre à Bible). Chapitres d'un jour : le plus grand du rapport et de l'application, jamais la somme ; rien de plus n'est écrit au rapport.
+- Partis de l'accueil : le grand titre visible, la touche « Lire » (doublon du bouton du bas), la carte « Aujourd'hui » et le bloc « Cette semaine » (le total de la semaine est dans la grande carte). L'historique du Cahier s'ouvre sur un seul jour depuis le calendrier.
+- `JourEnGrand` : classe `jour` renommée `grand-jour` (`relief.css` a déjà un `.jour`).
+- À savoir : `horaire-type.test.ts` (« retire les séries ») dépasse son délai ici, aussi sur le code d'avant cette tranche.
+- Pas encore en production ; essai sur iPhone réel à faire.
+
 ## 1er janv. 2027 — Dormir (spec §50)
 
 - Nouvelle application `/dormir` : heure du coucher, gestes du soir, « Je vais dormir » / « Je suis levé », nuits et moyennes, réglages.

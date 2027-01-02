@@ -132,7 +132,8 @@ test('Bible : lire, surligner, noter, compter, corriger, méditer avec RDQD', as
 
   await onglet('Aujourd’hui').click();
   await expect(titre('Reprends à Jean 3')).toBeVisible();
-  await expect(titre('Aujourd’hui : 2 chapitres')).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Aujourd’hui : 2 chapitres/ })).toBeVisible();
+  await expect(page.getByText('Jean 3', { exact: true })).toBeVisible();
   await expect(page.getByRole('progressbar', { name: 'Chapitres' })).toHaveAttribute('aria-valuenow', '1');
   await expect(page.getByRole('progressbar', { name: 'Versets' })).toHaveAttribute('aria-valuenow', '36');
   await capture(page, '12-aujourdhui');
@@ -234,7 +235,7 @@ test('Bible : le temps de lecture va au point BR', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Verset 16' })).toBeVisible();
   for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 200); await page.clock.runFor(30_000); }
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Aujourd’hui' }).click();
-  await expect(page.getByRole('region', { name: 'Aujourd’hui' })).toContainText('2 min');
+  await expect(page.getByRole('link', { name: /^Aujourd’hui : 2 min/ })).toBeVisible();
 });
 
 test('Bible : lisible hors ligne une fois les textes gardés', async ({ page, context }) => {
@@ -279,4 +280,52 @@ test('Bible : avec un découpage, les versets se suivent dans leur paragraphe', 
   await expect(page.getByRole('button', { name: 'Verset 3', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Les deux', exact: true }).click();
   await expect(paragraphes).toHaveCount(0);
+});
+
+test('Bible : l’accueil dit la journée, les projets du jour et le mois', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install({ time: new Date('2027-01-15T14:00:00-05:00') });
+  const journee = (nom: RegExp) => page.getByRole('link', { name: nom });
+  const fait = page.getByRole('region', { name: 'Fait aujourd’hui' });
+  const mois = page.getByRole('region', { name: 'Le mois' });
+  const sections = page.getByRole('navigation', { name: 'Sections' });
+
+  // Rien de fixé, rien de lu : on le dit.
+  await page.goto('/ma-bible');
+  await expect(journee(/^Aujourd’hui : 0 chapitre, 0 min de lecture, .* Pas d’objectif du jour/)).toBeVisible();
+  await expect(mois.getByRole('heading', { name: 'Janvier 2027' })).toBeVisible();
+  await expect(mois.getByText('Aucun projet de lecture en janvier.')).toBeVisible();
+  await capture(page, '20-accueil-vide');
+
+  // Le projet se fixe dans Luther Life (modèle « 7 chapitres par jour »).
+  await fait.getByRole('link', { name: /Aucun projet de lecture/ }).click();
+  await page.getByRole('button', { name: 'Créer le sous-projet' }).click();
+  await expect(page).not.toHaveURL(/nouveau-sous-projet/);
+
+  // Sans recharger : l'écriture locale peut attendre l'horloge simulée.
+  await page.evaluate(() => { history.pushState(null, '', '/ma-bible/lire?l=43&c=3'); dispatchEvent(new PopStateEvent('popstate')); });
+  await expect(page.getByRole('button', { name: 'Verset 16', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Chapitre lu, au suivant' }).click();
+  await expect(page.getByRole('button', { name: 'Choisir un livre et un chapitre' })).toContainText('Jean 4');
+  await page.getByRole('button', { name: 'Chapitre lu, au suivant' }).click();
+  await expect(page.getByRole('button', { name: 'Choisir un livre et un chapitre' })).toContainText('Jean 5');
+  await sections.getByRole('link', { name: 'Aujourd’hui' }).click();
+
+  await expect(journee(/^Aujourd’hui : 2 chapitres sur 7, .* Reste 5 ch\. et 45 min/)).toBeVisible();
+  await expect(page.getByText('Jean 3-4')).toBeVisible();
+  await expect(fait.getByRole('link', { name: '7 chapitres par jour : 2 ch. aujourd’hui. Reste 5 ch. sur 7 ch.' })).toBeVisible();
+  await expect(fait.getByRole('link', { name: '7 chapitres par jour : 0 min aujourd’hui. Reste 45 min sur 45 min' })).toBeVisible();
+  await expect(mois.getByRole('link', { name: '15 janvier : 2 chapitres, objectif pas atteint' })).toBeVisible();
+  await expect(mois.getByRole('link', { name: '7 chapitres par jour, janvier : 0 %, 2 ch. sur 217 ch.' })).toBeVisible();
+  expect(await page.evaluate(() => { const d = document.querySelector('.defile')!; return d.scrollWidth - d.clientWidth; })).toBe(0);
+  await capture(page, '21-accueil');
+
+  // Un jour du calendrier ouvre ses lectures ; les mois passés se remontent.
+  await mois.getByRole('link', { name: /^14 janvier/ }).click();
+  await expect(page.getByText('Aucun chapitre noté le jeudi 14 janvier 2027.')).toBeVisible();
+  await page.getByRole('button', { name: 'Tous les jours' }).click();
+  await expect(page.getByRole('button', { name: /^Retirer la lecture :/ })).toHaveCount(2);
+  await sections.getByRole('link', { name: 'Aujourd’hui' }).click();
+  await mois.getByRole('button', { name: 'Mois précédent' }).click();
+  await expect(mois.getByRole('heading', { name: 'Décembre 2026' })).toBeVisible();
 });
