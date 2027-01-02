@@ -50,3 +50,13 @@
 .signet.coque:has(.l-centre) header { text-align: center; padding-inline: 44px; position: relative; }
 .signet.coque:has(.l-centre) header .retour { position: absolute; left: 0; top: -12px; margin: 0 0 0 -12px; }
 .signet.coque:has(.titre-long) h1 { font-size: 32px; line-height: 1.12; }
+
+/* L'accueil : les cartes des blocs communs (apps/commun/accueil), comme dans « Prier ». */
+.signet .l-accueil { display: contents; }
+:where(.signet .l-accueil) .carte { display: block; width: 100%; box-sizing: border-box; flex: none; background: var(--carte-papier); border: 1px solid var(--trait); border-radius: 16px; padding: 12px 18px; color: var(--encre); text-align: left; text-decoration: none; }
+:where(.signet .l-accueil) .rangee { display: flex; align-items: center; gap: 14px; }
+:where(.signet .l-accueil) .petit { display: block; font-size: 12px; color: var(--gris); }
+:where(.signet .l-accueil) .rond { width: 44px; height: 44px; flex: none; border-radius: 22px; border: 1px solid var(--trait); background: none; color: var(--encre); font-size: 20px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+/* Titre caché et pas de signet en haut : la date seule. Le bouton peut dire le livre sur une seconde ligne. */
+.signet.coque:has(.l-accueil) > .defile > header { min-height: 0; margin-bottom: 12px; }
+.signet.coque:has(.l-accueil) > footer .noir { white-space: pre-line; line-height: 1.25; padding-block: 6px; }

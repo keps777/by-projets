@@ -10,7 +10,7 @@
 - Partis de l'accueil : le grand titre visible, la touche « Lire » (doublon du bouton du bas), la carte « Aujourd'hui » et le bloc « Cette semaine » (le total de la semaine est dans la grande carte). L'historique du Cahier s'ouvre sur un seul jour depuis le calendrier.
 - `JourEnGrand` : classe `jour` renommée `grand-jour` (`relief.css` a déjà un `.jour`).
 - À savoir : `horaire-type.test.ts` (« retire les séries ») dépasse son délai ici, aussi sur le code d'avant cette tranche.
-- Pas encore en production ; essai sur iPhone réel à faire.
+- Mis en production le 2 janvier avec RDQD et Dévorer, à la demande de Luther ; essai sur iPhone réel à faire.
 
 ## 2 janv. 2027 — RDQD : la journée, les projets du jour, le mois (spec §21)
 
@@ -20,6 +20,14 @@
 - Livre sur un mois : chapitres finis / (rythme × jours de semaine du mois), sans dépasser ce qui restait ; thème : rencontres / jours de semaine. Calculs dans `apps/rdqd/mois.ts` (testés) ; ceux des objectifs viennent de `apps/priere/`.
 - Partis de l'accueil : grand titre et heure, semaine du lundi au dimanche, cartes de projets et « + » (création dans l'onglet Projets), carte « C'est fait ».
 - Reste : essai sur iPhone réel.
+
+## 2 janv. 2027 — Dévorer : la journée, les projets du jour, le mois (spec §23)
+
+- Demande de Luther : « même chose que Prayer Alone » pour la littérature chrétienne (`/lire`).
+- Accueil, dans cet ordre : la journée en grand (objectif : minutes de la règle, sinon sous-projet « par jour ») ; « Fait aujourd'hui » (règle, projets de lecture, sous-projets Luther Life du point CL, livres hors projet) ; le calendrier du mois (toucher un jour : ce qui a été lu) et la complétude de chaque projet. Le livre à reprendre et les cartes passent dessous ; le bouton du bas dit « Reprendre page N ».
+- Complétude d'un projet de lecture : part des pages atteintes des livres attendus à la fin du mois (retards compris). Calculs dans `apps/lire/mois.ts` et `mois-projets.ts` (testés) ; blocs communs non modifiés ; aucun nouveau système de projets.
+- Partis de l'accueil : le grand titre « Reprends page N. » (devenu le titre de « Mon livre », plus bas) et la ligne « N min lues aujourd'hui sur N min » (dite par la carte du jour).
+- Essai sur iPhone réel à faire.
 
 ## 1er janv. 2027 — Dormir (spec §50)
 
