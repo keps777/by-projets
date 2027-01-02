@@ -1,7 +1,7 @@
-// RDQD (spec §21) : « là où j'en suis », projets, heures, semaine, recherche, zones méditées. Fonctions pures.
+// RDQD (spec §21) : « là où j'en suis », projets, heures, recherche, zones méditées. Fonctions pures.
 import type { Jour } from '@core/types.ts';
 import { LIVRES } from '@core/bible.ts';
-import { ajouterJours, jourSemaine, lundiDe } from '@core/dates.ts';
+import { ajouterJours, jourSemaine } from '@core/dates.ts';
 import type { Bloc, Lieu, Rencontre } from './modele.ts';
 import { nomLivreBloc, refBloc } from './modele.ts';
 import { dateCourte } from './texte.ts';
@@ -100,10 +100,6 @@ export function chrono(secondes: number): string {
   const d2 = (n: number) => String(n).padStart(2, '0');
   return h ? `${h}:${d2(m)}:${d2(s % 60)}` : `${d2(m)}:${d2(s % 60)}`;
 }
-
-export interface JourSemaine { jour: Jour; lettre: string; fait: boolean; aujourdhui: boolean; futur: boolean }
-export const semaine = (auj: Jour, faits: ReadonlySet<Jour>): JourSemaine[] =>
-  ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((lettre, i) => { const jour = ajouterJours(lundiDe(auj), i); return { jour, lettre, fait: faits.has(jour), aujourdhui: jour === auj, futur: jour > auj }; });
 
 const plat = (t: string): string => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, '\'');
 

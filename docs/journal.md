@@ -2,6 +2,15 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — RDQD : la journée, les projets du jour, le mois (spec §21)
+
+- Demande de Luther : « Même chose pour Bible reading, RDQD, et RCL. Comme pour Prayer Alone ». Ici RDQD, avec les blocs communs `commun/accueil/` (inchangés).
+- Accueil, dans cet ordre : le temps avec Dieu du jour en grand (passages médités, objectif du jour, semaine) et la Bible ouverte, en version basse ; « Fait aujourd'hui » ; le mois au calendrier et le pourcentage de chaque projet. « À obéir aujourd'hui » passe en bas. « Commencer » et « 10 min » restent en bas de l'écran.
+- Projets : les livres et thèmes de RDQD, puis les sous-projets Luther Life du projet DDEWG (temps ou fois). L'objectif du jour est leur temps « par jour », même s'ils sont pilotés par des fois. Rien de nouveau n'est enregistré.
+- Livre sur un mois : chapitres finis / (rythme × jours de semaine du mois), sans dépasser ce qui restait ; thème : rencontres / jours de semaine. Calculs dans `apps/rdqd/mois.ts` (testés) ; ceux des objectifs viennent de `apps/priere/`.
+- Partis de l'accueil : grand titre et heure, semaine du lundi au dimanche, cartes de projets et « + » (création dans l'onglet Projets), carte « C'est fait ».
+- Reste : essai sur iPhone réel.
+
 ## 1er janv. 2027 — Dormir (spec §50)
 
 - Nouvelle application `/dormir` : heure du coucher, gestes du soir, « Je vais dormir » / « Je suis levé », nuits et moyennes, réglages.
