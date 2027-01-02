@@ -8,7 +8,7 @@
   } = $props();
 </script>
 
-<a class="carte jour" {href} aria-label={aria}>
+<a class="carte grand-jour" {href} aria-label={aria}>
   <span class="rubrique">Aujourd’hui</span>
   <span class="grand"><b class="sf">{valeur}</b>{#if cible}<span class="cible">{cible}</span>{/if}</span>
   {#if pct !== null}<span class="barre" aria-hidden="true"><i style:width="{Math.min(100, pct)}%"></i></span>{/if}
@@ -17,7 +17,7 @@
 </a>
 
 <style>
-  .jour { display: flex !important; flex-direction: column; flex: none; padding-top: 14px; color: var(--encre); text-decoration: none; }
+  .grand-jour { display: flex !important; flex-direction: column; flex: none; padding-top: 14px; color: var(--encre); text-decoration: none; }
   .rubrique { display: block; margin-bottom: 6px; }
   .grand { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
   b { font-weight: 500; font-size: 72px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }

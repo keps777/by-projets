@@ -17,3 +17,9 @@
 /* Bandeau « fait · Annuler », au-dessus du pied. */
 .mabible .annulable { position: fixed; left: 16px; right: 16px; bottom: calc(var(--bas-sûr) + 146px); max-width: 448px; margin: 0 auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 18px; background: var(--encre); color: var(--papier); font-size: 14px; font-weight: 600; box-shadow: 0 5px 0 var(--r-tranche-inv); }
 .mabible .annulable button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--papier); color: var(--encre); font-weight: 700; }
+/* L'accueil : les blocs communs (apps/commun/accueil) prennent le relief de la Bible. :where() laisse leurs styles l'emporter. */
+:where(.mabible) .carte { display: block; width: 100%; box-sizing: border-box; flex: none; padding: 12px 18px; border: 1px solid var(--r-bord); border-radius: 20px; background: var(--r-carte); box-shadow: 0 6px 0 var(--r-tranche); color: var(--encre); text-align: left; text-decoration: none; }
+:where(.mabible) .rangee { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+:where(.mabible) .petit { display: block; font-size: 12px; color: var(--gris); }
+:where(.mabible) .sf { font-family: var(--serif); }
+.mabible .signet h2.rubrique { font-size: 11px; }

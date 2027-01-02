@@ -109,9 +109,11 @@
 
   // ---- historique
   const journal = $derived((surveiller(), recentes(lectures())));
+  /** Un seul jour, quand on vient de l'accueil. */
+  const leJour = $derived(routeur.params.get('j'));
   const jours = $derived.by(() => {
     const m = new Map<string, Entree[]>();
-    for (const e of journal) m.set(e.j ?? '', [...(m.get(e.j ?? '') ?? []), e]);
+    for (const e of journal) if (!leJour || e.j === leJour) m.set(e.j ?? '', [...(m.get(e.j ?? '') ?? []), e]);
     return [...m];
   });
   let joursMontres = $state(30);
@@ -129,7 +131,7 @@
 
   let nomsOuverts = $state(false);
   const place = $derived((surveiller(), placeRetenue()));
-  const changerVue = (v: Vue) => { montres = 40; couleur = null; routeur.definir('vue', v === 'surlignages' ? null : v); };
+  const changerVue = (v: Vue) => { montres = 40; couleur = null; routeur.definir('j', null); routeur.definir('vue', v === 'surlignages' ? null : v); };
 </script>
 
 <Coque titre="Mon cahier" surtitre="Bible" relief action={{ label: `Lire ${LIVRES[place.l].nom} ${place.c}`, onclick: () => routeur.aller(adresse(place.l, place.c)) }} onglets={onglets('cahier')}>
@@ -177,6 +179,7 @@
       {/each}
     {/if}
   {:else}
+    {#if leJour}<button type="button" class="choix" onclick={() => routeur.definir('j', null)}>Tous les jours</button>{/if}
     {#each jours.slice(0, joursMontres) as [j, es] (j)}
       <div class="titre-bloc"><h2 class="jour-nom">{dire_(j)}</h2></div>
       <section class="epaisse">
@@ -189,7 +192,7 @@
         {/each}
       </section>
     {:else}
-      <p class="discret vide">Aucune lecture notée. En bas d’un chapitre, touche « Chapitre lu ».</p>
+      <p class="discret vide">{leJour ? `Aucun chapitre noté le ${dire_(leJour)}.` : 'Aucune lecture notée. En bas d’un chapitre, touche « Chapitre lu ».'}</p>
     {/each}
     {#if jours.length > joursMontres}<button type="button" class="choix" onclick={() => (joursMontres += 30)}>Voir les jours précédents</button>{/if}
   {/if}
