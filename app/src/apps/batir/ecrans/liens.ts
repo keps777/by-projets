@@ -13,9 +13,14 @@ import Compagne from './compagne/Aujourdhui.svelte';
 import Preparer from './compagne/Preparer.svelte';
 import Questions from './compagne/Questions.svelte';
 import Etapes from './compagne/Etapes.svelte';
+import Parents from './parents/Aujourdhui.svelte';
+import PriereParents from './parents/Priere.svelte';
+import HonorerParents from './parents/Honorer.svelte';
+import Souvenirs from './parents/Souvenirs.svelte';
 
 export const LIENS: Record<Genre, Record<string, Component>> = {
   dirigeant: { '': Dirigeant, consignes: Consignes, rencontres: Rencontres, honorer: Honorer },
   codisciple: { '': Codisciple, defis: Defis, franchise: Franchise, priere: Priere },
-  compagne: { '': Compagne, preparer: Preparer, questions: Questions, etapes: Etapes }
+  compagne: { '': Compagne, preparer: Preparer, questions: Questions, etapes: Etapes },
+  parents: { '': Parents, priere: PriereParents, honorer: HonorerParents, souvenirs: Souvenirs }
 };

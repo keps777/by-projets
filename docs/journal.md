@@ -7,26 +7,35 @@
 - Demande de Luther (capture du nouveau projet) : « choisir 5 livres par semaine ».
 - Puis : « mettre n'importe quel objectif ».
 - Fait : objectif libre (nombre · livres, pages ou minutes · par jour, semaine, mois ou an · sur n périodes) ; total jusqu'à 520 livres ; champ « Début » qui débordait sur iPhone (toutes les applications), à vérifier sur son téléphone.
-- Pas en production : à faire sur son accord.
+- Mis en production le 2 janv. à sa demande.
 
 ## 2 janv. 2027 — RDQD : le lieu, et ses propres numéros dans les prières (spec §21)
 
 - Demande de Luther : préciser le lieu, et préciser « 1., 2. » dans les prières (la page écrivait « 1. 1. »).
 - Fait : champ « Lieu » ; Entrée numérote la ligne suivante ; plus de numéro en double. Sa page déjà écrite n'est pas touchée.
-- Pas en production : à faire sur son accord.
+- Mis en production le 2 janv. à sa demande.
 
 ## 2 janv. 2027 — Mes apps : chaque tuile ouvre son application (spec §49)
 
 - Les tuiles visent l'application (son schéma) au lieu du site ; raccourcis iOS réduits de 16 à 6. Si rien ne s'ouvre : « Ouvrir le site » ou « Passer par un raccourci ».
 - Non essayé sur un vrai iPhone : lui demander quelles tuiles échouent.
-- Pas en production : à faire sur son accord.
+- Mis en production le 2 janv. à sa demande.
 
 ## 2 janv. 2027 — Retraites : l'accueil à la semaine, la durée à la main (spec §39)
 
 - Demandes de Luther : « même affichage que Prière et autres sauf que c'est semaine actuelle » ; « que le temps des retraites puisse être défini manuellement ».
 - Fait : `semaine.ts` (testé), trois composants, « Autre durée » à la préparation, objectif par semaine (propre à Retraites, pas dans Luther Life). `JourEnGrand` et `FaitDuJour` acceptent un titre.
-- Pas en production : à faire sur son accord.
+- Mis en production le 2 janv. à sa demande.
 - En production le 2 janv. à sa demande : RDQD (liste et cahier) et retraites de 15 min de Prière (2507a42).
+
+## 2 janv. 2027 — Bâtir : « Mes parents et Moi » (spec §36)
+
+- Demande de Luther : « Cree avec un autre agent : Mes parents et Moi ».
+- Entrée à part dans Bâtir, à adresse fixe `/batir/p/parents` (carte en tête de « Moi et qui ? ») ; onglets Aujourd'hui · Prière · Honorer · Souvenirs. Père et mère suivis chacun (un seul suffit).
+- Accueil : jours sans nouvelles en grand, Écrire / Appeler / « On s'est parlé », prière du jour, prochaine date.
+- Calculs dans `apps/batir/parents.ts` (testés), parcours `e2e/parents.spec.ts`. Aucune table ; rien au rapport.
+- Choisi sans le demander : le seuil rouge à 7 jours.
+- Mis en production le 2 janv. à sa demande. Essai sur iPhone réel à faire.
 
 ## 2 janv. 2027 — RDQD : la liste en cinq étapes et le cahier « RDQD » (spec §21)
 

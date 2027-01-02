@@ -5,25 +5,32 @@ import { aujourdhui } from '../../data/temps.svelte.ts';
 import { ecrireFiche, fiches, lireFiche, PREFIXES, supprimerFiche } from '../commun/donnees.ts';
 import type { Date_, Geste, Genre, Moment, Pierre, Profil, Promesse, Reponse } from './modele.ts';
 import type { Consigne, Defi, Priee } from './liens-modele.ts';
-import { pierres as calculer } from './logique.ts';
+import { pierres as calculer, titreDe } from './logique.ts';
 
 const P = PREFIXES.batir;
 const AUTRES = `${P}p:`;
 /** La première personne garde les fiches d'origine (`batir:…`) ; les suivantes ont `batir:p:<id>:…`. */
 export const PREMIERE = 'un';
+/** « Mes parents et Moi » : une seule entrée, à adresse fixe ; son lien ne vient d'aucune fiche. */
+export const PARENTS = 'parents';
+export const TITRE_PARENTS = 'Mes parents et Moi';
 let courante = PREMIERE;
 export const choisir = (id: string): void => { courante = id; };
 /** L'adresse de la personne choisie (celle que son icône d'écran d'accueil ouvre). */
 export const base = (): string => `/batir/p/${courante}`;
 const racine = (id = courante) => (id === PREMIERE ? P : `${AUTRES}${id}:`);
 export const cle = (suite: string): string => racine() + suite;
+/** La clé d'une fiche d'une autre entrée que celle à l'écran. */
+export const cleDe = (id: string, suite: string): string => racine(id) + suite;
 /** Les fiches d'une personne (la première : tout ce qui n'est pas à une autre). */
 const fichesDe = (id: string) => fiches(racine(id)).filter((f) => id !== PREMIERE || !f.etiquette.startsWith(AUTRES));
 const valeurs = <T>(p: string): T[] => fiches<T>(p).map((f) => f.valeur);
 
 const profil = () => lireFiche<Profil>(cle('profil'));
 export const prenom = (): string => profil()?.prenom ?? '';
-export const genre = (): Genre | undefined => profil()?.genre;
+export const genre = (): Genre | undefined => (courante === PARENTS ? 'parents' : profil()?.genre);
+/** Le titre de l'application de l'entrée choisie (et le nom de son icône). */
+export const titre = (): string => (courante === PARENTS ? TITRE_PARENTS : titreDe(prenom()));
 export const telephone = (): string => profil()?.tel ?? '';
 export const ecrireProfil = (champs: Partial<Profil>): void => ecrireFiche<Profil>(cle('profil'), { prenom: '', ...profil(), ...champs });
 export const ecrirePrenom = (v: string): void => ecrireProfil({ prenom: v.trim() });

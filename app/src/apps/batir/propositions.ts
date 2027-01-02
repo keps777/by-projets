@@ -8,6 +8,19 @@ export const PRIERE = {
 
 export const HONORER = ['Remercier par un message', 'Servir avant qu’on me le demande', 'Arriver en avance', 'Mettre en pratique un conseil reçu', 'Dire du bien de son travail'];
 
+/** « Mes parents et Moi » : « son, sa, ses » vaut pour le père comme pour la mère ; rien ne suppose leur foi. */
+export const PRIERE_PARENTS = ['Son salut', 'Sa santé', 'Ses besoins', 'La paix de son cœur', 'La joie dans ses journées', 'Que je sache bien l’honorer'] as const;
+
+export const HONORER_PARENTS = [
+  'Dire merci pour une chose précise',
+  'Rendre un service sans attendre qu’on me le demande',
+  'Aider pour une course ou une démarche',
+  'Écouter sans couper la parole',
+  'Demander un conseil',
+  'Demander pardon, ou pardonner',
+  'Rendre visite'
+];
+
 export const DEFIS = [
   'Annoncer l’Évangile à une personne chacun',
   'Lire le même livre de la Bible',

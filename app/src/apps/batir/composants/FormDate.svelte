@@ -6,7 +6,10 @@
   import type { Date_ } from '../modele.ts';
   import { ecrireDate, retirerDate } from '../magasin.ts';
 
-  let { date, onfermer }: { date: Date_ | 'nouveau' | null; onfermer: () => void } = $props();
+  let { date, onfermer, idees = ['Son anniversaire', 'Notre rencontre', 'Un jour important'] }: {
+    date: Date_ | 'nouveau' | null; onfermer: () => void;
+    /** Des titres à prendre ; tous reviennent chaque année, sauf « Un jour important ». */ idees?: string[];
+  } = $props();
   let titre = $state(''), jour = $state(''), annuel = $state(false), geste = $state(''), sur = $state(false);
   const existant = $derived(date && date !== 'nouveau' ? date : null);
   $effect(() => {
@@ -33,7 +36,7 @@
   <form class="form" onsubmit={garder}>
     <h2>{existant ? 'Cette date' : 'Une date à retenir'}</h2>
     {#if !existant}
-      <div class="puces">{#each ['Son anniversaire', 'Notre rencontre', 'Un jour important'] as n (n)}<button type="button" class="puce" aria-pressed={titre === n} onclick={() => proposer(n)}>{n}</button>{/each}</div>
+      <div class="puces">{#each idees as n (n)}<button type="button" class="puce" aria-pressed={titre === n} onclick={() => proposer(n)}>{n}</button>{/each}</div>
     {/if}
     <label>Quoi<input class="champ" bind:value={titre} maxlength="80" autocomplete="off" /></label>
     <label>Quel jour<input class="champ" type="date" bind:value={jour} onchange={choisir} /></label>

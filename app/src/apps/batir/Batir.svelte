@@ -6,8 +6,7 @@
   import Connaitre from './ecrans/Connaitre.svelte';
   import Promesses from './ecrans/Promesses.svelte';
   import Moments from './ecrans/Moments.svelte';
-  import { titreDe } from './logique.ts';
-  import { choisir, genre, PREMIERE, prenom } from './magasin.ts';
+  import { choisir, genre, PREMIERE, titre as titreChoisi } from './magasin.ts';
   import { LIENS } from './ecrans/liens.ts';
 
   let { params = {} }: { params?: Record<string, string> } = $props();
@@ -19,11 +18,12 @@
 
   // Les écrans du lien choisi (vide : « Aujourd'hui ») ; le pont, les questions, les promesses et les moments restent à tous.
   const lie = $derived(personne ? genre() : undefined);
-  const Ecran = $derived(lie && !['pont', 'connaitre', 'promesses', 'moments'].includes(vue) ? (LIENS[lie][vue] ?? LIENS[lie]['']) : null);
+  // « Mes parents et Moi » n'a que ses propres écrans.
+  const Ecran = $derived(lie && (lie === 'parents' || !['pont', 'connaitre', 'promesses', 'moments'].includes(vue)) ? (LIENS[lie][vue] ?? LIENS[lie]['']) : null);
 
   // L'iPhone prend le nom de l'icône dans la page : « X et Moi », sans le manifeste de Bâtir.
   $effect(() => {
-    const titre = personne ? titreDe(prenom()) : 'Bâtir';
+    const titre = personne ? titreChoisi() : 'Bâtir';
     document.title = titre;
     document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', titre);
     if (personne) document.querySelector('link[rel="manifest"]')?.remove();

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Poser l'icône « X et Moi » : l'iPhone ne le fait que depuis Safari, sur la page de la personne (spec §36).
   import Volet from '../../../ui/Volet.svelte';
-  import { base, prenom } from '../magasin.ts';
+  import { base, titre } from '../magasin.ts';
 
   let { ouvert, onfermer }: { ouvert: boolean; onfermer: () => void } = $props();
   const installee = matchMedia('(display-mode: standalone)').matches;
@@ -18,7 +18,7 @@
 
 <Volet {ouvert} {onfermer} label="Sur l’écran d’accueil">
   <div class="form">
-    <h2>« {prenom() || 'X'} et Moi »</h2>
+    <h2>« {titre()} »</h2>
     {#if installee}
       <p>Copie le lien, ouvre <strong>Safari</strong> et colle-le.</p>
       <button type="button" class="valider" onclick={copier}>{copie ? 'Lien copié' : 'Copier le lien'}</button>

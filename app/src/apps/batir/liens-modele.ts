@@ -1,8 +1,9 @@
 // Ce que « Bâtir » garde de propre à chaque lien (spec §36) : des fiches, aucune table.
 import type { Jour, Mois } from '@core/types.ts';
+import type { Qui } from './modele.ts';
 
 // ---- commun : la prière. `sujet:` pour eux ou pour moi ; `prie:<jour>` : j'ai prié ce jour-là.
-export interface Sujet { id: string; texte: string; pour: 'eux' | 'moi'; cree: Jour; porte: Jour[]; /** Noté par moi quand l'autre me le dit. */ luiAPrie?: Jour; exauce?: Jour }
+export interface Sujet { id: string; texte: string; pour: 'eux' | 'moi'; cree: Jour; porte: Jour[]; /** Noté par moi quand l'autre me le dit. */ luiAPrie?: Jour; exauce?: Jour; qui?: Qui }
 export interface Priee { jour: Jour; texte: string }
 
 // ---- dirigeant
@@ -11,7 +12,7 @@ export interface Consigne { id: string; texte: string; etat: EtatConsigne; cree:
 /** Une question que je veux lui poser. */
 export interface Demande { id: string; texte: string; cree: Jour; posee?: Jour }
 /** Ce qu'il m'a dit ; `consigne` : la consigne qui en est née. */
-export interface Dit { id: string; texte: string; jour: Jour; consigne?: string }
+export interface Dit { id: string; texte: string; jour: Jour; consigne?: string; qui?: Qui }
 
 // ---- codisciple (ses marques à lui, c'est moi qui les note)
 export interface Defi { id: string; texte: string; cible: number; moi: number; lui: number; releve?: Jour }

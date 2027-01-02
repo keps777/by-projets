@@ -1,10 +1,11 @@
 # §36 — Bâtir
 
-Application `batir` (`/batir`) : bâtir ma relation avec les personnes que je choisis, **chacune à part** (pont, questions, promesses, moments, dates). Sans prénom, une personne s'appelle « X » ; l'application n'invente jamais de prénom. Chaque personne peut avoir un **lien** (dirigeant, codisciple, future compagne) qui donne à son application ses propres écrans ; sans lien, les écrans d'origine ci-dessous. Préfixe des fiches : `batir:`. Mobile d'abord, nuit par défaut, hors ligne comme le reste (§13), coque en relief (§20). Aucun nom ni chiffre d'exemple : tout vient de ce que je saisis, et tout se crée, se corrige et se supprime.
+Application `batir` (`/batir`) : bâtir ma relation avec les personnes que je choisis, **chacune à part** (pont, questions, promesses, moments, dates). Sans prénom, une personne s'appelle « X » ; l'application n'invente jamais de prénom. Chaque personne peut avoir un **lien** (dirigeant, codisciple, future compagne) qui donne à son application ses propres écrans ; sans lien, les écrans d'origine ci-dessous. « Mes parents et Moi » (plus bas) est une entrée à part. Préfixe des fiches : `batir:`. Mobile d'abord, nuit par défaut, hors ligne comme le reste (§13), coque en relief (§20). Aucun nom ni chiffre d'exemple : tout vient de ce que je saisis, et tout se crée, se corrige et se supprime.
 
 ## Personnes et écran d'accueil
 
 - `/batir` : « Moi et qui ? », une carte « <nom> et Moi » par personne (pierres du mois) et « Ajouter une personne » (un nom par ligne pour en ajouter plusieurs ; « et Moi » à la fin est retiré, les doublons ignorés).
+- La liste commence par la carte « Mes parents et Moi » (`/batir/p/parents`).
 - `/batir/p/<id>` : la personne, titre « <nom> et Moi », retour vers la liste.
 - « Mettre « <nom> et Moi » sur l'écran d'accueil » : l'iPhone ne le permet que depuis Safari. La page `/batir/p/…` est servie sans manifeste (`applis/batir-personne.html`), avec « <nom> et Moi » comme nom d'icône ; depuis l'app installée, on copie le lien pour l'ouvrir dans Safari.
 - Icône (Bâtir et chaque « … et Moi ») : un seul cœur, contour noir sans remplissage, ruban rouge de la suite.
@@ -55,6 +56,22 @@ Onglets : Aujourd'hui · Me préparer · Questions · le mois visé (« Les éta
 - **Questions** : par chapitre, des propositions et les miennes ; « posée » ; sa réponse, notée seulement si elle serait d'accord.
 - **Étapes** : mois visé modifiable ou retiré ; étapes à écrire, ou « Prendre les étapes proposées » ; cochées avec leur jour.
 
+## Mes parents et Moi
+
+Honorer ses parents. Une seule entrée, à adresse fixe (`/batir/p/parents`) : la carte en tête de « Moi et qui ? » y mène, sans rien ajouter. Son lien (`parents`) ne se choisit pas et ne se change pas : il vient de l'adresse, donc l'icône de l'écran d'accueil ouvre les bons écrans avant même toute saisie. Titre et nom d'icône : « Mes parents et Moi » ; icône de Bâtir (cœur, ruban). Le rangement sous le widget « Building Critical Relationships For God » se fait sur l'iPhone (ce widget n'est qu'un titre).
+
+**Rien n'est supposé** : ni foi, ni qu'ils sont tous deux en vie, ni prénom. Je coche « Suivre mon père » et/ou « Suivre ma mère » (un seul suffit), avec prénom et téléphone facultatifs ; sans prénom, « Mon père », « Ma mère ». Ne plus suivre n'efface rien. « Tout effacer » (deux touchers) n'efface que les fiches de cette entrée.
+
+Onglets : Aujourd'hui · Prière · Honorer · Souvenirs (`…/priere`, `…/honorer`, `…/souvenirs`). Pas de pont, de questions ni de promesses.
+
+- **Aujourd'hui** : par parent suivi (côte à côte à deux), les **jours sans nouvelles** en très grand (rouge à partir de 7 ; « — » tant que rien n'est noté), « Écrire », « Appeler » (numéro demandé au premier toucher), « On s'est parlé » (coché pour aujourd'hui) ; la prière du jour (après avoir choisi qui) ; la prochaine date ; « Les servir », « Donner » (`/donner`).
+- **Jours sans nouvelles** : depuis le dernier jour marqué « On s'est parlé », des mots notés ou un moment vécu (avec ce parent, ou « les deux »). Écrire ne compte pas : rien ne dit que le message est parti ; le brouillon propose « Noter qu'on s'est parlé ».
+- **Écrire** : brouillon relu (« Bonjour, je pense à toi. Comment vas-tu ? »), « Ouvrir WhatsApp » (wa.me sans numéro) ou « Partager autrement ».
+- **Prière du jour** : mes sujets à tour de rôle ; tant qu'il n'y en a pas, des propositions (salut, santé, besoins…) pour l'un puis l'autre. « J'ai prié », « Un autre sujet ».
+- **Prière** : mes sujets pour mon père, pour ma mère, pour les deux ; cochés le jour où j'ai prié ; exaucés.
+- **Honorer** : Éphésiens 6:2 (Darby, texte de l'application), « Donner », des gestes à cocher pour aujourd'hui, un geste libre, les gestes du mois.
+- **Souvenirs** : dates à retenir (anniversaires proposés), « Ce qu'ils m'ont dit » (« il » ou « elle » si je n'en suis qu'un), moments prévus et vécus (« avec qui » quand je suis les deux).
+
 ## Les pierres
 
 Une pierre = un geste fait, comptée dans le mois de son jour. Les pierres sont **calculées**, jamais stockées à part :
@@ -101,7 +118,9 @@ Supprimer ou annuler l'élément retire sa pierre.
 
 La première personne garde les fiches `batir:profil`, `batir:geste:<id>`, `batir:question:<n>`, `batir:promesse:<id>`, `batir:moment:<id>`, `batir:date:<id>` ; les suivantes ont les mêmes sous `batir:p:<id>:`. Aucune table de plus. Aucun temps n'est compté au rapport : aucun point existant ne correspond à cette relation.
 
-Le lien et le numéro sont dans la fiche `profil` (absents : comme avant, aucune reprise de données). Fiches propres aux liens, sous la même racine : `sujet:`, `prie:<jour>`, `consigne:`, `demande:`, `dit:`, `rencontre`, `defi:<lundi>`, `echange`, `franchise:<lundi>`, `livre:moi|elle`, `mariage`, `but:`, `limite:`, `chapitre:`, `lettre:`, `etape:`. Logique pure : `liens.ts`, `dirigeant.ts`, `codisciple.ts`, `compagne.ts` ; écritures : `depot.ts`.
+Le lien et le numéro sont dans la fiche `profil` (absents : comme avant, aucune reprise de données). Fiches propres aux liens, sous la même racine : `sujet:`, `prie:<jour>`, `consigne:`, `demande:`, `dit:`, `rencontre`, `defi:<lundi>`, `echange`, `franchise:<lundi>`, `livre:moi|elle`, `mariage`, `but:`, `limite:`, `chapitre:`, `lettre:`, `etape:`. Logique pure : `liens.ts`, `dirigeant.ts`, `codisciple.ts`, `compagne.ts`, `parents.ts` ; écritures : `depot.ts`, `parents-depot.ts`.
+
+« Mes parents et Moi » : fiches sous `batir:p:parents:` (pas de `profil`) : `famille`, `echange:pere`, `echange:mere`, et `sujet:`, `prie:`, `dit:`, `moment:`, `date:`, `geste:` comme ailleurs, avec `qui` (`pere`, `mere` ; absent : les deux) sur les sujets, les mots et les moments.
 
 ## Hors périmètre pour l'instant
 
