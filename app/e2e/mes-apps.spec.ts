@@ -30,13 +30,29 @@ test('Mes apps : ouvrir, ajouter, renommer, masquer, déplacer, supprimer, racco
   await capture(page, '1-mes-apps');
 
   // Les adresses des tuiles
-  await expect(tuile('Claude')).toHaveAttribute('href', 'https://claude.ai/new');
+  await expect(tuile('Claude')).toHaveAttribute('href', 'claude://');
+  await expect(tuile('Gemini')).toHaveAttribute('href', 'https://gemini.google.com/app');
+  await expect(tuile(/Calendrier$/)).toHaveAttribute('href', 'calshow://');
+  await expect(page.getByRole('link', { name: / raccourci$/ })).toHaveCount(6);
   await expect(tuile(/WhatsApp$/)).toHaveAttribute('href', 'whatsapp://app');
   await expect(tuile(/Appareil photo raccourci$/)).toHaveAttribute('href', 'shortcuts://run-shortcut?name=Ouvrir%20Appareil%20photo');
   await expect(tuile(/WhatsApp$/)).not.toHaveAttribute('target');
-  const [autre] = await Promise.all([context.waitForEvent('page'), tuile('Claude').click()]);
+  const [autre] = await Promise.all([context.waitForEvent('page'), tuile('Gemini').click()]);
   expect(await autre.evaluate(() => window.opener === null)).toBe(true);
   await autre.close();
+
+  // Une application qui ne s'ouvre pas (aucune ici) : le site, ou un raccourci à la place.
+  // Chromium se fige sur une adresse d'application qu'il ne connaît pas : ici, on ne la suit pas.
+  await page.evaluate(() => addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a[href="claude://"]')) e.preventDefault();
+  }, true));
+  await tuile('Claude').click();
+  await expect(volet.getByRole('heading', { name: 'Claude ne s’est pas ouverte ?' })).toBeVisible();
+  await expect(volet.getByRole('link', { name: 'Ouvrir le site' })).toHaveAttribute('href', 'https://claude.ai/new');
+  await expect(volet.getByRole('button', { name: 'Passer par un raccourci' })).toBeVisible();
+  await capture(page, '7-secours');
+  await volet.getByRole('button', { name: 'Fermer' }).last().click();
+  await expect(volet).toHaveCount(0);
 
   // Les icônes : la nôtre pour la suite ; sans réseau vers Apple, la tuile garde ses initiales.
   await expect(tuile('Claude').locator('img')).toHaveAttribute('src', /^https:\/\/is1-ssl\.mzstatic\.com\//);
@@ -140,5 +156,15 @@ test('Mes apps : ouvrir, ajouter, renommer, masquer, déplacer, supprimer, racco
   await expect.poll(() => new URL(page.url()).pathname).toBe('/lire');
   await page.goBack();
   await expect(titre).toBeVisible();
+
+  // Chaque application de la suite s'ouvre sur sa page.
+  const suite = await theme('Ma suite').getByRole('link').evaluateAll((a) => a.map((x) => x.getAttribute('href')!));
+  expect(suite.length).toBeGreaterThan(25);
+  for (const chemin of suite) {
+    await page.goto(chemin);
+    await expect(page.locator('h1, h2, main').first(), chemin).toBeVisible();
+    await expect(page.getByText('Page introuvable'), chemin).toHaveCount(0);
+    expect(new URL(page.url()).pathname, chemin).toBe(chemin);
+  }
   expect(erreurs).toEqual([]);
 });

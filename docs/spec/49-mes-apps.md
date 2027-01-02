@@ -24,20 +24,25 @@ Un écran de Luther Life, à l'adresse `/apps`, qui regroupe **par thèmes** des
 - Masqué : gardé, grisé en mode « Modifier », invisible sinon. Un thème sans rien à toucher n'est pas montré.
 - « Remettre ce qui a été supprimé » rétablit les thèmes et les liens **d'origine** supprimés. Ce que tu avais ajouté puis supprimé est perdu.
 
-## Les adresses
-Une application web ne peut ouvrir une autre application que par une adresse. Trois sortes :
+## Les adresses (demande de Luther, 2 janv. 2027 : « que toutes les apps soient cliquables et dirigent vers chaque app »)
+Une application web ne peut ouvrir une autre application que par une adresse.
 
-| Sorte | Exemples | Ce qu'on sait |
-|---|---|---|
-| Site (`https`) | Claude, ChatGPT, TikTok, Drive… (ceux des portails, §37), Facebook, Plans | iOS peut ouvrir l'application ou le site. |
-| Schéma | `whatsapp://app`, `tg://`, `googlegmail://`, `ms-outlook://`, `comgooglemaps://`, `mailto:`, `sms:` | Sans l'application, iOS affiche une erreur. |
-| Raccourci iOS | Appareil photo, Photos, Téléphone, FaceTime, Mail, Notes, Fichiers, Calendrier, Rappels, Horloge, Calculatrice, Wallet, banque, Safari, Réglages, Santé | `shortcuts://run-shortcut?name=Ouvrir%20…` |
+| Sorte | Tuiles d'origine |
+|---|---|
+| Schéma de l'application | Claude, ChatGPT, Perplexity, WhatsApp, Messages, Messenger, Telegram, Discord, Mail, Gmail, Outlook, Nouveau mail, Photos, TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Snapchat, Drive, Docs, Notion, Zoom, Meet, Teams, Notes, Fichiers, Canva, Calendrier, Rappels, Horloge, Wallet, PayPal, Musique, Spotify, Podcasts, Netflix, Plans, Google Maps, Réglages, Santé |
+| Site (aucune adresse d'application connue) | Gemini, Grok, NotebookLM, CapCut, Higgsfield |
+| Raccourci iOS (idem, et pas de site) | Appareil photo, Téléphone, FaceTime, Calculatrice, Ma banque, Safari |
 
-- Vérifié dans la documentation de l'éditeur : les deux adresses `shortcuts://` (Apple), `whatsapp://app` (WhatsApp), le schéma `tg:` (Telegram), `comgooglemaps://` (Google), `mailto:` et `sms:` (Apple). `googlegmail://` n'est documenté ici que par une source tierce (pour écrire un message) ; `ms-outlook://` n'a pas été vérifié.
-- **Rien n'a été essayé sur un vrai iPhone.** Une adresse qui ne marche pas se corrige dans « Modifier », au besoin en « Par un raccourci iOS ».
-- `sms:` peut ouvrir Messages sur un nouveau message plutôt que sur la liste.
+- **Fiabilité.** Les adresses `whatsapp://app`, `tg://`, `comgooglemaps://`, `mailto:`, `sms:` et `shortcuts://` viennent des éditeurs. Les autres viennent surtout de listes tierces, non garanties ; `claude://`, `chatgpt://` et `perplexity-app://` sont les moins sûres. **Rien n'a été essayé sur un vrai iPhone.**
 - « Ma suite » ouvre l'application **dans Luther Life** (son icône d'écran d'accueil ne peut pas être appelée) ; on revient par le geste « retour ».
 - Permis : les adresses des portails (§37), les applications de la suite, les raccourcis et le schéma d'une autre application (tapé par toi). Refusés à la saisie **et** à l'affichage : `javascript:`, `data:`, `file:`, `blob:`, `vbscript:`, `about:`, `intent:` et les autres schémas du navigateur, les identifiants dans une adresse, les espaces.
+
+## 49.6 Si l'application ne s'ouvre pas
+Quand une tuile vise une application et que la page est toujours au premier plan 1,6 s après la touche, une feuille demande « … ne s'est pas ouverte ? » :
+- **Ouvrir le site** (quand il en existe un, et tant que la tuile garde son adresse d'origine) ;
+- **Passer par un raccourci** : la tuile devient « raccourci » (noté comme une correction à toi) et l'explication s'ouvre ;
+- **Fermer**.
+Elle se retire seule si l'application finit par s'ouvrir.
 
 ## Les raccourcis
 « Créer les raccourcis » explique, une fois pour toutes : copier le nom voulu (« Ouvrir Appareil photo »), ouvrir un nouveau raccourci (`shortcuts://create-shortcut`), ajouter l'action « Ouvrir l'app », choisir l'application, donner au raccourci **exactement** ce nom. Les libellés d'iOS peuvent varier un peu d'une version à l'autre.
@@ -46,4 +51,4 @@ Une application web ne peut ouvrir une autre application que par une adresse. Tr
 Fiches `portails:apps:` (`theme:<id>`, `lien:<id>`, `ordre:themes`, `ordre:liens:<thème>`), séparées de celles des portails. Seul ce que tu changes est écrit ; le reste vient de l'application. Aucune table. Hors ligne comme le reste.
 
 ## Code
-`app/src/screens/apps/` ; logique pure dans `logique.ts`, `adresses.ts` et `icones.ts`. Parcours : `app/e2e/mes-apps.spec.ts`.
+`app/src/screens/apps/` ; logique pure dans `logique.ts`, `adresses.ts`, `guet.ts` et `icones.ts`. Parcours : `app/e2e/mes-apps.spec.ts`.

@@ -6,7 +6,7 @@
   import { iconeDe } from './icones.ts';
   import { initiales, type Lien } from './logique.ts';
 
-  let { liens, edition, onchoisir, onajouter }: { liens: Lien[]; edition: boolean; onchoisir: (l: Lien) => void; onajouter: () => void } = $props();
+  let { liens, edition, onchoisir, onajouter, onouvrir }: { liens: Lien[]; edition: boolean; onchoisir: (l: Lien) => void; onajouter: () => void; onouvrir: (l: Lien) => void } = $props();
 </script>
 
 {#snippet face(l: Lien)}
@@ -29,7 +29,7 @@
     {#if edition}
       <button type="button" class="tuile modifier" class:masque={l.masque} aria-label="Corriger {l.nom}" onclick={() => onchoisir(l)}>{@render face(l)}</button>
     {:else}
-      <a class="tuile" href={l.url} target={nouvelOnglet(l.url) ? '_blank' : undefined} rel="noopener noreferrer">{@render face(l)}</a>
+      <a class="tuile" href={l.url} target={nouvelOnglet(l.url) ? '_blank' : undefined} rel="noopener noreferrer" onclick={() => onouvrir(l)}>{@render face(l)}</a>
     {/if}
   {/each}
   {#if edition}

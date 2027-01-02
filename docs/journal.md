@@ -2,6 +2,12 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Mes apps : chaque tuile ouvre son application (spec §49)
+
+- Les tuiles visent l'application (son schéma) au lieu du site ; raccourcis iOS réduits de 18 à 6. Si rien ne s'ouvre : « Ouvrir le site » ou « Passer par un raccourci ».
+- Non essayé sur un vrai iPhone : lui demander quelles tuiles échouent.
+- Pas en production : à faire sur son accord.
+
 ## 2 janv. 2027 — Retraites : l'accueil à la semaine, la durée à la main (spec §39)
 
 - Demandes de Luther : « même affichage que Prière et autres sauf que c'est semaine actuelle » ; « que le temps des retraites puisse être défini manuellement ».

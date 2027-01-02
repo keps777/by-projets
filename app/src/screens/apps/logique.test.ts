@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { APPLIS } from '../../apps/registre.ts';
 import { trouverRoute } from '../../routes.ts';
 import { adresseOuvrable, lienRaccourci, nomRaccourci } from './adresses.ts';
-import { LIENS, SUITE, THEMES } from './defauts.ts';
+import { LIENS, SITES, SUITE, THEMES, siteDeSecours } from './defauts.ts';
 import { iconeDe } from './icones.ts';
 import { assembler, chercher, deplacer, fusion, initiales, ordonner, visibles, type Lien, type Theme } from './logique.ts';
 
@@ -101,5 +101,18 @@ describe('icônes', () => {
     expect(iconeDe({ nom: 'Mon projet', url: 'https://claude.ai/project/1' })).toEqual(claude);
     expect(iconeDe({ nom: 'RDQD', url: '/rdqd' })).toEqual({ image: '/applis/rdqd-180.png' });
     expect(iconeDe({ nom: 'Impôts', url: 'https://exemple.ca/' })).toBeNull();
+  });
+});
+
+describe('chaque tuile mène quelque part (spec §49.6)', () => {
+  it('ne garde de raccourci que là où aucune adresse d’application n’est connue', () => {
+    expect(LIENS.flatMap((l) => nomRaccourci(l.url) ?? []).sort()).toEqual(['Ouvrir Appareil photo', 'Ouvrir Calculatrice', 'Ouvrir FaceTime', 'Ouvrir Ma banque', 'Ouvrir Safari', 'Ouvrir Téléphone']);
+  });
+  it('propose le site tant que la tuile garde son adresse d’origine', () => {
+    expect(Object.keys(SITES).filter((id) => !LIENS.some((l) => l.id === id))).toEqual([]);
+    expect(Object.values(SITES).every((u) => u.startsWith('https://') && adresseOuvrable(u) !== null)).toBe(true);
+    expect(siteDeSecours({ id: 'a-claude', url: 'claude://' })).toBe('https://claude.ai/new');
+    expect(siteDeSecours({ id: 'a-claude', url: 'monapp://' })).toBeNull();
+    expect(siteDeSecours({ id: 'a-notes', url: 'mobilenotes://' })).toBeNull();
   });
 });

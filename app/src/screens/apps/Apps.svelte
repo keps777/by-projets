@@ -7,7 +7,11 @@
   import VoletLien from './VoletLien.svelte';
   import VoletTheme from './VoletTheme.svelte';
   import VoletRaccourcis from './VoletRaccourcis.svelte';
-  import { contenu, remettre, supprimes } from './depot.ts';
+  import VoletSecours from './VoletSecours.svelte';
+  import { lienRaccourci, nouvelOnglet } from './adresses.ts';
+  import { siteDeSecours } from './defauts.ts';
+  import { contenu, enregistrerLien, remettre, supprimes } from './depot.ts';
+  import { guetter } from './guet.ts';
   import { chercher, visibles, type Lien } from './logique.ts';
   import './volets.css';
 
@@ -33,6 +37,21 @@
   const placeLien = $derived(place(tous.find((g) => g.theme.id === lienChoisi?.theme)?.liens.map((l) => l.id) ?? [], lienChoisi?.id));
   const aller = (id: string) => document.getElementById(`theme-${id}`)?.scrollIntoView({ block: 'start' });
   const choisir = (l: Lien) => (voletLien = { id: l.id, theme: l.theme });
+
+  // Une tuile qui vise une application : on guette son ouverture.
+  let secours = $state<Lien | null>(null);
+  let arreter = () => {};
+  function ouvrir(l: Lien) {
+    arreter();
+    secours = null;
+    if (!nouvelOnglet(l.url) && !l.url.startsWith('/')) arreter = guetter((echec) => (secours = echec ? l : null));
+  }
+  $effect(() => () => arreter());
+  function parRaccourci(l: Lien) {
+    enregistrerLien({ ...l, url: lienRaccourci(`Ouvrir ${l.nom}`) });
+    secours = null;
+    aide = true;
+  }
 </script>
 
 <div class="mes-apps">
@@ -58,7 +77,7 @@
           <h2 class="etiquette">{g.theme.nom}{g.theme.masque ? ' · masqué' : ''}</h2>
           {#if edition}<button type="button" class="action" aria-label="Modifier le thème {g.theme.nom}" onclick={() => (voletTheme = { id: g.theme.id })}>Thème…</button>{/if}
         </div>
-        <Tuiles liens={g.liens} {edition} onchoisir={choisir} onajouter={() => (voletLien = { id: null, theme: g.theme.id })} />
+        <Tuiles liens={g.liens} {edition} onchoisir={choisir} onajouter={() => (voletLien = { id: null, theme: g.theme.id })} onouvrir={ouvrir} />
       </section>
     {:else}
       <p class="muted">{cherche ? 'Aucune application à ce nom.' : 'Rien à montrer. Touche « Modifier » pour ajouter un thème.'}</p>
@@ -85,6 +104,7 @@
   {#if voletTheme && (!voletTheme.id || groupeChoisi)}
     <VoletTheme theme={groupeChoisi?.theme ?? null} nombre={groupeChoisi?.liens.length ?? 0} place={place(themes.map((t) => t.id), groupeChoisi?.theme.id)} onfermer={() => (voletTheme = null)} />
   {/if}
+  {#if secours}<VoletSecours lien={secours} site={siteDeSecours(secours)} onraccourci={() => secours && parRaccourci(secours)} onfermer={() => (secours = null)} />{/if}
   {#if aide}<VoletRaccourcis liens={liens.filter((l) => !l.masque)} onfermer={() => (aide = false)} />{/if}
 </div>
 

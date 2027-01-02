@@ -2,7 +2,7 @@
 // serveurs d'Apple (rien n'est copié dans le dépôt). Sinon un signe au trait ; sinon rien, et la tuile garde ses initiales.
 import type { NomSigne } from '../../apps/commun/signes.ts';
 import { APPLIS } from '../../apps/registre.ts';
-import { LIENS } from './defauts.ts';
+import { LIENS, SITES } from './defauts.ts';
 import { sansAccents, type Lien } from './logique.ts';
 
 export type Icone = { image: string } | { signe: NomSigne } | null;
@@ -72,6 +72,6 @@ export function iconeDe(l: Pick<Lien, 'nom' | 'url'>): Icone {
   if (nous) return { image: `/applis/${nous.id}-180.png` };
   const nom = sansAccents(l.nom), hote = site(l.url);
   const origine = LIENS.filter((o) => o.id.startsWith('a-'));
-  const connu = origine.find((o) => o.url === l.url) ?? origine.find((o) => sansAccents(o.nom) === nom) ?? origine.find((o) => hote && site(o.url) === hote);
+  const connu = origine.find((o) => o.url === l.url) ?? origine.find((o) => sansAccents(o.nom) === nom) ?? origine.find((o) => hote && site(SITES[o.id] ?? o.url) === hote);
   return connu ? parCle(connu.id.slice(2)) : null;
 }
