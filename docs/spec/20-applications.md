@@ -5,6 +5,7 @@ Chaque application s'ajoute à part sur l'écran d'accueil de l'iPhone (ouvrir s
 
 | Application | Adresse | Point du rapport | Spec |
 |---|---|---|---|
+| Aujourd'hui | `/aujourdhui` | — | §51 |
 | RDQD | `/rdqd` | DDEWG | §21 |
 | Prier | `/priere` | PA | §22 |
 | Dévorer | `/lire` | CL | §23 |

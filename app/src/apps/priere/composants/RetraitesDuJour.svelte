@@ -1,14 +1,18 @@
 <script lang="ts">
   // Les retraites du jour : un rond par retraite, et le bouton qui lance la suivante (spec §22).
   import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { retraitesDu } from '../retraites-ll.svelte.ts';
+  import { ajouterRetraiteFaite, completerRetraites, retirerRetraiteAjoutee, retraitesAjoutees, retraitesDu } from '../retraites-ll.svelte.ts';
   import { diteRetraites } from '../retraites.ts';
   import { lancerRetraite } from '../chrono.svelte.ts';
+  import { dire } from '../../../ui/toast.svelte.ts';
 
   const jour = $derived(aujourdhui());
   const r = $derived(retraitesDu(jour));
   const faites = $derived(r?.parJour.get(jour) ?? 0);
   const total = $derived([...(r?.parJour.values() ?? [])].reduce((s, n) => s + n, 0));
+  const ajoutees = $derived(retraitesAjoutees(jour));
+  $effect(() => completerRetraites(jour));
+  function dejaFaite() { if (ajouterRetraiteFaite(jour)) dire(`Retraite de ${r!.minutes} min ajoutée`); }
 </script>
 
 {#if r}
@@ -21,6 +25,8 @@
     <button type="button" class="lancer" onclick={() => lancerRetraite(r.minutes)}>
       {faites < r.nombre ? `Commencer la retraite ${faites + 1}` : 'Une retraite de plus'} · {r.minutes} min
     </button>
+    <button type="button" class="deja" onclick={dejaFaite}>+ Ajouter une retraite déjà faite</button>
+    {#if ajoutees.length}<button type="button" class="retirer" onclick={() => retirerRetraiteAjoutee(jour)}>Retirer la dernière ajoutée à la main</button>{/if}
   </section>
 {/if}
 
@@ -33,5 +39,7 @@
   .ronds .faite { background: var(--encre); border-color: var(--encre); color: var(--papier); font-weight: 700; }
   .ronds .suivante { border: 2.5px solid var(--rouge); color: var(--encre); font-weight: 700; }
   .total { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
+  .deja { width: 100%; min-height: 46px; margin-top: 8px; border-radius: 16px; border: 1px dashed var(--gris); background: none; color: var(--encre); font: 600 15px var(--sans); }
+  .retirer { display: block; margin: 8px auto 0; background: none; border: 0; padding: 6px; color: var(--gris); font: 14px var(--sans); text-decoration: underline; text-underline-offset: 3px; }
   .lancer { width: 100%; min-height: 50px; margin-top: 14px; border-radius: 16px; border: 1.5px solid var(--encre); background: none; color: var(--encre); font: 600 16px var(--sans); }
 </style>

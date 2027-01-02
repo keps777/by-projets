@@ -147,3 +147,7 @@ Les champs en italique sont nouveaux et facultatifs : les fiches déjà écrites
 
 ## Pas fait
 Rappels de prière (ils demandent un travail côté serveur), dictée intégrée (le clavier de l'iPhone la fait).
+
+- **Retraite déjà faite** (2 janv. 2027) : « + Ajouter une retraite déjà faite » note 15 min et une retraite, sans chrono ni heure ; on peut retirer la dernière ajoutée.
+- **Rattrapage** : un temps du chrono d'au moins 15 min noté sans retraite (ancienne version, ou objectif créé après) compte à l'ouverture de l'accueil.
+

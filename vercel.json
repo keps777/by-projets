@@ -6,8 +6,8 @@
   "rewrites": [
     { "source": "/batir/p/:reste*", "destination": "/applis/batir-personne.html" },
     { "source": "/jesus/:icone(je|s1|u|s2)", "destination": "/jesus/:icone.html" },
-    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions|servir|perseverer|batir|demander|parler|publier|travailler|creer|ma-bible|retraites|ensemble|donner-a-dieu|winning-luther-ia|assemblee|agents|dormir)", "destination": "/applis/:appli.html" },
-    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions|servir|perseverer|batir|demander|parler|publier|travailler|creer|ma-bible|retraites|ensemble|donner-a-dieu|winning-luther-ia|assemblee|agents|dormir)/:reste*", "destination": "/applis/:appli.html" },
+    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions|servir|perseverer|batir|demander|parler|publier|travailler|creer|ma-bible|retraites|ensemble|donner-a-dieu|winning-luther-ia|assemblee|agents|dormir|aujourdhui)", "destination": "/applis/:appli.html" },
+    { "source": "/:appli(rdqd|priere|lire|compte-rendu|finances|jeuner|donner|papiers|winning|winning-muslim|winning-famille|disciple|actions|servir|perseverer|batir|demander|parler|publier|travailler|creer|ma-bible|retraites|ensemble|donner-a-dieu|winning-luther-ia|assemblee|agents|dormir|aujourdhui)/:reste*", "destination": "/applis/:appli.html" },
     { "source": "/((?!assets/|sw\\.js|workbox-|manifest\\.webmanifest|applis/|icon-|favicon).*)", "destination": "/index.html" }
   ],
   "headers": [

@@ -13,7 +13,7 @@ export const PREFIXES = { rdqd: 'rdqd:', priere: 'priere:', lire: 'lire:', rendu
   mabible: 'mabible:',
   retraites: 'retraites:', ensemble: 'ensemble:', offrir: 'offrir:',
   winningia: 'winningia:', assemblee: 'assemblee:', agents: 'agents:',
-  dormir: 'dormir:' } as const;
+  dormir: 'dormir:', aujourdhui: 'aujourdhui:' } as const;
 
 export const pointParCode = (code: string): PointRapportLigne | undefined => magasin.lignes.points_rapport.find((p) => p.code === code && p.actif) ?? magasin.lignes.points_rapport.find((p) => p.code === code);
 

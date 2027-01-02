@@ -19,6 +19,7 @@ export const ROUTES: Route[] = [
   { motif: '/recherche', charger: () => import('./screens/fil/Recherche.svelte') },
   { motif: '/tache/nouvelle', charger: () => import('./screens/fil/NouvelleTache.svelte') },
   { motif: '/tache/:id', charger: () => import('./screens/fil/NouvelleTache.svelte') },
+  { motif: '/aujourdhui', prefixe: true, charger: () => import('./apps/aujourdhui/Aujourdhui.svelte') },
   { motif: '/rdqd', prefixe: true, charger: () => import('./apps/rdqd/Rdqd.svelte') },
   { motif: '/priere', prefixe: true, charger: () => import('./apps/priere/Priere.svelte') },
   { motif: '/lire', prefixe: true, charger: () => import('./apps/lire/Lire.svelte') },

@@ -2,6 +2,13 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — « Aujourd'hui » et retraite de prière à la main
+
+- **Aujourd'hui** (`/aujourdhui`, spec §51) : les blocs du jour numérotés, classés par points (priorité, difficulté, fréquence, heure), temps fait sur 24 h et par activité (repris des applications ou saisi à la main), ajout d'une tâche (elle entre dans Luther Life).
+- **Prière** : « + Ajouter une retraite déjà faite », sans heure ; les temps du chrono d'au moins 15 min notés sans retraite sont rattrapés (spec §22).
+- Vérifié : svelte-check 0, vitest (seul « retire les séries » dépasse son délai), parcours 139/139.
+- **Pas en production** : attend son accord.
+
 ## 2 janv. 2027 — Dévorer : objectif libre d'un projet (spec §23)
 
 - Demande de Luther (capture du nouveau projet) : « choisir 5 livres par semaine ».

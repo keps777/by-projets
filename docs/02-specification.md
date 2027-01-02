@@ -56,6 +56,7 @@ Elle est **découpée en sections**, une par fichier dans `docs/spec/`. Une tâc
 | 45 | [Icônes JESUS](spec/45-icones-jesus.md) | Les 4 icônes du dock, lettres seules | 29 |
 | 49 | [Mes apps](spec/49-mes-apps.md) | Les applications du téléphone et de la suite, par thèmes | 40 |
 | 50 | [Dormir](spec/50-dormir.md) | Heure du coucher, nuits, gestes du soir | 40 |
+| 51 | [Aujourd'hui](spec/51-aujourdhui.md) | Les activités du jour en points, le temps sur 24 h | 28 |
 
 ## Quelle section lire selon la tâche
 

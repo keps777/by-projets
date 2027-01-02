@@ -1,8 +1,9 @@
 // Les applications de la suite : une seule base de code, une seule mise en production, une icône chacune (spec §20).
 // Sans dépendance : lu aussi par vite.config.ts et le service worker.
-export interface Appli { id: 'rdqd' | 'priere' | 'lire' | 'compte-rendu' | 'finances' | 'jeuner' | 'donner' | 'papiers' | 'winning' | 'winning-muslim' | 'winning-famille' | 'disciple' | 'actions' | 'servir' | 'perseverer' | 'batir' | 'demander' | 'parler' | 'publier' | 'travailler' | 'creer' | 'ma-bible' | 'retraites' | 'ensemble' | 'donner-a-dieu' | 'winning-luther-ia' | 'assemblee' | 'agents' | 'dormir'; base: string; nom: string; code: string; description: string }
+export interface Appli { id: 'rdqd' | 'priere' | 'lire' | 'compte-rendu' | 'finances' | 'jeuner' | 'donner' | 'papiers' | 'winning' | 'winning-muslim' | 'winning-famille' | 'disciple' | 'actions' | 'servir' | 'perseverer' | 'batir' | 'demander' | 'parler' | 'publier' | 'travailler' | 'creer' | 'ma-bible' | 'retraites' | 'ensemble' | 'donner-a-dieu' | 'winning-luther-ia' | 'assemblee' | 'agents' | 'dormir' | 'aujourdhui'; base: string; nom: string; code: string; description: string }
 
 export const APPLIS: Appli[] = [
+  { id: 'aujourdhui', base: '/aujourdhui', nom: 'Aujourd’hui', code: '', description: 'Mes activités du jour, en points' },
   { id: 'rdqd', base: '/rdqd', nom: 'RDQD', code: 'DDEWG', description: 'Ma rencontre dynamique quotidienne avec Dieu' },
   { id: 'priere', base: '/priere', nom: 'Prier', code: 'PA', description: 'Mon temps de prière seul' },
   { id: 'lire', base: '/lire', nom: 'Dévorer', code: 'CL', description: 'Littérature chrétienne' },
