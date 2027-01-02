@@ -19,16 +19,18 @@ export interface NoteLecture {
   rang: number; prochain: Jour;
   /** Fil : un thème libre qui relie des notes entre livres. */
   fil?: string | null;
+  /** Photos de la note (identifiants de médias). */
+  photos?: string[];
   /** Jour où le pas a été vécu (notes « À vivre »). */
   vecu?: Jour | null;
 }
 
 export const ECARTS = [1, 3, 7, 14, 30, 90, 180];
 
-export interface SaisieNote { livre: string | null; type: TypeNote; texte: string; page?: number | null; fil?: string | null }
+export interface SaisieNote { livre: string | null; type: TypeNote; texte: string; page?: number | null; fil?: string | null; photos?: string[] }
 
 export const nouvelleNote = (n: SaisieNote, jour: Jour): NoteLecture =>
-  ({ livre: n.livre, type: n.type, texte: n.texte.trim(), page: n.page ?? null, jour, rang: 0, prochain: ajouterJours(jour, ECARTS[0]), ...(n.fil?.trim() ? { fil: n.fil.trim() } : {}) });
+  ({ livre: n.livre, type: n.type, texte: n.texte.trim(), page: n.page ?? null, jour, rang: 0, prochain: ajouterJours(jour, ECARTS[0]), ...(n.fil?.trim() ? { fil: n.fil.trim() } : {}), ...(n.photos?.length ? { photos: n.photos } : {}) });
 
 /** « Je m'en souviens » éloigne la prochaine relecture ; « Revoir demain » repart du début. */
 export function relue<T extends { rang: number; prochain: Jour }>(n: T, su: boolean, auj: Jour): T {

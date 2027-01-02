@@ -1,20 +1,16 @@
 <script lang="ts">
-  // Corriger la page, le titre, l'auteur et le total d'un livre.
+  // Un livre : ma page, son total, son titre ; l'arrêter ou le finir.
   import Volet from '../../../ui/Volet.svelte';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { dire } from '../../../ui/toast.svelte.ts';
-  import { corrigerPage, modifierLivre, type LivreVu } from '../depot.ts';
+  import { corrigerPage, mettreDeCote, modifierLivre, reprendreLivre, type LivreVu } from '../depot.ts';
 
-  let { livre, ouvert, onfermer }: { livre: LivreVu; ouvert: boolean; onfermer: () => void } = $props();
-  let cTitre = $state(''), cAuteur = $state(''), cPage = $state(''), cTotal = $state(''), cAuj = $state(true);
-  let avant = false;
-  // Les champs repartent du livre à chaque ouverture (et seulement là).
-  $effect.pre(() => {
-    if (ouvert && !avant) { cTitre = livre.titre; cAuteur = livre.auteur; cPage = String(livre.page); cTotal = livre.total ? String(livre.total) : ''; cAuj = true; }
-    avant = ouvert;
-  });
+  let { livre, onfermer }: { livre: LivreVu; onfermer: () => void } = $props();
+  // svelte-ignore state_referenced_locally
+  let cTitre = $state(livre.titre), cAuteur = $state(livre.auteur), cPage = $state(String(livre.page)), cTotal = $state(livre.total ? String(livre.total) : ''), cAuj = $state(true);
   const ecart = $derived((parseInt(cPage, 10) || 0) - livre.page);
-  function corriger() {
+
+  function enregistrer() {
     if (!cTitre.trim()) return;
     const total = parseInt(cTotal, 10) > 0 ? parseInt(cTotal, 10) : null;
     const base = { ...livre, titre: cTitre.trim(), total };
@@ -22,15 +18,17 @@
     modifierLivre(livre.id, { titre: cTitre.trim(), auteur: cAuteur.trim(), total });
     if (page >= 0 && page !== base.page) corrigerPage(base, page, aujourdhui(), cAuj);
     onfermer();
-    dire('Corrigé');
+    dire('Enregistré');
+  }
+  function finir() {
+    corrigerPage(livre, livre.total!, aujourdhui(), true);
+    onfermer();
+    dire('Livre terminé');
   }
 </script>
 
-<Volet {ouvert} {onfermer} label="Corriger le livre">
-  <h2>Corriger</h2>
+<Volet ouvert {onfermer} label={livre.titre}>
   <div class="champs">
-    <label>Titre <input class="champ" bind:value={cTitre} /></label>
-    <label>Auteur <input class="champ" bind:value={cAuteur} /></label>
     <div class="deux">
       <label>Ma page <input class="champ" bind:value={cPage} inputmode="numeric" /></label>
       <label>Pages au total <input class="champ" bind:value={cTotal} inputmode="numeric" /></label>
@@ -43,6 +41,11 @@
     {:else if ecart < 0}
       <p class="discret">{-ecart} pages seront retirées de tes dernières lectures.</p>
     {/if}
+    <label>Titre <input class="champ" bind:value={cTitre} /></label>
+    <label>Auteur <input class="champ" bind:value={cAuteur} /></label>
+    <button type="button" class="l-valider" onclick={enregistrer}>Enregistrer</button>
+    {#if livre.statut === 'encours' && livre.total}<button type="button" class="lien" onclick={finir}>J’ai fini ce livre</button>{/if}
+    {#if livre.statut === 'encours'}<button type="button" class="lien gris" onclick={() => { mettreDeCote(livre.id); onfermer(); }}>Mettre de côté</button>
+    {:else if livre.statut === 'cote'}<button type="button" class="lien" onclick={() => { reprendreLivre(livre.id); onfermer(); }}>Reprendre ce livre</button>{/if}
   </div>
-  <button type="button" class="l-valider" onclick={corriger}>Enregistrer</button>
 </Volet>

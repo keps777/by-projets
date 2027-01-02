@@ -12,6 +12,7 @@
   import { nomPeriode, nomUnite, objectifDe, objectifDit } from '../memoire.ts';
   import { seance } from '../seance.svelte.ts';
   import { choisirLivre } from '../choix.ts';
+  import VoletCorriger from '../composants/VoletCorriger.svelte';
   import { onglets } from '../onglets.ts';
 
   let { id }: { id: string } = $props();
@@ -37,6 +38,8 @@
   }
 
   let choix = $state<number | null>(null);
+  let ouvert = $state<string | null>(null);
+  const livreOuvert = $derived(l.livres.find((b) => b.id === ouvert));
   let titre = $state(''), auteur = $state('');
   const pris = $derived(new Set(projet?.livres.filter(Boolean)));
   const candidats = $derived([...l.souhaits, ...l.livres].filter((b) => !pris.has(b.id)));
@@ -67,11 +70,11 @@
   function retirer() {
     if (!sur) { sur = true; return; }
     retirerProjet(id);
-    routeur.aller('/lire/projets', true);
+    routeur.aller('/lire', true);
   }
 </script>
 
-<Coque titre={projet?.titre ?? 'Introuvable.'} retour="/lire/projets" {action} onglets={onglets('projets')} ruban={false}>
+<Coque titre={projet?.titre ?? 'Introuvable.'} retour="/lire" {action} onglets={onglets('lectures')} ruban={false}>
   {#if (projet?.titre.length ?? 0) > 16}<span class="titre-long" hidden></span>{/if}
   {#if projet}
     <p class="discret sous">{faits} sur {projet.livres.length} · {periode ? objectifDit(projet) : `${auj > fin && actuel ? 'terme le' : 'avant le'} ${jourDit(fin, auj)}`}{projet.but ? ` · ${projet.but}` : ''}</p>
@@ -101,11 +104,13 @@
     <button type="button" class="lien gris" onclick={retirer}>{sur ? 'Toucher encore pour supprimer le projet' : 'Supprimer le projet'}</button>
   {/if}
 
+  {#if livreOuvert}{#key livreOuvert.id}<VoletCorriger livre={livreOuvert} onfermer={() => (ouvert = null)} />{/key}{/if}
+
   <Volet ouvert={choix !== null} onfermer={() => (choix = null)} label="Choisir le livre">
     {#if choix !== null && projet}
       {@const ref = projet.livres[choix]}
       <h2>Livre {choix + 1}</h2>
-      {#if ref}<a class="lien" href="/lire/livre/{ref}">Ouvrir la fiche de {titreDe(l, ref)}</a>{/if}
+      {#if ref && l.livres.some((b) => b.id === ref)}<button type="button" class="lien" onclick={() => { ouvert = ref; choix = null; }}>Ma page dans {titreDe(l, ref)}</button>{/if}
       <div class="champs">
         <label>Un nouveau titre <input class="champ" bind:value={titre} placeholder="Titre" /></label>
         {#if titre.trim()}

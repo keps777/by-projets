@@ -1,9 +1,7 @@
-// Les quatre sections de l'application.
-export type Section = 'auj' | 'projets' | 'cahier' | 'parcours';
+// Les deux sections de l'application.
+export type Section = 'lectures' | 'notes';
 const SECTIONS: { id: Section; href: string; label: string }[] = [
-  { id: 'auj', href: '/lire', label: 'Aujourd’hui' },
-  { id: 'projets', href: '/lire/projets', label: 'Projets' },
-  { id: 'cahier', href: '/lire/cahier', label: 'Cahier' },
-  { id: 'parcours', href: '/lire/parcours', label: 'Parcours' }
+  { id: 'lectures', href: '/lire', label: 'Mes lectures' },
+  { id: 'notes', href: '/lire/notes', label: 'Mes notes' }
 ];
 export const onglets = (actif: Section) => SECTIONS.map((s) => ({ href: s.href, label: s.label, actif: s.id === actif }));

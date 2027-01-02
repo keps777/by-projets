@@ -1,29 +1,30 @@
 <script lang="ts">
-  // Corriger une note : texte, type, page, fil, « je l'ai vécu », suppression.
+  // Une note ouverte : son texte, sa page, ses photos ; la corriger ou la supprimer.
   import Volet from '../../../ui/Volet.svelte';
-  import { aujourdhui } from '../../../data/temps.svelte.ts';
-  import { majNote, retirerNote, type Lecture, type NoteVue } from '../depot.ts';
+  import { majNote, retirerNote, type NoteVue } from '../depot.ts';
   import { jourCourt } from '../logique.ts';
-  import { filsDe } from '../vues.ts';
-  import FormNote from './FormNote.svelte';
+  import Photos from './Photos.svelte';
 
-  let { l, note, titre, onfermer }: { l: Lecture; note: NoteVue | null; titre: string; onfermer: () => void } = $props();
-  let sur = $state(false);
-  $effect(() => { void note?.id; sur = false; });
+  let { note, titre, onfermer }: { note: NoteVue; titre: string; onfermer: () => void } = $props();
+  // svelte-ignore state_referenced_locally
+  let texte = $state(note.texte), page = $state(note.page ? String(note.page) : ''), photos = $state([...(note.photos ?? [])]);
+  let occupe = $state(false), sur = $state(false);
+  const vide = $derived(!texte.trim() && !photos.length);
+
+  function enregistrer() {
+    const n = parseInt(page, 10);
+    majNote(note, { texte: texte.trim(), page: n > 0 ? n : null, photos: $state.snapshot(photos) });
+    onfermer();
+  }
 </script>
 
-<Volet ouvert={!!note} {onfermer} label="La note">
-  {#if note}
-    <h2>La note</h2>
-    <p class="discret">{titre}{note.page ? `, p. ${note.page}` : ''} · {jourCourt(note.jour)}</p>
-    {#key note.id}
-      <FormNote type={note.type} texte={note.texte} page={note.page} fil={note.fil ?? ''} fils={filsDe(l.notes).map((f) => f.nom)} onenregistrer={(n) => { majNote(note, n); onfermer(); }} />
-    {/key}
-    {#if note.type === 'vivre'}
-      <button type="button" class="lien" onclick={() => { majNote(note, { vecu: note.vecu ? null : aujourdhui() }); onfermer(); }}>
-        {note.vecu ? `Vécu le ${jourCourt(note.vecu)} · annuler` : 'Je l’ai vécu'}
-      </button>
-    {/if}
+<Volet ouvert {onfermer} label="La note">
+  <div class="champs">
+    <p class="discret">{titre} · {jourCourt(note.jour)}</p>
+    <textarea class="champ" rows="4" bind:value={texte} aria-label="Texte de la note"></textarea>
+    <label>Page <input class="champ" inputmode="numeric" bind:value={page} aria-label="Page de la note" /></label>
+    <Photos bind:ids={photos} bind:occupe />
+    <button type="button" class="l-valider" disabled={vide || occupe} onclick={enregistrer}>Enregistrer</button>
     <button type="button" class="lien gris" onclick={() => { if (!sur) { sur = true; return; } retirerNote(note.id); onfermer(); }}>{sur ? 'Toucher encore pour supprimer' : 'Supprimer la note'}</button>
-  {/if}
+  </div>
 </Volet>

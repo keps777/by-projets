@@ -8,6 +8,7 @@ import { magasin } from '../../data/magasin.svelte.ts';
 import { valeursDuProjet } from '../../data/requetes.ts';
 import { pointParCode } from '../commun/donnees.ts';
 import { ajouterNoteLecture, ajouterPages, ajouterProjet, ajouterSouhait, commencerNouveau, commencerSouhait, corrigerPage, lecture, mettreDeCote, noterActe, notesDuLivre, relireDepuisLeDebut } from './depot.ts';
+import { mediasCites } from '../../data/actions/notes.ts';
 
 const projet = () => pointParCode('CL')!.projet_id!;
 const ligne = (jour: string) => itemsDesLivres(pointParCode('CL')!.livres, valeursDuProjet(projet()), jour, jour).map((i) => [i.titre, i.livre!.cumul, i.livre!.periode]);
@@ -66,22 +67,30 @@ describe('livres au point CL', () => {
   });
 });
 
+describe('les photos des notes', () => {
+  it('une note peut n’être qu’une photo, et le ménage des médias la garde', () => {
+    expect(ajouterNoteLecture({ livre: null, type: 'idee', texte: '  ' }, '2026-12-22')).toBeNull();
+    expect(ajouterNoteLecture({ livre: null, type: 'idee', texte: '', photos: ['photo-1', 'photo-2'] }, '2026-12-22')).not.toBeNull();
+    expect(lecture().notes[0].photos).toEqual(['photo-1', 'photo-2']);
+    expect([...mediasCites()].sort()).toEqual(['photo-1', 'photo-2']);
+  });
+});
+
 describe('la séance', () => {
-  it('écrit une seule saisie (temps + pages du livre) au point CL, comme Rapports, et garde le pas à vivre', async () => {
+  it('écrit une seule saisie (temps + pages du livre) au point CL, comme Rapports', async () => {
     const { seance } = await import('./seance.svelte.ts');
     const id = commencerNouveau({ titre: 'S', total: 66, depart: 45 })!;
     seance.demarrer(id);
     const avant = magasin.lignes.saisies.length;
     const jour = lecture().seances.at(-1)?.jour;
     expect(jour).toBeUndefined();
-    expect(seance.enregistrer({ secondes: 1200, pages: 13, page: 58, pas: 'Écouter.' })).toBe(true);
+    expect(seance.enregistrer({ secondes: 1200, pages: 13 })).toBe(true);
     expect(magasin.lignes.saisies).toHaveLength(avant + 1);
     const saisie = magasin.lignes.saisies.at(-1)!;
     expect(saisie).toMatchObject({ projet_id: projet(), source: 'minuteur' });
     const valeurs = magasin.lignes.saisie_valeurs.filter((v) => v.saisie_id === saisie.id).map((v) => [v.cle, Number(v.valeur_num)]).sort();
     expect(valeurs).toEqual([[cleDuLivre(id), 13], ['temps', 1200]]);
     expect(ligne(saisie.jour)).toEqual([['S', 58, 13]]);
-    expect(lecture().notes.map((n) => [n.type, n.texte, n.page])).toEqual([['vivre', 'Écouter.', 58]]);
     expect(seance.etat).toBeNull();
   });
 });

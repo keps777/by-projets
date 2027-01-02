@@ -6,14 +6,14 @@
   import { creneaux, enFinDePhrase, jourDit } from '../logique.ts';
   import { nomPeriode, objectifDit, type PeriodeObjectif, type UniteObjectif } from '../memoire.ts';
 
-  let titre = $state(''), but = $state(''), nombre = $state('6'), debut = $state<string>(aujourdhui());
+  let titre = $state(''), nombre = $state('6');
   let cible = $state('1'), unite = $state<UniteObjectif>('livres'), periode = $state<PeriodeObjectif>('semaine'), tous = $state('1');
   const MAX = 520, CIBLE_MAX = 10_000;
   const borne = (v: string | number, max: number) => Math.max(1, Math.min(max, parseInt(String(v), 10) || 0));
   const n = $derived(borne(nombre, MAX));
   const objectif = $derived({ nombre: borne(cible, CIBLE_MAX), unite, periode, tous: borne(tous, 99) });
   const projet = $derived({
-    titre: titre.trim(), but: but.trim(), debut: debut || aujourdhui(), livres: Array<null>(n).fill(null), objectif,
+    titre: titre.trim(), but: '', debut: aujourdhui(), livres: Array<null>(n).fill(null), objectif,
     // Pour une version de l'application qui ne lit pas encore `objectif`.
     semaines: periode === 'semaine' ? objectif.tous : 1
   });
@@ -33,13 +33,10 @@
   }
 </script>
 
-<Coque titre="Prévois." surtitre="Nouveau projet" retour="/lire/projets" ruban={false} action={{ label: 'Créer le projet', onclick: creer, desactive: !titre.trim() }}>
+<Coque titre="Prévois." surtitre="Nouveau projet" retour="/lire" ruban={false} action={{ label: 'Créer le projet', onclick: creer, desactive: !titre.trim() }}>
   <div class="champs">
     <label>Nom du projet
       <input class="champ" bind:value={titre} placeholder="Le sujet que je veux maîtriser" />
-    </label>
-    <label>Pourquoi
-      <textarea class="champ" rows="2" bind:value={but} placeholder="Facultatif"></textarea>
     </label>
     <p class="etiquette-champ">Mon objectif</p>
     <div class="pas">
@@ -66,7 +63,6 @@
       <input inputmode="numeric" bind:value={nombre} onblur={() => (nombre = String(n))} onfocus={(e) => e.currentTarget.select()} aria-label="Combien de livres" />
       <button type="button" aria-label="Un livre de plus" onclick={() => pas(1)}>+</button>
     </div>
-    <label>Début <input class="champ" type="date" bind:value={debut} /></label>
     <p class="discret">{objectifDit(projet)} · {n} {n > 1 ? 'livres' : 'livre'}{fin ? ` · jusqu’au ${enFinDePhrase(jourDit(fin, aujourdhui()))}` : ''}</p>
   </div>
 </Coque>

@@ -71,7 +71,14 @@ export function modifierNoteRiche(id: string, html: string): void {
 
 /** Identifiants des médias cités par au moins une note. */
 export function mediasCites(): Set<string> {
-  return new Set(magasin.lignes.notes.flatMap((n) => (n.contenu ? mediasDe(n.contenu).map((m) => m.id) : [])));
+  return new Set(magasin.lignes.notes.flatMap((n) => [...(n.contenu ? mediasDe(n.contenu).map((m) => m.id) : []), ...photosDeFiche(n)]));
+}
+
+/** Les photos d'une fiche d'application (ex. notes de lecture) : elles aussi restent. */
+function photosDeFiche(n: Pick<Note, 'numero' | 'texte'>): string[] {
+  if (n.numero < BASE_FICHES) return [];
+  try { const p = (JSON.parse(n.texte) as { photos?: unknown } | null)?.photos; return Array.isArray(p) ? p.filter((x): x is string => typeof x === 'string') : []; }
+  catch { return []; }
 }
 
 /** Corrige le texte d'une note ; un texte vide la supprime. Le numéro, le jour et l'heure ne changent pas. */

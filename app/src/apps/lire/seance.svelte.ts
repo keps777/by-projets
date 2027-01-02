@@ -3,7 +3,7 @@
 import { cleDuLivre } from '@core/lignes.ts';
 import { chronos } from '../../data/chronos.svelte.ts';
 import { enregistrerTemps, pointParCode } from '../commun/donnees.ts';
-import { ajouterNoteLecture, CODE } from './depot.ts';
+import { CODE } from './depot.ts';
 
 export interface EtatSeance {
   livre: string;
@@ -68,16 +68,15 @@ class Seances {
   terminer(): void { this.pause(); if (this.#etat) this.#ecrire({ ...this.#etat, fin: true }); }
 
   /**
-   * Écrit la saisie (temps + pages du livre) au jour du début de la séance, et le pas à vivre s'il y en a un.
+   * Écrit la saisie (temps + pages du livre) au jour du début de la séance.
    * Rend faux, sans rien perdre, si le temps ne peut pas être enregistré (point CL sans projet).
    */
-  enregistrer(o: { secondes: number; pages: number; page: number; pas: string }): boolean {
+  enregistrer(o: { secondes: number; pages: number }): boolean {
     const p = this.point, etat = this.etat;
     const s = p ? chronos.sessions[p] : undefined;
     if (!p || !s || !etat) return false;
     const sid = enregistrerTemps(CODE, s.jour, o.secondes, o.pages > 0 ? [{ cle: cleDuLivre(etat.livre), type: 'nombre', num: o.pages }] : []);
     if (!sid && (o.secondes >= 1 || o.pages > 0)) return false;
-    ajouterNoteLecture({ livre: etat.livre, type: 'vivre', texte: o.pas, page: o.page || null }, s.jour);
     chronos.oublier(p);
     this.#ecrire(null);
     return true;

@@ -2,6 +2,14 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Dévorer allégé (spec §23)
+
+- Demande de Luther : « beaucoup de choses superflues ; je lis, je suis mes projets et je note quand nécessaire, avec images et photos ».
+- Fait : deux onglets (Mes lectures, Mes notes) ; projets, livres en cours, chrono, ma page ; notes avec texte et photos. Calendrier, bibliothèque, fiche page par page, synthèse, « enseigne-le », relecture, parcours et règle sont retirés. Les données restent.
+- Le ménage des médias garde désormais les photos citées par les fiches d'application.
+- Vérifié : svelte-check 0, vitest (seul « retire les séries » dépasse son délai), parcours 136/137 au premier passage ; « Winning » a échoué une fois puis réussi seul. Photos non essayées sur un vrai iPhone.
+- **Pas en production** : attend son accord.
+
 ## 2 janv. 2027 — « Aujourd'hui » et retraite de prière à la main
 
 - **Aujourd'hui** (`/aujourdhui`, spec §51) : les blocs du jour numérotés, classés par points (priorité, difficulté, fréquence, heure), temps fait sur 24 h et par activité (repris des applications ou saisi à la main), ajout d'une tâche (elle entre dans Luther Life).

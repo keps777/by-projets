@@ -159,7 +159,7 @@ export function corrigerPage(l: LivreVu, page: number, jour: Jour, luesAujourdhu
 // ------------------------------------------------------------------ notes, synthèses, projets, règle
 
 export function ajouterNoteLecture(n: SaisieNote, jour: Jour): string | null {
-  if (!n.texte.trim()) return null;
+  if (!n.texte.trim() && !n.photos?.length) return null;
   const id = nouvelId();
   ecrireFiche<NoteLecture>(E.note + id, nouvelleNote(n, jour));
   return id;
