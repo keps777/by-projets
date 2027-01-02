@@ -11,6 +11,8 @@ import { poserLigne } from './logique.ts';
 import { basculer } from './bulletins.ts';
 import { REGLAGES, type Bulletin, type Ligne, type Personne, type Projet, type Reglages, type Seance, type Sujet, type Themes } from './modele.ts';
 import { listeThemes, type Theme } from './themes.ts';
+import { retraitesDu } from './retraites-ll.svelte.ts';
+import { compteRetraite } from './retraites.ts';
 
 export const CODE = 'PA';
 
@@ -35,7 +37,9 @@ export const jourChrono = (): Jour | null => chronos.sessions[cleChrono()]?.jour
 
 /** Note le temps au point PA ; rend l'identifiant de la saisie (pour pouvoir la retirer), ou null. */
 export function noterTemps(jour: Jour, secondes: number): string | null {
-  const sid = enregistrerTemps(CODE, jour, secondes);
+  // Un temps assez long compte aussi pour une retraite du jour (spec §22).
+  const r = retraitesDu(jour);
+  const sid = enregistrerTemps(CODE, jour, secondes, r && compteRetraite(secondes, r.minutes) ? [{ cle: r.cle, type: 'fois', num: 1 }] : []);
   if (!sid) toasts.dire('Temps non noté : relie le point « PA » à un projet dans les Réglages.', 5000);
   return sid;
 }

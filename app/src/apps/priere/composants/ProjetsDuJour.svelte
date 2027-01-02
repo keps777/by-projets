@@ -2,6 +2,8 @@
   // « Fait aujourd'hui » : une ligne par projet de prière en cours, objectifs de temps puis défis en jours.
   import FaitDuJour from '../../commun/accueil/FaitDuJour.svelte';
   import type { LigneJour } from '../../commun/accueil/mois.ts';
+  import { retraitesDu } from '../retraites-ll.svelte.ts';
+  import { diteRetraites } from '../retraites.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { projets } from '../magasin.svelte.ts';
   import { objectifs, type ObjectifSuivi } from '../objectifs-ll.svelte.ts';
@@ -25,9 +27,12 @@
     return `${PERIODES[o.periode]} : ${total}${o.cible && fait >= o.cible ? ' ✓' : ''}`;
   }
 
+  const retraites = $derived(retraitesDu(jour));
   const lignes = $derived<LigneJour[]>([
     ...temps.map((o) => {
-      const auj = o.parJour.get(jour) ?? 0, suite = periode(o);
+      const auj = o.parJour.get(jour) ?? 0;
+      const r = retraites?.id === o.id ? retraites : null;
+      const suite = r ? `${diteRetraites(r.parJour.get(jour) ?? 0, r.nombre)} · ${periode(o)}` : periode(o);
       return { id: o.id, href: '/priere/projets', nom: o.nom, sous: suite, valeur: duree(auj), rien: !auj, aria: `${o.nom} : ${duree(auj)} aujourd’hui. ${suite}` };
     }),
     ...defis.map((p) => {

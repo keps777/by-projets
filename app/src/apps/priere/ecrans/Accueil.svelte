@@ -1,6 +1,7 @@
 <script lang="ts">
   import Coque from '../../commun/Coque.svelte';
   import MonTemps from '../composants/MonTemps.svelte';
+  import RetraitesDuJour from '../composants/RetraitesDuJour.svelte';
   import ProjetsDuJour from '../composants/ProjetsDuJour.svelte';
   import Mois from '../composants/Mois.svelte';
   import CartesBulletins from '../composants/CartesBulletins.svelte';
@@ -39,6 +40,7 @@
 <Coque titre="Aujourd’hui" titreCache surtitre={jourEnLettres(jour)} rubanDefile {action} {secondaire} onglets={onglets('aujourdhui')}>
   <!-- L'ordre demandé : la journée, ce qui est fait aujourd'hui par projet, le mois (spec §22). -->
   <MonTemps />
+  <RetraitesDuJour />
   <ProjetsDuJour />
   <Mois />
 

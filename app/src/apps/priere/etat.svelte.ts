@@ -24,6 +24,8 @@ export interface Libre extends Onglets {
   mercis: string[]; portes: string[];
   /** Points de bulletins cochés pendant ce temps : « bulletin:sujet ». */
   coches: string[];
+  /** Minutes visées quand ce temps est une retraite. */
+  retraite?: number;
 }
 
 const CLE = 'luther-life:priere:seance', CLE_LIBRE = 'luther-life:priere:libre';

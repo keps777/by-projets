@@ -5,6 +5,7 @@
   import FeuilleObjectif from '../composants/FeuilleObjectif.svelte';
   import Objectifs from '../composants/Objectifs.svelte';
   import { objectifs, projetRelie } from '../objectifs-ll.svelte.ts';
+  import { creerRetraites, retraitesDu } from '../retraites-ll.svelte.ts';
   import { routeur } from '../../../routeur.svelte.ts';
   import { aujourdhui } from '../../../data/temps.svelte.ts';
   import { projets } from '../magasin.svelte.ts';
@@ -19,6 +20,7 @@
   let feuille = $state<string | null>(null), objectif = $state<string | null>(null);
   const suivis = $derived(objectifs());
   const relie = $derived(!!projetRelie());
+  const retraites = $derived(retraitesDu(jour));
 
   const traits = $derived.by(() => {
     if (!premier) return [];
@@ -32,6 +34,9 @@
 
 <Coque titre="Ce que je porte." surtitre="Objectifs et projets" action={{ label: 'Nouvel objectif', desactive: !relie, onclick: () => (objectif = 'nouveau') }} secondaire={{ label: 'Nouveau projet', onclick: () => (feuille = 'nouveau') }} onglets={onglets('projets')}>
   <h2 class="rubrique titre">Objectifs de temps</h2>
+  {#if relie && !retraites}
+    <button type="button" class="carte" onclick={() => creerRetraites(10, 15)}><span class="sf vide-titre">10 retraites de 15 min par jour</span><span class="petit">Toucher pour ajouter ce projet.</span></button>
+  {/if}
   {#if suivis.length}
     <Objectifs liste={suivis} ouvrir={(id) => (objectif = id)} />
   {:else if relie}

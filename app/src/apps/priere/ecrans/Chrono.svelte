@@ -3,6 +3,7 @@
   import Nu from '../composants/Nu.svelte';
   import Tuile from '../composants/Tuile.svelte';
   import ContenuOnglet from '../composants/ContenuOnglet.svelte';
+  import CompteRetraite from '../composants/CompteRetraite.svelte';
   import BilanChrono from '../composants/BilanChrono.svelte';
   import FeuilleTheme from '../composants/FeuilleTheme.svelte';
   import { veiller } from '../composants/eveil.ts';
@@ -42,6 +43,7 @@
 {/snippet}
 {#snippet total()}
   <p class="total" class:pause={!enCours} role="timer" aria-label="Temps total">{dureeChrono(secondesChrono())}</p>
+  {#if l.retraite}<CompteRetraite minutes={l.retraite} />{/if}
 {/snippet}
 {#snippet pied()}
   {#if enCours}

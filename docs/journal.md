@@ -2,6 +2,13 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — Prière : 10 retraites de 15 min par jour (spec §22)
+
+- Demande de Luther : « crée un projet de prière avoir 10 retraites de 15’ de prière par jour », « dans prière pas dans retraite ».
+- Projet créé dans ses données (sous-projet de « La prière seule », début 2 janv., sans fin, mesures « fois » 10/jour et temps 2 h 30/jour).
+- Accueil : dix ronds et « Commencer la retraite N » ; le chrono dit ce qui reste et sonne à 15 min. Un temps d'au moins 15 min compte une retraite (`apps/priere/retraites.ts`, testé).
+- Pas encore en production : à faire sur son accord.
+
 ## 2 janv. 2027 — Bible : la journée, les projets du jour, le mois (spec §38)
 
 - Demande de Luther : « comme pour Prayer Alone », pour l'accueil de Bible. Blocs communs de « Prier » réutilisés.

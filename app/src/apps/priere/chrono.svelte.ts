@@ -34,6 +34,12 @@ export function lancerChrono(onglet: string | null = null): void {
   routeur.aller('/priere/chrono');
 }
 
+/** Une retraite : le chrono, avec la durée visée (spec §22). */
+export function lancerRetraite(minutes: number): void {
+  lancerChrono();
+  changerLibre({ retraite: minutes });
+}
+
 export function relancerLibre(): void {
   if (!ui.libre) return;
   preparerSon();

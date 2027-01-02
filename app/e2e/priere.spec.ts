@@ -422,3 +422,20 @@ test('les deux cahiers : ouverts depuis « Actions de grâce », une page par mi
   await page.getByRole('button', { name: /^Actions de grâce, / }).click();
   await expect(page.getByRole('link', { name: 'Cahier de miracles personnels : 1 miracle' })).toBeVisible();
 });
+
+test('10 retraites de 15 min : les ronds, le chrono visé, le temps noté', async ({ page }) => {
+  await page.goto('/priere/projets');
+  await page.getByRole('button', { name: /10 retraites de 15 min par jour/ }).click();
+  await va(page, '/priere');
+  const carte = page.getByRole('region', { name: 'Retraites du jour' });
+  await expect(carte.getByRole('img', { name: '0 retraite sur 10' })).toBeVisible();
+  await carte.getByRole('button', { name: 'Commencer la retraite 1 · 15 min' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Retraite de 15 min · encore' })).toBeVisible();
+  await vieillir(page, 900);
+  await expect(page.getByRole('status').filter({ hasText: '15 min : dis Amen' })).toBeVisible();
+  await page.getByRole('button', { name: 'Amen', exact: true }).last().click();
+  await page.getByRole('button', { name: 'Enregistrer 15 min' }).click();
+  await va(page, '/priere');
+  await expect(carte.getByRole('img', { name: '1 retraite sur 10' })).toBeVisible();
+  await expect(carte.getByRole('button', { name: 'Commencer la retraite 2 · 15 min' })).toBeVisible();
+});
