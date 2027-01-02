@@ -8,6 +8,15 @@
 - Lever 05:00 et 7 h par défaut. Les nuits alimentent le sous-projet « Dormir… » de Luther Life (temps), s'il est seul à suivre le temps dans son projet.
 - Pas d'alarme ni de rappel de coucher pour l'instant.
 
+## 1er janv. 2027 — Prier : la journée, les projets du jour, le mois (spec §22)
+
+- Demande de Luther : un coup d'œil sur la journée, ce qui est déjà fait dans les projets aujourd'hui, puis le mois et la complétude des projets sur le mois.
+- Accueil, dans cet ordre : le temps du jour en grand (objectif du jour, heures, semaine) ; « Fait aujourd'hui », une ligne par objectif de temps et par défi ; le calendrier du mois (mois passés avec ‹) et le pourcentage de chaque projet. Bulletins et « Hier, tu as dit » passent dessous ; « Lancer le chrono » reste.
+- Cible du mois : celle de Luther Life (`cibleDuMois`) ; défi : jours priés sur jours possibles du mois. Aucun nouveau système de projets. Calculs dans `apps/priere/mois.ts` (testés).
+- Partis de l'accueil : les sept barres, le total du mois dans la carte du jour, les cartes d'objectifs, « Noté au compte-rendu · point PA ». Le signet de cet écran défile avec la page (`rubanDefile` dans la coque).
+- Essai e2e « le cahier » mis à date fixe : il échouait le 1er janvier (« Hier » tombe dans l'année d'avant).
+- Mis en production le 2 janvier avec l'accord de Luther, avec « Dormir » et les paragraphes de la Bible ; essai sur iPhone réel à faire.
+
 ## 29 déc. 2026 — Bible : chrono visible et paragraphes (spec §38)
 
 - Demande de Luther : juste un chrono sur la page Lire, et le texte en paragraphes. Chrono ajouté (séance, chapitre, jour, pause).

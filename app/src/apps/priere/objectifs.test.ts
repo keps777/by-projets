@@ -22,10 +22,7 @@ describe('les objectifs de temps', () => {
     expect(avancement({ periode: 'total', cible: 9000, debut: '2026-12-01', fin: '2026-12-27' }, temps, '2026-12-28')).toMatchObject({ clos: true, joursRestants: 0, parJour: null, fait: 1800 });
     expect(avancement({ periode: 'total', cible: null, debut: '2026-12-01', fin: null }, temps, '2026-12-28')).toMatchObject({ part: null, reste: 0 });
   });
-  it('résume le jour, la semaine, le mois et sept jours', () => {
-    const r = coupDOeil(temps, '2026-12-28');
-    expect([r.jour, r.semaine, r.mois]).toEqual([1800, 1800, 3600]);
-    expect(r.sept.map((j) => j.secondes)).toEqual([0, 0, 0, 0, 0, 1200, 1800]);
-    expect(r.sept[0].jour).toBe('2026-12-22');
+  it('résume le jour et la semaine', () => {
+    expect(coupDOeil(temps, '2026-12-30')).toEqual({ jour: 900, semaine: 2700 });
   });
 });

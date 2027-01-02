@@ -6,8 +6,8 @@
   import { duree } from '../logique.ts';
   import { jourCourt } from '../etat.svelte.ts';
 
-  /** `ouvrir` : toucher une carte la modifie ; sinon elle mène à Projets. */
-  let { liste, ouvrir }: { liste: ObjectifSuivi[]; ouvrir?: (id: string) => void } = $props();
+  /** `ouvrir` : toucher une carte la modifie. */
+  let { liste, ouvrir }: { liste: ObjectifSuivi[]; ouvrir: (id: string) => void } = $props();
   const jour = $derived(aujourdhui());
 
   function dire(o: ObjectifSuivi) {
@@ -30,8 +30,7 @@
 
 <div class="liste">
   {#each liste as o (o.id)}
-    {#if ouvrir}<button type="button" class="carte" onclick={() => ouvrir(o.id)}>{@render corps(o)}</button>
-    {:else}<a class="carte" href="/priere/projets">{@render corps(o)}</a>{/if}
+    <button type="button" class="carte" onclick={() => ouvrir(o.id)}>{@render corps(o)}</button>
   {/each}
 </div>
 

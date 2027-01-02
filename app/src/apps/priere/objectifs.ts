@@ -1,4 +1,4 @@
-// Les objectifs de temps et le coup d'œil de l'accueil, en fonctions pures (spec §22).
+// Les objectifs de temps et le jour en cours, en fonctions pures (spec §22).
 import { ajouterJours, dernierDuMois, ecartJours, lundiDe, maxJour, minJour, moisDe, premierDuMois } from '@core/dates.ts';
 import type { Jour, PeriodeCible } from '@core/types.ts';
 
@@ -41,15 +41,7 @@ export function avancement(o: Objectif, parJour: ReadonlyMap<Jour, number>, auj:
 export const somme = (parJour: ReadonlyMap<Jour, number>, de: Jour, a: Jour): number =>
   [...parJour].reduce((t, [j, s]) => (j >= de && j <= a ? t + s : t), 0);
 
-/** Aujourd'hui, la semaine depuis lundi, le mois depuis le 1er, et les sept derniers jours. */
-export function coupDOeil(parJour: ReadonlyMap<Jour, number>, auj: Jour) {
-  return {
-    jour: parJour.get(auj) ?? 0,
-    semaine: somme(parJour, lundiDe(auj), auj),
-    mois: somme(parJour, premierDuMois(moisDe(auj)), auj),
-    sept: Array.from({ length: 7 }, (_, i) => {
-      const jour = ajouterJours(auj, i - 6);
-      return { jour, secondes: parJour.get(jour) ?? 0 };
-    })
-  };
+/** Aujourd'hui et la semaine depuis lundi. */
+export function coupDOeil(parJour: ReadonlyMap<Jour, number>, auj: Jour): { jour: number; semaine: number } {
+  return { jour: parJour.get(auj) ?? 0, semaine: somme(parJour, lundiDe(auj), auj) };
 }
