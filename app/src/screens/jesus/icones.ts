@@ -4,7 +4,7 @@ export interface IconeJesus { id: 'je' | 's1' | 'u' | 's2'; lettres: 'JE' | 'S' 
 
 /** Dans l'ordre du dock, de gauche à droite. */
 export const ICONES_JESUS: IconeJesus[] = [
-  { id: 'je', lettres: 'JE', nom: 'Aujourd’hui', cible: '/' },
+  { id: 'je', lettres: 'JE', nom: 'Aujourd’hui', cible: '/aujourdhui' },
   { id: 's1', lettres: 'S', nom: 'Projets', cible: '/projets' },
   { id: 'u', lettres: 'U', nom: 'Rapports', cible: '/rapports' },
   { id: 's2', lettres: 'S', nom: 'Mes apps', cible: '/apps' }

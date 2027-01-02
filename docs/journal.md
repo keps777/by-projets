@@ -2,6 +2,12 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — L'icône « JE » ouvre Aujourd'hui (spec §45)
+
+- Demande de Luther : l'app Aujourd'hui doit prendre la place de l'icône « JE » du dock.
+- Fait : `/jesus/je` mène à `/aujourdhui` (lettres inchangées, rien à réinstaller).
+- **Pas en production** : attend son accord.
+
 ## 2 janv. 2027 — Dévorer allégé (spec §23)
 
 - Demande de Luther : « beaucoup de choses superflues ; je lis, je suis mes projets et je note quand nécessaire, avec images et photos ».

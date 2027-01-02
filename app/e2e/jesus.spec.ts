@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 // Les 4 icônes « JESUS » du dock (spec §45) : ce que chaque page donne à l'iPhone, puis où elle mène.
 const ICONES = [
-  { id: 'je', nom: 'Aujourd’hui', cible: '/' },
+  { id: 'je', nom: 'Aujourd’hui', cible: '/aujourdhui' },
   { id: 's1', nom: 'Projets', cible: '/projets' },
   { id: 'u', nom: 'Rapports', cible: '/rapports' },
   { id: 's2', nom: 'Mes apps', cible: '/apps' }

@@ -2,11 +2,13 @@
 
 Quatre icônes de Luther Life, côte à côte dans le dock de l'iPhone (qui n'en accepte que 4), écrivent **JE · S · U · S**. Toutes ouvrent Luther Life, chacune à un endroit.
 
+**2 janv. 2027 (demande de Luther) :** « JE » ouvre l'application Aujourd'hui au lieu du Fil. L'icône posée reste la même ; le Fil s'atteint par « S » ou « U », onglet « Le Fil ».
+
 **Chaque icône ne porte que ses lettres** : iOS masque les libellés dans le dock, les noms sont écrits sur le fond d'écran. Le même nom est donné à l'iPhone (il s'affiche si l'icône est posée hors du dock).
 
 | Icône | Nom | Page d'installation | Ouvre |
 |---|---|---|---|
-| JE | Aujourd'hui | `/jesus/je` | `/` (le Fil) |
+| JE | Aujourd'hui | `/jesus/je` | `/aujourdhui` (l'application Aujourd'hui, §51) |
 | S | Projets | `/jesus/s1` | `/projets` |
 | U | Rapports | `/jesus/u` | `/rapports` |
 | S | Mes apps | `/jesus/s2` | `/apps` (la zone « Mes apps ») |
