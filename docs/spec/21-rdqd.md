@@ -4,14 +4,14 @@ Adresse `/rdqd`, point du rapport **DDEWG** (mesures `fois` et `temps`), fiches 
 
 Référence visuelle : la maquette « RDQD, l'appli », version 3 (onze écrans, « Le Signet, avec du relief ») : pages claires, épaisseurs en aplats (ni halo ni dégradé), le rouge pour « tu es ici ». Nuit par défaut ; de jour, les pages sont blanches.
 
-Onglets : **Aujourd'hui · Projets · Cahier · Parcours**.
+Onglets : **Aujourd'hui · Cahier · Parcours** (2 janv. 2027 : le cahier prend la place de l'onglet Projets). « Mes projets › » sur l'accueil mène aux projets.
 
 ## Aujourd'hui
 Comme l'accueil de Prière (demande de Luther, 2 janv. 2027). Sans grand titre : la date suffit (le titre « Rencontre Dieu », « Reprends ici », « On reprend », « Reprends » ou « C'est fait » reste pour les lecteurs d'écran). Peu de mots, gros chiffres. Dans cet ordre :
 
 **1. La journée.** Le temps avec Dieu aujourd'hui, en très grand : le temps noté au point DDEWG, ou celui des pages du jour s'il est plus grand (page collée non comptée), plus la rencontre en cours. Dessous, ce qui a été médité (« Actes 3:6-12 »), sinon « Page libre », « Temps noté, rien au cahier », « Pas encore de rencontre » ou « On reprend » (rien depuis deux jours). S'il y a un **objectif du jour** (un objectif de temps « par jour » du projet DDEWG dans Luther Life ; le plus grand s'il y en a plusieurs) : « sur 30 min », sa barre, « Reste N min » ou « ✓ Objectif atteint » ; sinon « Pas d'objectif du jour ». Et le total de la semaine (depuis lundi). La carte mène à la rencontre en cours, à la page du jour, sinon au cahier.
 
-Juste dessous, la **Bible ouverte** (basse, pour laisser voir la suite) à l'endroit proposé (« là où tu en es » : la suite du projet « livre » suivi le plus récemment, sinon la suite de la dernière rencontre, sinon Jean 1) : livre, chapitre, verset, le texte sur la page de droite. La toucher commence. « Changer de passage » : livre et chapitre. Une fois la rencontre faite : « La prochaine fois : … » et « Une autre rencontre ». En cours, la Bible laisse la place à la rencontre (étape, chrono, « Terminer maintenant », « Abandonner » avec confirmation).
+Juste dessous, la **Bible ouverte** (basse, pour laisser voir la suite) à l'endroit proposé (« là où tu en es » : la suite du projet « livre » suivi le plus récemment, sinon la suite de la dernière rencontre, sinon Jean 1) : livre, chapitre, verset, le texte sur la page de droite. La toucher commence. « Changer de passage » : livre et chapitre. Une fois la rencontre faite : « La prochaine fois : … » et « Une autre rencontre ». En cours, la Bible laisse la place à la rencontre (étape de la liste, chrono, « Terminer maintenant », « Abandonner » avec confirmation).
 
 **2. « Fait aujourd'hui »**, une ligne par projet en cours :
 - les projets de RDQD (livres, thèmes) : « ✓ » ou « — » ; dessous, le passage du jour et l'avancement (« Actes 3:6 · 2 sur 28 chapitres »), « pas encore » ou « en cours ». Un livre est fait aujourd'hui s'il a une rencontre du jour sur ce livre ou lancée pour ce projet ; un thème, une rencontre lancée pour lui. Un projet terminé avant aujourd'hui n'y est plus ; en pause, il n'y est que s'il a été médité ;
@@ -30,35 +30,34 @@ Aucun : on le dit, avec le chemin vers Projets.
 
 Ensuite, plus bas : « À obéir aujourd'hui », les pas décidés dans une rencontre pour ce jour, à cocher (mêmes lignes que les obéissances de Luther Life).
 
-En bas, toujours là : « Commencer » et « 10 min » (ouvre directement le texte, objectif de 10 minutes). En cours : « Reprendre la rencontre ». Faite : « Relire ma page ».
+En bas, toujours là : « Commencer » (« 10 min » est parti avec la liste en cinq étapes). En cours : « Reprendre la rencontre ». Faite : « Relire ma page ».
 
 N'y sont plus (2 janv. 2027) : le grand titre et l'heure, la semaine cochée du lundi au dimanche (le calendrier la remplace), les petites cartes de projets et leur « + » (les lignes par projet les remplacent ; un projet se crée dans l'onglet Projets), la carte « C'est fait » (son contenu est dans la journée).
 
-## La rencontre
-Quatre étapes en barres, librement parcourues : **Silence · Méditer · Prier · Obéir**, puis **Amen**.
-- Chronométrée dès « Commencer » ; même chrono que la case « Jour » des rapports (clé = point DDEWG).
-- **Gardée sur l'appareil à chaque frappe** (`luther-life:rdqd:encours`) : rechargement ou fermeture ne perdent rien. Après plus de 3 h sans action, le trou n'est pas compté ; l'heure se corrige à la fin.
+## La rencontre : une liste de haut en bas (demande de Luther, 2 janv. 2027)
+Cinq étapes l'une sous l'autre, une seule ouverte, chacune avec son temps :
 
-### Méditer
-- Texte de la Bible intégrée (§19 : Darby, Martin 1744, King James), à partir du verset où l'on en est ; versets précédents et chapitres voisins à la demande ; toucher le titre change de passage ou de version.
-- Un toucher **choisit** un verset (page claire, marque rouge) ; le bouton « Écrire sur le verset N » (ou un second toucher) ouvre ses points. Un passage annoté porte le nombre de ses points. « Prier » passe à la suite.
-- Les points sont **numérotés automatiquement et ancrés au passage** (« Actes 3:6-7 », puis 1, 2, 3). La plage s'agrandit ou se réduit verset par verset, sans chevaucher un autre passage.
-- Barre au-dessus du clavier : Point, Question, Prière, Obéir, ★ (elle agit sur le point où l'on écrit) et « OK ». Entrée = point suivant.
-- Revenir au texte (OK, flèche ou geste) transforme le texte en cours en point ; un passage sans point disparaît ; effacer le texte d'un point le retire.
+1. **Attente devant Dieu**, 5 min : texte libre.
+2. **Lecture du passage**, 5 min : on **colle** le passage. La référence est lue avant ou après le texte (« Actes 3:6-7 « … » », ou la copie d'une application de Bible) ; sans référence, on la demande, et un texte collé ne se perd jamais. Plusieurs passages possibles ; « × » en retire un.
+3. **Méditation du passage**, 15 min : on **choisit** un passage, on écrit un point (Entrée ou « OK »), il vient numéroté sous le passage. Les points se corrigent sur place ; un point vidé disparaît.
+4. **Prières sur chaque point**, 5 min : chaque point (numéros d'un bout à l'autre) avec son champ de prière.
+5. **Titre de la RDQD**, 1 min : le titre (sinon « RDQD du … »), puis « + Un pas d'obéissance » facultatif, qui va aux obéissances du jour.
 
-### Prier, Obéir (un seul écran)
-- « Prie ce que tu as vu » : les points clés, sinon tous, en fiches ; toucher une fiche la marque priée et passe à la suivante. Prière écrite facultative (« Écrire ma prière »).
-- « Et toi ? » : un pas précis, aujourd'hui ou demain ; il est **ajouté aux obéissances** de ce jour.
+- Le bouton du bas passe à l'étape suivante (« Fait · méditation ») et finit par « Enregistrer dans mon cahier ». Toucher une étape la rouvre ; une étape passée porte « ✓ ».
+- Le temps de chaque étape se compte à rebours, sonne doucement à zéro et continue en rouge (« +0:20 ») : rien n'avance tout seul.
+- Le temps avec Dieu est chronométré dès le début ; même chrono que la case « Jour » des rapports (clé = point DDEWG).
+- **Gardée sur l'appareil à chaque frappe** (`luther-life:rdqd:encours`) : rechargement ou fermeture ne perdent rien. Après plus de 3 h sans action, le trou n'est pas compté.
 
-### Amen
-- Enregistre au point DDEWG le temps et 1 fois (saisie « minuteur » du jour du début) et range la rencontre au cahier (`rdqd:r:<id>`). Si le chrono a déjà été validé depuis les rapports, seul « 1 fois » est ajouté.
+### Enregistrer
+- Note au point DDEWG le temps et 1 fois, range la rencontre (`rdqd:r:<id>`) et **écrit une page au cahier** : titre, heures, attente, chaque passage et ses points, prières, pas.
 - Moins d'une minute et rien d'écrit : rien n'est enregistré.
-- L'heure de début et de fin se corrige (le temps du rapport suit).
 
 ## Le cahier (« Mon cahier »)
-- La rencontre la plus récente ouverte comme une page de carnet, les précédentes en lignes (date, passage, extrait, durée) par mois ; recherche (mots, verset, date ; sans accents). « Coller une méditation ».
-- Une page : l'heure (à toucher pour la corriger), les passages et leurs points, la prière et le pas ; « Envoyer » (feuille de partage) et « Copier ». « ··· » : **corriger** (points, types, ★, prière, texte libre), voir le texte à partager, **supprimer** (avec confirmation ; son temps et sa fois quittent le rapport).
-- Une correction ne retire que les passages que l'on vient de vider : un passage collé sans point (référence et citation) reste.
+- **C'est le cahier « RDQD » de Luther Life** (§18), le même : mêmes pages, même ordre. On le reconnaît à son titre (sinon à son thème) ; s'il n'existe pas, il est créé à la première page. Ce qui est écrit d'un côté se voit de l'autre.
+- **Page par page** : la dernière écrite s'ouvre ; « ‹ › » ou un glissement tourne la page ; « Sommaire » liste les pages (recherche : un mot, un verset) et propose « Coller une méditation ».
+- Sur une page : « Modifier » (l'éditeur du Carnet ; supprimer retire aussi le temps de sa rencontre), « Copier », et « Heure » pour une page née d'une rencontre (le rapport et la ligne des heures suivent).
+- En bas : « Nouvelle RDQD » ou « Reprendre la rencontre ».
+- Les rencontres d'avant cette version, sans page, gardent leur écran (`/rdqd/page/<id>`).
 
 ## Format texte (partage et collage)
 ```
@@ -86,10 +85,10 @@ Actes 3:12 « … »
 - Un livre : ses chapitres en tuiles ; le chapitre choisi montre les versets sur lesquels on a écrit, ses rencontres, et « Méditer le chapitre ».
 
 ## Avec l'app Bible (§38)
-- **Un seul rangement des surlignages** : ce qui est surligné dans Bible se voit dans RDQD (page de la Bible ouverte, texte à méditer, texte au-dessus des points, citation au cahier) et inversement.
-- En méditant, sous le verset choisi : les pastilles de couleur. Toucher la couleur en place la retire ; les mots surlignés et les notes restent.
-- « Méditer » depuis Bible ouvre l'écriture sur le passage choisi (`passage.ts`) : nouvelle rencontre à « Méditer », ou passage ajouté à la rencontre en cours, converti dans sa version. Un passage déjà noté s'ouvre tel quel.
-- La citation au cahier ne porte les surlignages que si sa version est retrouvée (texte identique) ; sinon elle s'affiche comme avant.
+- **Un seul rangement des surlignages** : ce qui est surligné dans Bible se voit dans RDQD et inversement.
+- Dans la méditation, sous le passage choisi : les pastilles de couleur (tout le passage). Un passage collé avec sa référence se surligne aussi.
+- « Méditer » depuis Bible ouvre la liste à l'étape 3 sur le passage choisi (`passage.ts`) : nouvelle rencontre, ou passage ajouté à celle en cours. Un passage déjà noté s'ouvre tel quel.
+- Le cahier ne porte pas encore les couleurs.
 
 ## Fiches
 Formats inchangés (`rdqd:r:<id>`, `rdqd:p:<id>`, rencontre en cours sur l'appareil) : tout ce qui a été écrit avant la version 3 reste lisible, sans conversion.
@@ -98,4 +97,4 @@ Formats inchangés (`rdqd:r:<id>`, `rdqd:p:<id>`, rencontre en cours sur l'appar
 Rappels (ils demandent un travail côté serveur).
 
 ## Code
-`app/src/apps/rdqd/` : `modele.ts`, `texte.ts`, `suite.ts`, `vue.ts`, `chemin.ts`, `mois.ts` (fonctions pures, testées dans `rdqd.test.ts`, `vue.test.ts` et `mois.test.ts`), `accueil.svelte.ts` (temps des jours et objectifs Luther Life, en lecture), `etat.svelte.ts` (rencontre en cours, cahier, projets), un composant par écran, `rdqd.css` (sous `.rdqd`). Parcours `app/e2e/rdqd.spec.ts` (captures 440 × 956 avec `RDQD_CAPTURES=<dossier>`).
+`app/src/apps/rdqd/` : `modele.ts`, `liste.ts` (étapes, passage collé, page), `texte.ts`, `suite.ts`, `vue.ts`, `chemin.ts`, `mois.ts` (fonctions pures, testées dans `rdqd.test.ts`, `liste.test.ts`, `vue.test.ts` et `mois.test.ts`), `cahier-ll.ts` (le cahier « RDQD »), `accueil.svelte.ts` (temps des jours et objectifs Luther Life, en lecture), `etat.svelte.ts` (rencontre en cours, cahier, projets), un composant par écran, `rdqd.css` (sous `.rdqd`). Parcours `app/e2e/rdqd.spec.ts` (captures 440 × 956 avec `RDQD_CAPTURES=<dossier>`).

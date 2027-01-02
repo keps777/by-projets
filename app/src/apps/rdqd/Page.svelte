@@ -5,6 +5,7 @@
   import { aujourdhui } from '../../data/temps.svelte.ts';
   import { dire } from '../../ui/toast.svelte.ts';
   import Volet from '../../ui/Volet.svelte';
+  import { magasin } from '../../data/magasin.svelte.ts';
   import Coque from '../commun/Coque.svelte';
   import Entete from './Entete.svelte';
   import Heures from './Heures.svelte';
@@ -21,6 +22,8 @@
   let { id }: { id: string } = $props();
   const r = $derived(rencontre(id));
   const amen = $derived(routeur.params.has('amen'));
+  // Depuis qu'une rencontre a sa page au cahier « RDQD », c'est elle qu'on ouvre (spec §21).
+  $effect(() => { if (r?.note && magasin.trouver('notes', r.note)) routeur.aller(`/rdqd/cahier?p=${r.note}`, true); });
   let partage = $state(false);
   let menu = $state(false);
   let corrige = $state(false);

@@ -12,6 +12,15 @@ import type { Brouillon, Lieu, Rencontre } from './modele.ts';
 import { ajouterPoint, nettoyerBlocs } from './modele.ts';
 import { SILENCE_MAX_MS, finRetenue, repriseDe, type Projet } from './suite.ts';
 import type { Lu } from './texte.ts';
+import { supprimerNote } from '../../data/actions/notes.ts';
+import { ajouterPageRdqd, modifierPageRdqd } from './cahier-ll.ts';
+import { pageHtml, pointsNumerotes } from './liste.ts';
+import { dateCourte, ligneHeures } from './texte.ts';
+import { titreRefs, type Etape } from './modele.ts';
+
+/** Le temps de chaque étape, celle qui est ouverte comprise. */
+export const passeDe = (b: Brouillon, maintenant: number): number[] =>
+  Array.from({ length: 5 }, (_, i) => (b.passe?.[i] ?? 0) + (i === b.etape ? Math.max(0, maintenant - (b.depuis ?? b.debut)) : 0));
 
 export const CODE = 'DDEWG';
 const CLE = 'luther-life:rdqd:encours', CLE_VERSION = 'luther-life:rdqd:version';
@@ -44,7 +53,15 @@ class EnCours {
     const maintenant = Date.now();
     // Reprise après des heures de silence (rencontre laissée ouverte) : ce trou n'est pas compté.
     const trou = maintenant - b.activite > SILENCE_MAX_MS ? maintenant - b.activite : 0;
-    this.poser({ ...b, debut: b.debut + trou, ...patch, activite: maintenant });
+    this.poser({ ...b, debut: b.debut + trou, ...(b.depuis ? { depuis: b.depuis + trou } : {}), ...patch, activite: maintenant });
+  }
+
+  /** Ouvre une étape de la liste : le temps de l'étape quittée est mis de côté. */
+  allerEtape(etape: Etape): void {
+    const b = this.b;
+    if (!b || b.etape === etape) return;
+    this.poserSaisie();
+    this.changer({ etape, passe: passeDe(this.b!, Date.now()), depuis: Date.now() });
   }
 
   demarrer(o: { lieu: Lieu; projet?: string | null; objectif?: number | null; etape?: 0 | 1 }): void {
@@ -59,7 +76,7 @@ class EnCours {
       else chrono = null;
     }
     this.poser({
-      id: nouvelId(), jour: aujourdhui(), debut, activite: maintenant, etape: o.etape ?? 0, objectif: o.objectif ?? null, version: versionChoisie(),
+      id: nouvelId(), jour: aujourdhui(), debut, activite: maintenant, etape: o.etape ?? 0, depuis: debut, objectif: o.objectif ?? null, version: versionChoisie(),
       lecture: o.lieu, blocs: [], saisie: { bloc: '', texte: '', genre: 'point' }, priere: '', pries: [], pas: '', quand: 'aujourdhui', projet: o.projet ?? null, chrono, chronoAMoi
     });
   }
@@ -99,10 +116,16 @@ class EnCours {
       ajouterObeissance(pasJour, pas, false);
       obeissance = obeissancesDuJour(pasJour).filter((o) => o.texte === pas).at(-1)?.id ?? null;
     }
-    const blocs = nettoyerBlocs(b.blocs);
+    const blocs = b.blocs.map((x) => ({ ...x, points: x.points.filter((q) => q.t.trim()) }));
+    const prieres = b.prieres ?? {};
+    const priere = pointsNumerotes(blocs).filter((q) => prieres[q.id]?.trim()).map((q) => `${q.n}. ${prieres[q.id].trim()}`).join('\n');
+    const heures = ligneHeures({ debut: utcVersLocal(b.debut, fuseau()).minutes, fin: utcVersLocal(fin, fuseau()).minutes, secondes });
+    const titre = b.titre?.trim() || `RDQD du ${dateCourte(b.jour)}`;
+    const attente = b.attente?.trim() ?? '';
+    const note = ajouterPageRdqd(pageHtml({ titre, heures, attente, blocs, prieres, pas }), b.jour);
     const rencontre: Rencontre = {
       id: b.id, jour: b.jour, debut: utcVersLocal(b.debut, fuseau()).minutes, fin: utcVersLocal(fin, fuseau()).minutes, secondes,
-      blocs, libre: '', priere: b.priere.trim(), pas, pasJour, obeissance, projet: b.projet, saisie, reprise: repriseDe(blocs, b.lecture), source: 'app'
+      blocs, libre: attente, priere: priere || b.priere.trim(), pas, pasJour, obeissance, projet: b.projet, saisie, reprise: repriseDe(blocs, b.lecture), source: 'app', note, titre
     };
     enregistrer(rencontre);
     if (b.chrono) chronos.oublier(b.chrono);
@@ -121,6 +144,7 @@ export const enregistrer = (r: Rencontre): void => ecrireFiche(RENCONTRE + r.id,
 /** Retire la rencontre du cahier et, avec elle, son temps et sa fois du rapport. */
 export function supprimer(r: Rencontre): void {
   supprimerFiche(RENCONTRE + r.id);
+  if (r.note) supprimerNote(r.note);
   if (!r.saisie) return;
   magasin.supprimer('saisie_valeurs', magasin.lignes.saisie_valeurs.filter((v) => v.saisie_id === r.saisie).map((v) => v.id));
   magasin.supprimer('saisies', r.saisie);
@@ -129,6 +153,10 @@ export function supprimer(r: Rencontre): void {
 /** Corrige les heures ; le temps du rapport suit. */
 export function corrigerHeures(r: Rencontre, debut: number, fin: number): Rencontre {
   const suite = { ...r, debut, fin, secondes: ((fin - debut + 1440) % 1440) * 60 };
+  // La ligne des heures de la page suit aussi.
+  const page = r.note ? magasin.trouver('notes', r.note) : undefined;
+  const avant = ligneHeures(r), apresH = ligneHeures(suite);
+  if (page?.contenu && avant && page.contenu.includes(avant)) modifierPageRdqd(page.id, page.contenu.replace(avant, apresH));
   enregistrer(suite);
   const id = r.saisie ? idSaisieValeur(r.saisie, 'temps') : null;
   if (id && magasin.trouver('saisie_valeurs', id)) magasin.ecrire('saisie_valeurs', { id, valeur_num: suite.secondes });
@@ -144,6 +172,7 @@ export function importer(lu: Lu, compter: boolean): Rencontre {
     saisie: compter ? enregistrerTemps(CODE, jour, lu.secondes, [{ cle: 'fois', type: 'fois', num: 1 }]) : null,
     reprise: dernier ? repriseDe(lu.blocs, { l: dernier.l, c: dernier.c, v: 1 }) : null, source: 'colle'
   };
+  rencontre.note = ajouterPageRdqd(pageHtml({ titre: titreRefs(lu.blocs) || `RDQD du ${dateCourte(jour)}`, heures: ligneHeures(rencontre), attente: '', libre: lu.libre, blocs: lu.blocs, prieres: {}, pas: '' }), jour);
   enregistrer(rencontre);
   return rencontre;
 }

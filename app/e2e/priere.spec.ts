@@ -437,5 +437,6 @@ test('10 retraites de 15 min : les ronds, le chrono visé, le temps noté', asyn
   await page.getByRole('button', { name: 'Enregistrer 15 min' }).click();
   await va(page, '/priere');
   await expect(carte.getByRole('img', { name: '1 retraite sur 10' })).toBeVisible();
+  await expect(carte.getByText('1 retraite faite en tout')).toBeVisible();
   await expect(carte.getByRole('button', { name: 'Commencer la retraite 2 · 15 min' })).toBeVisible();
 });

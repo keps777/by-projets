@@ -44,7 +44,7 @@
     <p class="discret">Ce projet n’existe plus.</p>
   </Coque>
 {:else}
-  <Coque titre={p.nom} onglets={onglets('projets')}
+  <Coque titre={p.nom} onglets={onglets('jour')}
     action={{ label: enCours.b ? 'Reprendre la rencontre' : p.genre === 'livre' && lieu ? `Continuer au chapitre ${lieu.c}` : 'Méditer', onclick: mediter }}>
     <Entete retour="Projets" repli="/rdqd/projets" surtitre={rythme} titre={p.nom} />
     <p class="discret compte">{p.genre === 'theme' ? `${a.faits} rencontre${a.faits > 1 ? 's' : ''} sur ${a.total}` : `${a.faits} chapitre${a.faits > 1 ? 's' : ''} sur ${a.total}`}</p>

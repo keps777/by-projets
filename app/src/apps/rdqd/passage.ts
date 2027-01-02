@@ -18,7 +18,7 @@ export async function mediterPassage(p: Passage): Promise<string> {
   }
   const versets = (await chargerLivre(version, p.l))[c - 1] ?? [];
   if (!enCours.b) {
-    enCours.demarrer({ lieu: { l: p.l, c, v: de }, etape: 1 });
+    enCours.demarrer({ lieu: { l: p.l, c, v: de } });
     enCours.changer({ version });
   } else enCours.poserSaisie();
   const b = enCours.b!;
@@ -30,6 +30,7 @@ export async function mediterPassage(p: Passage): Promise<string> {
     bloc = { id: nouvelId(), l: p.l, c, de, a: Math.max(de, borne), cite: citer(versets, de, Math.max(de, borne)), nb: versets.length, ...(version === 'kjv' ? { nom: nomLivre(p.l, version) } : {}), points: [] };
     blocs = [...blocs, bloc];
   }
-  enCours.changer({ lecture: { l: p.l, c, v: de }, etape: 1, blocs, saisie: { bloc: bloc.id, texte: '', genre: 'point' } });
+  enCours.allerEtape(2);
+  enCours.changer({ lecture: { l: p.l, c, v: de }, blocs, saisie: { bloc: bloc.id, texte: '', genre: 'point' } });
   return bloc.id;
 }

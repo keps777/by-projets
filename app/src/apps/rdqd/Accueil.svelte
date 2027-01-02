@@ -17,7 +17,8 @@
   import { onglets } from './onglets.ts';
   import { enCours, joursFaits, projets, rencontres, secondesDuJour, versionChoisie } from './etat.svelte.ts';
   import { apres, chrono, proposer } from './suite.ts';
-  import { nbPoints, ETAPES, type Lieu } from './modele.ts';
+  import { nbPoints, type Lieu } from './modele.ts';
+  import { ETAPES_LISTE } from './liste.ts';
   import { heure } from './texte.ts';
   import { jourLong, jourMois } from './dates.ts';
 
@@ -47,20 +48,20 @@
   });
 
   const surlignes = $derived((surveiller(), etats()));
-  function commencer(dixMinutes = false) {
+  const pageDe = (r: { id: string; note?: string | null }) => (r.note ? `/rdqd/cahier?p=${r.note}` : `/rdqd/page/${r.id}`);
+  function commencer() {
     // Un passage choisi dans un autre livre ne compte pas pour le projet « livre ».
     const projet = proposition.projet && (proposition.projet.genre === 'theme' || proposition.projet.livre === lieu.l) ? proposition.projet.id : null;
-    enCours.demarrer({ lieu, projet, objectif: dixMinutes ? 10 : null, etape: dixMinutes ? 1 : 0 });
+    enCours.demarrer({ lieu, projet });
     routeur.aller('/rdqd/rencontre');
   }
   const ouvrirLivre = () => (b ? routeur.aller('/rdqd/rencontre') : commencer());
 
   const action = $derived(
     b ? { label: 'Reprendre la rencontre', onclick: () => routeur.aller('/rdqd/rencontre') }
-    : fait && duJour.length ? { label: 'Relire ma page', onclick: () => routeur.aller(`/rdqd/page/${duJour[duJour.length - 1].id}`) }
+    : fait && duJour.length ? { label: 'Relire ma page', onclick: () => routeur.aller(pageDe(duJour[duJour.length - 1])) }
     : { label: fait ? 'Une autre rencontre' : 'Commencer', onclick: () => commencer() }
   );
-  const court = $derived(!b && !fait ? { label: '10 min', onclick: () => commencer(true) } : null);
   const titre = $derived(b ? 'Reprends' : fait ? 'C’est fait' : manque ? 'On reprend' : dernier ? 'Reprends ici' : 'Rencontre Dieu');
 
   // Les pas décidés dans une rencontre et attendus aujourd'hui.
@@ -70,19 +71,19 @@
   let confirmeAbandon = $state(false);
   function terminerMaintenant() {
     const fin = enCours.terminer();
-    if (fin) routeur.aller(`/rdqd/page/${fin.rencontre.id}?amen=1`);
+    if (fin) routeur.aller(pageDe(fin.rencontre));
   }
   const debutEnCours = $derived(b ? utcVersLocal(b.debut, fuseau()) : null);
 </script>
 
-<Coque {titre} titreCache surtitre={jourLong(auj)} rubanDefile {action} secondaire={court} onglets={onglets('jour')}>
+<Coque {titre} titreCache surtitre={jourLong(auj)} rubanDefile {action} onglets={onglets('jour')}>
   <span class="rdqd-cote" hidden></span>
   <!-- L'ordre demandé : la journée, ce qui est fait aujourd'hui par projet, le mois (spec §21). -->
   <MaJournee {manque} />
 
   {#if b && debutEnCours}
     <section class="r-carte etat">
-      <p class="grand">{ETAPES[b.etape]} · {chrono((horloge.maintenant - b.debut) / 1000)}</p>
+      <p class="grand">{ETAPES_LISTE[b.etape].nom} · {chrono((horloge.maintenant - b.debut) / 1000)}</p>
       <p class="discret">Commencée {debutEnCours.jour === auj ? '' : `le ${jourMois(debutEnCours.jour)} `}à {heure(debutEnCours.minutes)} · {nbPoints(b.blocs)} point{nbPoints(b.blocs) > 1 ? 's' : ''}</p>
       <div class="liens">
         <button type="button" class="lien" onclick={terminerMaintenant}>Terminer maintenant</button>
@@ -108,6 +109,7 @@
   {/if}
 
   <ProjetsDuJour />
+  <p class="mes-projets"><a href="/rdqd/projets">Mes projets ›</a></p>
   <Mois />
 
   {#if pas.length}
@@ -126,6 +128,8 @@
 </Coque>
 
 <style>
+  .mes-projets { margin: 4px 0 0; text-align: right; }
+  .mes-projets a { display: inline-block; min-height: 40px; line-height: 40px; color: var(--encre); font-size: 14px; font-weight: 600; text-decoration: none; }
   .etat { flex: none; padding: 16px 18px; margin-top: 14px; }
   .grand { font-family: var(--serif); font-size: 23px; line-height: 1.3; margin-bottom: 4px; }
   .liens { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 22px; }

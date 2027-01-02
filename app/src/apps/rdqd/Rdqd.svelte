@@ -4,7 +4,7 @@
   import { routeur } from '../../routeur.svelte.ts';
   import './rdqd.css';
   import Accueil from './Accueil.svelte';
-  import Rencontre from './Rencontre.svelte';
+  import Todo from './Todo.svelte';
   import Page from './Page.svelte';
   import Cahier from './Cahier.svelte';
   import Coller from './Coller.svelte';
@@ -19,7 +19,7 @@
 </script>
 
 <div class="rdqd">
-{#if vue === 'rencontre'}<Rencontre />
+{#if vue === 'rencontre'}<Todo />
 {:else if vue === 'page' && id}{#key id}<Page {id} />{/key}
 {:else if vue === 'cahier'}<Cahier />
 {:else if vue === 'coller'}<Coller />

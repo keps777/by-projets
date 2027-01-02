@@ -16,8 +16,8 @@ export interface Point { id: string; g: Genre; cle: boolean; t: string }
 export interface Bloc { id: string; l: number; c: number; de: number; a: number; cite: string; /** Nombre de versets du chapitre (0 = inconnu). */ nb: number; /** Nom du livre affiché (dépend de la version). */ nom?: string; points: Point[] }
 export interface Lieu { l: number; c: number; v: number }
 
-export type Etape = 0 | 1 | 2 | 3;
-export const ETAPES = ['Silence', 'Méditer', 'Prier', 'Obéir'] as const;
+/** Les étapes de la liste (voir `liste.ts`) : attente, lecture, méditation, prières, titre. */
+export type Etape = 0 | 1 | 2 | 3 | 4;
 export type Quand = 'aujourdhui' | 'demain';
 
 /** La rencontre en cours : écrite sur l'appareil à chaque frappe, elle survit au rechargement. */
@@ -27,6 +27,10 @@ export interface Brouillon {
   /** Point en cours de frappe, et le bloc auquel il appartient. */
   saisie: { bloc: string; texte: string; genre: Genre; cle?: boolean };
   priere: string; pries: string[]; pas: string; quand: Quand; projet: string | null;
+  /** La liste : le texte de l'attente, le passage pas encore ajouté, les prières par point, le titre. */
+  attente?: string; colle?: string; prieres?: Record<string, string>; titre?: string;
+  /** Millisecondes passées dans chaque étape, et depuis quand l'étape ouverte court. */
+  passe?: number[]; depuis?: number;
   /** Clé du chrono partagé avec Luther Life, et s'il a été lancé par cette rencontre. */
   chrono: string | null; chronoAMoi: boolean;
 }
@@ -36,6 +40,8 @@ export interface Rencontre {
   id: string; jour: Jour; /** Minutes depuis minuit ; null si inconnues. */ debut: number | null; fin: number | null; secondes: number;
   blocs: Bloc[]; libre: string; priere: string; pas: string; pasJour: Jour | null; obeissance: string | null;
   projet: string | null; saisie: string | null; reprise: Lieu | null; source: 'app' | 'colle';
+  /** La page du cahier « RDQD » écrite pour cette rencontre. */
+  note?: string | null; titre?: string;
 }
 
 export const nomLivreBloc = (b: Pick<Bloc, 'l' | 'nom'>): string => b.nom ?? LIVRES[b.l]?.nom ?? '?';

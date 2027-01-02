@@ -110,7 +110,7 @@ Calculs : `apps/priere/mois.ts` (fonctions pures, testées).
 ### Retraites du jour (demande de Luther, 2 janv. 2027)
 « 10 retraites de 15 min de prière par jour », dans Prière (pas dans Retraites, qui garde les retraites longues).
 - C'est un sous-projet du projet relié au point PA avec deux mesures par jour : « Retraites de 15 min » (fois, cible 10) et « Temps de prière » (2 h 30). La durée se lit dans le nom de la mesure.
-- Accueil, sous la journée : « 3 / 10 », un rond par retraite (pleine ✓, la suivante cernée de rouge) et « Commencer la retraite 4 · 15 min », qui lance le chrono libre.
+- Accueil, sous la journée : « 3 / 10 », un rond par retraite (pleine ✓, la suivante cernée de rouge) le total des retraites faites depuis le début, et « Commencer la retraite 4 · 15 min », qui lance le chrono libre.
 - Pendant la retraite : ce qui reste ; à 15 min, un son doux et « dis Amen pour la compter ». Le chrono continue.
 - **Règle** : un temps enregistré d'au moins 15 min (à 30 s près) compte **une** retraite, quelle que soit sa longueur et la façon de le noter. Plus court, il compte son temps seulement. Retirer un temps retire aussi sa retraite.
 - Sans ce projet, Projets propose de l'ajouter en un geste.

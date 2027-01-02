@@ -8,6 +8,7 @@
   const jour = $derived(aujourdhui());
   const r = $derived(retraitesDu(jour));
   const faites = $derived(r?.parJour.get(jour) ?? 0);
+  const total = $derived([...(r?.parJour.values() ?? [])].reduce((s, n) => s + n, 0));
 </script>
 
 {#if r}
@@ -16,6 +17,7 @@
     <div class="ronds" role="img" aria-label={diteRetraites(faites, r.nombre)}>
       {#each { length: r.nombre } as _, i (i)}<span class:faite={i < faites} class:suivante={i === faites}>{i < faites ? '✓' : i + 1}</span>{/each}
     </div>
+    <p class="total">{total > 1 ? `${total} retraites faites` : `${total} retraite faite`} en tout</p>
     <button type="button" class="lancer" onclick={() => lancerRetraite(r.minutes)}>
       {faites < r.nombre ? `Commencer la retraite ${faites + 1}` : 'Une retraite de plus'} · {r.minutes} min
     </button>
@@ -30,5 +32,6 @@
   .ronds span { width: 46px; height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--moyen); font-size: 15px; color: var(--gris); }
   .ronds .faite { background: var(--encre); border-color: var(--encre); color: var(--papier); font-weight: 700; }
   .ronds .suivante { border: 2.5px solid var(--rouge); color: var(--encre); font-weight: 700; }
+  .total { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
   .lancer { width: 100%; min-height: 50px; margin-top: 14px; border-radius: 16px; border: 1.5px solid var(--encre); background: none; color: var(--encre); font: 600 16px var(--sans); }
 </style>

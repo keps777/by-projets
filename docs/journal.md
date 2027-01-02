@@ -2,6 +2,14 @@
 
 > Lire ce fichier en début de session (après `CLAUDE.md`). Ajouter une entrée en fin de session.
 
+## 2 janv. 2027 — RDQD : la liste en cinq étapes et le cahier « RDQD » (spec §21)
+
+- Demande de Luther : le cahier de RDQD est celui de Luther Life, visible page par page à la place de l'onglet Projets ; une nouvelle RDQD est une liste de haut en bas (attente, lecture collée, méditation en points, prières par point, titre).
+- Fait : `liste.ts` (testé), `cahier-ll.ts`, `Todo.svelte` (remplace Silence/Méditer/Prier/Obéir), `Cahier.svelte` page par page ; onglets Aujourd'hui · Cahier · Parcours ; projets par « Mes projets › » sur l'accueil.
+- Partis : « 10 min », les types de points (Question, Obéir, ★), la lecture verset par verset dans la rencontre (le surlignage reste, par passage).
+- Prière : total des retraites faites ajouté à la carte (demande du 2 janv.).
+- Pas en production : à faire sur son accord.
+
 ## 2 janv. 2027 — Prière : 10 retraites de 15 min par jour (spec §22)
 
 - Demande de Luther : « crée un projet de prière avoir 10 retraites de 15’ de prière par jour », « dans prière pas dans retraite ».

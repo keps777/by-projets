@@ -16,7 +16,7 @@
   const unite = ({ p, a }: Suivi) => (p.genre === 'theme' ? `${a.total} rencontre${a.total > 1 ? 's' : ''}` : `${a.total} chapitre${a.total > 1 ? 's' : ''}`);
 </script>
 
-<Coque titre="Mes projets" surtitre={tous.enCours.length ? `${tous.enCours.length} en cours` : 'Un livre ou un thème'} onglets={onglets('projets')} action={{ label: 'Nouveau projet', onclick: () => (volet = true) }}>
+<Coque titre="Mes projets" surtitre={tous.enCours.length ? `${tous.enCours.length} en cours` : 'Un livre ou un thème'} onglets={onglets('jour')} action={{ label: 'Nouveau projet', onclick: () => (volet = true) }}>
   {#each rangs as rang, r (r)}
     <div class="rayon">
       <div class="volumes">

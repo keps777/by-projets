@@ -194,29 +194,28 @@ test('Bible : lire, surligner, noter, compter, corriger, méditer avec RDQD', as
   await verset(4).click();
   await verset(5).click();
   await bouton('Méditer dans RDQD').click();
-  await expect(titre('Jean 1:4-5')).toBeVisible();
+  await expect(bouton('Écrire sur Jean 1:4-5')).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('textbox', { name: 'Nouveau point' }).fill('La lumière luit');
-  await bouton('OK').click();
-  await expect(bouton('Jean 1:4-5, 1 point')).toBeVisible();
+  await bouton('Ajouter le point').click();
+  await expect(page.getByRole('textbox', { name: 'Point 1 de Jean 1:4-5' })).toHaveValue('La lumière luit');
   // Un surlignage fait dans RDQD
-  await verset(6).click();
   await bouton('Surligner en bleu').click();
   await capture(page, '18-rdqd-surligner');
-  await page.getByRole('contentinfo').getByRole('button', { name: 'Prier' }).click(); // un verset choisi : « Prier » est le petit bouton
-  await bouton('Obéir').click();
-  await bouton('Amen').click();
-  await expect(titre('Amen')).toBeVisible();
+  await bouton('Fait · prières').click();
+  await bouton('Fait · titre').click();
+  await bouton('Enregistrer dans mon cahier').click();
+  await expect(page.getByRole('heading', { name: 'Mon cahier' })).toBeVisible();
 
   // Retour à la Bible (sans recharger) : versets médités et surlignage de RDQD
   await page.evaluate(() => { history.pushState(null, '', '/ma-bible/lire?l=43&c=1'); dispatchEvent(new PopStateEvent('popstate')); });
   await expect(choisirLivre).toContainText('Jean 1');
-  await expect(verset(6).locator('.tm.plein')).toHaveCount(1);
+  await expect(verset(4).locator('.tm.plein')).toHaveCount(1);
   const mention = bouton(/^Médité le /);
   await expect(mention).toBeVisible();
   await capture(page, '19-medite');
   await mention.click();
-  await expect(titre('Jean 1:4-5')).toBeVisible();
-  await expect(page.getByText('La lumière luit', { exact: true })).toBeVisible();
+  await expect(page.getByRole('article')).toContainText('Jean 1:4-5');
+  await expect(page.getByRole('article')).toContainText('La lumière luit');
 
   // L'ancien écran /bible voit les mêmes surlignages ; la Bible reprend où l'on était
   await page.waitForTimeout(600);
@@ -225,7 +224,7 @@ test('Bible : lire, surligner, noter, compter, corriger, méditer avec RDQD', as
   await page.waitForTimeout(600);
   await page.goto('/ma-bible/lire');
   await expect(choisirLivre).toContainText('Jean 1');
-  await expect(verset(6).locator('.tm.plein')).toHaveCount(1);
+  await expect(verset(4).locator('.tm.plein')).toHaveCount(1);
   expect(erreurs).toEqual([]);
 });
 

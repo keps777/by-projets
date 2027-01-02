@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { nouvelId } from '@core/ids.ts';
@@ -9,6 +10,7 @@ import { analyser, versTexte, duree } from './texte.ts';
 import { ajouterPoint, fixerPlage, nettoyerBlocs, peutEtendre, refBloc, titreRefs, type Bloc, type Rencontre } from './modele.ts';
 import { apres, avancee, chercher, chrono, finRetenue, proposer, repriseDe, type Projet } from './suite.ts';
 import { corrigerHeures, enCours, importer, rencontres, supprimer } from './etat.svelte.ts';
+import { livreRdqd, pagesRdqd } from './cahier-ll.ts';
 
 const bloc = (de: number, a: number, points: string[] = [], c = 3, l = 43): Bloc =>
   ({ id: `b${l}.${c}.${de}`, l, c, de, a, cite: `texte ${de}`, nb: 26, points: points.map((t, i) => ({ id: `p${de}-${i}`, g: 'point', cle: false, t })) });
@@ -125,10 +127,16 @@ describe('de la rencontre au rapport', () => {
     expect(valeurs('fois')).toEqual([1]);
     expect(rencontres()).toHaveLength(1);
     expect(obeissancesDuJour(aujourdhui()).map((o) => o.texte)).toContain('Appeler un frère');
+    // La rencontre est une page du cahier « RDQD » de Luther Life, avec ses passages et ses heures.
+    expect(livreRdqd()?.titre).toBe('RDQD');
+    expect(pagesRdqd()).toHaveLength(1);
+    expect(pagesRdqd()[0].id).toBe(fin.rencontre.note);
+    expect(pagesRdqd()[0].texte).toContain('Pas encore validé');
 
     corrigerHeures(fin.rencontre, 1300, 1330);
     expect(tempsParJour('DDEWG').get(fin.rencontre.jour)).toBe(1800);
     supprimer(fin.rencontre);
+    expect(pagesRdqd()).toHaveLength(0);
     expect(rencontres()).toHaveLength(0);
     expect(magasin.lignes.saisies.filter((s) => s.projet_id === projet)).toHaveLength(0);
   });
